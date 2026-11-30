@@ -101,6 +101,12 @@ Each `verify` command must be:
   isn't done, not because the command is malformed or the file is missing.
 - **Passing only when the task is genuinely complete**, not when something
   adjacent happens to work.
+- **Covering every clause the task owns.** List the brief's clauses the task
+  covers — each worked-example line, exit code and pinned output — and give
+  each one an assertion. Where the brief pins output exactly, compare whole
+  lines or the whole output, never a substring. A clause the gate cannot carry
+  goes to the acceptance criteria (see *What the gate cannot carry*); none is
+  dropped.
 - **Fast.** Seconds, not minutes. It runs again on every later iteration.
 
 ### Assert on the parse, not on its text
@@ -160,6 +166,12 @@ uncommitted change in the tree is its own. Neither variable is set outside a
 gate run. The driver warns about a gate that diffs against `HEAD` without
 mentioning either variable; naming one clears the warning, using it correctly is
 still on you.
+
+A gate also inherits the rest of the run's environment, and a `vloop` it runs
+reads this repository's `.vloop/config.local.toml`, the operator's own machine
+settings. The environment wins over that file (C-1), so a gate that runs the
+product sets what it depends on (agents, models, shell) through the
+environment, not through what this machine happens to have configured.
 
 Known trap: a test runner that exits non-zero when it collects zero tests (`uv
 run pytest` exits **5**) can never pass a scaffolding task's gate. Assert on the
@@ -337,6 +349,14 @@ stdout" is both.
 
 Cover what the brief pins exactly — worked examples, exit codes, output formats
 — and leave alone what it leaves open.
+
+**Tests this platform skips.** When a task changes output that tests pin,
+search the tests for the old text, including those that skip on this platform
+(a stub that only runs on another OS, a build tag). Name each skipped file in a
+criterion — *"`cmd/vloop/b5_e2e_test.go`, which skips here, expects the new
+line in `init`'s output"* — so the review holds the diff against it. The gate
+cannot run them; until another platform runs the checks, the review is all
+they have.
 
 ### What the gate cannot carry
 
