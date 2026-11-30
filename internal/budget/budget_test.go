@@ -33,8 +33,8 @@ func TestCheck(t *testing.T) {
 	if got := Check(dir); len(got) != 0 {
 		t.Fatalf("at ceiling: %v", got)
 	}
-	write("plan", 4213-4)
-	want := "plan: 4,213 words, over its ceiling of 4,100"
+	write("plan", 4313-4)
+	want := "plan: 4,313 words, over its ceiling of 4,200"
 	if got := Check(dir); len(got) != 1 || got[0] != want {
 		t.Fatalf("got %v, want [%s]", got, want)
 	}

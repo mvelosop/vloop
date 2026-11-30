@@ -18,7 +18,7 @@ var Skills = []string{"plan", "gate-review", "work", "review", "operate", "verif
 // recorded decision: a failing test, and an edit of the number and of its
 // comment, which says when and why the ceiling was last set.
 var Ceilings = map[string]int{
-	"plan":         4100, // 2026-10-12, B14 (L10): its size after B14's task 3, plus headroom
+	"plan":         4200, // 2026-11-30, #175/#176: 4100 (B14) plus the gate-coverage bullet, the gate-environment and skipped-tests paragraphs
 	"gate-review":  1600, // 2026-11-02, B32 (#84): 1550 (B14) plus the sound-pin sentence of pins-unnamed and its reference in not-contract
 	"work":         1800, // 2026-10-12, B14 (L10): its size after B14's task 3, plus headroom
 	"review":       1820, // 2026-10-26, B20 (J4): 1650 (2026-10-12, B14, L10) plus the 166 words of "The product" section and the reworded path question

@@ -101,6 +101,9 @@ Each `verify` command must be:
   isn't done, not because the command is malformed or the file is missing.
 - **Passing only when the task is genuinely complete**, not when something
   adjacent happens to work.
+- **Covering every clause the task owns**: each worked-example line, exit code
+  and pinned output gets an assertion, comparing whole lines where the brief
+  pins them, never a substring. What a gate cannot carry goes to the criteria.
 - **Fast.** Seconds, not minutes. It runs again on every later iteration.
 
 ### Assert on the parse, not on its text
@@ -160,6 +163,10 @@ uncommitted change in the tree is its own. Neither variable is set outside a
 gate run. The driver warns about a gate that diffs against `HEAD` without
 mentioning either variable; naming one clears the warning, using it correctly is
 still on you.
+
+A `vloop` a gate runs also reads the operator's machine-local settings
+(the local config file). The environment beats them (C-1), so such a gate
+sets what it depends on (agents, models, shell) through the environment.
 
 Known trap: a test runner that exits non-zero when it collects zero tests (`uv
 run pytest` exits **5**) can never pass a scaffolding task's gate. Assert on the
@@ -337,6 +344,11 @@ stdout" is both.
 
 Cover what the brief pins exactly — worked examples, exit codes, output formats
 — and leave alone what it leaves open.
+
+**Tests this platform skips.** When a task changes output that tests pin,
+search them for the old text, including tests that skip here, and name each
+skipped file in a criterion (*"`b5_e2e_test.go`, which skips here, expects the
+new line"*). No gate runs them; the review is their only check.
 
 ### What the gate cannot carry
 
