@@ -28,7 +28,10 @@ func TestWorkedExampleLocalConfigFirstBlock(t *testing.T) {
 	s.write(".vloop/config.toml", cfg+"\n[[check]]\nname = \"all\"\npaths = [\"**\"]\nrun = \"true\"\n")
 
 	expectOK("config", "set", "agent.work", "copilot")
-	expectOK("config", "set", "model.work", "gpt-6.1-terra")
+	// A GitHub login lets config set check the id against the stub Copilot API
+	// (B46) on every OS; without one it warns that it cannot check.
+	login := []string{"GH_TOKEN=stub-token"}
+	expect(t, s.run(login, "config", "set", "model.work", "gpt-6.1-terra"), 0, "", "")
 	expectOK("config", "set", "--local", "agent.work", "claude")
 	expectOK("config", "set", "--local", "model.work", "sonnet")
 	expect(t, s.run(nil, "config", "path", "--local"), 0, ".vloop/config.local.toml\n", "")
@@ -49,7 +52,7 @@ func TestWorkedExampleLocalConfigFirstBlock(t *testing.T) {
 
 	expect(t, s.run([]string{"VLOOP_AGENT_WORK=copilot"}, "config", "get", "--json", "agent.work"), 0,
 		`{"key":"agent.work","value":"copilot","source":"env"}`+"\n", "")
-	expect(t, s.run(nil, "config", "set", "model.work", "gpt-6-luna"), 0, "",
+	expect(t, s.run(login, "config", "set", "model.work", "gpt-6-luna"), 0, "",
 		"! model.work stays sonnet on this machine: .vloop/config.local.toml overrides it\n")
 
 	found := false
