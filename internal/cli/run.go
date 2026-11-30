@@ -183,7 +183,20 @@ func runBriefPath(g *Globals, root, arg string) (string, error) {
 func runPreflight(b Build, root string, cmd *cobra.Command, briefPath string) error {
 	errOut := cmd.ErrOrStderr()
 	runKeys := len(copilotKeys(root)) > 0
-	bad := writeRunPreflightChecks(errOut, runDoctor(b, root, &briefPath), runKeys)
+	checks := runDoctor(b, root, &briefPath)
+	if copilotDefaultModel(root) != "" {
+		// A copilot kind left on its default Claude alias is refused below, in
+		// run's own words; doctor's copilot models row would only repeat it as
+		// an anonymous problem.
+		kept := checks[:0]
+		for _, c := range checks {
+			if c.Name != "copilot models" {
+				kept = append(kept, c)
+			}
+		}
+		checks = kept
+	}
+	bad := writeRunPreflightChecks(errOut, checks, runKeys)
 	if hook := preCommitHook(root); hook != "" {
 		fmt.Fprintf(errOut, "  ! a pre-commit hook is active (%s) — the driver's commits do not run repository hooks; put what it checks in the gates\n", hook)
 	}
@@ -199,13 +212,22 @@ func runPreflight(b Build, root string, cmd *cobra.Command, briefPath string) er
 			return Problem(fmt.Errorf("%s is copilot but no GitHub login reaches its sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login", keys[0]))
 		}
 	}
-	for _, k := range keys {
-		mk := strings.Replace(k, "agent.", "model.", 1)
-		if m, err := config.Get(root, mk); err == nil && m.Source == config.SourceDefault {
-			return Problem(fmt.Errorf("%s is copilot but %s is the default %q, a Claude alias: set %s to a Copilot model id", k, mk, m.Value, mk))
-		}
+	if msg := copilotDefaultModel(root); msg != "" {
+		return Problem(errors.New(msg))
 	}
 	return nil
+}
+
+// copilotDefaultModel is run's refusal of the first copilot kind whose model
+// is still the default Claude alias, or "" when there is none.
+func copilotDefaultModel(root string) string {
+	for _, k := range copilotKeys(root) {
+		mk := strings.Replace(k, "agent.", "model.", 1)
+		if m, err := config.Get(root, mk); err == nil && m.Source == config.SourceDefault {
+			return fmt.Sprintf("%s is copilot but %s is the default %q, a Claude alias: set %s to a Copilot model id", k, mk, m.Value, mk)
+		}
+	}
+	return ""
 }
 
 func writeRunPreflightChecks(out io.Writer, checks []doctorCheck, runKeys bool) int {
