@@ -11,7 +11,8 @@ commit on the work branch. **Merging, pushing, opening pull requests, resolving 
 gate dispute and anything else outward-facing wait for the operator's explicit
 go-ahead, every time.** An earlier yes does not carry to the next one.
 
-You start from a brief that is `ready`. You never write one: when a run or a
+You start from a `ready` brief, or mark a reviewed `draft` ready on the
+operator's word. You never write one: when a run or a
 verification raises a question the brief does not answer, find the rule that
 applies, say what you found, and bring the operator a proposal. A design decision
 goes back to the operator even when you could guess. The recorded defects and
@@ -20,7 +21,7 @@ interventions and the earlier run records may already hold the answer.
 ## 1. Before the run
 
 1. `vloop doctor` — the repository, the toolchain and the plugin must be ready.
-   Fix what it reports, or tell the operator, before going on.
+   Fix what it reports, or tell the operator, first.
 2. Create the work branch **before anything else**: `git switch -c <run id>`,
    named for the brief (its file name minus `.loop-brief`), and commit the brief
    there. A plan commit made on the default branch is a defect.

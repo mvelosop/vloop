@@ -136,7 +136,9 @@ Identifiers made before B15 end in minutes (`D<YYYYMMDD-HHMM>-<slug>`); old IDs 
 
 ```
 docs/briefs/<name>.md                     the briefs
+docs/briefs/context-files/<brief id>/     external context a brief cites, copied in with its source and date
 .vloop/config.toml                        the repo's config
+.vloop/README.md                          what vloop and the folder are, owned by vloop
 .vloop/state/state.json                   the plan            (the shell loop's is .loop/state/)
 .vloop/state/plan.md                      the plan, rendered for people
 .vloop/state/gates/<task id>/               the gate fixtures, written by the plan session
