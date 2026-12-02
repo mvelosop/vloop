@@ -5,13 +5,24 @@ The ideas behind vloop, in the order you meet them. Every command is in
 
 ## The loop
 
-A loop starts with a **plan**: a session reads a brief and splits it into
-tasks. Then, for each task in turn, a **work** session does the task, a **gate**
-runs its verify command, a **review** session judges the result independently,
-and the driver makes one **commit**. Every session is a fresh agent session
-(Claude Code or Copilot CLI, according to `agent.<kind>`) with no memory; the
-sessions share only files in the repository. A task that fails its gate or its
-review is tried again, and a run that cannot go on halts and says why (see
+A loop starts from a **brief** and runs on its own until it is done or halts:
+
+1. **Plan:** a session reads the brief and splits it into tasks, each with a
+   **gate**: the command that proves the task is done.
+2. **Gate review:** a separate session judges the gates before any work starts.
+3. For each task, in order:
+   - **Work:** a session does the task.
+   - **Gate:** the driver runs the task's verify command, and the repository's
+     checks.
+   - **Review:** a separate session judges the result independently.
+   - **Commit:** the driver makes one commit.
+
+   A task that fails its gate or its review is tried again.
+4. **Verify:** a final session checks the finished work against the brief.
+
+Every session is a fresh agent session (Claude Code or Copilot CLI, according to
+`agent.<kind>`) with no memory; the sessions share only files in the
+repository. A run that cannot go on halts and says why (see
 [Exit codes](#exit-codes)).
 
 ## The driver
@@ -72,6 +83,36 @@ on other agents (see [evals.md](evals.md)). `vloop run` never runs them.
 
 ## Briefs and their lifecycle
 
+### Starting a brief
+
+You don't write a brief from a blank page. Ask your agent, and
+`/vloop:create-brief` writes it with you:
+
+- **From your own notes:** write a few paragraphs in a plain file, such as
+  `notes/export.brief.md`, and ask "create a brief from
+  notes/export.brief.md". Keep notes outside `docs/briefs/`.
+- **From a ticket:** "create a brief from GitHub issue #45", or a Linear or
+  Jira key. The agent reads the ticket with a tool that reaches the tracker:
+  `gh` for GitHub issues and Projects, an MCP server for Linear, Jira and
+  others. Without one, paste the ticket's text.
+- **From a plain request:** "let's write a brief for CSV export".
+
+The skill then reads the project's documentation and the code, settles the open
+decisions with you, and writes the brief as a `draft`. You review it; you don't
+write it. Only `*.loop-brief.md` files in `docs/briefs/` are briefs, so a notes
+file is never mistaken for one.
+
+**Context from outside the repository.** Sessions read only the repository, so a
+wiki page, a spec or a ticket that binds the work is copied into
+`docs/briefs/context-files/<brief id>/` (the brief's file name without
+`.loop-brief.md`) and cited under the brief's binding references. Each file
+starts with its source and the date it was copied, and holds only the excerpt
+that binds: every session re-reads what a brief cites. It is committed with the
+repository, so nothing sensitive goes there. Knowledge that outlives one brief
+belongs in the project's documentation instead.
+
+### The brief file
+
 A brief is a Markdown file `B<YYYYMMDD-HHMM>-<slug>.loop-brief.md` in
 `docs/briefs/`, written with `vloop brief new` and checked with `vloop brief
 check`. Its `status` moves `draft` → `ready` → `consumed`, or to `abandoned`
@@ -112,19 +153,44 @@ warning line and the run continues; with `run.keep-awake = off` none is
 attempted. It does not cover closing a laptop's lid, which sleeps the machine
 regardless: keep the lid open, or change the OS's lid setting.
 
+## Platforms and the shell
+
+Gates and checks are shell commands, so they are only as portable as the shell
+and the tools they call. A gate written on macOS with BSD `grep` can fail on
+Linux's GNU `grep`, and does not run at all on Windows, which has no `grep`.
+
+- **`platforms`** lists the operating systems the team works on (`linux`,
+  `macos`, `windows`). It is the repository's, not one machine's: it lives only
+  in `.vloop/config.toml`.
+- **`shell`** is the team's too, on every team: the checks and the gates are
+  written for one shell, so it lives only in `.vloop/config.toml`, and no local
+  file or environment variable can change it. A single-platform team picks it
+  freely (`sh` by default, `pwsh` on Windows).
+- **A mixed team** (two or more platforms) uses `pwsh` on every machine, macOS
+  and Linux included. `shell = "pwsh"` must be in the shared file; `vloop
+  doctor` and `vloop run` refuse anything else before planning.
+- **The plan records the shell**, so every gate of a run runs in the same shell,
+  whichever machine runs it.
+- **vloop refuses a mixed team's plan whose gates call a tool some platform
+  lacks** (`grep`, `sed`, `awk` and others on a fixed list); gates use pwsh
+  cmdlets and the project's own toolchain instead.
+- **Checks run in the same shell.** `vloop doctor` warns when a repository
+  leaves the checks' shell to each machine.
+- vloop runs `pwsh` gates and checks in UTF-8, without touching your terminal or
+  your profile.
+
+The details, with the exact messages and how to install pwsh, are in
+[Mixed teams](configuration.md#mixed-teams).
+
 ## Gates and the gate shell
 
 A task's `verify` command is its **gate**: the task is done only when it exits 0.
-`vloop task gate <id>` runs it in the shell the `shell` key names (`sh` by
-default, `pwsh` on Windows). A gate is written before the work exists, and the
-work session may not change it; only the operator does, with `vloop task verify
-<id> <command> --reason <text>`, which records the change in the task's history.
-For a plan the next brief replaces, doctor checks the configured shell.
-
-A team on more than one OS declares its `platforms` in the shared configuration
-and uses `shell = "pwsh"` to write portable gates, with PowerShell cmdlets and
-the project's own toolchain. See [Mixed teams](configuration.md#mixed-teams)
-for the full portability rules.
+`vloop task gate <id>` runs it in the shell the `shell` key names (see
+[Platforms and the shell](#platforms-and-the-shell)). A gate is written before
+the work exists, and the work session may not change it; only the operator does,
+with `vloop task verify <id> <command> --reason <text>`, which records the
+change in the task's history. For a plan the next brief replaces, doctor checks
+the configured shell.
 
 **Gate fixtures.** What a gate needs besides its command (an oracle, a script,
 expected outputs) lives in the task's gate folder, `.vloop/state/gates/<id>/`.
@@ -169,29 +235,38 @@ review, one attempt charged. When every task is done, all checks run once more
 in a final pass; a failure there ends the run blocked, exit 2. The fields and
 keys are in [configuration.md](configuration.md#checks).
 
-## What changed in 0.8
+## Versions and tags
 
-0.8 follows 0.7. Before the repository went public its releases were tagged
+Before the repository went public its releases were tagged
 `v1.0.0`, `v2.0.0-beta.1`, `v2.0.0-beta.2` and `v2.0.0` (commits `fc0b67a`,
 `42ee0a6`, `27871b2`, `d219473`); those tags were removed, and `go.mod` retracts
 `v1.0.0` in case a copy surfaces, so `go install …@latest` resolves to the 0.x
 line. Run records and PRs that name them are history. The
 `v2` and `v3` in schema names (`state/v2`, `intervention/v2`, `metrics/v3`) is a format
-version, unrelated to the release number.
+version, unrelated to the release number. What each release changed is in its
+notes on the [releases page](https://github.com/mvelosop/vloop/releases).
 
-- **The gate model.** The plan is `state/v2`: a task's gate may have a
-  gate folder of fixtures, stamped by the plan. Before any work the driver runs the
-  gates on the base and a gate review judges them; `[[check]]` entries prove
-  the repository still works after each iteration and at the end. See [Gates
-  and the gate shell](#gates-and-the-gate-shell).
-- **Interventions.** Records are `intervention/v2`, with options and a
-  recommendation; `vloop intervention migrate` converts older records.
-  `vloop metrics --interventions` reports agreement.
-- **Metrics.** `metrics/v3` documents; `--workspace` and `metrics export` read
-  across repositories. See [metrics.md](metrics.md).
-- **Exit codes.** Exit `2` now means usage only; every other failure,
-  including a failed plan session or a mid-run error, exits `1`. For `vloop run`
-  `2` stays blocked (R-3). See [Exit codes](#exit-codes).
+### Trying a release candidate
+
+`go install …@latest` and `vloop self-update` install the latest release, never
+a release candidate. To try one, name it:
+
+```
+go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5
+vloop self-update --version v0.15.0-rc.5     # with vloop already installed
+```
+
+- **The next candidate:** on a candidate, plain `vloop self-update` reports the
+  latest release as up to date and changes nothing; name the next candidate
+  with `--version` again.
+- **Repositories:** once `vloop upgrade` runs in a repository on a candidate,
+  an older vloop refuses that repository (`set up by vloop …, newer than this
+  binary`). Upgrade a repository to a candidate only when the whole team moves
+  to it.
+- **The plugin** comes from the marketplace, which follows the main branch and
+  so carries the newest candidate's plugin once one ships. A stable vloop with a
+  candidate's plugin makes `vloop doctor` warn about the mismatch; `vloop run`
+  is unaffected, since its sessions use the plugin inside the binary.
 
 ## What is redacted
 
@@ -471,6 +546,23 @@ retired, because vloop reads its `state.json` and `runs/` for metrics and
 defects. The rest of `.loop/` stays in git history.
 
 ## The flow
+
+You ask your agent in plain words, and the matching skill runs the vloop
+commands and checks the result.
+
+| You say | Skill | What happens |
+| --- | --- | --- |
+| "Create a brief from GitHub issue #45", "…from notes/export.brief.md", "Let's write a brief for CSV export" | `/vloop:create-brief` | reads the documentation and the code, settles the open decisions with you, writes the brief as a `draft` and checks it (see [Starting a brief](#starting-a-brief)) |
+| "Review the brief docs/briefs/B…", in a new session | `/vloop:review-brief` | an independent review: `PASS`, or findings to fix |
+| "Mark it ready and run it" | `/vloop:operate` | marks a reviewed brief `ready`, checks the setup, runs the loop on a work branch and handles halts |
+| "Verify the run" | `/vloop:operate` | checks the result itself and records defects and interventions |
+| "Close the brief and merge it" | `/vloop:operate` | records the findings, writes the run record and closes the brief; the merge waits for your go-ahead |
+| "What did that cost?", "Show the metrics for B…" | `/vloop:operate` | `vloop metrics` |
+| "Record this bug as a defect from B…" | `/vloop:operate` | `vloop defect add --blame` |
+
+### Under the hood
+
+The commands the skills run, for scripting or for running a step by hand:
 
 ```
 vloop brief new <slug>       write a draft brief, edit it

@@ -142,7 +142,7 @@ func newConfig(g *Globals) *cobra.Command {
 	var setAgent, setModel, setEffort, setKinds string
 	set := &cobra.Command{
 		Use:   "set [<key> <value>]",
-		Short: "Set any key config list shows, in .vloop/config.toml or with --local in .vloop/config.local.toml (not platforms, nor shell on a mixed team; '' removes it)",
+		Short: "Set any key config list shows, in .vloop/config.toml or with --local in .vloop/config.local.toml (not platforms nor shell; '' removes it)",
 		Args: func(cmd *cobra.Command, args []string) error {
 			if cmd.Flags().Changed("kinds") {
 				if len(args) != 0 {

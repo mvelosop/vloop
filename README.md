@@ -17,6 +17,9 @@ gates check them, and independent reviews judge them. vloop makes one commit per
   `vloop doctor` checks it.
 - The **`copilot` CLI** and a **GitHub login** its sessions can use, when a session
   runs on Copilot (experimental). See [Running on GitHub Copilot](#running-sessions-on-github-copilot).
+- **PowerShell 7 (`pwsh`)** on every machine of a team that works on more than
+  one OS, macOS and Linux included. See [Mixed teams](docs/guide/configuration.md#mixed-teams)
+  for installing it.
 
 ## Install
 
@@ -66,6 +69,13 @@ for one session:
 claude --plugin-dir "$(vloop plugin path)"
 copilot --plugin-dir "$(vloop plugin path)"
 ```
+
+## Trying a release candidate
+
+`@latest` and `vloop self-update` never install one; name it, as in
+`go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5`. Before you
+upgrade a repository to a candidate, read [Trying a release
+candidate](docs/guide/concepts.md#trying-a-release-candidate).
 
 ## Quickstart
 
@@ -128,9 +138,13 @@ session is a fresh agent session (Claude Code or Copilot CLI), sharing only repo
 ## You ask; the skill drives
 
 With the plugin loaded, ask your agent (Claude Code or Copilot CLI) in plain
-words ("run this brief", "what did that cost?", "record this as a defect").
-The `/vloop:operate` skill runs the right vloop commands and checks the result.
-Merging and pushing stay yours.
+words. You don't write the brief yourself: "create a brief from GitHub issue
+#45" (through `gh`, or an MCP server for Linear, Jira and others), "create a
+brief from notes/export.brief.md" (a few paragraphs of your own), or "let's
+write a brief for CSV export", and `/vloop:create-brief` writes it with you.
+Then "run this brief", "what did that cost?" or "record this as a defect", and
+`/vloop:operate` runs the right vloop commands and checks the result. Merging
+and pushing stay yours. Every request is in [The flow](docs/guide/concepts.md#the-flow).
 
 ## Everyday commands
 
@@ -175,17 +189,10 @@ used in an interactive session: `/vloop:operate` to run, verify, close and merge
 brief, and `/vloop:create-brief` and `/vloop:review-brief` to write a brief and
 have it reviewed independently.
 
-## What changed in 0.8
+## Releases
 
-- **A gate model.** A task's gate can carry fixtures; the gates are judged before
-  any work starts, and `[[check]]` entries prove the repository still works.
-- **Exit 2 is usage only.** Every other failure exits 1; `vloop run` keeps 2 for
-  blocked.
-- **Interventions with options**, and `vloop metrics --interventions`.
-- **Metrics across repositories**: `--workspace` and `vloop metrics export`.
-- **Plain messages**: each error says what to do next, and the help is rewritten.
-
-The details are in [docs/guide/concepts.md](docs/guide/concepts.md#what-changed-in-08).
+Each release's notes, brief by brief, are on the
+[releases page](https://github.com/mvelosop/vloop/releases).
 
 ## License
 

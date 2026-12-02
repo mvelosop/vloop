@@ -18,7 +18,8 @@ example, `~/go/bin`).
 
 `.vloop/config.toml` and the untracked `.vloop/config.local.toml`, in the repo
 only (C-1). Each key resolves as the `VLOOP_<KEY>` environment variable, else
-the local file, else the shared file, else the default;
+the local file, else the shared file, else the default, except `platforms` and
+`shell`, which only the shared file may set (C-5);
 `vloop config list` shows each value with its source. The keys, defaults and
 valid values: [`docs/guide/configuration.md`](../../guide/configuration.md).
 
@@ -29,7 +30,7 @@ What the keys decide, by context:
 | `language` | briefing: heading set and templates; execution: the language sessions write prose in *(planned, B5)* (C-4) |
 | `model.*`, `effort.*` | execution: each session kind's model and effort, under per-task overrides (P-6) |
 | `platforms` | execution: teams with two or more platforms require shared `pwsh`, and mixed-team plan acceptance lints gates for commands absent on any declared platform (C-5) |
-| `shell` | execution: the shell a new plan's gates are written for; a mixed team's shared-only `pwsh` rule applies before a plan is accepted, while the plan's recorded shell continues to govern its gates (P-5, C-5) |
+| `shell` | execution: the shell the checks run in and a new plan's gates are written for, set in the shared file only; a mixed team's `pwsh` rule applies before a plan is accepted, while the plan's recorded shell continues to govern its gates (P-5, C-5) |
 | `areas` | execution: the areas a task may belong to |
 | `metrics.*` | measurement: line classification (M-3) |
 

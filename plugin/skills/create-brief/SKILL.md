@@ -20,6 +20,15 @@ The two files next to this one are part of the skill:
 - `templates/brief-<language>.md`: the shape, the template `vloop brief new`
   writes plus the executive summary.
 
+## 0. What the operator hands you
+
+- **A notes file** (a few paragraphs, often `*.brief.md`): read it. It is the
+  starting intent, not settled decisions.
+- **A ticket** ("GitHub issue #45", a Linear or Jira key): read it with `gh` or
+  the tracker's MCP server; with neither, ask for its text. Name it in the
+  brief's `seeds:`.
+- **A plain request:** start from it.
+
 ## 1. Find the project's documentation
 
 1. **Start at `CLAUDE.md`** (the root one, and any in the directories the brief
@@ -31,10 +40,11 @@ The two files next to this one are part of the skill:
 2. **If `CLAUDE.md` names no documentation**, look for it: `docs/` and its index
    files, `README.md`, ADR folders. Tell the operator what you found and ask
    whether something else binds.
-3. **A document outside the repository** (a network drive, a wiki) cannot bind a
-   task: sessions cannot read it. Use what you can read; if something there
-   binds, ask the operator to bring it into the repository or state it in the
-   brief.
+3. **A document outside the repository** (a wiki, a ticket, a network drive)
+   cannot bind a task: sessions cannot read it. Copy the part that binds into
+   `docs/briefs/context-files/<brief id>/`, headed by its source and the date,
+   and cite it; never anything sensitive, which the operator states in the
+   brief instead.
 4. Read `.vloop/config.toml`: `language` (the brief's language and the headings
    `vloop brief check` expects), `shell`, and every `[[check]]`, since checks
    constrain the order of the tasks.
@@ -52,6 +62,9 @@ does not bind.
 - **The code the brief will touch.** Open it. Every claim the brief will make
   about it (a path, a line range, a count, "nothing uses X") is one you checked.
   Measure real numbers; never estimate what you can count.
+- **The documentation the change makes stale**: the README, guides, help text
+  and messages that describe what changes. Updating each is a requirement,
+  naming its file and section; one left out is found only after the run.
 
 ## 3. Refine the requirements with the operator
 

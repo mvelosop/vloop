@@ -170,8 +170,14 @@ func TestConfigAreasAndShell(t *testing.T) {
 		t.Errorf("shell zsh: %d %q", code, e)
 	}
 	t.Setenv("VLOOP_SHELL", "cmd")
-	if _, out, _ := run(t, "-C", d, "config", "get", "shell", "--json"); out != `{"key":"shell","value":"cmd","source":"env"}`+"\n" {
-		t.Errorf("env shell: %q", out)
+	if code, out, e := run(t, "-C", d, "config", "get", "shell"); code != 1 || out != "" ||
+		e != "vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell\n" {
+		t.Errorf("env shell: %d %q %q", code, out, e)
+	}
+	t.Setenv("VLOOP_SHELL", "")
+	if code, out, e := run(t, "-C", d, "config", "set", "--local", "shell", "bash"); code != 2 || out != "" ||
+		e != "vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell\n" {
+		t.Errorf("local shell, no platforms: %d %q %q", code, out, e)
 	}
 }
 
@@ -209,7 +215,7 @@ func TestConfigPlatformsSharedOnlyRefusals(t *testing.T) {
 		t.Fatal(err)
 	}
 	if code, out, e := run(t, "-C", d, "config", "get", "shell"); code != 1 || out != "" ||
-		e != "vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell\n" {
+		e != "vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell\n" {
 		t.Fatalf("local file shell: %d %q %q", code, out, e)
 	}
 	if err := os.Remove(local); err != nil {
@@ -220,12 +226,12 @@ func TestConfigPlatformsSharedOnlyRefusals(t *testing.T) {
 		t.Fatalf("local platforms: %d %q %q", code, out, e)
 	}
 	if code, out, e := run(t, "-C", d, "config", "set", "--local", "shell", "pwsh"); code != 2 || out != "" ||
-		e != "vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell\n" {
+		e != "vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell\n" {
 		t.Fatalf("local shell: %d %q %q", code, out, e)
 	}
 	t.Setenv("VLOOP_SHELL", "sh")
 	if code, out, e := run(t, "-C", d, "config", "get", "shell"); code != 1 || out != "" ||
-		e != "vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell\n" {
+		e != "vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell\n" {
 		t.Fatalf("environment shell: %d %q %q", code, out, e)
 	}
 	after, err := os.ReadFile(filepath.Join(d, ".vloop", "config.toml"))

@@ -373,7 +373,7 @@ func readLayers(root string) (file, local map[string]any, err error) {
 	if local, err = readLocal(root); err != nil {
 		return nil, nil, err
 	}
-	if err = checkSharedOnly(file, local); err != nil {
+	if err = checkSharedOnly(local); err != nil {
 		return nil, nil, err
 	}
 	return file, local, nil
@@ -436,37 +436,29 @@ func fileListValue(k Key, l layer) ([]string, bool, error) {
 	return names, true, nil
 }
 
-func sharedOnlyError(name string, platforms []string) error {
+// sharedOnlyKeys are the keys only the shared file may set: the local file
+// and the environment are refused for them, on every team (C-5).
+var sharedOnlyKeys = []string{"platforms", "shell"}
+
+func sharedOnlyError(name string) error {
 	switch name {
 	case "platforms":
 		return errors.New("platforms belongs in " + FilePath + " — the platforms are the repository's, not one machine's")
 	case "shell":
-		return fmt.Errorf("shell belongs in %s while platforms lists %s — the checks and the gates are written for one shell", FilePath, FormatPlatforms(platforms))
+		return errors.New("shell belongs in " + FilePath + " — the checks and the gates are written for one shell")
 	default:
 		return nil
 	}
 }
 
-func checkSharedOnly(file, local map[string]any) error {
-	if _, ok := fileValue(local, "platforms"); ok {
-		return &SourceError{LocalFilePath, sharedOnlyError("platforms", nil)}
-	}
-	if os.Getenv(EnvVar("platforms")) != "" {
-		return &SourceError{EnvVar("platforms"), sharedOnlyError("platforms", nil)}
-	}
-	k, _ := Lookup("platforms")
-	platforms, _, err := fileListValue(k, layer{m: file, path: FilePath, source: SourceFile})
-	if err != nil {
-		return err
-	}
-	if !MixedPlatforms(platforms) {
-		return nil
-	}
-	if _, ok := fileValue(local, "shell"); ok {
-		return &SourceError{LocalFilePath, sharedOnlyError("shell", platforms)}
-	}
-	if os.Getenv(EnvVar("shell")) != "" {
-		return &SourceError{EnvVar("shell"), sharedOnlyError("shell", platforms)}
+func checkSharedOnly(local map[string]any) error {
+	for _, name := range sharedOnlyKeys {
+		if _, ok := fileValue(local, name); ok {
+			return &SourceError{LocalFilePath, sharedOnlyError(name)}
+		}
+		if os.Getenv(EnvVar(name)) != "" {
+			return &SourceError{EnvVar(name), sharedOnlyError(name)}
+		}
 	}
 	return nil
 }
@@ -871,32 +863,8 @@ func assignmentChanges(file map[string]any, assignment Assignment) bool {
 func validateAssignments(root string, assignments []Assignment, local bool) error {
 	if local {
 		for _, assignment := range assignments {
-			if assignment.Key == "platforms" {
-				return &UsageError{fmt.Errorf("%s: %w", LocalFilePath, sharedOnlyError(assignment.Key, nil))}
-			}
-			if assignment.Key == "shell" {
-				file, _, err := readFile(root)
-				if err != nil {
-					return err
-				}
-				localFile, err := readLocal(root)
-				if err != nil {
-					return err
-				}
-				if _, ok := fileValue(localFile, "platforms"); ok {
-					return &SourceError{LocalFilePath, sharedOnlyError("platforms", nil)}
-				}
-				if os.Getenv(EnvVar("platforms")) != "" {
-					return &SourceError{EnvVar("platforms"), sharedOnlyError("platforms", nil)}
-				}
-				platformKey, _ := Lookup("platforms")
-				platforms, _, err := fileListValue(platformKey, layer{m: file, path: FilePath, source: SourceFile})
-				if err != nil {
-					return err
-				}
-				if MixedPlatforms(platforms) {
-					return &UsageError{fmt.Errorf("%s: %w", LocalFilePath, sharedOnlyError(assignment.Key, platforms))}
-				}
+			if err := sharedOnlyError(assignment.Key); err != nil {
+				return &UsageError{fmt.Errorf("%s: %w", LocalFilePath, err)}
 			}
 		}
 	}

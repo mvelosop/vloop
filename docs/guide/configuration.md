@@ -16,52 +16,59 @@ The variable of a key is `VLOOP_` and the key in upper case with `.` and `-` tur
 into `_`. List keys are TOML arrays in the file and comma-joined text in the
 environment and in `config set`.
 
-| Key | Default | Valid values | Environment variable | Effect |
-| --- | --- | --- | --- | --- |
-| `language` | `en` | `en`, `es` | `VLOOP_LANGUAGE` | language of a brief's section headings and of the template `brief new` writes; commands, flags, keys and JSON stay English |
-| `model.plan` | `opus` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_PLAN` | model of the plan session |
-| `model.work` | `sonnet` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_WORK` | model of the work sessions |
-| `model.review` | `sonnet` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_REVIEW` | model of the review sessions |
-| `model.second-review` | `sonnet` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_SECOND_REVIEW` | model of the second review session |
-| `model.gate-review` | `sonnet` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_GATE_REVIEW` | model of the gate-review session |
-| `model.verify` | `sonnet` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_VERIFY` | model of the verify session |
-| `model.review-brief` | `opus` | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_REVIEW_BRIEF` | model of the session `vloop brief review` runs |
-| `effort.plan` | unset | `low`, `medium`, `high`, `xhigh`, `max` | `VLOOP_EFFORT_PLAN` | effort of the plan session |
-| `effort.work` | unset | same | `VLOOP_EFFORT_WORK` | effort of the work sessions |
-| `effort.review` | unset | same | `VLOOP_EFFORT_REVIEW` | effort of the review sessions |
-| `effort.second-review` | unset | same | `VLOOP_EFFORT_SECOND_REVIEW` | effort of the second review session |
-| `effort.gate-review` | unset | same | `VLOOP_EFFORT_GATE_REVIEW` | effort of the gate-review session |
-| `effort.verify` | unset | same | `VLOOP_EFFORT_VERIFY` | effort of the verify session |
-| `effort.review-brief` | unset | same | `VLOOP_EFFORT_REVIEW_BRIEF` | effort of the session `vloop brief review` runs |
-| `agent.plan` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_PLAN` | agent CLI of the plan session (`copilot` is experimental) |
-| `agent.work` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_WORK` | agent CLI of the work sessions (`copilot` is experimental) |
-| `agent.review` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_REVIEW` | agent CLI of the review sessions (`copilot` is experimental) |
-| `agent.second-review` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_SECOND_REVIEW` | agent CLI of the second review session (`copilot` is experimental) |
-| `agent.gate-review` | `claude` | `claude`, `copilot` (experimental) | `VLOOP_AGENT_GATE_REVIEW` | agent CLI of the gate-review session |
-| `agent.verify` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_VERIFY` | agent CLI of the verify session (`copilot` is experimental) |
-| `agent.review-brief` | `claude` | `claude`, `copilot` | `VLOOP_AGENT_REVIEW_BRIEF` | agent CLI of the session `vloop brief review` runs |
-| `copilot.credit-usd` | `0.01` | a number greater than 0 | `VLOOP_COPILOT_CREDIT_USD` | dollars per GitHub Copilot AI credit; GitHub's price is $0.01 on every plan; a developer whose plan makes included credits cheaper sets their own in the local file |
-| `platforms` | unset | a list of `linux`, `macos`, `windows` | `VLOOP_PLATFORMS` | the platforms the repository's team uses; set it in `.vloop/config.toml`, never in the local file or environment |
-| `shell` | `sh` (`pwsh` on Windows) | `sh`, `bash`, `pwsh`, `powershell`, `cmd` | `VLOOP_SHELL` | shell `vloop task gate` runs a verify command in; a team with two or more platforms requires shared `pwsh` |
-| `areas` | unset | a list of names of lower-case letters, digits and hyphens | `VLOOP_AREAS` | the names a task's `area` may take; when set, `vloop task validate` reports any other |
-| `metrics.stacks` | unset | a list of preset names (below) | `VLOOP_METRICS_STACKS` | presets that classify changed lines as code, test, docs or excluded |
-| `metrics.code` | unset | a list of doublestar globs | `VLOOP_METRICS_CODE` | the repository's own `code` globs; they win over the presets |
-| `metrics.test` | unset | a list of doublestar globs | `VLOOP_METRICS_TEST` | the repository's own `test` globs |
-| `metrics.docs` | unset | a list of doublestar globs | `VLOOP_METRICS_DOCS` | the repository's own `docs` globs |
-| `metrics.excluded` | unset | a list of doublestar globs | `VLOOP_METRICS_EXCLUDED` | the repository's own `excluded` globs, which are not counted |
-| `run.max-iterations` | `30` | an integer, 0 or more | `VLOOP_RUN_MAX_ITERATIONS`  | iterations a run may take |
-| `run.cost-ceiling` | `40` | a number of dollars above 0 | `VLOOP_RUN_COST_CEILING`  | dollars a run may spend |
-| `run.max-attempts` | `3` | an integer, 1 or more | `VLOOP_RUN_MAX_ATTEMPTS`  | attempts a task gets |
-| `run.stall-limit` | `2` | an integer, 1 or more | `VLOOP_RUN_STALL_LIMIT`  | consecutive iterations without progress that end the run |
-| `run.convergence-max` | `3.0` | a number above 0 | `VLOOP_RUN_CONVERGENCE_MAX`  | iterations per closed task above which a run is not converging (after `run.convergence-min` iterations) |
-| `run.convergence-min` | `6` | an integer, 0 or more | `VLOOP_RUN_CONVERGENCE_MIN`  | iterations a run must have taken before convergence is judged |
-| `run.gate-timeout` | `15` | a whole number of minutes, 1 or more | `VLOOP_RUN_GATE_TIMEOUT`  | minutes a gate may run, in `vloop run` and in `vloop task gate`; a gate still running is killed with everything it started and has failed |
-| `run.gate-scratch` | unset | a list of doublestar globs | `VLOOP_RUN_GATE_SCRATCH` | repo-relative folders (for example `web/.gate/`) a gate may write into; they are emptied after every gate, and a gate that changes anything else in the tree fails |
-| `run.git-config-ignore` | unset | a list of patterns over `git config --list` keys, `*` matching any run of characters, dots included | `VLOOP_RUN_GIT_CONFIG_IGNORE` | keys of `.git/config` the guard leaves out when it compares the file around every session, gate and check, added to the built-in `branch.*.vscode-merge-base` and `branch.*.github-pr-*` (VS Code's and its GitHub Pull Requests extension's bookkeeping), which are always applied. The guard compares entries, not bytes, so any other key added, removed or changed halts the run (exit 9) and is named. A pattern that could ignore a `core`, `filter`, `include` or `includeif` key is refused: `vloop config set` exits 2, `vloop run` exits 1 |
-| `run.session-timeout` | `60` | a whole number of minutes, 1 or more | `VLOOP_RUN_SESSION_TIMEOUT`  | minutes a plan, work or review session may run; a session still running is killed with everything it started and is a session error (exit 7) |
-| `run.second-review` | `off` | `off`, `record`, `feedback`, `on-pass`, `both-pass` | `VLOOP_RUN_SECOND_REVIEW` | whether and how a second reviewer judges each task after the primary; `vloop doctor` warns when it is the primary's agent and model, which adds no independence |
-| `run.verify` | `true` | `true` or `false` | `VLOOP_RUN_VERIFY`  | whether `vloop run` ends with a verify session that checks the built surface against the brief |
-| `run.keep-awake` | `on` | `on` or `off` | `VLOOP_RUN_KEEP_AWAKE`  | `on` holds a no-idle-sleep hold for the lifetime of `vloop run` (macOS `caffeinate`, Linux `systemd-inhibit`, Windows `SetThreadExecutionState`); `off` takes none |
+| Key | Default | Per machine (local file, env) | Valid values | Environment variable | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `language` | `en` | yes | `en`, `es` | `VLOOP_LANGUAGE` | language of a brief's section headings and of the template `brief new` writes; commands, flags, keys and JSON stay English |
+| `model.plan` | `opus` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_PLAN` | model of the plan session |
+| `model.work` | `sonnet` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_WORK` | model of the work sessions |
+| `model.review` | `sonnet` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_REVIEW` | model of the review sessions |
+| `model.second-review` | `sonnet` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_SECOND_REVIEW` | model of the second review session |
+| `model.gate-review` | `sonnet` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_GATE_REVIEW` | model of the gate-review session |
+| `model.verify` | `sonnet` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_VERIFY` | model of the verify session |
+| `model.review-brief` | `opus` | yes | a Claude alias or model name; a Copilot model id when agent.<kind> is copilot | `VLOOP_MODEL_REVIEW_BRIEF` | model of the session `vloop brief review` runs |
+| `effort.plan` | unset | yes | `low`, `medium`, `high`, `xhigh`, `max` | `VLOOP_EFFORT_PLAN` | effort of the plan session |
+| `effort.work` | unset | yes | same | `VLOOP_EFFORT_WORK` | effort of the work sessions |
+| `effort.review` | unset | yes | same | `VLOOP_EFFORT_REVIEW` | effort of the review sessions |
+| `effort.second-review` | unset | yes | same | `VLOOP_EFFORT_SECOND_REVIEW` | effort of the second review session |
+| `effort.gate-review` | unset | yes | same | `VLOOP_EFFORT_GATE_REVIEW` | effort of the gate-review session |
+| `effort.verify` | unset | yes | same | `VLOOP_EFFORT_VERIFY` | effort of the verify session |
+| `effort.review-brief` | unset | yes | same | `VLOOP_EFFORT_REVIEW_BRIEF` | effort of the session `vloop brief review` runs |
+| `agent.plan` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_PLAN` | agent CLI of the plan session (`copilot` is experimental) |
+| `agent.work` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_WORK` | agent CLI of the work sessions (`copilot` is experimental) |
+| `agent.review` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_REVIEW` | agent CLI of the review sessions (`copilot` is experimental) |
+| `agent.second-review` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_SECOND_REVIEW` | agent CLI of the second review session (`copilot` is experimental) |
+| `agent.gate-review` | `claude` | yes | `claude`, `copilot` (experimental) | `VLOOP_AGENT_GATE_REVIEW` | agent CLI of the gate-review session |
+| `agent.verify` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_VERIFY` | agent CLI of the verify session (`copilot` is experimental) |
+| `agent.review-brief` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_REVIEW_BRIEF` | agent CLI of the session `vloop brief review` runs |
+| `copilot.credit-usd` | `0.01` | yes | a number greater than 0 | `VLOOP_COPILOT_CREDIT_USD` | dollars per GitHub Copilot AI credit; GitHub's price is $0.01 on every plan; a developer whose plan makes included credits cheaper sets their own in the local file |
+| `platforms` | unset | no, shared only | a list of `linux`, `macos`, `windows` | `VLOOP_PLATFORMS` | the platforms the repository's team uses; set it in `.vloop/config.toml`, never in the local file or environment |
+| `shell` | `sh` (`pwsh` on Windows) | no, shared only | `sh`, `bash`, `pwsh`, `powershell`, `cmd` | `VLOOP_SHELL` | shell the checks and a new plan's gates are written for and run in; set it in `.vloop/config.toml`, never in the local file or environment; a team with two or more platforms requires `pwsh` |
+| `areas` | unset | yes, usually the team's | a list of names of lower-case letters, digits and hyphens | `VLOOP_AREAS` | the names a task's `area` may take; when set, `vloop task validate` reports any other |
+| `metrics.stacks` | unset | yes, usually the team's | a list of preset names (below) | `VLOOP_METRICS_STACKS` | presets that classify changed lines as code, test, docs or excluded |
+| `metrics.code` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_METRICS_CODE` | the repository's own `code` globs; they win over the presets |
+| `metrics.test` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_METRICS_TEST` | the repository's own `test` globs |
+| `metrics.docs` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_METRICS_DOCS` | the repository's own `docs` globs |
+| `metrics.excluded` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_METRICS_EXCLUDED` | the repository's own `excluded` globs, which are not counted |
+| `run.max-iterations` | `30` | yes | an integer, 0 or more | `VLOOP_RUN_MAX_ITERATIONS`  | iterations a run may take |
+| `run.cost-ceiling` | `40` | yes | a number of dollars above 0 | `VLOOP_RUN_COST_CEILING`  | dollars a run may spend |
+| `run.max-attempts` | `3` | yes | an integer, 1 or more | `VLOOP_RUN_MAX_ATTEMPTS`  | attempts a task gets |
+| `run.stall-limit` | `2` | yes | an integer, 1 or more | `VLOOP_RUN_STALL_LIMIT`  | consecutive iterations without progress that end the run |
+| `run.convergence-max` | `3.0` | yes | a number above 0 | `VLOOP_RUN_CONVERGENCE_MAX`  | iterations per closed task above which a run is not converging (after `run.convergence-min` iterations) |
+| `run.convergence-min` | `6` | yes | an integer, 0 or more | `VLOOP_RUN_CONVERGENCE_MIN`  | iterations a run must have taken before convergence is judged |
+| `run.gate-timeout` | `15` | yes | a whole number of minutes, 1 or more | `VLOOP_RUN_GATE_TIMEOUT`  | minutes a gate may run, in `vloop run` and in `vloop task gate`; a gate still running is killed with everything it started and has failed |
+| `run.gate-scratch` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_RUN_GATE_SCRATCH` | repo-relative folders (for example `web/.gate/`) a gate may write into; they are emptied after every gate, and a gate that changes anything else in the tree fails |
+| `run.git-config-ignore` | unset | yes, usually the team's | a list of patterns over `git config --list` keys, `*` matching any run of characters, dots included | `VLOOP_RUN_GIT_CONFIG_IGNORE` | keys of `.git/config` the guard leaves out when it compares the file around every session, gate and check, added to the built-in `branch.*.vscode-merge-base` and `branch.*.github-pr-*` (VS Code's and its GitHub Pull Requests extension's bookkeeping), which are always applied. The guard compares entries, not bytes, so any other key added, removed or changed halts the run (exit 9) and is named. A pattern that could ignore a `core`, `filter`, `include` or `includeif` key is refused: `vloop config set` exits 2, `vloop run` exits 1 |
+| `run.session-timeout` | `60` | yes | a whole number of minutes, 1 or more | `VLOOP_RUN_SESSION_TIMEOUT`  | minutes a plan, work or review session may run; a session still running is killed with everything it started and is a session error (exit 7) |
+| `run.second-review` | `off` | yes | `off`, `record`, `feedback`, `on-pass`, `both-pass` | `VLOOP_RUN_SECOND_REVIEW` | whether and how a second reviewer judges each task after the primary; `vloop doctor` warns when it is the primary's agent and model, which adds no independence |
+| `run.verify` | `true` | yes | `true` or `false` | `VLOOP_RUN_VERIFY`  | whether `vloop run` ends with a verify session that checks the built surface against the brief |
+| `run.keep-awake` | `on` | yes | `on` or `off` | `VLOOP_RUN_KEEP_AWAKE`  | `on` holds a no-idle-sleep hold for the lifetime of `vloop run` (macOS `caffeinate`, Linux `systemd-inhibit`, Windows `SetThreadExecutionState`); `off` takes none |
+
+**Per machine** says whether a machine may set the key in its own
+`.vloop/config.local.toml` or in a `VLOOP_*` variable (see [The local
+file](#the-local-file)). "Usually the team's" keys are allowed there, but a
+machine that sets one counts or judges differently from its teammates.
+`[[check]]` entries are not keys: they are shared only, and a `[[check]]` in the
+local file is an error.
 
 **Copilot plan, work, review, verify and gate-review sessions are experimental.** `agent.plan = "copilot"` runs the plan session, `agent.work = "copilot"` runs the work sessions, and `agent.review = "copilot"` (or `agent.second-review`) the review sessions, and `agent.verify = "copilot"` the verify session, and `agent.gate-review = "copilot"` the gate-review session, on the GitHub Copilot CLI. Every Copilot session runs under the fence hook, and the adapter's deny list is also on its command line. `vloop doctor` and `vloop run` warn `! agent.review is copilot: experimental (docs/guide/configuration.md)` (and `! agent.plan is copilot: experimental (docs/guide/configuration.md)` for the plan session, the same for `agent.work`, `agent.gate-review`, `agent.second-review` and `agent.verify`, the last only while `run.verify` is not `false`; `agent.plan` and `agent.gate-review` have no switch, so they warn whenever they are `copilot`, also on a resume that will not plan), check that `copilot` is on PATH and that `copilot --version` runs, and that a GitHub login reaches Copilot sessions (a Copilot session logs in through `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN`, set and not empty, else `gh auth token`: run `gh auth login`; an interactive `/login` does not reach vloop's sessions; the token is never printed or kept). `vloop run` refuses to start while `model.work` (or `model.plan`, `model.gate-review`, `model.review`, `model.second-review` or `model.verify`, when that agent is in use) is still the default (`sonnet`; for `model.plan`, `opus`), a Claude alias: `agent.work is copilot but model.work is the default "sonnet", a Claude alias: set model.work to a Copilot model id` (`agent.verify is copilot but model.verify is the default "sonnet", a Claude alias: set model.verify to a Copilot model id` for the verify session; `agent.gate-review is copilot but model.gate-review is the default "sonnet", a Claude alias: set model.gate-review to a Copilot model id` for the gate-review session; `agent.plan is copilot but model.plan is the default "opus", a Claude alias: set model.plan to a Copilot model id` for the plan session). A plan session that exits non-zero halts with `planning session failed (copilot exited <code>) — see <run folder>`.
 
@@ -69,14 +76,18 @@ environment and in `config set`.
 
 ### The local file
 
-`.vloop/config.local.toml` is your own, untracked layer: the same format and keys as
-`.vloop/config.toml`, any key but `[[check]]` (the checks are the repository's; a
-`[[check]]` there is exit 1: `vloop: .vloop/config.local.toml: [[check]] belongs in
-.vloop/config.toml — the checks are the repository's, not one machine's`), `platforms`,
-and `shell` on a mixed team (see [Mixed teams](#mixed-teams); `vloop config set --local`
-refuses both, exit 2). It wins
-over the shared file and loses to the environment; a list key is replaced, not
-merged. `vloop config list` and `--json` show its values with source `local`.
+`.vloop/config.local.toml` is your own, untracked layer, in the same format as
+`.vloop/config.toml`. The **Per machine** column of [Keys](#keys) says which keys
+it may hold: all but `platforms` and `shell` (see [Shared-only
+keys](#shared-only-keys); `vloop config set --local` refuses both, exit 2). A
+`[[check]]` there is exit 1: `vloop: .vloop/config.local.toml: [[check]] belongs
+in .vloop/config.toml — the checks are the repository's, not one machine's`. It
+wins over the shared file and loses to the environment; a list key is replaced,
+not merged. `vloop config list` and `--json` show its values with source `local`.
+
+What a machine typically sets there: `agent.*`, `model.*` and `effort.*` (your
+agent and the models your subscription offers), `copilot.credit-usd`,
+`run.keep-awake` and `run.cost-ceiling`.
 
 ```
 vloop config set --local agent.work claude
@@ -112,22 +123,25 @@ well as tools missing from Windows. The plan records `shell`, so every gate in
 that plan runs in the same `pwsh` even when the team runs vloop on different
 platforms.
 
-`platforms` always belongs to `.vloop/config.toml`, never the local file or
-the environment. A mixed team's `shell` also belongs there, so no machine can
-write checks or gates for a different shell. These settings are errors, not
-warnings, when read from the wrong source; `config set --local` exits 2 and
-writes nothing:
+### Shared-only keys
+
+`platforms` and `shell` always belong to `.vloop/config.toml`, never the local
+file or the environment, on every team: the checks and the gates are written
+for one shell, so no machine may run them in, or plan gates for, another. These
+settings are errors, not warnings, when read from the wrong source;
+`config set --local` exits 2 and writes nothing:
 
 ```text
 vloop: .vloop/config.local.toml: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's
 vloop: VLOOP_PLATFORMS: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's
-vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell
-vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell
+vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell
+vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell
 ```
 
-The machine's local file and environment may still override `shell` when the
-team is not mixed. A mixed team with no shared `shell`, or one set to anything
-other than `pwsh`, fails `vloop doctor` and `vloop run` before planning.
+When the shared file sets no `shell`, each machine uses its OS default (`sh`,
+`pwsh` on Windows), and `vloop doctor` warns while `[[check]]` entries exist. A
+mixed team with no shared `shell`, or one set to anything other than `pwsh`,
+fails `vloop doctor` and `vloop run` before planning.
 
 vloop runs `pwsh` gates and checks with UTF-8 input and output, so native tool
 output remains correct on Windows. This applies to the PowerShell processes
