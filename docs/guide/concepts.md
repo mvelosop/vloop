@@ -162,12 +162,13 @@ Linux's GNU `grep`, and does not run at all on Windows, which has no `grep`.
 - **`platforms`** lists the operating systems the team works on (`linux`,
   `macos`, `windows`). It is the repository's, not one machine's: it lives only
   in `.vloop/config.toml`.
-- **A single-platform team** picks its `shell` freely: `sh` by default, `pwsh`
-  on Windows. A machine may override it in its local file.
+- **`shell`** is the team's too, on every team: the checks and the gates are
+  written for one shell, so it lives only in `.vloop/config.toml`, and no local
+  file or environment variable can change it. A single-platform team picks it
+  freely (`sh` by default, `pwsh` on Windows).
 - **A mixed team** (two or more platforms) uses `pwsh` on every machine, macOS
-  and Linux included. `shell = "pwsh"` must be in the shared file, and no local
-  file or environment variable can change it; `vloop doctor` and `vloop run`
-  refuse anything else before planning.
+  and Linux included. `shell = "pwsh"` must be in the shared file; `vloop
+  doctor` and `vloop run` refuse anything else before planning.
 - **The plan records the shell**, so every gate of a run runs in the same shell,
   whichever machine runs it.
 - **vloop refuses a mixed team's plan whose gates call a tool some platform

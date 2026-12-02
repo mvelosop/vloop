@@ -228,8 +228,8 @@ func TestShellKey(t *testing.T) {
 		t.Errorf("zsh: %v", err)
 	}
 	t.Setenv("VLOOP_SHELL", "cmd")
-	if v, _ := Get(root, "shell"); v.Value != "cmd" || v.Source != SourceEnv {
-		t.Errorf("env: %+v", v)
+	if _, err := Get(root, "shell"); err == nil || err.Error() != "VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell" {
+		t.Errorf("env: %v", err)
 	}
 }
 

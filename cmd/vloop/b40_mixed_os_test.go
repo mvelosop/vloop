@@ -38,8 +38,6 @@ func TestWorkedExampleB40(t *testing.T) {
 	}
 	b40NeedDoctorRow(t, s, nil, "checks", "warning",
 		"shell is not set in .vloop/config.toml, so each machine runs the checks in its own ("+resolved+" here): set it there")
-	b40NeedDoctorRow(t, s, []string{"VLOOP_SHELL=bash"}, "checks", "warning",
-		"shell is not set in .vloop/config.toml, so each machine runs the checks in its own (bash here): set it there")
 
 	expect(t, s.run(nil, "config", "set", "platforms", "windows,macos"), 0, "", "")
 	expect(t, s.run(nil, "config", "get", "platforms"), 0, "windows,macos\n", "")
@@ -64,11 +62,11 @@ func TestWorkedExampleB40(t *testing.T) {
 	}
 
 	expect(t, s.run([]string{"VLOOP_SHELL=pwsh"}, "config", "get", "shell"), 1, "",
-		`vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell`+"\n")
+		`vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell`+"\n")
 	expect(t, s.run([]string{"VLOOP_PLATFORMS=linux"}, "config", "get", "platforms"), 1, "",
 		"vloop: VLOOP_PLATFORMS: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's\n")
 	expect(t, s.run(nil, "config", "set", "--local", "shell", "pwsh"), 2, "",
-		`vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell`+"\n")
+		`vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell`+"\n")
 	expect(t, s.run(nil, "config", "set", "--local", "platforms", "linux"), 2, "",
 		"vloop: .vloop/config.local.toml: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's\n")
 	expect(t, s.run(nil, "config", "set", "platforms", "macos,beos"), 2, "",

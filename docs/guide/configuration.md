@@ -42,7 +42,7 @@ environment and in `config set`.
 | `agent.review-brief` | `claude` | yes | `claude`, `copilot` | `VLOOP_AGENT_REVIEW_BRIEF` | agent CLI of the session `vloop brief review` runs |
 | `copilot.credit-usd` | `0.01` | yes | a number greater than 0 | `VLOOP_COPILOT_CREDIT_USD` | dollars per GitHub Copilot AI credit; GitHub's price is $0.01 on every plan; a developer whose plan makes included credits cheaper sets their own in the local file |
 | `platforms` | unset | no, shared only | a list of `linux`, `macos`, `windows` | `VLOOP_PLATFORMS` | the platforms the repository's team uses; set it in `.vloop/config.toml`, never in the local file or environment |
-| `shell` | `sh` (`pwsh` on Windows) | not on a mixed team | `sh`, `bash`, `pwsh`, `powershell`, `cmd` | `VLOOP_SHELL` | shell `vloop task gate` runs a verify command in; a team with two or more platforms requires shared `pwsh` |
+| `shell` | `sh` (`pwsh` on Windows) | no, shared only | `sh`, `bash`, `pwsh`, `powershell`, `cmd` | `VLOOP_SHELL` | shell the checks and a new plan's gates are written for and run in; set it in `.vloop/config.toml`, never in the local file or environment; a team with two or more platforms requires `pwsh` |
 | `areas` | unset | yes, usually the team's | a list of names of lower-case letters, digits and hyphens | `VLOOP_AREAS` | the names a task's `area` may take; when set, `vloop task validate` reports any other |
 | `metrics.stacks` | unset | yes, usually the team's | a list of preset names (below) | `VLOOP_METRICS_STACKS` | presets that classify changed lines as code, test, docs or excluded |
 | `metrics.code` | unset | yes, usually the team's | a list of doublestar globs | `VLOOP_METRICS_CODE` | the repository's own `code` globs; they win over the presets |
@@ -78,8 +78,8 @@ local file is an error.
 
 `.vloop/config.local.toml` is your own, untracked layer, in the same format as
 `.vloop/config.toml`. The **Per machine** column of [Keys](#keys) says which keys
-it may hold: all but `platforms`, and `shell` on a mixed team (see [Mixed
-teams](#mixed-teams); `vloop config set --local` refuses both, exit 2). A
+it may hold: all but `platforms` and `shell` (see [Shared-only
+keys](#shared-only-keys); `vloop config set --local` refuses both, exit 2). A
 `[[check]]` there is exit 1: `vloop: .vloop/config.local.toml: [[check]] belongs
 in .vloop/config.toml — the checks are the repository's, not one machine's`. It
 wins over the shared file and loses to the environment; a list key is replaced,
@@ -123,22 +123,25 @@ well as tools missing from Windows. The plan records `shell`, so every gate in
 that plan runs in the same `pwsh` even when the team runs vloop on different
 platforms.
 
-`platforms` always belongs to `.vloop/config.toml`, never the local file or
-the environment. A mixed team's `shell` also belongs there, so no machine can
-write checks or gates for a different shell. These settings are errors, not
-warnings, when read from the wrong source; `config set --local` exits 2 and
-writes nothing:
+### Shared-only keys
+
+`platforms` and `shell` always belong to `.vloop/config.toml`, never the local
+file or the environment, on every team: the checks and the gates are written
+for one shell, so no machine may run them in, or plan gates for, another. These
+settings are errors, not warnings, when read from the wrong source;
+`config set --local` exits 2 and writes nothing:
 
 ```text
 vloop: .vloop/config.local.toml: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's
 vloop: VLOOP_PLATFORMS: platforms belongs in .vloop/config.toml — the platforms are the repository's, not one machine's
-vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell
-vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml while platforms lists macos, windows — the checks and the gates are written for one shell
+vloop: .vloop/config.local.toml: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell
+vloop: VLOOP_SHELL: shell belongs in .vloop/config.toml — the checks and the gates are written for one shell
 ```
 
-The machine's local file and environment may still override `shell` when the
-team is not mixed. A mixed team with no shared `shell`, or one set to anything
-other than `pwsh`, fails `vloop doctor` and `vloop run` before planning.
+When the shared file sets no `shell`, each machine uses its OS default (`sh`,
+`pwsh` on Windows), and `vloop doctor` warns while `[[check]]` entries exist. A
+mixed team with no shared `shell`, or one set to anything other than `pwsh`,
+fails `vloop doctor` and `vloop run` before planning.
 
 vloop runs `pwsh` gates and checks with UTF-8 input and output, so native tool
 output remains correct on Windows. This applies to the PowerShell processes
