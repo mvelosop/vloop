@@ -1,6 +1,6 @@
 # vloop
 
-Written by vloop 0.15.0-rc.4. vloop owns this file: `vloop upgrade` rewrites it, so edits here are lost.
+Written by vloop 0.15.0-rc.5. vloop owns this file: `vloop upgrade` rewrites it, so edits here are lost.
 
 ## What vloop is
 
