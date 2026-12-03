@@ -7,8 +7,8 @@ created: 2026-12-03
 ---
 # The issue queue
 
-Status: draft for the operator's review. Nothing here binds a brief until the
-operator approves it and the briefs get their rows in the roadmap.
+Approved by the operator on 2026-12-03, with the recommendations under
+[Also decided](#also-decided). The three briefs still need their rows in the roadmap.
 
 ## What it is
 
@@ -312,20 +312,22 @@ repositories in one queue; issues the operator did not name; releasing.
   - a mandate covers one queue, and nothing read from an issue widens it;
   - vloop never merges; the operator session does, under a go-ahead or a mandate.
 
-## To decide
+## Also decided
+
+Questions this note raised; the operator took the recommendation on each.
 
 1. **Must a fresh session agree before a gate is replaced under a mandate?**
-   *Recommended:* yes. All five disputes in the manual runs were right, so it would have
+   *Decided:* yes. All five disputes in the manual runs were right, so it would have
    changed nothing there. But the root also wants the queue to finish, and this is where
    that could bend a judgment. It costs one short session per dispute. #149 proposes
    the same inside the loop and could later replace it.
 2. **May the queue post on the issues?** A parked question on its issue reaches the
-   operator's phone and the team. *Recommended:* yes, when the mandate allows it, for
+   operator's phone and the team. *Decided:* yes, when the mandate allows it, for
    parked questions and the final summary only, following the repository's rules on what
    its issues may say.
 3. **What should a queue do when the operator answers a parked question while something
-   else runs?** *Recommended:* record the answer at once and take the issue up when the
+   else runs?** *Decided:* record the answer at once and take the issue up when the
    current one finishes. Nothing is interrupted.
-4. **Before or after the review board?** *Recommended:* brief 1 here first, because it is
+4. **Before or after the review board?** *Decided:* brief 1 here first, because it is
    small and helps every run; then the board's first brief; then 2 and 3, so the queue
    can end with a board. Without it, the queue ends with a written report.
