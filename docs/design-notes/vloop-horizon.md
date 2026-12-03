@@ -72,7 +72,8 @@ the loop because of the answers.
 
 ### A project-level driver over `project-state.json`
 
-*Noted 2026-09-30, by the operator.*
+*Noted 2026-09-30, by the operator. A first step, run by the operate skill over
+GitHub issues, is designed in `docs/design-notes/issue-queue.md` (2026-12-03).*
 
 #### The observation
 
