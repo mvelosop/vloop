@@ -1,0 +1,8 @@
+{"schema":"gate-verdict/v2","verdict":"PASS","tasks":[
+{"task":"T1","verdict":"PASS","findings":[]},
+{"task":"T2","verdict":"PASS","findings":[]},
+{"task":"T3","verdict":"PASS","findings":[]},
+{"task":"T4","verdict":"PASS","findings":[]},
+{"task":"T5","verdict":"PASS","findings":[]}],
+"notes":"Every gate ran on the base and failed at a behavioural assertion (missing 'marketplace pinned' lines, the old --version warning still printed, the docs still saying the marketplace follows main). The gates use fake agents and a fake go built from the gate folder, so no task writes its own judge. Test-writing criteria and the go check are judged by the review and the named go check."}
+

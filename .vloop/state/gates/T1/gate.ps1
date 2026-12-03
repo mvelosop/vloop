@@ -1,85 +1,199 @@
-$ErrorActionPreference = 'Stop'
+# T1 — P1, Claude's pin. Only claude is on PATH.
+. (Join-Path $PSScriptRoot "harness.ps1")
 
-function Assert-True {
-    param([bool]$Condition, [string]$Message)
-    if (-not $Condition) { throw $Message }
+$claudeV014 = @'
+{
+  "theme": "dark",
+  "extraKnownMarketplaces": {
+    "other": {
+      "source": {"source": "github", "repo": "someone/other", "ref": "v0.14.0"}
+    },
+    "vloop": {
+      "source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v0.14.0"}
+    }
+  },
+  "enabledPlugins": {"vloop@vloop": true}
 }
-
-function Invoke-Cli {
-    param([string]$Binary, [string[]]$Arguments)
-    $output = & $Binary @Arguments 2>&1 | Out-String
-    $code = $LASTEXITCODE
-    Assert-True ($code -eq 0) "vloop $($Arguments -join ' ') exited ${code}: $output"
-    return (($output -replace "`r`n", "`n").TrimEnd("`n"))
+'@
+function Set-VloopRef([string]$Text, [string]$Ref) {
+    return $Text.Replace('"repo": "mvelosop/vloop", "ref": "v0.14.0"', '"repo": "mvelosop/vloop", "ref": "' + $Ref + '"')
 }
+$claudeUnpinned = @'
+{
+  "extraKnownMarketplaces": {
+    "vloop": {"source": {"source": "github", "repo": "mvelosop/vloop"}}
+  },
+  "enabledPlugins": {"vloop@vloop": true}
+}
+'@
+$claudeUnpinnedPinned = @'
+{
+  "extraKnownMarketplaces": {
+    "vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v0.15.0"}}
+  },
+  "enabledPlugins": {"vloop@vloop": true}
+}
+'@
 
-$temp = Join-Path ([System.IO.Path]::GetTempPath()) ("vloop-gate-t1-" + [guid]::NewGuid().ToString("N"))
+$h = New-GateHarness -Agents @("claude")
 try {
-    New-Item -ItemType Directory -Path $temp | Out-Null
-    $binary = Join-Path $temp "vloop.exe"
-    & go build -o $binary ./cmd/vloop
-    if ($LASTEXITCODE -ne 0) { throw "build failed" }
+    $install = { param($c) @("installing vloop v0.15.0 (from v0.15.0-rc.6)…", "installed vloop v0.15.0 at $($c.GobinShown)") }
 
-    $versionLine = Invoke-Cli $binary @("version")
-    $versionMatch = [regex]::Match($versionLine, "^vloop (\S+)")
-    Assert-True $versionMatch.Success "vloop version did not print its version: $versionLine"
-    $version = $versionMatch.Groups[1].Value
+    # 1. The worked example: pinned to v0.14.0, the install moves it to v0.15.0.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)", "plugin claude (user): updated", $script:Next)) "pinned v0.14.0"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin update vloop@vloop --scope user") "pinned v0.14.0"
+    Assert-FileBytes $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.15.0") "pinned v0.14.0: only the vloop entry's ref changes"
 
-    $english = Join-Path $temp "english"
-    New-Item -ItemType Directory -Path $english | Out-Null
-    & git -C $english init -q
-    if ($LASTEXITCODE -ne 0) { throw "git init failed" }
-    $readmePath = Join-Path $english ".vloop/README.md"
-    New-Item -ItemType Directory -Path (Split-Path $readmePath) | Out-Null
-    Set-Content -Path $readmePath -Value "local text" -NoNewline
+    # 2. Already at the tag: no write, no pin line, B44's marketplace update.
+    $c = New-GateCase $h -Module "v0.15.0" -Latest "v0.15.0"
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Set-GateFile $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.15.0")
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r @("vloop v0.15.0 is up to date (latest release v0.15.0)", "plugin claude (user): updated", $script:Next) "already at the tag"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user") "already at the tag"
+    Assert-FileBytes $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.15.0") "already at the tag: file unchanged"
 
-    $output = Invoke-Cli $binary @("-C", $english, "init", "--language", "en")
-    $lines = $output -split "`n"
-    $stampIndex = [array]::IndexOf($lines, "wrote .vloop/install.json")
-    $guidelinesIndex = [array]::IndexOf($lines, "wrote .vloop/repo-guidelines.md")
-    $readmeIndex = [array]::IndexOf($lines, "wrote .vloop/README.md")
-    $briefIndex = [array]::FindIndex($lines, [Predicate[string]] { param($line) $line -like "wrote docs/briefs/*loop-brief.md" })
-    Assert-True (($stampIndex -ge 0) -and ($guidelinesIndex -gt $stampIndex) -and ($readmeIndex -gt $guidelinesIndex) -and ($briefIndex -gt $readmeIndex)) "README output is not between the install files and starter brief:`n$output"
+    # 3. The operator's case: a candidate ahead of the latest release.
+    $c = New-GateCase $h -Module "v0.15.0-rc.6" -Latest "v0.14.0"
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r @("vloop v0.15.0-rc.6 is up to date (latest release v0.14.0)", "plugin claude: marketplace pinned to v0.15.0-rc.6 (was v0.14.0)", "plugin claude (user): updated", $script:Next) "operator's case"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.6", "claude plugin update vloop@vloop --scope user") "operator's case"
+    Assert-FileBytes $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.15.0-rc.6") "operator's case: only the ref changes"
 
-    $readme = Get-Content -Raw $readmePath
-    Assert-True (-not $readme.Contains("local text")) "init kept or merged an existing .vloop/README.md"
-    foreach ($heading in @("# vloop", "## What vloop is", "## How to use it", "## What is in this folder", "## More")) {
-        Assert-True $readme.Contains($heading) "English README lacks $heading"
+    # 4. The add fails: the file written back, the old pin restored, no update.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:FAKE_CLAUDE_BAD_REFS = "v0.15.0"
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("! plugin claude: cannot pin the marketplace to v0.15.0: Remote branch v0.15.0 not found — left at v0.14.0, plugin not updated", $script:Next)) "failed add"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin marketplace add mvelosop/vloop@v0.14.0") "failed add"
+    Assert-FileBytes $c.ClaudeSettings $claudeV014 "failed add: the file byte for byte as before"
+
+    # 5. The add fails and so does the restoring add.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:FAKE_CLAUDE_BAD_REFS = "v0.15.0,v0.14.0"
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("! plugin claude: cannot pin the marketplace to v0.15.0: Remote branch v0.15.0 not found — left at v0.14.0, plugin not updated; and restoring v0.14.0 failed: Remote branch v0.14.0 not found; run claude plugin marketplace add mvelosop/vloop@v0.14.0 by hand", $script:Next)) "failed restore"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin marketplace add mvelosop/vloop@v0.14.0") "failed restore"
+    Assert-FileBytes $c.ClaudeSettings $claudeV014 "failed restore: the file byte for byte as before"
+
+    # 6. Unpinned: "ref" added last in the source object.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Set-GateFile $c.ClaudeSettings $claudeUnpinned
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was unpinned)", "plugin claude (user): updated", $script:Next)) "unpinned"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin update vloop@vloop --scope user") "unpinned"
+    Assert-JsonEqual (Get-GateFile $c.ClaudeSettings) $claudeUnpinnedPinned "unpinned: ref added last, the rest equal"
+
+    # 7. Unpinned, the add fails: restored with an add without a tag.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:FAKE_CLAUDE_BAD_REFS = "v0.15.0"
+    Set-GateFile $c.ClaudeSettings $claudeUnpinned
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("! plugin claude: cannot pin the marketplace to v0.15.0: Remote branch v0.15.0 not found — left at unpinned, plugin not updated", $script:Next)) "unpinned, failed add"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin marketplace add mvelosop/vloop") "unpinned, failed add"
+    Assert-FileBytes $c.ClaudeSettings $claudeUnpinned "unpinned, failed add: the file byte for byte as before"
+
+    # 8. Unpinned, every add fails: the restore's remedy has no tag.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:FAKE_CLAUDE_ADD_FAIL = "network down"
+    Set-GateFile $c.ClaudeSettings $claudeUnpinned
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("! plugin claude: cannot pin the marketplace to v0.15.0: network down — left at unpinned, plugin not updated; and restoring unpinned failed: network down; run claude plugin marketplace add mvelosop/vloop by hand", $script:Next)) "unpinned, failed restore"
+    Assert-FileBytes $c.ClaudeSettings $claudeUnpinned "unpinned, failed restore: the file byte for byte as before"
+
+    # 9. Undeclared: vloop writes nothing, the agent's add writes the entry.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was undeclared)", "plugin claude (user): updated", $script:Next)) "undeclared"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin update vloop@vloop --scope user") "undeclared"
+    Assert-Gate (Test-Path $c.ClaudeSettings) "undeclared: the agent's add wrote no settings file"
+    $written = Get-GateFile $c.ClaudeSettings | ConvertFrom-Json
+    Assert-Equal $written.fakeAgentAdded $true "undeclared: the entry is the agent's add's, not written by vloop"
+
+    # 10. Undeclared, the add fails: B44's steps.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:FAKE_CLAUDE_ADD_FAIL = "network down"
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("! plugin claude: cannot pin the marketplace to v0.15.0: network down — left undeclared", "plugin claude (user): updated", $script:Next)) "undeclared, failed add"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user") "undeclared, failed add"
+    Assert-Gate (-not (Test-Path $c.ClaudeSettings)) "undeclared, failed add: no settings file written"
+
+    # 11. A settings file that is not JSON: nothing run after the list.
+    $c = New-GateCase $h -Module "v0.15.0-rc.6" -Latest "v0.14.0"
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Set-GateFile $c.ClaudeSettings "{ not json"
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Equal $r.Code 0 "not JSON: exit code"
+    $lines = @($r.Out -split "`n")
+    Assert-Equal $lines.Count 2 "not JSON: two lines ($($r.Out))"
+    Assert-Equal $lines[0] "vloop v0.15.0-rc.6 is up to date (latest release v0.14.0)" "not JSON: first line"
+    Assert-Gate ($lines[1] -cmatch '^! plugin claude: cannot read ~/\.claude/settings\.json: \S.* — not pinned, plugin not updated$') "not JSON: the failure line, got <$($lines[1])>"
+    Assert-Log $c @("claude plugin list --json") "not JSON"
+    Assert-FileBytes $c.ClaudeSettings "{ not json" "not JSON: file unchanged"
+
+    # 12. A directory source, then a fork with a ref: left alone, B44's steps.
+    foreach ($foreign in @('{"extraKnownMarketplaces": {"vloop": {"source": {"source": "directory", "path": "/somewhere/vloop"}}}}',
+                           '{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "someone/vloop", "ref": "v0.14.0"}}}}')) {
+        $c = New-GateCase $h
+        $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+        Set-GateFile $c.ClaudeSettings $foreign
+        $r = Invoke-GateCommand $c.Exe @("self-update")
+        Assert-Result $r ((& $install $c) + @("! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned", "plugin claude (user): updated", $script:Next)) "foreign source $foreign"
+        Assert-Log $c @("claude plugin list --json", "claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user") "foreign source"
+        Assert-FileBytes $c.ClaudeSettings $foreign "foreign source: file unchanged"
     }
-    $ownership = "Written by vloop $version. vloop owns this file: ``vloop upgrade`` rewrites it, so edits here are lost."
-    Assert-True $readme.Contains($ownership) "English README lacks the versioned ownership line"
-    foreach ($text in @("command-line tool", "Claude Code", "GitHub Copilot CLI", "gate", "independent review", "one commit per task", "macOS", "Linux", "Windows", "go install", "github.com/mvelosop/vloop/cmd/vloop@latest", "vloop doctor", "/vloop:create-brief", "vloop run <brief>", "vloop self-update", "vloop upgrade", "config.toml", "config.local.toml", "install.json", "repo-guidelines.md", "README.md", "defects/", "interventions/", "state/", "tmp/", "https://github.com/mvelosop/vloop")) {
-        Assert-True $readme.Contains($text) "English README lacks $text"
-    }
-    $wordCount = @($readme -split "\s+" | Where-Object { $_.Length -gt 0 }).Count
-    Assert-True ($wordCount -le 400) "README has $wordCount words"
-    Assert-True (-not $readme.Contains("`r")) "README does not use LF line endings"
 
-    $existingGuidelines = Join-Path $temp "existing-guidelines"
-    New-Item -ItemType Directory -Path $existingGuidelines | Out-Null
-    & git -C $existingGuidelines init -q
-    New-Item -ItemType Directory -Path (Join-Path $existingGuidelines ".vloop") | Out-Null
-    Set-Content -Path (Join-Path $existingGuidelines ".vloop/repo-guidelines.md") -Value "# Mine`n" -NoNewline
-    $keptOutput = Invoke-Cli $binary @("-C", $existingGuidelines, "init")
-    Assert-True (-not $keptOutput.Contains("repo-guidelines.md")) "init printed for existing guidelines"
-    $keptLines = $keptOutput -split "`n"
-    $keptStamp = [array]::IndexOf($keptLines, "wrote .vloop/install.json")
-    $keptReadme = [array]::IndexOf($keptLines, "wrote .vloop/README.md")
-    $keptBrief = [array]::FindIndex($keptLines, [Predicate[string]] { param($line) $line -like "wrote docs/briefs/*loop-brief.md" })
-    Assert-True (($keptReadme -gt $keptStamp) -and ($keptBrief -gt $keptReadme)) "README output is misplaced when guidelines already exist"
+    # 13. No vloop plugin: untouched.
+    $c = New-GateCase $h
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: not installed", $script:Next)) "not installed"
+    Assert-Log $c @("claude plugin list --json") "not installed"
+    Assert-FileBytes $c.ClaudeSettings $claudeV014 "not installed: file unchanged"
 
-    $spanish = Join-Path $temp "spanish"
-    New-Item -ItemType Directory -Path $spanish | Out-Null
-    & git -C $spanish init -q
-    Invoke-Cli $binary @("-C", $spanish, "init", "--language", "es") | Out-Null
-    $spanishReadme = Get-Content -Raw (Join-Path $spanish ".vloop/README.md")
-    foreach ($heading in @("# vloop", "## Qué es vloop", "## Cómo se usa", "## Qué hay en esta carpeta", "## Más")) {
-        Assert-True $spanishReadme.Contains($heading) "Spanish README lacks $heading"
-    }
-    $spanishOwnership = "Escrito por vloop $version. Este archivo es de vloop: ``vloop upgrade`` lo reescribe, así que lo que se edite aquí se pierde."
-    Assert-True $spanishReadme.Contains($spanishOwnership) "Spanish README lacks the ownership line"
-    Assert-True $spanishReadme.Contains("https://github.com/mvelosop/vloop") "Spanish README lacks the repository URL"
-}
-finally {
-    if (Test-Path $temp) { Remove-Item -Recurse -Force $temp }
+    # 14. Two installations: one pin, then each update.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = '[{"id":"vloop@vloop","version":"0.14.0","scope":"user","enabled":true},{"id":"vloop@vloop","version":"0.14.0","scope":"project","projectPath":"' + $script:RepoRoot.Replace('\', '/') + '","enabled":true}]'
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)", "plugin claude (user): updated", "plugin claude (project): updated", $script:Next)) "two installations"
+    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.15.0", "claude plugin update vloop@vloop --scope user", "claude plugin update vloop@vloop --scope project") "two installations"
+
+    # 15. CLAUDE_CONFIG_DIR elsewhere: its settings.json is the one pinned.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    $env:CLAUDE_CONFIG_DIR = Join-Path $c.Home "cc-config"
+    $ccSettings = Join-Path $env:CLAUDE_CONFIG_DIR "settings.json"
+    Set-GateFile $ccSettings $claudeV014
+    Set-GateFile $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.13.0")
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)", "plugin claude (user): updated", $script:Next)) "CLAUDE_CONFIG_DIR"
+    Assert-FileBytes $ccSettings (Set-VloopRef $claudeV014 "v0.15.0") "CLAUDE_CONFIG_DIR: its settings pinned"
+    Assert-FileBytes $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.13.0") "CLAUDE_CONFIG_DIR: ~/.claude untouched"
+
+    # 16. CLAUDE_CONFIG_DIR unset: ~/.claude/settings.json.
+    $c = New-GateCase $h
+    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
+    Remove-Item env:CLAUDE_CONFIG_DIR
+    Set-GateFile $c.ClaudeSettings $claudeV014
+    $r = Invoke-GateCommand $c.Exe @("self-update")
+    Assert-Result $r ((& $install $c) + @("plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)", "plugin claude (user): updated", $script:Next)) "CLAUDE_CONFIG_DIR unset"
+    Assert-FileBytes $c.ClaudeSettings (Set-VloopRef $claudeV014 "v0.15.0") "CLAUDE_CONFIG_DIR unset: ~/.claude pinned"
+} finally {
+    Remove-GateHarness $h
 }
