@@ -7,8 +7,8 @@ created: 2026-12-03
 ---
 # The review board
 
-Status: draft for the operator's review. Nothing here binds a brief until the
-operator approves it and the briefs get their rows in the roadmap.
+Approved by the operator on 2026-12-03, with the recommendations under
+[Also decided](#also-decided). The two briefs still need their rows in the roadmap.
 
 ## Why
 
@@ -46,7 +46,7 @@ Settled with the operator in the discussion before this note:
 3. **Two briefs**: the review itself first, the local page second.
 4. **Three modes**: `highlights`, `walkthrough` and `docs`.
 
-Proposed here, and open to change:
+Proposed in this note and approved with it:
 
 5. **The names are `/vloop:review-board` and `vloop board`.** `review` already
    means the session that judges a task, and `/vloop:review` is its skill. (The
@@ -332,21 +332,23 @@ the documentation check, until there are numbers to justify its cost.
   - a board never changes a brief, a plan, a task or a verdict;
   - sessions started by vloop neither read nor write boards as part of their work.
 
-## To decide
+## Also decided
+
+Questions this note raised; the operator took the recommendation on each.
 
 1. **How are findings from a board counted?** Today an intervention can't say which
    review found it, so the question "is this worth the time?" has no data.
-   *Recommended:* an optional `board` field on interventions (`RB…#2.3`), and
+   *Decided:* an optional `board` field on interventions (`RB…#2.3`), and
    `--board` on `vloop intervention add`. It adds to `intervention/v2` without
    breaking it. The alternative is to count from the boards alone, which misses
    whose defect each finding was.
 2. **Should `vloop brief close` mention an open board of that brief?**
-   *Recommended:* yes, as a warning that does not refuse, because the review is
+   *Decided:* yes, as a warning that does not refuse, because the review is
    optional and may finish after the merge.
 3. **Should the record be committed in full?** It holds the reasoning behind each
    agreement, which is its value, and in a public repository everyone can read it.
-   *Recommended:* yes, in full, with the skill saying so before the first commit in
+   *Decided:* yes, in full, with the skill saying so before the first commit in
    a public repository.
-4. **What happens to the project-local prototypes?** *Recommended:* remove each one
+4. **What happens to the project-local prototypes?** *Decided:* remove each one
    when its repository upgrades to the release with brief 1, as was done with the
    brief skills (B28).
