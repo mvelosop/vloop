@@ -1,6 +1,6 @@
 ---
 name: create-brief
-description: Write a vloop loop brief with the operator, interactively — find and read the project's documentation (from CLAUDE.md), explore the code the brief will touch, refine the requirements with the operator until every decision is settled, then draft the brief from the template, check it and have it reviewed independently. Use in an interactive session when the operator asks to write, draft, scope or revise a brief. Stops at status draft; running it is /vloop:operate's.
+description: Write a vloop loop brief with the operator, interactively — find and read the project's documentation (from CLAUDE.md), explore the code the brief will touch, refine the requirements with the operator until every decision is settled, then draft the brief from the template, run an executable preflight of the environment, check it and have it reviewed once, independently. Use in an interactive session when the operator asks to write, draft, scope or revise a brief. Stops at status draft; running it is /vloop:operate's.
 ---
 
 # Write a brief
@@ -71,12 +71,16 @@ does not bind.
 Start by stating back what you understood: the problem, and a one-sentence
 **goal** in plain words. Then work through the open forks:
 
-- **A few at a time**, each with options and your recommendation first
-  (`AskUserQuestion` when it is available). One question per fork; the
-  operator's answer changes what you write.
+- **About five questions in all, for the whole brief** (this step and the
+  review's together). Ask only what changes the contract: what gets built, a
+  value a gate compares, what is out of scope, what the run may touch. Each one
+  with options and your recommendation first (`AskUserQuestion` when it is
+  available).
 - **Facts are not forks.** What you can find in the code or the docs, you find.
-- **What you decide yourself**, because a sensible default exists, goes in your
-  reply as "decisions to review", and in the brief's "decided here" section.
+- **Everything else you decide yourself**, with the sensible default, and it
+  goes in your reply as "decisions to review" and in the brief's "decided here"
+  section. The operator reads that list before marking the brief ready and
+  reopens what they disagree with; that costs less than a question per fork.
 - **Push back** when a request is two briefs, contradicts a closed decision or a
   rule in `CLAUDE.md`, or cannot be checked by a gate. Say so, with a proposal.
 
@@ -91,7 +95,8 @@ Iterate until you can answer each of these without guessing:
    needs, and what the run must never touch.
 6. A task shape the configured checks survive after every task.
 
-If one stays open, ask; do not paper over it with vague wording. A sentence two
+If one stays open, decide it or, if it changes the contract and you still have
+questions left, ask; do not paper over it with vague wording. A sentence two
 sessions could read two ways is a decision you have not made.
 
 ## 4. Write the brief
@@ -109,7 +114,42 @@ sessions could read two ways is a decision you have not made.
 5. Write in the language the project's documentation uses (`CLAUDE.md`,
    `language` in the config).
 
-## 5. Check it twice
+## 5. Run the preflight
+
+What the run depends on in the environment is not argued about in a review: you
+execute it, on the machine the run will use, before anyone reviews the brief.
+Reading finds few of these faults; a command finds them in seconds. Run every
+item that applies:
+
+1. **New paths reach the commit:** `git check-ignore -v <path>` for every file
+   or folder the brief makes the run create (use a sample file name inside a
+   new folder). A match means `.gitignore` swallows it: change the path or
+   bring the `.gitignore` change into the brief.
+2. **Every check guard, both ways.** For each `[[check]]` the brief adds or
+   changes, and each existing check whose script a task creates or rewrites,
+   run its exact `run` command in a scratch copy of the repository, from the
+   `shell` the config names (another shell can find tools this one does not):
+   - with the script it calls **absent** (as on the base, before the task that
+     creates it): the result must be the one the brief states, usually exit 0
+     with a line saying it was skipped, because checks run on the base before
+     planning;
+   - with a stand-in script that **fails** (`exit 1`): the command must exit
+     non-zero. A guard that swallows the failure keeps the check green forever.
+
+   For a platform guard (skip off Windows, skip without Docker), run the side
+   you are on and state which side remains unproven.
+3. **Services and tools:** `docker info` if any check or gate needs Docker; the
+   version of each tool the brief names (`dotnet --version`, `node -v`, ...);
+   each environment variable the run needs is set (test that it is non-empty,
+   never print a secret).
+4. **`vloop doctor`.**
+
+Record it in the header bullets as one line: the date, the machine's platform,
+what you ran and the result. A failure is either fixed in the brief or becomes
+an operator action before the run, named in the header; it is never left for a
+reviewer to rediscover.
+
+## 6. Check it
 
 1. **Structure:** copy the brief, under the same file name, into a temporary
    directory outside `docs/briefs/` (`vloop brief check` compares the file name
@@ -118,20 +158,28 @@ sessions could read two ways is a decision you have not made.
 2. **Your own read:** every sentence, asking "could two sessions read this two
    ways?"; every number and value against the worked example; every task
    against the checks.
-3. **An independent review:** run `vloop brief review <brief>`, which runs
+3. **One independent review:** run `vloop brief review <brief>`, which runs
    `/vloop:review-brief` on the brief in a fresh session on the configured agent
    (`agent.review-brief`) that has none of your context, and prints the verdict
-   and findings. Fix the `FIX` findings;
-   bring every `ASK` finding to the operator. Re-review after substantial
-   changes. Record it in the header bullets (verdict, number of findings, and
-   that the operator's decisions are in).
+   and findings. It does not redo the preflight. Fix the `FIX` findings
+   yourself. Bring the operator only the `ASK` findings that change the
+   contract, within what is left of the five questions; decide the rest and add
+   them to "decided here".
+4. **No second round.** Re-review only after a structural change: an item added
+   or removed, the task shape or its order changed, a gate replaced, the scope
+   moved. Wording, values pinned more precisely and fixes to `FIX` findings are
+   not structural. A re-review covers only what changed.
 
-## 6. Hand over
+Record the review in the header bullets: the verdict, the number of findings,
+the number of questions the operator answered, and the date.
+
+## 7. Hand over
 
 Leave the brief at `status: draft` and stop. Report to the operator:
 
 - the goal and the items, as in the executive summary;
 - the decisions you took yourself, one line each;
+- the preflight's result, and the operator actions it produced;
 - the review's verdict and what changed because of it;
 - anything still open.
 
