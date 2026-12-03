@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md",
   "base": "0be02ab141edfbe204926711732e79aa571f5d6c",
   "branch": "B20261203-2210-b48-i179-plugin-follows-binary",
-  "status": "halted",
-  "iteration": 2,
+  "status": "running",
+  "iteration": 3,
   "created": "2026-12-03T22:41:00Z",
-  "updated": "2026-12-03T23:10:53Z",
+  "updated": "2026-12-03T23:26:08Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -159,7 +159,7 @@
         "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

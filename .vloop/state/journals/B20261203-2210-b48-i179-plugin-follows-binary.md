@@ -25,3 +25,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Run:** `B20261203-2210-b48-i179-plugin-follows-binary` · 3 iteration(s) this run
 - **Plan:** 2/5 done, 0 blocked
+
+## T3 — Drop the --version plugin warning and report each agent's ref in --json and the schema
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The --version plugin warning is gone and every self-update plugin entry reports ref, declared as an optional string in self-update/v1. Most of this was already committed by the halted earlier session; this one fixed ref when writing the settings file fails (old ref) or restoring it fails (the tag) and added tests.
+- **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_test.go, schemas/self-update.v1.json
+- **Notes for next iteration:** The earlier session's T3 changes are in commit 465d31eb (the halted-run commit), so this iteration's diff shows only the follow-up: review T3 against base 0be02ab1. No test at the base asserted the --version warning, so none was changed; TestSelfUpdateVersionPrintsNoPluginWarning asserts its absence. selfUpdateWriteSettings is a test seam over writeFileAtomic. Inside a driver session go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is set.

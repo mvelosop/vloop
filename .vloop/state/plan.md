@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** halted · **2/5 done** · iteration 2
+**Status:** running · **3/5 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:10:53Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:26:08Z
 
 ## Progress
 
 - [x] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
 - [x] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
-- [ ] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
+- [x] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
 - [ ] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
 - [ ] **T5** — Close: every gate at once and the worked example line by line
 
@@ -78,7 +78,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Drop the --version plugin warning and report each agent's ref in --json and the schema
 
-`pending` · depends on: T1, T2
+`done` · depends on: T1, T2
 
 With the plugins pinned to the binary's tag, the `! with --version, the plugins still update to their latest release…` warning is false, and a script reading --json cannot tell where each marketplace now points. This task removes the warning, adds an always-present `ref` to every plugin entry of self-update/v1 (the ref of the agent's vloop entry after the run), and declares it in the schema as an optional string, so the schema stays v1 (C-3).
 

@@ -1351,6 +1351,51 @@ func TestSelfUpdateJSONPluginRef(t *testing.T) {
 			t.Fatalf("refs %v", refs)
 		}
 	})
+	t.Run("claude failed list", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		t.Setenv("FAKE_CLAUDE_LIST", `not-json`)
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	// A write that fails leaves the old pin in the file; a restoring write that
+	// fails leaves the new one.
+	for _, c := range []struct {
+		name   string
+		failOn int
+		want   string
+	}{
+		{"failed write", 1, "v0.13.0"},
+		{"failed restoring write", 2, "v0.14.0"},
+	} {
+		for _, agent := range []string{"claude", "copilot"} {
+			t.Run(agent+" "+c.name, func(t *testing.T) {
+				var h *selfUpdateHarness
+				if agent == "claude" {
+					h = claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+					t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0")
+				} else {
+					h = copilotPinCase(t, selfUpdateClaudePinned("v0.13.0"))
+					t.Setenv("FAKE_COPILOT_MARKETPLACE_FAIL", "network down")
+				}
+				writes := 0
+				original := selfUpdateWriteSettings
+				t.Cleanup(func() { selfUpdateWriteSettings = original })
+				selfUpdateWriteSettings = func(path string, data []byte) error {
+					writes++
+					if writes == c.failOn {
+						return errors.New("disk full")
+					}
+					return original(path, data)
+				}
+				_, out, _ := h.run("--json", "self-update")
+				if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != c.want {
+					t.Fatalf("refs %v, want %s", refs, c.want)
+				}
+			})
+		}
+	}
 	t.Run("check has no plugins", func(t *testing.T) {
 		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
 		_, out, _ := h.run("--json", "self-update", "--check")
