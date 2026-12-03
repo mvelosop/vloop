@@ -46,3 +46,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The T1-T4 gates and the whole worked example pass together with no product fix needed. Added the committed test that runs the worked example's first case and its repeat with both fake agents.
 - **Files:** internal/cli/selfupdate_test.go
 - **Notes for next iteration:** New test: TestSelfUpdateWorkedExampleFirstRunAndRepeat. No earlier test did the first run plus repeat with both agents. No product code changed. Inside a driver session go run ./tools/check needs VLOOP_PLAN_SHA256 unset, or the TestTaskGate* tests in internal/cli fail.
+
+## Run ended — complete
+
+- **Run:** `B20261203-2210-b48-i179-plugin-follows-binary` · 3 iteration(s) this run
+- **Plan:** 5/5 done, 0 blocked

@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/5 done** · iteration 5
+**Status:** complete · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:54:11Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:59:15Z
 
 ## Progress
 

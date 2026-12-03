@@ -1,0 +1,31 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "surface",
+      "claim": "Not valid JSON, or unreadable: `! plugin claude: cannot read <file>: <reason> — not pinned, plugin not updated` ... Every message below is exact; `<file>` is the settings file's path with the home directory as `~` (C-2).",
+      "observed": "With a valid, readable settings file whose directory is read-only, so only the write fails, self-update prints `! plugin claude: cannot read ~/.claude/settings.json: open <absolute HOME>/.claude/.vloop-settings-1543065316: permission denied — not pinned, plugin not updated` (exit 0). The message says the file could not be read when the write failed, and <reason> carries the unabbreviated home path of the temporary file, against C-2.",
+      "where": "brief P1 step 1 and Behaviour contract preamble; internal/cli/selfupdate.go:259 (Copilot twin at :418) calling failPin at :303-305; run: vloop self-update with $CLAUDE_CONFIG_DIR at mode 0555"
+    },
+    {
+      "kind": "contract",
+      "claim": "Any write to an agent's settings other than the `vloop` entry's `ref`, or by any command but `self-update`. ... A settings file left changed after a failed pin.",
+      "observed": "When ~/.claude/settings.json is a symlink (to a file holding ref v0.14.0), self-update replaces the link with a regular file. After a failed pin the path is no longer a symlink, although its bytes match. After a successful pin the link is also gone and the link's target still holds `\"ref\": \"v0.14.0\"`.",
+      "where": "brief Violations the review must rule on; P1 \"The bytes of the write\"; internal/cli/selfupdate_pin.go:209-236 (writeFileAtomic renames over the link); run: vloop self-update with a symlinked settings.json, with and without a failing marketplace add"
+    }
+  ],
+  "not_run": [
+    {
+      "line": "runs that candidate's `vloop self-update`: both agents' `plugin list` show the candidate's version",
+      "reason": "the operator's, at close"
+    },
+    {
+      "line": "Then, on the real machine, `vloop doctor` shows no plugin-version warning.",
+      "reason": "the operator's, at close"
+    }
+  ],
+  "checked": { "example_lines": 10, "sentences": 36, "surfaces": 11 },
+  "notes": "All three passes done. The worked example was run with scratch builds of internal/cli stamped v0.15.0-rc.6 and v0.15.0, and one scratch Go fake for go, claude and copilot; all 10 command lines matched in output, exit code, agent logs and settings. The fakes are not the real agents, so the agents' measured behaviour was not re-checked. The symlink case is not named by the brief, which also asks for a temporary file then rename; the operator decides whether it matters. The brief defines no message for a failed settings write, or for a failed write-back during restore; the latter (selfupdate.go:284-286 and :431-433) was read but not run, and its reason would likewise carry the raw OS error."
+}
+

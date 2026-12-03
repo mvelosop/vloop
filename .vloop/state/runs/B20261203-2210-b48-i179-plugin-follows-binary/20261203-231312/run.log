@@ -19,3 +19,11 @@
    review T5 · 0m22s · $0.16 · run $1.76 / $40.00
    review: PASS
    T5 done
+   check go
+   verify · 1m58s · $0.56 · run $2.32 / $40.00
+verify: 2 finding(s); 2 example line(s) not run — see .vloop/state/runs/B20261203-2210-b48-i179-plugin-follows-binary/20261203-231312/reports/verify.json
+
+═══ complete ═══
+run:    B20261203-2210-b48-i179-plugin-follows-binary/20261203-231312  (3 iteration(s) this run)
+plan:   5/5 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261203-2210-b48-i179-plugin-follows-binary.md
