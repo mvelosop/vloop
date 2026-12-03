@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/5 done** · iteration 3
+**Status:** running · **4/5 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:26:08Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:43:43Z
 
 ## Progress
 
 - [x] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
 - [x] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
 - [x] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
-- [ ] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
+- [x] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
 - [ ] **T5** — Close: every gate at once and the worked example line by line
 
 ## Tasks
@@ -103,7 +103,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
 
-`pending` · depends on: T3
+`done` · depends on: T3
 
 The release-candidate guidance says the plugin comes from a marketplace that follows main, which after T1–T3 is only true for someone who updates plugins by hand. This task rewrites those passages in docs/guide/concepts.md and README.md so users know vloop self-update pins each agent's marketplace to the installed version's tag, and regenerates docs/guide/commands.md if any help text changed.
 

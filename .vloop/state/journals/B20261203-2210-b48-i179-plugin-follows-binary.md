@@ -32,3 +32,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The --version plugin warning is gone and every self-update plugin entry reports ref, declared as an optional string in self-update/v1. Most of this was already committed by the halted earlier session; this one fixed ref when writing the settings file fails (old ref) or restoring it fails (the tag) and added tests.
 - **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_test.go, schemas/self-update.v1.json
 - **Notes for next iteration:** The earlier session's T3 changes are in commit 465d31eb (the halted-run commit), so this iteration's diff shows only the follow-up: review T3 against base 0be02ab1. No test at the base asserted the --version warning, so none was changed; TestSelfUpdateVersionPrintsNoPluginWarning asserts its absence. selfUpdateWriteSettings is a test seam over writeFileAtomic. Inside a driver session go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is set.
+
+## T4 — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
+
+- **Outcome:** done (review: PASS)
+- **Summary:** docs/guide/concepts.md and README.md now say vloop self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary; the claim that the marketplace follows the main branch is gone. docs/guide/commands.md needed no change.
+- **Files:** README.md, docs/guide/concepts.md
+- **Notes for next iteration:** README.md must stay under 200 lines (TestReadmeMatchesCommandTree) and is at 199, so the two edited README passages use longer lines instead of adding any. Inside a driver session a plain go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is inherited by the tests; the passing check run above unset it for that command only.

@@ -1,0 +1,44 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "docs/guide/concepts.md, \"Trying a release candidate\": the \"The plugin\" bullet says vloop self-update pins each agent's vloop marketplace to the installed version's tag, so the plugins follow the binary, candidates included, and that someone who updates plugins by hand without self-update follows the marketplace's current state, which on main may be a candidate. The sentence that the plugin comes from the marketplace, which follows the main branch, is gone.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff, \"The plugin\" bullet: self-update pins each agent's vloop marketplace to the installed version's tag, candidates included, so the plugin follows the binary; someone updating by hand follows the marketplace's current state, which on main may be a candidate. The old 'comes from the marketplace, which follows the main branch' sentence is removed."
+    },
+    {
+      "criterion": "The \"The next candidate\" bullet keeps its text exactly.",
+      "met": true,
+      "evidence": "The 'The next candidate' bullet is not in the diff; it reads in the file as before."
+    },
+    {
+      "criterion": "docs/guide/concepts.md, the paragraph beginning \"Before upgrading repositories, run `vloop self-update`\": gains one sentence that it pins each agent's vloop marketplace in that agent's user settings.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff, self-update paragraph: adds 'It pins each agent's vloop marketplace to the installed version's tag, in that agent's user settings.' The rest of the paragraph is only rewrapped."
+    },
+    {
+      "criterion": "README.md, \"Trying a release candidate\" and the \"To update later\" sentence: each says the same in one sentence (self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary).",
+      "met": true,
+      "evidence": "README.md diff: 'Trying a release candidate' gains one sentence saying self-update pins each agent's vloop marketplace to the installed version so the plugins follow the binary; the 'To update later' sentence says the same. The neighbouring sentences keep their wording, rewrapped."
+    },
+    {
+      "criterion": "docs/guide/commands.md equals what go run ./cmd/gendocs generates.",
+      "met": true,
+      "evidence": "docs/guide/commands.md is unchanged and the task changed no help text; the gate regenerates it with go run ./cmd/gendocs and compares, and the driver's gate run passed."
+    },
+    {
+      "criterion": "No other passage of either document changes; the wording reads as the rest of the guide does. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.",
+      "met": true,
+      "evidence": "git diff HEAD on README.md and docs/ shows only those passages, in the guide's voice; the other changed files are vloop's records."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes.",
+      "met": true,
+      "evidence": "Check 'go' exit 0 in .vloop/tmp/checks.json; .vloop/state/runs/B20261203-2210-b48-i179-plugin-follows-binary/20261203-231312/checks/go.log shows every package ok, including internal/cli and cmd/gendocs."
+    }
+  ],
+  "findings": [],
+  "notes": "README.md is close to the line limit its test enforces, so later additions there may need to trim."
+}

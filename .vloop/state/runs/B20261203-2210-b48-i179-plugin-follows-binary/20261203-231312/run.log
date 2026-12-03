@@ -5,3 +5,10 @@
    review T3 · 0m35s · $0.34 · run $0.76 / $40.00
    review: PASS
    T3 done
+── iteration 4 (2 this run) · T4 · 3/5 done ──
+   Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
+   work T4 · 13m35s · $0.35 · run $1.11 / $40.00
+   check go
+   review T4 · 0m30s · $0.19 · run $1.30 / $40.00
+   review: PASS
+   T4 done

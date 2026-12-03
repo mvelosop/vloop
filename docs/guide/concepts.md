@@ -285,8 +285,10 @@ vloop self-update --version v0.15.0-rc.5     # with vloop already installed
   an older vloop refuses that repository (`set up by vloop …, newer than this
   binary`). Upgrade a repository to a candidate only when the whole team moves
   to it.
-- **The plugin** comes from the marketplace, which follows the main branch and
-  so carries the newest candidate's plugin once one ships. A stable vloop with a
+- **The plugin** follows the binary: `vloop self-update` pins each agent's vloop
+  marketplace to the installed version's tag, candidates included. Someone who
+  updates plugins by hand, without self-update, follows the marketplace's
+  current state, which on `main` may be a candidate. A stable vloop with a
   candidate's plugin makes `vloop doctor` warn about the mismatch; `vloop run`
   is unaffected, since its sessions use the plugin inside the binary.
 
@@ -442,9 +444,10 @@ breaking jump (a new major version, or a new minor while 0.x) or a pre-release
 needs `--yes`.
 
 Before upgrading repositories, run `vloop self-update` to update the released
-vloop binary and every installed vloop plugin. It refuses a checkout build,
-when `go` is not on `PATH`, or when the running binary is not at the install
-location where `go install` writes.
+vloop binary and every installed vloop plugin. It pins each agent's vloop
+marketplace to the installed version's tag, in that agent's user settings. It
+refuses a checkout build, when `go` is not on `PATH`, or when the running binary
+is not at the install location where `go install` writes.
 
 `go install` writes the binary to `$GOBIN`, or `$(go env GOPATH)/bin`
 (`~/go/bin` by default), and never touches `PATH`; if `vloop` is not found, add
