@@ -2,7 +2,7 @@
 name: B20261203-2210-b48-i179-plugin-follows-binary.loop-brief
 description: Have vloop self-update pin each agent's vloop marketplace to the tag of the vloop it leaves running, so the Claude and Copilot plugins follow the installed binary, release candidates included
 kind: brief
-status: draft
+status: ready
 created: 2026-12-03
 seeds: Issue #179 (release candidates reach stable users through the plugin marketplace), its self-update half; found by the operator on 2026-12-03, when vloop self-update and vloop self-update --version v0.15.0-rc.6 both left the Claude plugin at 0.14.0 under a v0.15.0-rc.6 binary, while the Copilot plugin, unpinned, followed main to 0.15.0-rc.6
 depends-on: [B20261126-1036-b44-i98-self-update.loop-brief]
