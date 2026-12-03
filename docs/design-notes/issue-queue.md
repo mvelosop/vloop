@@ -149,8 +149,9 @@ fetch in the run checkout while a run is going (#148).
 
 **The root operator** is the one session that holds the queue. An **exception** is
 anything that stops the expected next step: a run that does not end with exit 0, a
-brief review that does not converge, a failed check or CI job, a merge conflict, a
-finding in verification, a helper that failed, a process that died.
+brief's preflight failure its author can't fix, a brief review's question that changes
+the contract, a failed check or CI job, a merge conflict, a finding in verification, a
+helper that failed, a process that died.
 
 Is anything special needed? In the manual runs one session did everything, so every
 exception reached it by default. Three things would break that, and each needs a
@@ -204,7 +205,8 @@ No step is skipped, in either direction.
 | Exit 5 or 8 | finds out why; re-plans once if the brief was at fault | the second time |
 | Exit 7, session error | retries once when the cause was the service | it repeats |
 | Exit 9 | inspects refs, configuration and the named calls; resumes only with the cause shown harmless | **anything unexplained stops the whole queue** |
-| Review does not converge | splits the brief or settles the disputed point | it is the operator's decision |
+| A brief's preflight fails | fixes the brief or the environment | it needs trust, a login, a credential or a machine the root can't reach |
+| A brief review's `ASK` finding | settles it when the mandate covers design choices, and records it; the brief is reviewed again only after a structural change | the answer is outside the mandate |
 | Finding in verification, or red CI | fixes it on the work branch, test first | the fix changes the contract |
 | Default branch broken by a merge | fixes or reverts it before anything else, by pull request | it can't be done quickly: the queue stops |
 

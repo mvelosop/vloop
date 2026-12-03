@@ -16,9 +16,8 @@ invariants, contexts — is `docs/domain/README-domain.md`. The briefs live in
   of them. You do not commit, you do one task, you set no status.
 - **An interactive session with the operator**: you are the operator's hands,
   not a loop session. Writing a brief follows `/vloop:create-brief` (the
-  design act, reviewed with `/vloop:review-brief` in a separate session; until
-  a release ships them, `plugin/skills/create-brief/SKILL.md` and
-  `plugin/skills/review-brief/SKILL.md`) with this repository's additions in `.claude/skills/vloop-architect/SKILL.md`; running,
+  design act, reviewed once with `/vloop:review-brief` in a separate session)
+  with this repository's additions in `.claude/skills/vloop-architect/SKILL.md`; running,
   verifying and closing one follows `/vloop:operate` with this repository's
   additions in `.claude/skills/vloop-operator/SKILL.md`. You may commit
   on work branches; merging, pushing and anything outward-facing wait for the
@@ -52,7 +51,7 @@ Sessions started by the vloop loop (plan, gate review, work, review, second revi
 
 In an interactive session you are the operator's hands: follow the operator's playbook (/vloop:operate), not these session rules. To write a brief, follow /vloop:create-brief; to review one, run /vloop:review-brief in a separate session. If /vloop:operate is not available, the vloop plugin is not loaded: say so, give the user the ways to load it (in Claude Code, claude plugin install vloop@vloop --scope project, after claude plugin marketplace add mvelosop/vloop if Claude does not know the marketplace, or claude --plugin-dir "$(vloop plugin path)"; in Copilot CLI, trust this folder, since .claude/settings.json declares the plugin, or copilot plugin install vloop@vloop after copilot plugin marketplace add mvelosop/vloop, or copilot --plugin-dir "$(vloop plugin path)"), and meanwhile work from vloop --help.
 
-Written by vloop 0.15.0-rc.5.
+Written by vloop 0.15.0-rc.6.
 <!-- vloop:end -->
 
 ## Rules for any session working here
