@@ -1,0 +1,71 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261203-2210-b48-i179-plugin-follows-binary.loop-brief",
+  "verdict": "FIX",
+  "findings": [
+    {
+      "kind": "runnability",
+      "section": "Constraints; Shape (task 1)",
+      "summary": "The existing self-update harness does not isolate HOME, USERPROFILE or CLAUDE_CONFIG_DIR, and the brief does not tell task 1 to change it. Once P1 lands, every existing plugin test reads the real user settings of whoever runs the check. If that file has a vloop entry at another ref, the test writes to it, and the result depends on the machine. The allowed changes to earlier tests also leave out Claude's call log, which does change: with no settings file the case is undeclared, so self-update runs 'plugin marketplace add mvelosop/vloop@v0.14.0' where it ran 'plugin marketplace update vloop'. The same goes for the marketplace-update failure test.",
+      "evidence": "internal/cli/selfupdate_test.go:612-662 (newSelfUpdateHarness sets PATH and FAKE_* only); :507-514 expects 'claude|…|plugin marketplace update vloop'; :551-579 tests FAKE_CLAUDE_MARKETPLACE_FAIL on 'marketplace update'; the fake agent (:85-131) exits 1 on any 'plugin marketplace add'. Constraints: 'An earlier test changes only where it pins behaviour the contract changes (the --version warning, the Copilot call log)'. No test pins the --version warning (grep 'plugins still update' finds only selfupdate.go:164).",
+      "fix": "Task 1 has newSelfUpdateHarness set HOME, USERPROFILE and CLAUDE_CONFIG_DIR into its temp directory. Either seed a settings file at the test's tag so the old expectations hold (step 3), or list Claude's call log and the marketplace-failure test among the allowed changes. The fake learns 'plugin marketplace add' (logged, and failing on request). Drop the --version warning from the list, since no test pins it."
+    },
+    {
+      "kind": "fact",
+      "section": "What the agents do; P1 step 4; P2",
+      "summary": "Unsure. The undeclared case is not measured when the repository declares the marketplace (vloop init writes it to .claude/settings.json, and Copilot installs from it when the folder is trusted). The table measures 'add' only against an existing user entry with another ref, and that case is refused, Copilot's add with 'already registered'. If the add of a marketplace already known from the project is refused too, every user who installed the plugin through the repository declaration gets 'cannot pin … plugin not updated', where B44 updated the plugin. That would be a regression, and no worked-example line covers undeclared.",
+      "evidence": ".claude/settings.json declares extraKnownMarketplaces.vloop with no user entry needed; README.md:56-58 ('trusting the folder in Copilot CLI installs it'); table row 'add when an entry with another ref exists'.",
+      "fix": "Measure, in the preflight's throwaway directories, 'add …@<tag>' / '#<tag>' with no user entry but the plugin installed from a project declaration, for both CLIs. Record the result in the table and add a worked-example line for undeclared. If the add is refused, how undeclared should behave becomes a decision for the operator."
+    },
+    {
+      "kind": "consistency",
+      "section": "P1 step 5; P2; Violations",
+      "summary": "The restore for undeclared contradicts the rest of the brief. Step 5 has self-update 'remove the entry it caused, when there was none', but for undeclared self-update writes no entry, and removing one would break the violation 'any write other than the vloop entry's ref'. For Copilot, the restore 'writing the file back and running copilot plugin marketplace update vloop' has no marketplace to update when undeclared.",
+      "evidence": "P1 step 4 '(when the entry exists)'; step 5 '(or removes the entry it caused, when there was none)'; Decided here: 'an entry is never created by writing the file'.",
+      "fix": "State that for undeclared, a failed add writes nothing, runs no restoring command and prints the failure line, and write that line literally (what '<old>' reads as: 'left at undeclared'?)."
+    },
+    {
+      "kind": "consistency",
+      "section": "P1 step 4 / Worked example (settings bytes)",
+      "summary": "When the old pin is 'unpinned', self-update inserts a 'ref' key that is not there, but the brief does not say what bytes it inserts. 'every other byte as before' does not pin where the key goes or how it is separated and indented, yet the worked example's Copilot file (no ref) is compared byte for byte after the run.",
+      "evidence": "Worked example: Copilot file is the Claude one without ref; 'both settings files: \"ref\": \"v0.15.0\", every other byte as before'.",
+      "fix": "Write the result literally for the example file, for instance {\"source\": \"github\", \"repo\": \"mvelosop/vloop\", \"ref\": \"v0.15.0\"}, and state the rule: ', \"ref\": \"<tag>\"' after the source object's last member, on the same line, or on a new line with that member's indentation when the object spans lines."
+    },
+    {
+      "kind": "consistency",
+      "section": "P1 step 2 / P2",
+      "summary": "For Copilot with a foreign source, the brief can be read two ways. P1 step 2 says 'B44's behaviour unchanged (marketplace update, then the updates)', but B44 runs no marketplace update for Copilot, and P2 makes the update new only for steps 3 and 4.",
+      "evidence": "internal/cli/selfupdate.go:281-302 (Copilot runs only 'plugin update vloop@vloop'); P2: 'step 3 and step 4 after the write run copilot plugin marketplace update vloop (new …)'.",
+      "fix": "Say which: a foreign Copilot source gets B44's lone 'copilot plugin update vloop@vloop' (my recommendation, since the source is the user's own choice), or the marketplace update first."
+    },
+    {
+      "kind": "consistency",
+      "section": "P2 / P3 (literal values)",
+      "summary": "Several values a gate will compare are described, not written. (a) The Copilot restore-failure tail ('run … by hand') never gives its command. (b) The brief defines 'ref' as 'the tag the marketplace is pinned to after the run', yet says it is \"\" after a restore, when the marketplace is pinned to the old tag. (c) 'ref' for 'not installed' and for a plugin-list failure is unspecified: present as \"\" or absent? (d) 'message' for the settings-read failure is not given (B44's rule would make it '<reason>').",
+      "evidence": "P2 gives only the first failure line; P3 bullet 3; B44 brief lines 218-227 (message rule, scope omitted for not installed); selfUpdatePlugin struct, internal/cli/selfupdate.go:25-30.",
+      "fix": "Write the Copilot by-hand tail literally ('run copilot plugin marketplace add mvelosop/vloop#<old> by hand', or whatever was measured). Redefine ref as 'the tag this run pinned or confirmed, else \"\"'. Say whether ref is always present ('\"ref\":\"\"') or omitted the way scope is. Set the read-failure message to '<reason>'."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example",
+      "summary": "The not-JSON line prints '~/.claude/settings.json', but the setup only puts CLAUDE_CONFIG_DIR 'in a temporary directory'. The printed path depends on where that is.",
+      "evidence": "Worked example setup: 'HOME and CLAUDE_CONFIG_DIR in a temporary directory'; P1 '<file> is the settings file's path with the home directory as ~'.",
+      "fix": "Pin CLAUDE_CONFIG_DIR=<HOME>/.claude in the example's setup, or print the path it implies."
+    }
+  ],
+  "decisions": [
+    "vloop writes to the agents' user settings (~/.claude or $CLAUDE_CONFIG_DIR, ~/.copilot), only the vloop entry's ref. This is new for vloop; CLAUDE.md rule 1 binds sessions, not the product, so there is no conflict, but it is the brief's biggest choice. Agree.",
+    "The pin is machine-wide at user level and, as measured, overrides every repository's declaration on that machine. Agree, it is what makes the plugin follow the binary.",
+    "In the undeclared case, the agent's add creates a user-level entry where none existed. Depends on finding 2.",
+    "Copilot gains a marketplace update before its plugin update (new versus B44). Agree.",
+    "A foreign source (fork, directory, URL) is left unpinned but its plugin is still updated. Agree.",
+    "A failed pin skips that agent's plugin update and restores the old ref by re-adding it. Agree.",
+    "No pin line when already at the tag. Agree.",
+    "The --version warning is removed. Agree, it becomes false.",
+    "ref in --json, schema stays self-update/v1. Agree (C-3; the plugin items have no additionalProperties).",
+    "The release flow (main's plugin.json at the last stable release) is left to issue #179's other half, so people who update plugins by hand still follow main. Operator decision, recorded."
+  ],
+  "checked": "facts (selfupdate.go functions and messages, the fakes and harness, runPluginList, schema, guides' sections and the 'follows the main branch' sentence at concepts.md:288, README 'To update later' and RC section, C-2/C-3/P-8, B44's S2 and --json rules, roadmap row), consistency, rules, runnability (single go [[check]], task order, gates via go test -run). vloop brief check on a ready copy: ok, 0 warnings.",
+  "header": "Reviewed 2026-12-03: FIX, 7 findings"
+}
+
