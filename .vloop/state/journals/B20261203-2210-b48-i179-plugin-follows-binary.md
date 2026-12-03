@@ -20,3 +20,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** self-update now pins the Copilot vloop marketplace to the tag as it does Claude's: ~/.copilot/settings.json read and written through T1's shared helpers, `#` in the add for an undeclared marketplace, and a `copilot plugin marketplace update vloop` after any write or when already at the tag, restoring the file and the marketplace when that update fails.
 - **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_pin.go, internal/cli/selfupdate_test.go
 - **Notes for next iteration:** failClaudePin became failPin(agent, ...), shared by both agents. A marketplace update that fails when already at the tag reports '! plugin copilot: copilot plugin marketplace update vloop failed: <msg> — run it by hand' and skips the plugin update, as Claude does. The fake agent in selfupdate_test.go: marketplace add accepts '#<ref>', and marketplace update fails for refs in FAKE_<AGENT>_BAD_REFS when the settings file named by FAKE_<AGENT>_SETTINGS holds that ref. Earlier test changed per the contract (new marketplace add/pin line for Copilot): TestSelfUpdatePluginsReuseDoctorDiscovery. The five TestTaskGate* failures in internal/cli ('the plan was changed during this session') happen only inside a driver session, as T1 noted.
+
+## Run ended — halted
+
+- **Run:** `B20261203-2210-b48-i179-plugin-follows-binary` · 3 iteration(s) this run
+- **Plan:** 2/5 done, 0 blocked

@@ -1256,3 +1256,106 @@ func TestSelfUpdateCopilotUnreadableSettings(t *testing.T) {
 		t.Fatal("settings changed")
 	}
 }
+
+func selfUpdateRefs(t *testing.T, out string) []string {
+	t.Helper()
+	assertSelfUpdateDocumentValid(t, out)
+	var raw struct {
+		Plugins []map[string]any `json:"plugins"`
+	}
+	if err := json.Unmarshal([]byte(out), &raw); err != nil {
+		t.Fatal(err)
+	}
+	refs := []string{}
+	for _, p := range raw.Plugins {
+		ref, ok := p["ref"].(string)
+		if !ok {
+			t.Fatalf("plugin entry without a string ref: %v", p)
+		}
+		refs = append(refs, ref)
+	}
+	return refs
+}
+
+func TestSelfUpdateVersionPrintsNoPluginWarning(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+	code, out, errOut := h.run("self-update", "--version", "v0.14.0")
+	if code != 0 || errOut != "" {
+		t.Fatalf("code %d stderr %q", code, errOut)
+	}
+	if strings.Contains(out, "still update to their latest release") || strings.Contains(out, "! with --version") {
+		t.Fatalf("the --version warning is printed:\n%s", out)
+	}
+	if !strings.Contains(out, "plugin claude: marketplace pinned to v0.14.0 (was v0.13.0)") {
+		t.Fatalf("not pinned to the target:\n%s", out)
+	}
+}
+
+func TestSelfUpdateJSONPluginRef(t *testing.T) {
+	t.Run("claude pinned", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "v0.14.0" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("claude already at the tag", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.14.0"))
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "v0.14.0" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("claude restored", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0")
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "v0.13.0" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("claude foreign", func(t *testing.T) {
+		h := claudePinCase(t, `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "someone/else", "ref": "v1"}}}}`)
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("claude unreadable settings", func(t *testing.T) {
+		h := claudePinCase(t, "{ not json")
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("claude not installed", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		t.Setenv("FAKE_CLAUDE_LIST", `[]`)
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("copilot pinned", func(t *testing.T) {
+		h := copilotPinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "v0.14.0" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("copilot restored", func(t *testing.T) {
+		h := copilotPinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		t.Setenv("FAKE_COPILOT_MARKETPLACE_FAIL", "network down")
+		_, out, _ := h.run("--json", "self-update")
+		if refs := selfUpdateRefs(t, out); len(refs) != 1 || refs[0] != "v0.13.0" {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+	t.Run("check has no plugins", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+		_, out, _ := h.run("--json", "self-update", "--check")
+		if refs := selfUpdateRefs(t, out); len(refs) != 0 {
+			t.Fatalf("refs %v", refs)
+		}
+	})
+}

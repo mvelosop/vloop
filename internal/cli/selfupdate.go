@@ -27,6 +27,7 @@ type selfUpdatePlugin struct {
 	Scope   string `json:"scope,omitempty"`
 	Result  string `json:"result"`
 	Message string `json:"message"`
+	Ref     string `json:"ref"`
 }
 
 type selfUpdateDocument struct {
@@ -160,12 +161,6 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 		}
 	}
 
-	if explicit && !g.JSON {
-		if _, err := fmt.Fprintf(out, "! with --version, the plugins still update to their latest release, which may differ from vloop %s\n", target); err != nil {
-			return err
-		}
-	}
-
 	root, err := os.Getwd()
 	if err != nil {
 		return err
@@ -247,10 +242,10 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 		if err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned"); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+		return updateSelfUpdateClaudeSteps(tool, found, true, "", out, jsonOutput)
 	}
 	if state.exists && state.pinned && state.ref == tag {
-		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+		return updateSelfUpdateClaudeSteps(tool, found, true, tag, out, jsonOutput)
 	}
 
 	old := pinOld(state)
@@ -269,7 +264,7 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateClaudeSteps(tool, found, false, out, jsonOutput)
+		return updateSelfUpdateClaudeSteps(tool, found, false, tag, out, jsonOutput)
 	}
 	message := pinFailureMessage(raw, addErr)
 	if !state.exists {
@@ -277,7 +272,7 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+		return updateSelfUpdateClaudeSteps(tool, found, true, "", out, jsonOutput)
 	}
 	line := fmt.Sprintf("! plugin claude: cannot pin the marketplace to %s: %s — left at %s, plugin not updated", tag, message, old)
 	restoreArg := pinRepo
@@ -289,9 +284,17 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 	} else if raw2, err2 := exec.Command(tool, "plugin", "marketplace", "add", restoreArg).CombinedOutput(); err2 != nil {
 		line += fmt.Sprintf("; and restoring %s failed: %s; run claude plugin marketplace add %s by hand", old, pinFailureMessage(raw2, err2), restoreArg)
 	}
-	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message}
+	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: oldRef(state)}
 	err = reportSelfUpdatePlugin(out, jsonOutput, line)
 	return []selfUpdatePlugin{result}, false, err
+}
+
+// oldRef is the ref the marketplace entry carried before the run, "" if none.
+func oldRef(state vloopMarketplace) string {
+	if state.pinned {
+		return state.ref
+	}
+	return ""
 }
 
 func failPin(agent string, out interface{ Write([]byte) (int, error) }, jsonOutput bool, file, reason string) ([]selfUpdatePlugin, bool, error) {
@@ -303,7 +306,7 @@ func failPin(agent string, out interface{ Write([]byte) (int, error) }, jsonOutp
 
 // updateSelfUpdateClaudeSteps runs B44's steps: the marketplace update when
 // asked, then each installation's update.
-func updateSelfUpdateClaudeSteps(tool string, found []claudePluginEntry, marketplaceUpdate bool, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+func updateSelfUpdateClaudeSteps(tool string, found []claudePluginEntry, marketplaceUpdate bool, ref string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
 	if marketplaceUpdate {
 		raw, err := exec.Command(tool, "plugin", "marketplace", "update", "vloop").CombinedOutput()
 		if err != nil {
@@ -311,7 +314,7 @@ func updateSelfUpdateClaudeSteps(tool string, found []claudePluginEntry, marketp
 			if message == "" {
 				message = err.Error()
 			}
-			result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message}
+			result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: ref}
 			line := fmt.Sprintf("! plugin claude: claude plugin marketplace update vloop failed: %s — run it by hand", message)
 			err = reportSelfUpdatePlugin(out, jsonOutput, line)
 			return []selfUpdatePlugin{result}, false, err
@@ -326,7 +329,7 @@ func updateSelfUpdateClaudeSteps(tool string, found []claudePluginEntry, marketp
 			scope = "user"
 		}
 		raw, updateErr := exec.Command(tool, "plugin", "update", "vloop@vloop", "--scope", scope).CombinedOutput()
-		result := selfUpdatePlugin{Agent: "claude", Scope: scope, Result: "updated", Message: ""}
+		result := selfUpdatePlugin{Agent: "claude", Scope: scope, Result: "updated", Message: "", Ref: ref}
 		line := fmt.Sprintf("plugin claude (%s): updated", scope)
 		if updateErr != nil {
 			message := lastSelfUpdateLine(raw)
@@ -381,10 +384,10 @@ func updateSelfUpdateCopilot(root, tag, tool string, out interface{ Write([]byte
 		if err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin copilot: the vloop marketplace is not github mvelosop/vloop — not pinned"); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateCopilotSteps(tool, false, out, jsonOutput)
+		return updateSelfUpdateCopilotSteps(tool, false, "", out, jsonOutput)
 	}
 	if state.exists && state.pinned && state.ref == tag {
-		return updateSelfUpdateCopilotSteps(tool, true, out, jsonOutput)
+		return updateSelfUpdateCopilotSteps(tool, true, tag, out, jsonOutput)
 	}
 
 	old := pinOld(state)
@@ -395,13 +398,13 @@ func updateSelfUpdateCopilot(root, tag, tool string, out interface{ Write([]byte
 			if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 				return nil, false, err
 			}
-			return updateSelfUpdateCopilotSteps(tool, false, out, jsonOutput)
+			return updateSelfUpdateCopilotSteps(tool, false, tag, out, jsonOutput)
 		}
 		line := fmt.Sprintf("! plugin copilot: cannot pin the marketplace to %s: %s — left undeclared", tag, pinFailureMessage(raw, addErr))
 		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateCopilotSteps(tool, false, out, jsonOutput)
+		return updateSelfUpdateCopilotSteps(tool, false, "", out, jsonOutput)
 	}
 
 	changed, err := withVloopRef(state.raw, tag)
@@ -417,7 +420,7 @@ func updateSelfUpdateCopilot(root, tag, tool string, out interface{ Write([]byte
 		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 			return nil, false, err
 		}
-		return updateSelfUpdateCopilotSteps(tool, false, out, jsonOutput)
+		return updateSelfUpdateCopilotSteps(tool, false, tag, out, jsonOutput)
 	}
 	message := pinFailureMessage(raw, updErr)
 	line := fmt.Sprintf("! plugin copilot: cannot pin the marketplace to %s: %s — left at %s, plugin not updated", tag, message, old)
@@ -426,14 +429,14 @@ func updateSelfUpdateCopilot(root, tag, tool string, out interface{ Write([]byte
 	} else if raw2, err2 := exec.Command(tool, "plugin", "marketplace", "update", "vloop").CombinedOutput(); err2 != nil {
 		line += fmt.Sprintf("; and restoring %s failed: %s; run copilot plugin marketplace update vloop by hand", old, pinFailureMessage(raw2, err2))
 	}
-	result := selfUpdatePlugin{Agent: "copilot", Result: "failed", Message: message}
+	result := selfUpdatePlugin{Agent: "copilot", Result: "failed", Message: message, Ref: oldRef(state)}
 	err = reportSelfUpdatePlugin(out, jsonOutput, line)
 	return []selfUpdatePlugin{result}, false, err
 }
 
 // updateSelfUpdateCopilotSteps runs the marketplace update when asked, then
 // the plugin update.
-func updateSelfUpdateCopilotSteps(tool string, marketplaceUpdate bool, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+func updateSelfUpdateCopilotSteps(tool string, marketplaceUpdate bool, ref string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
 	if marketplaceUpdate {
 		raw, err := exec.Command(tool, "plugin", "marketplace", "update", "vloop").CombinedOutput()
 		if err != nil {
@@ -441,14 +444,14 @@ func updateSelfUpdateCopilotSteps(tool string, marketplaceUpdate bool, out inter
 			if message == "" {
 				message = err.Error()
 			}
-			result := selfUpdatePlugin{Agent: "copilot", Result: "failed", Message: message}
+			result := selfUpdatePlugin{Agent: "copilot", Result: "failed", Message: message, Ref: ref}
 			line := fmt.Sprintf("! plugin copilot: copilot plugin marketplace update vloop failed: %s — run it by hand", message)
 			err = reportSelfUpdatePlugin(out, jsonOutput, line)
 			return []selfUpdatePlugin{result}, false, err
 		}
 	}
 	raw, updateErr := exec.Command(tool, "plugin", "update", "vloop@vloop").CombinedOutput()
-	result := selfUpdatePlugin{Agent: "copilot", Result: "updated", Message: ""}
+	result := selfUpdatePlugin{Agent: "copilot", Result: "updated", Message: "", Ref: ref}
 	line := "plugin copilot: updated"
 	if updateErr != nil {
 		message := lastSelfUpdateLine(raw)

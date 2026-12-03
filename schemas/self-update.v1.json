@@ -20,7 +20,8 @@
           "agent": { "enum": ["claude", "copilot"] },
           "scope": { "type": "string" },
           "result": { "enum": ["updated", "not installed", "failed"] },
-          "message": { "type": "string" }
+          "message": { "type": "string" },
+          "ref": { "type": "string" }
         }
       }
     }
