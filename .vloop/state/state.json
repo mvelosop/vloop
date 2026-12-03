@@ -5,9 +5,9 @@
   "base": "0be02ab141edfbe204926711732e79aa571f5d6c",
   "branch": "B20261203-2210-b48-i179-plugin-follows-binary",
   "status": "running",
-  "iteration": 4,
+  "iteration": 5,
   "created": "2026-12-03T22:41:00Z",
-  "updated": "2026-12-03T23:43:43Z",
+  "updated": "2026-12-03T23:54:11Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -215,7 +215,7 @@
         "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     }

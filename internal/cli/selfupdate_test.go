@@ -1404,3 +1404,76 @@ func TestSelfUpdateJSONPluginRef(t *testing.T) {
 		}
 	})
 }
+
+// The brief's worked example (B48): the first run and the same again, with both
+// agents present.
+func TestSelfUpdateWorkedExampleFirstRunAndRepeat(t *testing.T) {
+	h := newSelfUpdateHarness(t)
+	t.Cleanup(h.restoreExecutable)
+	h.addAgents(t, "claude", "copilot")
+	t.Setenv("FAKE_CLAUDE_LIST", `[{"id":"vloop@vloop","version":"0.14.0","scope":"user"}]`)
+	t.Setenv("FAKE_COPILOT_LIST", `[{"name":"vloop","version":"0.14.0"}]`)
+	for _, agent := range []string{"CLAUDE", "COPILOT"} {
+		for _, k := range []string{"LIST_FAIL", "ADD_FAIL", "BAD_REFS", "MARKETPLACE_FAIL", "UPDATE_FAIL", "SETTINGS"} {
+			t.Setenv("FAKE_"+agent+"_"+k, "")
+		}
+	}
+	const (
+		claudeBefore  = `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v0.14.0"}}}}`
+		copilotBefore = `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop"}}}}`
+		after         = `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v0.15.0"}}}}`
+	)
+	h.writeClaudeSettings(t, claudeBefore)
+	if err := os.MkdirAll(filepath.Dir(h.copilotSettingsFile()), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(h.copilotSettingsFile(), []byte(copilotBefore), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	assertSettings := func() {
+		t.Helper()
+		if got := h.claudeSettings(t); got != after {
+			t.Fatalf("claude settings:\n%s", got)
+		}
+		if got := h.copilotSettings(t); got != after {
+			t.Fatalf("copilot settings:\n%s", got)
+		}
+	}
+
+	h.build = Build{Version: "0.15.0-rc.6", Module: "v0.15.0-rc.6"}
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0,
+		"installing vloop v0.15.0 (from v0.15.0-rc.6)…\n"+
+			"installed vloop v0.15.0 at "+displaySelfUpdatePath(h.gobin)+"\n"+
+			"plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)\n"+
+			"plugin claude (user): updated\n"+
+			"plugin copilot: marketplace pinned to v0.15.0 (was unpinned)\n"+
+			"plugin copilot: updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t),
+		"claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.15.0",
+		"claude plugin update vloop@vloop --scope user",
+		"copilot plugin list --json",
+		"copilot plugin marketplace update vloop",
+		"copilot plugin update vloop@vloop")
+	assertSettings()
+
+	// The same again, from the binary the first run installed.
+	h.build = Build{Version: "0.15.0", Module: "v0.15.0"}
+	if err := os.Remove(h.agentLog); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut = h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0,
+		"vloop v0.15.0 is up to date (latest release v0.15.0)\n"+
+			"plugin claude (user): updated\n"+
+			"plugin copilot: updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t),
+		"claude plugin list --json",
+		"claude plugin marketplace update vloop",
+		"claude plugin update vloop@vloop --scope user",
+		"copilot plugin list --json",
+		"copilot plugin marketplace update vloop",
+		"copilot plugin update vloop@vloop")
+	assertSettings()
+}

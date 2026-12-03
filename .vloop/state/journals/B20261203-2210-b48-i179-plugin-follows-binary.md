@@ -39,3 +39,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** docs/guide/concepts.md and README.md now say vloop self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary; the claim that the marketplace follows the main branch is gone. docs/guide/commands.md needed no change.
 - **Files:** README.md, docs/guide/concepts.md
 - **Notes for next iteration:** README.md must stay under 200 lines (TestReadmeMatchesCommandTree) and is at 199, so the two edited README passages use longer lines instead of adding any. Inside a driver session a plain go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is inherited by the tests; the passing check run above unset it for that command only.
+
+## T5 — Close: every gate at once and the worked example line by line
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The T1-T4 gates and the whole worked example pass together with no product fix needed. Added the committed test that runs the worked example's first case and its repeat with both fake agents.
+- **Files:** internal/cli/selfupdate_test.go
+- **Notes for next iteration:** New test: TestSelfUpdateWorkedExampleFirstRunAndRepeat. No earlier test did the first run plus repeat with both agents. No product code changed. Inside a driver session go run ./tools/check needs VLOOP_PLAN_SHA256 unset, or the TestTaskGate* tests in internal/cli fail.

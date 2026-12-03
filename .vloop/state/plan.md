@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/5 done** · iteration 4
+**Status:** running · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:43:43Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:54:11Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
 - [x] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
 - [x] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
-- [ ] **T5** — Close: every gate at once and the worked example line by line
+- [x] **T5** — Close: every gate at once and the worked example line by line
 
 ## Tasks
 
@@ -127,7 +127,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Close: every gate at once and the worked example line by line
 
-`pending` · depends on: T4
+`done` · depends on: T4
 
 The earlier tasks each prove one part of the contract; this one proves they hold together, by running every earlier gate and then the brief's whole worked example with the fakes, including the run after the run and the --version move back to a candidate. It fixes whatever small gap that exposes and adds nothing new.
 

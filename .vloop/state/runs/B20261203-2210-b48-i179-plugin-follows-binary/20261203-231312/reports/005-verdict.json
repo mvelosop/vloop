@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Every line of the brief's worked example holds with both agents present: the first run, the same again, --version v0.15.0-rc.6 from v0.15.0, the operator's case, the failed add, undeclared and its failed add, the file that is not JSON, the directory source, and --json.",
+      "met": true,
+      "evidence": "The T5 gate (.vloop/state/gates/T5/gate.ps1), re-run by the driver, asserts each worked-example case with both fake agents: output lines, call logs and settings files for every case listed, including --json with schema validation. No product code needed changing."
+    },
+    {
+      "criterion": "The T1\u2013T4 gates pass together.",
+      "met": true,
+      "evidence": "The T5 gate runs the T1-T4 gates first and throws if any fails; the driver's run of it passed."
+    },
+    {
+      "criterion": "internal/cli/selfupdate_test.go has a committed test running the worked example's first case and its repeat with both fake agents, asserting the printed lines, both call logs and both settings files; if T1\u2013T3 already left one, nothing is added.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate_test.go: TestSelfUpdateWorkedExampleFirstRunAndRepeat adds both fake agents and asserts the exact output, the call log of the first run and of the repeat, and both settings files byte for byte after each. No earlier test listed did the first run plus repeat with both agents."
+    },
+    {
+      "criterion": "Any fix this task makes stays within the brief's contract and changes no message the brief does not name.",
+      "met": true,
+      "evidence": "git diff HEAD outside .vloop/ is only the 73 added test lines; no product code or message changed."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: go exit 0; its log shows internal/cli run (not cached) and passing."
+    }
+  ],
+  "findings": [],
+  "notes": "The work session reports that go run ./tools/check inside a driver session needs VLOOP_PLAN_SHA256 unset or the TestTaskGate* tests fail; not verified here, and outside this task. The driver's go check passed."
+}
