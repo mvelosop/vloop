@@ -111,6 +111,22 @@ func main() {
 		fmt.Println(os.Getenv("FAKE_" + key + "_LIST"))
 		return
 	}
+	if len(args) == 4 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "add" {
+		if fail := os.Getenv("FAKE_" + key + "_ADD_FAIL"); fail != "" {
+			fmt.Fprintln(os.Stderr, "add detail")
+			fmt.Fprintln(os.Stderr, fail)
+			os.Exit(1)
+		}
+		_, ref, _ := strings.Cut(args[3], "@")
+		for _, bad := range strings.Split(os.Getenv("FAKE_"+key+"_BAD_REFS"), ",") {
+			if ref != "" && strings.TrimSpace(bad) == ref {
+				fmt.Fprintln(os.Stderr, "add detail")
+				fmt.Fprintln(os.Stderr, "Remote branch "+ref+" not found")
+				os.Exit(1)
+			}
+		}
+		return
+	}
 	if len(args) >= 3 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "update" {
 		if fail := os.Getenv("FAKE_" + key + "_MARKETPLACE_FAIL"); fail != "" {
 			fmt.Fprintln(os.Stderr, "marketplace detail")
@@ -492,6 +508,7 @@ func TestSelfUpdatePluginsReuseDoctorDiscovery(t *testing.T) {
 
 	code, out, errOut := h.run("self-update")
 	want := "vloop v0.14.0 is up to date (latest release v0.14.0)\n" +
+		"plugin claude: marketplace pinned to v0.14.0 (was undeclared)\n" +
 		"plugin claude (user): updated\n" +
 		"plugin claude (project): updated\n" +
 		"plugin copilot: updated\n" +
@@ -506,7 +523,7 @@ func TestSelfUpdatePluginsReuseDoctorDiscovery(t *testing.T) {
 	prefix := filepath.ToSlash(root)
 	wantCommands := []string{
 		"claude|" + prefix + "|plugin list --json",
-		"claude|" + prefix + "|plugin marketplace update vloop",
+		"claude|" + prefix + "|plugin marketplace add mvelosop/vloop@v0.14.0",
 		"claude|" + prefix + "|plugin update vloop@vloop --scope user",
 		"claude|" + prefix + "|plugin update vloop@vloop --scope project",
 		"copilot|" + prefix + "|plugin list --json",
@@ -563,6 +580,8 @@ func TestSelfUpdatePluginMarketplaceFailureAndCheckIsolation(t *testing.T) {
 	}
 
 	t.Setenv("FAKE_CLAUDE_LIST", `[{"id":"vloop@vloop","version":"0.14.0","scope":"user"}]`)
+	// Already at the tag, so B44's marketplace update still runs (and fails).
+	h.writeClaudeSettings(t, selfUpdateClaudePinned("v0.14.0"))
 	t.Setenv("FAKE_CLAUDE_MARKETPLACE_FAIL", "market unavailable")
 	code, out, errOut = h.run("self-update")
 	assertSelfUpdateResult(t, code, out, errOut, 0,
@@ -594,7 +613,7 @@ func TestSelfUpdatePluginMarketplaceFailureAndCheckIsolation(t *testing.T) {
 
 type selfUpdateHarness struct {
 	temp, gobin, log, executable string
-	agentLog, realGo             string
+	agentLog, realGo, home       string
 	build                        Build
 	oldExecutable                func() (string, error)
 }
@@ -636,6 +655,13 @@ func newSelfUpdateHarness(t *testing.T) *selfUpdateHarness {
 		t.Fatal(err)
 	}
 	log := filepath.Join(temp, "go.log")
+	home := filepath.Join(temp, "home")
+	if err := os.MkdirAll(home, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	t.Setenv("CLAUDE_CONFIG_DIR", filepath.Join(home, ".claude"))
 	t.Setenv("PATH", fakeDir)
 	t.Setenv("FAKE_GOBIN", gobin)
 	t.Setenv("FAKE_GOPATH", "")
@@ -652,7 +678,7 @@ func newSelfUpdateHarness(t *testing.T) *selfUpdateHarness {
 	selfUpdateExecutable = func() (string, error) { return executable, nil }
 	return &selfUpdateHarness{
 		temp: temp, gobin: gobin, log: log, executable: executable,
-		agentLog: agentLog, realGo: realGo,
+		agentLog: agentLog, realGo: realGo, home: home,
 		build:         Build{Version: "0.14.0", Module: "v0.14.0"},
 		oldExecutable: oldExecutable,
 	}
@@ -727,5 +753,312 @@ func assertSelfUpdateResult(t *testing.T, code int, out, errOut string, wantCode
 	t.Helper()
 	if code != wantCode || out != wantOut || errOut != wantErr {
 		t.Fatalf("code=%d stdout=%q stderr=%q; want %d %q %q", code, out, errOut, wantCode, wantOut, wantErr)
+	}
+}
+
+const selfUpdateClaudeNext = "next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository\n"
+
+func selfUpdateClaudePinned(ref string) string {
+	return `{
+  "theme": "dark",
+  "extraKnownMarketplaces": {
+    "other": {
+      "source": {"source": "github", "repo": "someone/other", "ref": "v0.1.0"}
+    },
+    "vloop": {
+      "source": {"source": "github", "repo": "mvelosop/vloop", "ref": "` + ref + `"}
+    }
+  },
+  "enabledPlugins": {"vloop@vloop": true}
+}
+`
+}
+
+const selfUpdateClaudeUnpinned = `{
+  "extraKnownMarketplaces": {
+    "vloop": {"source": {"source": "github", "repo": "mvelosop/vloop"}}
+  }
+}
+`
+
+func (h *selfUpdateHarness) claudeSettingsFile() string {
+	return filepath.Join(os.Getenv("CLAUDE_CONFIG_DIR"), "settings.json")
+}
+
+func (h *selfUpdateHarness) writeClaudeSettings(t *testing.T, text string) {
+	t.Helper()
+	path := h.claudeSettingsFile()
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func (h *selfUpdateHarness) claudeSettings(t *testing.T) string {
+	t.Helper()
+	raw, err := os.ReadFile(h.claudeSettingsFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(raw)
+}
+
+// agentCalls returns the logged agent calls, as "agent args".
+func (h *selfUpdateHarness) agentCalls(t *testing.T) []string {
+	t.Helper()
+	raw, err := os.ReadFile(h.agentLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var calls []string
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		parts := strings.SplitN(line, "|", 3)
+		calls = append(calls, parts[0]+" "+parts[2])
+	}
+	return calls
+}
+
+func assertSelfUpdateCalls(t *testing.T, got []string, want ...string) {
+	t.Helper()
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("agent calls:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// claudePinCase runs self-update with only claude on PATH and one user-scope
+// vloop installation, the running vloop being v0.14.0 and up to date.
+func claudePinCase(t *testing.T, settings string) *selfUpdateHarness {
+	t.Helper()
+	h := newSelfUpdateHarness(t)
+	t.Cleanup(h.restoreExecutable)
+	h.addAgents(t, "claude")
+	t.Setenv("FAKE_GO_LATEST", "v0.14.0")
+	t.Setenv("FAKE_CLAUDE_LIST", `[{"id":"vloop@vloop","version":"0.13.0","scope":"user"}]`)
+	for _, k := range []string{"ADD_FAIL", "BAD_REFS", "MARKETPLACE_FAIL", "UPDATE_FAIL"} {
+		t.Setenv("FAKE_CLAUDE_"+k, "")
+	}
+	if settings != "" {
+		h.writeClaudeSettings(t, settings)
+	}
+	return h
+}
+
+const selfUpdateUpToDate = "vloop v0.14.0 is up to date (latest release v0.14.0)\n"
+
+func TestSelfUpdateClaudePinsTheMarketplaceInPlace(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	h := claudePinCase(t, before)
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"plugin claude: marketplace pinned to v0.14.0 (was v0.13.0)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin update vloop@vloop --scope user")
+	if got, want := h.claudeSettings(t), selfUpdateClaudePinned("v0.14.0"); got != want {
+		t.Fatalf("settings:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+func TestSelfUpdateClaudeAlreadyAtTheTag(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.14.0")
+	h := claudePinCase(t, before)
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+"plugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user")
+	if h.claudeSettings(t) != before {
+		t.Fatal("settings changed")
+	}
+}
+
+func TestSelfUpdateClaudeUnpinnedGainsARefLast(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudeUnpinned)
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"plugin claude: marketplace pinned to v0.14.0 (was unpinned)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	want := `{
+  "extraKnownMarketplaces": {
+    "vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v0.14.0"}}
+  }
+}
+`
+	if got := h.claudeSettings(t); got != want {
+		t.Fatalf("settings:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+func TestSelfUpdateClaudeUndeclaredWritesNothing(t *testing.T) {
+	h := claudePinCase(t, "")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"plugin claude: marketplace pinned to v0.14.0 (was undeclared)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin update vloop@vloop --scope user")
+	if _, err := os.Stat(h.claudeSettingsFile()); !os.IsNotExist(err) {
+		t.Fatalf("a settings file was written: %v", err)
+	}
+}
+
+func TestSelfUpdateClaudeUndeclaredFailedAddFallsBack(t *testing.T) {
+	h := claudePinCase(t, "")
+	t.Setenv("FAKE_CLAUDE_ADD_FAIL", "network down")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"! plugin claude: cannot pin the marketplace to v0.14.0: network down — left undeclared\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin marketplace update vloop",
+		"claude plugin update vloop@vloop --scope user")
+	if _, err := os.Stat(h.claudeSettingsFile()); !os.IsNotExist(err) {
+		t.Fatalf("a settings file was written: %v", err)
+	}
+}
+
+func TestSelfUpdateClaudeFailedAddRestores(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	h := claudePinCase(t, before)
+	t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"! plugin claude: cannot pin the marketplace to v0.14.0: Remote branch v0.14.0 not found — left at v0.13.0, plugin not updated\n", "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin marketplace add mvelosop/vloop@v0.13.0")
+	if h.claudeSettings(t) != before {
+		t.Fatal("settings not restored byte for byte")
+	}
+}
+
+func TestSelfUpdateClaudeFailedRestore(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	h := claudePinCase(t, before)
+	t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0,v0.13.0")
+	code, out, errOut := h.run("--json", "self-update")
+	assertSelfUpdateResult(t, code, "", errOut, 0, "", "")
+	var doc selfUpdateDocument
+	if err := json.Unmarshal([]byte(out), &doc); err != nil {
+		t.Fatal(err)
+	}
+	if len(doc.Plugins) != 1 || doc.Plugins[0].Result != "failed" || doc.Plugins[0].Message != "Remote branch v0.14.0 not found" {
+		t.Fatalf("plugins: %+v", doc.Plugins)
+	}
+	if h.claudeSettings(t) != before {
+		t.Fatal("settings not restored byte for byte")
+	}
+
+}
+
+func TestSelfUpdateClaudeFailedRestoreLine(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+	t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0,v0.13.0")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"! plugin claude: cannot pin the marketplace to v0.14.0: Remote branch v0.14.0 not found — left at v0.13.0, plugin not updated; "+
+		"and restoring v0.13.0 failed: Remote branch v0.13.0 not found; run claude plugin marketplace add mvelosop/vloop@v0.13.0 by hand\n", "")
+}
+
+func TestSelfUpdateClaudeUnpinnedFailedAddRestoresWithoutTag(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudeUnpinned)
+	t.Setenv("FAKE_CLAUDE_ADD_FAIL", "network down")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"! plugin claude: cannot pin the marketplace to v0.14.0: network down — left at unpinned, plugin not updated; "+
+		"and restoring unpinned failed: network down; run claude plugin marketplace add mvelosop/vloop by hand\n", "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin marketplace add mvelosop/vloop")
+	if h.claudeSettings(t) != selfUpdateClaudeUnpinned {
+		t.Fatal("settings not restored byte for byte")
+	}
+}
+
+func TestSelfUpdateClaudeUnreadableSettings(t *testing.T) {
+	h := claudePinCase(t, "{ not json")
+	code, out, errOut := h.run("self-update")
+	if code != 0 || errOut != "" {
+		t.Fatalf("code=%d stderr=%q", code, errOut)
+	}
+	lines := strings.Split(strings.TrimSuffix(out, "\n"), "\n")
+	if len(lines) != 2 || lines[0] != strings.TrimSuffix(selfUpdateUpToDate, "\n") ||
+		!strings.HasPrefix(lines[1], "! plugin claude: cannot read ~/.claude/settings.json: ") ||
+		!strings.HasSuffix(lines[1], " — not pinned, plugin not updated") {
+		t.Fatalf("output: %q", out)
+	}
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json")
+	if h.claudeSettings(t) != "{ not json" {
+		t.Fatal("settings changed")
+	}
+}
+
+func TestSelfUpdateClaudeForeignSourceIsLeftAlone(t *testing.T) {
+	for _, settings := range []string{
+		`{"extraKnownMarketplaces": {"vloop": {"source": {"source": "directory", "path": "/somewhere/vloop"}}}}`,
+		`{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "someone/vloop", "ref": "v0.13.0"}}}}`,
+	} {
+		t.Run(settings[:60], func(t *testing.T) { selfUpdateForeign(t, settings) })
+	}
+}
+
+func selfUpdateForeign(t *testing.T, settings string) {
+	{
+		h := claudePinCase(t, settings)
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+			"! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+			"claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user")
+		if h.claudeSettings(t) != settings {
+			t.Fatal("settings changed")
+		}
+	}
+}
+
+func TestSelfUpdateClaudePinsOnceForTwoInstallations(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+	root, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("FAKE_CLAUDE_LIST", fmt.Sprintf(
+		`[{"id":"vloop@vloop","version":"0.13.0","scope":"user"},{"id":"vloop@vloop","version":"0.13.0","scope":"project","projectPath":%q}]`,
+		filepath.ToSlash(root)))
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"plugin claude: marketplace pinned to v0.14.0 (was v0.13.0)\nplugin claude (user): updated\nplugin claude (project): updated\n"+selfUpdateClaudeNext, "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+		"claude plugin marketplace add mvelosop/vloop@v0.14.0",
+		"claude plugin update vloop@vloop --scope user", "claude plugin update vloop@vloop --scope project")
+}
+
+func TestSelfUpdateClaudeWithoutPluginTouchesNoSettings(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	h := claudePinCase(t, before)
+	t.Setenv("FAKE_CLAUDE_LIST", "[]")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+"plugin claude: not installed\n", "")
+	assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json")
+	if h.claudeSettings(t) != before {
+		t.Fatal("settings changed")
+	}
+}
+
+func TestSelfUpdateClaudeUsesClaudeConfigDir(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudePinned("v0.13.0"))
+	elsewhere := filepath.Join(h.home, "cc-config")
+	if err := os.MkdirAll(elsewhere, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(elsewhere, "settings.json"), []byte(selfUpdateClaudePinned("v0.12.0")), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("CLAUDE_CONFIG_DIR", elsewhere)
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+		"plugin claude: marketplace pinned to v0.14.0 (was v0.12.0)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+	raw, err := os.ReadFile(filepath.Join(elsewhere, "settings.json"))
+	if err != nil || string(raw) != selfUpdateClaudePinned("v0.14.0") {
+		t.Fatalf("pinned file: %v\n%s", err, raw)
+	}
+	other, err := os.ReadFile(filepath.Join(h.home, ".claude", "settings.json"))
+	if err != nil || string(other) != selfUpdateClaudePinned("v0.13.0") {
+		t.Fatalf("~/.claude touched: %v\n%s", err, other)
 	}
 }

@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/5 done** · iteration 0
+**Status:** running · **1/5 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T22:43:27Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T22:57:34Z
 
 ## Progress
 
-- [ ] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
+- [x] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
 - [ ] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
 - [ ] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
 - [ ] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
@@ -18,7 +18,7 @@
 
 ### T1 — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
 
-`pending` · depends on: none
+`done` · depends on: none
 
 vloop self-update updates the Claude plugin from wherever the user's vloop marketplace points, so a marketplace pinned by hand to v0.14.0 left the plugin at 0.14.0 under a v0.15.0-rc.6 binary. This task makes self-update read Claude's user settings, move the vloop entry's ref to the tag (the target S1 installed, else the running module version) and re-add the marketplace at that tag before the per-installation updates, restoring the file exactly when the add fails. It also isolates every self-update test from the real user settings, which T2 and T3 build on.
 

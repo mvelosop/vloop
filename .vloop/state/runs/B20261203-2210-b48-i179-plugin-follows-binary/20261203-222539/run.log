@@ -11,3 +11,10 @@ planned: B20261203-2210-b48-i179-plugin-follows-binary — 5 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 0m30s · $0.19 · run $4.08 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/5 done ──
+   Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
+   work T1 · 10m38s · $0.69 · run $4.77 / $40.00
+   check go
+   review T1 · 0m12s · $0.13 · run $4.90 / $40.00
+   review: PASS
+   T1 done

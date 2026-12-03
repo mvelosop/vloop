@@ -170,7 +170,11 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 	if err != nil {
 		return err
 	}
-	plugins, updated, err := updateSelfUpdatePlugins(root, out, g.JSON)
+	tag := b.Module
+	if doc.Installed {
+		tag = target
+	}
+	plugins, updated, err := updateSelfUpdatePlugins(root, tag, out, g.JSON)
 	if err != nil {
 		return err
 	}
@@ -185,11 +189,11 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 	return nil
 }
 
-func updateSelfUpdatePlugins(root string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+func updateSelfUpdatePlugins(root, tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
 	var plugins []selfUpdatePlugin
 	updated := false
 	if tool, err := exec.LookPath("claude"); err == nil {
-		results, agentUpdated, err := updateSelfUpdateClaude(root, tool, out, jsonOutput)
+		results, agentUpdated, err := updateSelfUpdateClaude(root, tag, tool, out, jsonOutput)
 		if err != nil {
 			return plugins, updated, err
 		}
@@ -210,7 +214,7 @@ func updateSelfUpdatePlugins(root string, out interface{ Write([]byte) (int, err
 	return plugins, updated, nil
 }
 
-func updateSelfUpdateClaude(root, tool string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
 	var list []claudePluginEntry
 	if err := runPluginList(tool, root, &list); err != nil {
 		message := err.Error()
@@ -231,16 +235,87 @@ func updateSelfUpdateClaude(root, tool string, out interface{ Write([]byte) (int
 		return []selfUpdatePlugin{result}, false, err
 	}
 
-	raw, err := exec.Command(tool, "plugin", "marketplace", "update", "vloop").CombinedOutput()
+	file, err := claudeSettingsPath()
 	if err != nil {
-		message := lastSelfUpdateLine(raw)
-		if message == "" {
-			message = err.Error()
+		return failClaudePin(out, jsonOutput, "~/.claude/settings.json", err.Error())
+	}
+	state, err := readVloopMarketplace(file)
+	if err != nil {
+		return failClaudePin(out, jsonOutput, displaySelfUpdatePath(file), err.Error())
+	}
+	if state.foreign {
+		if err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned"); err != nil {
+			return nil, false, err
 		}
-		result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message}
-		line := fmt.Sprintf("! plugin claude: claude plugin marketplace update vloop failed: %s — run it by hand", message)
-		err = reportSelfUpdatePlugin(out, jsonOutput, line)
-		return []selfUpdatePlugin{result}, false, err
+		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+	}
+	if state.exists && state.pinned && state.ref == tag {
+		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+	}
+
+	old := pinOld(state)
+	if state.exists {
+		changed, err := withVloopRef(state.raw, tag)
+		if err == nil {
+			err = writeFileAtomic(file, changed)
+		}
+		if err != nil {
+			return failClaudePin(out, jsonOutput, displaySelfUpdatePath(file), err.Error())
+		}
+	}
+	raw, addErr := exec.Command(tool, "plugin", "marketplace", "add", pinRepo+"@"+tag).CombinedOutput()
+	if addErr == nil {
+		line := fmt.Sprintf("plugin claude: marketplace pinned to %s (was %s)", tag, old)
+		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
+			return nil, false, err
+		}
+		return updateSelfUpdateClaudeSteps(tool, found, false, out, jsonOutput)
+	}
+	message := pinFailureMessage(raw, addErr)
+	if !state.exists {
+		line := fmt.Sprintf("! plugin claude: cannot pin the marketplace to %s: %s — left undeclared", tag, message)
+		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
+			return nil, false, err
+		}
+		return updateSelfUpdateClaudeSteps(tool, found, true, out, jsonOutput)
+	}
+	line := fmt.Sprintf("! plugin claude: cannot pin the marketplace to %s: %s — left at %s, plugin not updated", tag, message, old)
+	restoreArg := pinRepo
+	if state.pinned {
+		restoreArg += "@" + state.ref
+	}
+	if err := writeFileAtomic(file, state.raw); err != nil {
+		line += fmt.Sprintf("; and restoring %s failed: %s; run claude plugin marketplace add %s by hand", old, err.Error(), restoreArg)
+	} else if raw2, err2 := exec.Command(tool, "plugin", "marketplace", "add", restoreArg).CombinedOutput(); err2 != nil {
+		line += fmt.Sprintf("; and restoring %s failed: %s; run claude plugin marketplace add %s by hand", old, pinFailureMessage(raw2, err2), restoreArg)
+	}
+	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message}
+	err = reportSelfUpdatePlugin(out, jsonOutput, line)
+	return []selfUpdatePlugin{result}, false, err
+}
+
+func failClaudePin(out interface{ Write([]byte) (int, error) }, jsonOutput bool, file, reason string) ([]selfUpdatePlugin, bool, error) {
+	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: reason}
+	line := fmt.Sprintf("! plugin claude: cannot read %s: %s — not pinned, plugin not updated", file, reason)
+	err := reportSelfUpdatePlugin(out, jsonOutput, line)
+	return []selfUpdatePlugin{result}, false, err
+}
+
+// updateSelfUpdateClaudeSteps runs B44's steps: the marketplace update when
+// asked, then each installation's update.
+func updateSelfUpdateClaudeSteps(tool string, found []claudePluginEntry, marketplaceUpdate bool, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+	if marketplaceUpdate {
+		raw, err := exec.Command(tool, "plugin", "marketplace", "update", "vloop").CombinedOutput()
+		if err != nil {
+			message := lastSelfUpdateLine(raw)
+			if message == "" {
+				message = err.Error()
+			}
+			result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message}
+			line := fmt.Sprintf("! plugin claude: claude plugin marketplace update vloop failed: %s — run it by hand", message)
+			err = reportSelfUpdatePlugin(out, jsonOutput, line)
+			return []selfUpdatePlugin{result}, false, err
+		}
 	}
 
 	results := make([]selfUpdatePlugin, 0, len(found))
