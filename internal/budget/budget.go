@@ -24,8 +24,8 @@ var Ceilings = map[string]int{
 	"review":       1820, // 2026-10-26, B20 (J4): 1650 (2026-10-12, B14, L10) plus the 166 words of "The product" section and the reworded path question
 	"operate":      1800, // 2026-11-02, B30 (#113): 1750 (B14) plus the close-step sentence on lines the verify session did not run
 	"verify":       1500, // 2026-10-15, B16 (V2, L10): the ceiling set with the skill
-	"create-brief": 1200, // 2026-11-02, B28 (#101): its size when it joined the plugin, plus headroom
-	"review-brief": 1100, // 2026-11-02, B29 (#94): 1000 (B28) plus the report step
+	"create-brief": 1700, // 2026-12-03: 1200 (B28) plus the preflight, the one-review rule and the cap on questions
+	"review-brief": 1300, // 2026-12-03: 1100 (B29) plus the one-review rule, the preflight it does not redo and the cap on ASK findings
 }
 
 // CountWords counts the whitespace-separated words of data, as wc -w does.

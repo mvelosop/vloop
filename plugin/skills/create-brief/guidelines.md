@@ -65,8 +65,21 @@ verify. Each one trusts the text. Write for that reader.
   the optional section after the Worked example.
 - **The environment is part of the brief**: the machine the run needs, the
   tools, the environment variables, the services, and what it must never touch.
+- **What can be executed is executed, not reviewed.** Ignored paths, check
+  guards (with the script absent and with one that fails), Docker, tool
+  versions, `vloop doctor`: the author runs them in the preflight and the brief
+  records the result. A review that argues about them catches less and costs
+  more.
 - **Prose-only tasks**: if no script can check a task, say what happens when its
   review fails twice on wording: block it, and the operator finishes it.
+
+## Review and questions
+
+- **One review, no rounds.** Re-review only after a structural change, and only
+  what changed.
+- **About five questions to the operator per brief**, only the ones that change
+  the contract. Every other fork is decided by the author and listed under
+  "decided here", where the operator can reopen it.
 
 ## Size and shape
 

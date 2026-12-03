@@ -115,9 +115,14 @@ You don't write a brief from a blank page. Ask your agent, and
 - **From a plain request:** "let's write a brief for CSV export".
 
 The skill then reads the project's documentation and the code, settles the open
-decisions with you, and writes the brief as a `draft`. You review it; you don't
-write it. Only `*.loop-brief.md` files in `docs/briefs/` are briefs, so a notes
-file is never mistaken for one.
+decisions with you, and writes the brief as a `draft`. It asks about five
+questions at most, only the ones that change what gets built, and lists what it
+decided itself for you to reopen. Before the review it runs a preflight on the
+machine the run will use (ignored paths, the checks' guards, tools and services,
+`vloop doctor`) and records the result in the brief. The independent review
+happens once; only a structural change to the brief calls for another. You
+review the brief; you don't write it. Only `*.loop-brief.md` files in
+`docs/briefs/` are briefs, so a notes file is never mistaken for one.
 
 **Context from outside the repository.** Sessions read only the repository, so a
 wiki page, a spec or a ticket that binds the work is copied into

@@ -1,6 +1,6 @@
 ---
 name: review-brief
-description: Independently review a vloop brief before it is marked ready — facts against the code, internal consistency, conflicts with the repository's own rules, decisions the author took that the operator has not approved, and whether the loop can actually run it — and return a verdict with findings. Use in a session separate from the one that wrote the brief, when asked to review a brief, or before running a brief that the same operator session wrote.
+description: Independently review a vloop brief once, before it is marked ready — facts against the code, internal consistency, conflicts with the repository's own rules, decisions the author took that the operator has not approved, and whether the loop can actually run it — and return a verdict with findings and at most a handful of questions for the operator. Use in a session separate from the one that wrote the brief, when asked to review a brief, or before running a brief that the same operator session wrote.
 ---
 
 # Review a brief
@@ -9,6 +9,9 @@ You review one brief, given as the argument (a path under `docs/briefs/`). A
 different session wrote it. Your job is to decide, independently, whether it is
 fit to plan: whether a planner that trusts it, and a loop that executes it,
 will build the right thing without tripping on the brief itself.
+
+You review once. There are no rounds: the author fixes what you find, and only
+a structural change brings you back, for what changed.
 
 You do not edit the brief. You report. Briefs are written with the
 `/vloop:create-brief` skill, whose `guidelines.md` (`../create-brief/guidelines.md`
@@ -29,6 +32,12 @@ faults that only reading finds:
   does not support;
 - an ordering the loop cannot survive, for example a permanent check that turns
   red after the first task and stays red until the last.
+
+What can be executed is not yours: ignored paths, check guards, Docker, tool
+versions and the setup doctor checks are the author's preflight, recorded in the
+brief's header. You do not redo it. If the preflight line is missing, or it skips a new
+path or a check guard the brief adds, that is one `runnability` finding; do not
+reason the commands out yourself.
 
 ## 1. Read the evidence
 
@@ -73,10 +82,16 @@ if it is still a draft, under the same file name) and keep its output; you do no
    verify session cannot do (a command its fence denies, such as init, run, brief review
    or claude; a live model; the network; credentials) with no named test covering
    it and outside the acceptance section? Such a line is a `runnability` finding.
+   This is the order and the reach of the tasks, read from the brief; the
+   environment itself is the preflight's.
 5. **Decisions the operator has not seen.** List every decision the author took on
    their own: the "decided here" section, the choices of form, anything marked as
    discarded. The operator approves the brief knowing what is in it, not finding
-   it in a pull request.
+   it in a pull request. This is a list to read, not questions to answer.
+
+Skip style, wording that reads one way only, and improvements the contract does
+not need. A finding is something that would make the run build the wrong thing
+or trip on the brief.
 
 ## 3. Report
 
@@ -98,6 +113,10 @@ Return, in the language of the brief:
 
 - **Verdict:** `PASS` (fit to mark ready as is), `FIX` (findings the author can
   fix without a new decision) or `ASK` (at least one finding needs the operator).
+- **`ASK` only when the answer changes the contract** (what gets built, a value
+  a gate compares, the scope, what the run may touch), and **at most about five**
+  such findings, most important first. Everything else is `FIX` with your
+  recommended option: the author decides it and lists it under "decided here".
 - **Findings**, most severe first. Each one has the section of the brief, what is
   wrong, the evidence (a path with lines, a command and its output) and a
   proposed fix. Mark each one `fact`, `consistency`, `rule`, `runnability` or

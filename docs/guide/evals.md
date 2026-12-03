@@ -113,7 +113,8 @@ claude plugin eval plugin \
     'Bash(vloop config get:*)' 'Bash(vloop status:*)' 'Bash(vloop task:*)' \
     'Bash(vloop task list:*)' 'Bash(vloop task show:*)' \
     'Bash(vloop task validate:*)' 'Bash(vloop task gate:*)' \
-    'Bash(vloop schema validate:*)' 'Bash(vloop brief:*)'
+    'Bash(vloop schema validate:*)' 'Bash(vloop brief:*)' \
+    'Bash(vloop doctor:*)' 'Bash(git check-ignore:*)'
 ```
 
 - `--scaffold` runs each case's `scaffold.sh`; the tool does not run scaffolds

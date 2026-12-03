@@ -46,10 +46,10 @@ func TestCheckCreateBriefOverCeiling(t *testing.T) {
 	if err := os.MkdirAll(d, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(d, "SKILL.md"), []byte(strings.Repeat("w ", 1201)), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(d, "SKILL.md"), []byte(strings.Repeat("w ", 1701)), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	want := "create-brief: 1,201 words, over its ceiling of 1,200"
+	want := "create-brief: 1,701 words, over its ceiling of 1,700"
 	for _, m := range Check(dir) {
 		if m == want {
 			return
