@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1200" width="1100" height="1200" role="img"
+     aria-label="The seven session types the vloop driver starts. Before the run, an optional review-brief session checks the brief and leaves a verdict for the operator. Once per run, a plan session turns the brief into state.json, with the tasks and a gate for each. Before any work, the driver runs every gate on the base and a gate-review session judges them; a plan that is not fit goes back to the plan session once, and the accepted plan is committed. For each task, the driver runs a work session, the gates, the repository's checks, a review session and an optional second-review session, then makes one commit and goes on to the next task or the same one again. When every task is done, the driver runs every check once more, a verify session reports what it finds, and the driver makes the last commit. Sessions are amber, the driver's own steps and files are green, and optional sessions have a dashed outline.">
+  <style>
+    text    { fill: #16191f; font-family: "Public Sans Variable", "Public Sans", system-ui, "Segoe UI", sans-serif; font-size: 15px; }
+    .mono   { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .label  { font-size: 13.5px; letter-spacing: 2.5px; fill: #46505e; }
+    .note   { font-size: 14px; fill: #46505e; }
+    .wire   { fill: none; stroke: #6b7482; stroke-width: 1.5; }
+    .head   { fill: #6b7482; }
+    .proc   { fill: #ffffff; stroke: #b9c0ca; stroke-width: 1.5; }
+    .plate  { fill: #f3f7f5; stroke: #8fb5a8; stroke-width: 1.5; }
+    .sess   { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; }
+    .opt    { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .warm   { fill: #7a5a0c; }
+    .accent { fill: #1f5f4e; }
+  </style>
+  <rect width="1100" height="1200" fill="#fafbfc"/>
+
+  <text class="mono label" x="80" y="26">BEFORE THE RUN</text>
+  <rect class="proc" x="80" y="44" width="150" height="46" rx="4"/><text class="mono" x="155" y="73" text-anchor="middle">brief</text>
+  <path class="wire" d="M230 67 H288"/><path class="head" d="M286 61 L297 67 L286 73 Z"/>
+  <rect class="opt" x="298" y="44" width="178" height="46" rx="4"/><text class="mono warm" x="387" y="73" text-anchor="middle">review-brief</text>
+  <path class="wire" d="M476 67 H534"/><path class="head" d="M532 61 L543 67 L532 73 Z"/>
+  <rect class="plate" x="544" y="44" width="196" height="46" rx="4"/><text class="mono accent" x="642" y="73" text-anchor="middle">verdict</text>
+  <text class="note" x="762" y="73">the operator then marks the brief ready</text>
+  <path class="wire" d="M642 90 V112 H44 V189 H70"/><path class="head" d="M68 183 L79 189 L68 195 Z"/>
+
+  <text class="mono label" x="80" y="144">ONCE PER RUN</text>
+  <rect class="proc" x="80" y="166" width="150" height="46" rx="4"/><text class="mono" x="155" y="195" text-anchor="middle">brief</text>
+  <path class="wire" d="M230 189 H288"/><path class="head" d="M286 183 L297 189 L286 195 Z"/>
+  <rect class="sess" x="298" y="166" width="178" height="46" rx="4"/><text class="mono warm" x="387" y="195" text-anchor="middle">plan</text>
+  <path class="wire" d="M476 189 H534"/><path class="head" d="M532 183 L543 189 L532 195 Z"/>
+  <rect class="plate" x="544" y="166" width="196" height="46" rx="4"/><text class="mono accent" x="642" y="195" text-anchor="middle">state.json</text>
+  <text class="note" x="762" y="195">the tasks, and a gate for each</text>
+  <path class="wire" d="M642 212 V232 H44 V307 H70"/><path class="head" d="M68 301 L79 307 L68 313 Z"/>
+
+  <text class="mono label" x="80" y="268">BEFORE ANY WORK, THE DRIVER</text>
+  <rect class="plate" x="80" y="286" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="313">base gates</text>
+  <text class="note" x="304" y="312">every gate, run on the base</text>
+  <path class="wire" d="M180 328 V343"/><path class="head" d="M174 338 L180 349 L186 338 Z"/>
+  <rect class="sess" x="80" y="350" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="377">gate-review</text>
+  <text class="note" x="304" y="370">a separate session: would these gates prove the brief?</text>
+  <path class="wire" d="M180 392 V407"/><path class="head" d="M174 402 L180 413 L186 402 Z"/>
+  <path class="wire" d="M280 384 H1040 V152 H387 V156"/><path class="head" d="M381 154 L387 165 L393 154 Z"/>
+  <text class="note" x="1024" y="375" text-anchor="end">not fit: back to plan, once</text>
+  <rect class="plate" x="80" y="414" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="441">commit</text>
+  <text class="note" x="304" y="440">the accepted plan</text>
+  <path class="wire" d="M180 456 V474 H44 V553 H70"/><path class="head" d="M68 547 L79 553 L68 559 Z"/>
+
+  <text class="mono label" x="80" y="500">FOR EACH TASK, THE DRIVER</text>
+  <rect class="sess" x="80" y="532" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="559">work</text>
+  <text class="note" x="304" y="558">does one task, proposes an outcome</text>
+  <path class="wire" d="M180 574 V589"/><path class="head" d="M174 584 L180 595 L186 584 Z"/>
+  <rect class="plate" x="80" y="596" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="623">gates</text>
+  <text class="note" x="304" y="622">the task&#8217;s own verification command, and every done task&#8217;s</text>
+  <path class="wire" d="M180 638 V653"/><path class="head" d="M174 648 L180 659 L186 648 Z"/>
+  <rect class="plate" x="80" y="660" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="687">checks</text>
+  <text class="note" x="304" y="686">the repository&#8217;s own, for what changed; if the task&#8217;s gate or a check fails, no review</text>
+  <path class="wire" d="M180 702 V717"/><path class="head" d="M174 712 L180 723 L186 712 Z"/>
+  <rect class="sess" x="80" y="724" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="751">review</text>
+  <text class="note" x="304" y="750">a separate session, independent verdict</text>
+  <path class="wire" d="M180 766 V781"/><path class="head" d="M174 776 L180 787 L186 776 Z"/>
+  <rect class="opt" x="80" y="788" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="815">second-review</text>
+  <text class="note" x="304" y="814">optional: another reviewer, who never sees the first verdict</text>
+  <path class="wire" d="M180 830 V845"/><path class="head" d="M174 840 L180 851 L186 840 Z"/>
+  <rect class="plate" x="80" y="852" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="879">commit</text>
+  <text class="note" x="304" y="872">one per iteration, passed or not</text>
+  <path class="wire" d="M280 886 H1040 V512 H230 V522"/><path class="head" d="M224 520 L230 531 L236 520 Z"/>
+  <text class="note" x="1024" y="877" text-anchor="end">next task, or the same one again with the findings</text>
+  <path class="wire" d="M180 894 V914 H44 V985 H70"/><path class="head" d="M68 979 L79 985 L68 991 Z"/>
+
+  <text class="mono label" x="80" y="946">WHEN EVERY TASK IS DONE, THE DRIVER</text>
+  <rect class="plate" x="80" y="964" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="991">final pass</text>
+  <text class="note" x="304" y="990">every check once more, whatever the paths</text>
+  <path class="wire" d="M180 1006 V1021"/><path class="head" d="M174 1016 L180 1027 L186 1016 Z"/>
+  <rect class="sess" x="80" y="1028" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="1055">verify</text>
+  <text class="note" x="304" y="1054">tries the result against the brief; reports findings, decides nothing</text>
+  <path class="wire" d="M180 1070 V1085"/><path class="head" d="M174 1080 L180 1091 L186 1080 Z"/>
+  <rect class="plate" x="80" y="1092" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="1119">commit</text>
+  <text class="note" x="304" y="1118">the run&#8217;s record; then the operator verifies, closes and merges</text>
+
+  <line x1="80" y1="1156" x2="1040" y2="1156" stroke="#dde1e7"/>
+  <rect class="sess" x="80" y="1171" width="24" height="14" rx="3"/><text class="note" x="114" y="1183">session, its own process</text>
+  <rect class="opt" x="310" y="1171" width="24" height="14" rx="3"/><text class="note" x="344" y="1183">optional session</text>
+  <rect class="plate" x="490" y="1171" width="24" height="14" rx="3"/><text class="note" x="524" y="1183">driver step, or a file it keeps</text>
+</svg>

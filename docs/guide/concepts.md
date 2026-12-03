@@ -9,16 +9,28 @@ A loop starts from a **brief** and runs on its own until it is done or halts:
 
 1. **Plan:** a session reads the brief and splits it into tasks, each with a
    **gate**: the command that proves the task is done.
-2. **Gate review:** a separate session judges the gates before any work starts.
+2. **Gate review:** the driver runs every gate on the base, then a separate
+   session judges the gates before any work starts. A plan that is not fit goes
+   back to the plan session once.
 3. For each task, in order:
    - **Work:** a session does the task.
    - **Gate:** the driver runs the task's verify command, and the repository's
      checks.
-   - **Review:** a separate session judges the result independently.
-   - **Commit:** the driver makes one commit.
+   - **Review:** a separate session judges the result independently. With
+     `run.second-review` on, a second reviewer may judge it too (see [The second
+     review](configuration.md#the-second-review)).
+   - **Commit:** the driver makes one commit, whether the task passed or not.
 
-   A task that fails its gate or its review is tried again.
-4. **Verify:** a final session checks the finished work against the brief.
+   A task that fails its gate, a check or its review is tried again, with the
+   findings.
+4. **Final pass:** the driver runs every check once more, whatever the changes.
+5. **Verify:** a final session checks the finished work against the brief and
+   reports what it finds; it decides nothing. `run.verify = false` turns it off.
+
+Before any of this, `vloop brief review <brief>` can run one more session, which
+reviews the brief itself.
+
+![The seven session types the driver starts, in order. Before the run: review-brief, optional. Once per run: plan, then gate-review. For each task: work, review and, optionally, second-review. When every task is done: verify. Between them the driver runs the gates and checks and makes the commits.](images/session-types-light.svg)
 
 Every session is a fresh agent session (Claude Code or Copilot CLI, according to
 `agent.<kind>`) with no memory; the sessions share only files in the
@@ -43,6 +55,9 @@ inputs.
 | The gate-review session | judges every gate of a fresh plan and answers `PASS` or `FAIL` | commit, set a status |
 | The work session | does one task and proposes an outcome | commit, set a status, change its gate |
 | The review session | judges the work independently and answers `PASS` or `FAIL` | commit, set a status |
+| The second-review session (optional) | judges the same work without seeing the first verdict; its verdict never passes a task, and rejects one only in `both-pass` | commit, set a status |
+| The verify session | checks the finished work against the brief and reports its findings | commit, set a status, change how the run ends |
+| The review-brief session (optional, started by `vloop brief review`) | judges a brief before it is marked ready and answers `PASS`, `FIX` or `ASK` | commit, change the brief |
 | The operator (you) | writes the brief; starts `vloop run`; decides at halts; amends gates; verifies and closes the brief | |
 
 Sessions propose; the driver disposes.
@@ -64,7 +79,8 @@ The plugin ships eight skills. Five are the sessions of the loop;
   shell](#gates-and-the-gate-shell)).
 - `/vloop:review` reads the diff and the proposal and writes `verdict/v1`:
   `PASS` or `FAIL`, per-criterion evidence, and findings of kind `bug`,
-  `spec-gap` or `gate-gap`. It fails closed.
+  `spec-gap` or `gate-gap`. It fails closed. The second review runs this skill
+  too.
 - `/vloop:verify` runs once per complete run, in a session separate from the work
   and the reviews, checks the built result against the brief in three passes and
   writes `verify/v2`.
@@ -75,7 +91,8 @@ The plugin ships eight skills. Five are the sessions of the loop;
   write a brief with the operator, from the project's documentation and code,
   up to status `draft`. `vloop run` never starts it.
 - `/vloop:review-brief` is yours: invoke it in a separate interactive session to
-  review a brief independently before it is marked ready and run.
+  review a brief independently before it is marked ready and run, or let `vloop
+  brief review <brief>` start that session for you and keep its report.
 
 Each skill's behaviour is checked by evals in the plugin. The operator runs
 them with `claude plugin eval`; `go run ./tools/agent-eval` replays the cases
