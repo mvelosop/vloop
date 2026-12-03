@@ -38,6 +38,16 @@ func claudeSettingsPath() (string, error) {
 	return filepath.Join(home, ".claude", "settings.json"), nil
 }
 
+// copilotSettingsPath is Copilot's user settings file: ~/.copilot/settings.json
+// (COPILOT_HOME does not move it).
+func copilotSettingsPath() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, ".copilot", "settings.json"), nil
+}
+
 // readVloopMarketplace reads a settings file. A missing file has no entry.
 func readVloopMarketplace(path string) (vloopMarketplace, error) {
 	raw, err := os.ReadFile(path)

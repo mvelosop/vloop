@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/5 done** · iteration 1
+**Status:** running · **2/5 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T22:57:34Z
+**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:08:57Z
 
 ## Progress
 
 - [x] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
-- [ ] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
+- [x] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
 - [ ] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
 - [ ] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
 - [ ] **T5** — Close: every gate at once and the worked example line by line
@@ -50,7 +50,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Pin the Copilot vloop marketplace the same way, with its new marketplace update
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 The Copilot plugin is updated from an unpinned marketplace that follows main, and B44 never refreshes that marketplace before the update. This task applies P1's five steps to Copilot: its settings file under the home directory, `#` instead of `@` in the add, and a `copilot plugin marketplace update vloop` after any write, so that the Copilot plugin also follows the binary. It reuses the settings read and write T1 built rather than duplicating them.
 
