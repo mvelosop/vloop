@@ -297,9 +297,11 @@ Nothing stores the channel: a machine is on `rc` while its vloop is a candidate.
 - **The plugin** follows the binary: `vloop self-update` pins each agent's vloop
   marketplace to the installed version's tag, candidates included. A marketplace
   added without `stable` follows `main`, which may carry a candidate, until
-  `self-update` pins it. A stable vloop with a candidate's plugin makes `vloop
-  doctor` warn about the mismatch; `vloop run` is unaffected, since its sessions
-  use the plugin inside the binary.
+  `self-update` pins it. To install the plugin on a candidate, use the commands
+  `vloop doctor` prints, which name the candidate's tag; when the marketplace is
+  already added, install the plugin and run `vloop self-update`. A stable vloop
+  with a candidate's plugin makes `vloop doctor` warn about the mismatch; `vloop
+  run` is unaffected, since its sessions use the plugin inside the binary.
 
 ## What is redacted
 
@@ -480,16 +482,25 @@ place is the user `Path` variable. The Go MSI installer usually adds
 
 This is preferred over `$PROFILE`, which reaches PowerShell only.
 
-`vloop doctor` checks the setup without writing anything: git, the install stamp,
-the config, `config.local` (when `.vloop/config.local.toml` exists), the `[[check]]` entries (`checks`), `claude`, workspace trust, the
-gate shell, the plan, the branch, the `plugin` row (a warning when no vloop plugin
-is installed for this repository or per user), a `copilot plugin` row (where
-the copilot row appears; the same for Copilot CLI), `gate edits` (a warning, with the rule to add, unless the
-operator's settings let a session edit `.vloop/state/gates/`), the scoped
-`stacks` (printed only when `metrics.stacks` has scoped entries) and
-`self-hosting`. The `claude`, workspace trust, `plugin` and `gate edits` rows apply
-when a session in use runs on Claude, and are `n/a` (`no session in use runs on
-claude`) otherwise. It exits 1 on a problem.
+`vloop doctor` checks the setup without writing anything: the `vloop` row first
+(the binary's version, and for a build that is neither a release nor a candidate
+also its commit or module), then git, the install stamp, the config,
+`config.local` (when `.vloop/config.local.toml` exists), the `[[check]]` entries
+(`checks`), `claude`, workspace trust, the gate shell, the plan, the branch, the
+`plugin` row (a warning when no vloop plugin is installed for this repository or
+per user), a `copilot plugin` row (the same for Copilot CLI), `gate edits` (a
+warning, with the rule to add, unless the operator's settings let a session edit
+`.vloop/state/gates/`), the scoped `stacks` (printed only when `metrics.stacks`
+has scoped entries) and `self-hosting`. A passing plugin row shows the plugin's
+version, and Claude's also its scope. The `plugin` row judges the plugin Claude
+loads: the first enabled one that `claude plugin list` shows for the repository
+(for Copilot CLI, the first enabled `vloop` entry of its list). The `claude`,
+workspace trust, `plugin` and `gate edits` rows apply when a session in use runs
+on Claude, and are `n/a` (`no session in use runs on claude`) otherwise; the
+`copilot plugin` row is judged where the `copilot` row appears. An installed
+agent that no session in use runs on shows its plugin's version too, when a
+plugin is in effect for the repository: its plugin row is `n/a`, with the version
+before `no session in use runs on` and the agent's name. It exits 1 on a problem.
 
 The plugin ships inside the binary: `vloop plugin path` extracts it to
 `.vloop/tmp/plugin/<version>/`, and refuses outside a repository where `vloop

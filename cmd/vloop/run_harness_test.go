@@ -426,7 +426,7 @@ func TestRunHarness(t *testing.T) {
 		t.Fatalf("the harness brief is not ready: %+v", chk)
 	}
 
-	doc := r.vloop("doctor")
+	doc := r.doctor()
 	if doc.code != 0 || !strings.Contains(doc.out, "doctor: 0 problem(s)") {
 		t.Fatalf("doctor: %+v", doc)
 	}

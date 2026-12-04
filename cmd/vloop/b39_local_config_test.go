@@ -18,7 +18,7 @@ const (
 // doctorLocalRows is the config.local rows of vloop doctor.
 func doctorLocalRows(t *testing.T, r *runRepo) []string {
 	t.Helper()
-	res := r.vloop("doctor")
+	res := r.doctor()
 	var rows []string
 	for _, l := range strings.Split(res.out, "\n") {
 		if strings.Contains(l, " config.local") {

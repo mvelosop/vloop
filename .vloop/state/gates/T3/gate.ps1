@@ -1,146 +1,58 @@
-# T3 - C2: the declaration init and upgrade write, and every command vloop
-# prints or documents to add the marketplace, name stable.
-. (Join-Path $PSScriptRoot "../T1/harness.ps1")
+# T3 - V4: the guides. Only what the brief requires each passage to name is
+# asserted; the wording and its accuracy are the review's.
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "../../../..")).Path
 
-$claudeAdd = "claude plugin marketplace add mvelosop/vloop@stable"
-$copilotAdd = "copilot plugin marketplace add mvelosop/vloop#stable"
-$declared = '{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"stable"}}},"enabledPlugins":{"vloop@vloop":true}}'
+function Assert-Gate([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+function Read-Doc([string]$Rel) { return [IO.File]::ReadAllText((Join-Path $root $Rel)).Replace("`r`n", "`n") }
+function Squash([string]$Text) { return ($Text -replace '\s+', ' ').Trim() }
 
-# No command that adds the marketplace without a ref, however it is wrapped.
-function Assert-NoBareAdd([string]$Text, [string]$Where) {
-    $flat = $Text -replace '\s+', ' '
-    $m = [regex]::Match($flat, 'marketplace add mvelosop/vloop(?![@#]stable\b).{0,40}')
-    Assert-Gate (-not $m.Success) "$Where still adds the marketplace without stable: <$($m.Value)>"
+# The text under a heading, to the next heading of the same or a higher level.
+function Get-Section([string]$Text, [string]$Heading) {
+    $level = ($Heading -replace '^(#+).*', '$1').Length
+    $on = $false
+    $out = @()
+    foreach ($line in ($Text -split "`n")) {
+        if ($on -and $line -match '^(#+) ' -and $Matches[1].Length -le $level) { break }
+        if ($on) { $out += $line }
+        if ($line -ceq $Heading) { $on = $true }
+    }
+    Assert-Gate $on "heading <$Heading> not found"
+    return ($out -join "`n")
 }
 
-# A repository set up by this vloop at $Module, with $Settings (null: none).
-function New-SetUpRepo($H, [string]$Settings) {
-    $c = New-GateCase $H -Module "v0.14.0"
-    $repo = New-GateRepo $c
-    $r = Invoke-GateCommand $c.Exe @("init") $repo
-    Assert-Equal $r.Code 0 "init: exit code ($($r.Err))"
-    $file = Join-Path $repo ".claude/settings.json"
-    Set-GateFile $file $Settings
-    return [pscustomobject]@{ Case = $c; Repo = $repo; File = $file }
+$concepts = Read-Doc "docs/guide/concepts.md"
+
+# The passage that lists doctor's rows: from where it starts to the next topic.
+$setup = Squash (Get-Section $concepts "## Setting up a repository")
+$from = $setup.IndexOf('`vloop doctor`')
+$to = $setup.IndexOf('The plugin ships inside the binary')
+Assert-Gate ($from -ge 0 -and $to -gt $from) "concepts.md, Setting up a repository: the passage that lists doctor's rows is not between its neighbours"
+$rows = $setup.Substring($from, $to - $from)
+$vloopRow = $rows.IndexOf('`vloop`')
+Assert-Gate ($vloopRow -ge 0) "concepts.md: doctor's rows do not name the ``vloop`` row: <$rows>"
+Assert-Gate ($vloopRow -lt $rows.IndexOf('`config.local`')) "concepts.md: the ``vloop`` row is not listed before the others: <$rows>"
+foreach ($want in @('claude plugin list', 'version', 'scope', 'copilot plugin', 'no session in use runs on')) {
+    Assert-Gate ($rows.Contains($want)) "concepts.md: doctor's rows do not name <$want>: <$rows>"
 }
-function Invoke-Upgrade($S, [string[]]$Arguments) {
-    $env:VLOOP_GATE_MODULE = "v0.14.1"
-    $env:VLOOP_GATE_VERSION = "0.14.1"
-    $r = Invoke-GateCommand $S.Case.Exe (@("upgrade") + $Arguments) $S.Repo
-    Assert-Equal $r.Code 0 "upgrade: exit code ($($r.Err))"
-    return $r
+
+$rc = Get-Section $concepts "### Trying a release candidate"
+$bullet = Squash ([regex]::Match($rc, '(?s)(?<=^|\n)- \*\*The plugin\*\*.*?(?=\n- |\z)').Value)
+Assert-Gate ($bullet -ne "") "concepts.md, Trying a release candidate: no The plugin bullet"
+foreach ($want in @('(?i)\binstall', '(?i)\bcommands?\b', 'doctor\b', 'vloop self-update', '(?i)\btag\b')) {
+    Assert-Gate ($bullet -cmatch $want) "concepts.md, Trying a release candidate, The plugin: nothing matches <$want>: <$bullet>"
 }
-function Test-Line($R, [string]$Line) { return (@($R.Out -split "`n") -ccontains $Line) }
 
-# One without a ref, with other keys around it; what it becomes.
-$bare = '{"model":"x","extraKnownMarketplaces":{"other":{"source":{"source":"github","repo":"someone/other"}},"vloop":{"source":{"source":"github","repo":"mvelosop/vloop"},"autoUpdate":true}},"enabledPlugins":{"vloop@vloop":false,"a@b":true},"n":1.50}'
-$bareDone = $bare.Replace('"repo":"mvelosop/vloop"', '"repo":"mvelosop/vloop","ref":"stable"')
-# The same source with its two keys the other way round: ref still goes last.
-$swapped = '{"extraKnownMarketplaces":{"vloop":{"source":{"repo":"mvelosop/vloop","source":"github"}}},"enabledPlugins":{"vloop@vloop":true}}'
-$swappedDone = $swapped.Replace('"source":"github"}', '"source":"github","ref":"stable"}')
-$kept = @(
-    '{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"main"}}},"enabledPlugins":{"vloop@vloop":true}}',
-    '{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"v0.14.0"}}},"enabledPlugins":{"vloop@vloop":true}}',
-    $declared,
-    '{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"someone/vloop"}}},"enabledPlugins":{"vloop@vloop":true}}',
-    '{"extraKnownMarketplaces":{"vloop":{"source":{"source":"directory","path":"/somewhere/vloop"}}},"enabledPlugins":{"vloop@vloop":true}}'
-)
+$readme = Read-Doc "README.md"
+$rrc = Squash (Get-Section $readme "## Trying a release candidate")
+foreach ($want in @('vloop doctor', 'vloop self-update', '(docs/guide/concepts.md#trying-a-release-candidate)')) {
+    Assert-Gate ($rrc.Contains($want)) "README.md, Trying a release candidate, does not name <$want>: <$rrc>"
+}
 
-$h = New-GateHarness -WithGit
-try {
-    # --- init ---
-    $c = New-GateCase $h -Module "v0.14.0"
-    $repo = New-GateRepo $c
-    $r = Invoke-GateCommand $c.Exe @("init") $repo
-    Assert-Equal $r.Code 0 "init: exit code ($($r.Err))"
-    Assert-JsonEqual (Get-GateFile (Join-Path $repo ".claude/settings.json")) $declared "init, no settings: the declaration"
-    Assert-Gate (Test-Line $r "    $claudeAdd") "init's next steps: no <$claudeAdd> line in:`n$($r.Out)"
-    Assert-Gate (Test-Line $r "    $copilotAdd") "init's next steps: no <$copilotAdd> line in:`n$($r.Out)"
-    Assert-NoBareAdd $r.Out "init's output"
-
-    # vloop's CLAUDE.md section, which init wrote.
-    $section = Get-GateFile (Join-Path $repo "CLAUDE.md")
-    Assert-Gate ($section.Contains("after $claudeAdd if Claude does not know the marketplace")) "the CLAUDE.md section does not name <$claudeAdd>"
-    Assert-Gate ($section.Contains("copilot plugin install vloop@vloop after $copilotAdd, or copilot --plugin-dir")) "the CLAUDE.md section does not name <$copilotAdd>"
-    Assert-NoBareAdd $section "the CLAUDE.md section"
-
-    # --- doctor's two rows, in that repository ---
-    foreach ($kv in @(@("agent.review", "copilot"), @("model.review", "gpt-6.1-terra"))) {
-        $r = Invoke-GateCommand $c.Exe @("config", "set", $kv[0], $kv[1]) $repo
-        Assert-Equal $r.Code 0 "config set $($kv[0]): $($r.Err)"
+# The documented install commands stay at stable.
+foreach ($doc in @(@("docs/guide/concepts.md", $concepts), @("README.md", $readme))) {
+    $lines = @($doc[1] -split "`n")
+    foreach ($add in @("claude plugin marketplace add mvelosop/vloop@stable", "copilot plugin marketplace add mvelosop/vloop#stable")) {
+        Assert-Gate ($lines -ccontains $add) "$($doc[0]) no longer has the line <$add>"
     }
-    Assert-Equal (Get-DoctorRow $c $repo "plugin").message ('/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after ' + $claudeAdd + ' if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session') "doctor's plugin row"
-    Assert-Equal (Get-DoctorRow $c $repo "copilot plugin").message ('/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after ' + $copilotAdd + '), or copilot --plugin-dir "$(vloop plugin path)" for one session') "doctor's copilot plugin row"
-
-    # --- init over an existing declaration ---
-    foreach ($pair in @(@($bare, $bareDone), @($swapped, $swappedDone))) {
-        $c = New-GateCase $h -Module "v0.14.0"
-        $repo = New-GateRepo $c
-        $file = Join-Path $repo ".claude/settings.json"
-        Set-GateFile $file $pair[0]
-        $r = Invoke-GateCommand $c.Exe @("init", "--dry-run") $repo
-        Assert-Gate (Test-Line $r "would update .claude/settings.json") "init --dry-run, no ref: output`n$($r.Out)`n$($r.Err)"
-        Assert-FileBytes $file $pair[0] "init --dry-run writes nothing"
-        $r = Invoke-GateCommand $c.Exe @("init") $repo
-        Assert-Gate (Test-Line $r "updated .claude/settings.json") "init, no ref: output`n$($r.Out)`n$($r.Err)"
-        Assert-JsonEqual (Get-GateFile $file) $pair[1] "init, no ref: stable added last in the source, the rest kept"
-    }
-    foreach ($text in $kept) {
-        $c = New-GateCase $h -Module "v0.14.0"
-        $repo = New-GateRepo $c
-        $file = Join-Path $repo ".claude/settings.json"
-        Set-GateFile $file $text
-        $r = Invoke-GateCommand $c.Exe @("init") $repo
-        Assert-Equal $r.Code 0 "init over $text`: $($r.Err)"
-        Assert-FileBytes $file $text "init leaves this declaration as it is"
-    }
-
-    # --- upgrade, from an older version ---
-    foreach ($pair in @(@($bare, $bareDone), @($swapped, $swappedDone), @("{}", $declared))) {
-        $s = New-SetUpRepo $h $pair[0]
-        $r = Invoke-Upgrade $s @("--dry-run")
-        Assert-Gate (Test-Line $r "would update .claude/settings.json") "upgrade --dry-run over $($pair[0]): output`n$($r.Out)"
-        Assert-FileBytes $s.File $pair[0] "upgrade --dry-run writes nothing"
-        $r = Invoke-Upgrade $s @()
-        Assert-Gate (Test-Line $r "updated .claude/settings.json") "upgrade over $($pair[0]): output`n$($r.Out)"
-        Assert-JsonEqual (Get-GateFile $s.File) $pair[1] "upgrade: the declaration names stable, the rest kept"
-    }
-    foreach ($text in $kept) {
-        $s = New-SetUpRepo $h $text
-        $r = Invoke-Upgrade $s @()
-        Assert-Gate (-not $r.Out.Contains(".claude/settings.json")) "upgrade over $text reports the settings:`n$($r.Out)"
-        Assert-FileBytes $s.File $text "upgrade leaves this declaration as it is"
-    }
-    # At the repository's own version the declaration waits.
-    $s = New-SetUpRepo $h $bare
-    $r = Invoke-GateCommand $s.Case.Exe @("upgrade") $s.Repo
-    Assert-Equal $r.Out "already at 0.14.0" "upgrade at the same version ($($r.Err))"
-    Assert-FileBytes $s.File $bare "upgrade at the same version leaves the declaration"
-
-    # --- B48's restore of an unpinned entry still names no ref ---
-    $c = New-GateCase $h -Module "v0.14.0"
-    $env:FAKE_CLAUDE_LIST = $script:ClaudeUser
-    $env:FAKE_CLAUDE_ADD_FAIL = "network down"
-    $unpinned = '{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop"}}}}'
-    Set-GateFile $c.ClaudeSettings $unpinned
-    $r = Invoke-GateCommand $c.Exe @("self-update")
-    Assert-Gate (Test-Line $r "! plugin claude: cannot pin the marketplace to v0.14.0: network down — left at unpinned, plugin not updated; and restoring unpinned failed: network down; run claude plugin marketplace add mvelosop/vloop by hand") "self-update's restore of an unpinned entry changed:`n$($r.Out)"
-    Assert-Log $c @("claude plugin list --json", "claude plugin marketplace add mvelosop/vloop@v0.14.0", "claude plugin marketplace add mvelosop/vloop", "copilot plugin list --json") "self-update's restore of an unpinned entry"
-    Assert-FileBytes $c.ClaudeSettings $unpinned "self-update's restore of an unpinned entry: settings"
-
-    # --- the documents the brief names ---
-    foreach ($rel in @("README.md", "docs/guide/concepts.md")) {
-        $doc = Get-GateFile (Join-Path $script:RepoRoot $rel)
-        $lines = @($doc.Replace("`r`n", "`n") -split "`n")
-        Assert-Gate ($lines -ccontains $claudeAdd) "$rel has no <$claudeAdd> line"
-        Assert-Gate ($lines -ccontains $copilotAdd) "$rel has no <$copilotAdd> line"
-    }
-    $flat = (Get-GateFile (Join-Path $script:RepoRoot "docs/guide/concepts.md")) -replace '\s+', ' '
-    Assert-Gate ($flat.Contains("(``$copilotAdd``, then ``copilot plugin install vloop@vloop``)")) "docs/guide/concepts.md, From Copilot CLI, does not name <$copilotAdd>"
-    Assert-NoBareAdd (Get-GateFile (Join-Path $script:RepoRoot "README.md")) "README.md"
-    foreach ($f in Get-ChildItem (Join-Path $script:RepoRoot "docs/guide") -Recurse -File -Filter *.md) {
-        Assert-NoBareAdd (Get-GateFile $f.FullName) "docs/guide/$($f.Name)"
-    }
-} finally {
-    Remove-GateHarness $h
 }

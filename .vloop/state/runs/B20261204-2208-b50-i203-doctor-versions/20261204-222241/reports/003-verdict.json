@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "docs/guide/concepts.md, the passage of \"Setting up a repository\" that lists doctor's rows, names the `vloop` row first, and says that the plugin rows show the version and Claude's also the scope; that the `plugin` row judges the plugin Claude loads, the first enabled one that `claude plugin list` shows for the repository; and that an installed agent that no session in use runs on shows its plugin's version too.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff, 'Setting up a repository': the list now opens with the `vloop` row first; it says a passing plugin row shows the version and Claude's also the scope, that the `plugin` row judges the first enabled plugin `claude plugin list` shows for the repository, and that an installed agent no session in use runs on shows its plugin's version. This matches doctorVersion, claudePluginInEffect, unusedClaudePlugin and unusedCopilotPlugin in internal/cli/doctor.go."
+    },
+    {
+      "criterion": "That passage no longer says anything T1 made false: that the copilot plugin row appears only where the copilot row does, or that the plugin row is only `no session in use runs on claude` when no session runs on Claude.",
+      "met": true,
+      "evidence": "'(where the copilot row appears...)' is gone from the row's listing; only the judged row is tied to the `copilot` row. The sentence that Claude rows are n/a is followed directly by the case where an n/a plugin row carries the version first."
+    },
+    {
+      "criterion": "docs/guide/concepts.md, \"Trying a release candidate\", \"The plugin\" bullet says that to install the plugin on a candidate one uses the commands vloop doctor prints, which name the candidate's tag, and that when the marketplace is already added one installs the plugin and runs `vloop self-update`.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md, 'The plugin' bullet: use the commands `vloop doctor` prints, which name the candidate's tag; when the marketplace is already added, install the plugin and run `vloop self-update`."
+    },
+    {
+      "criterion": "README.md, \"Trying a release candidate\", says the same in one sentence and keeps the link to docs/guide/concepts.md#trying-a-release-candidate.",
+      "met": true,
+      "evidence": "README.md, 'Trying a release candidate': one sentence ('To install the plugin on a candidate, ...') says the same; the link to docs/guide/concepts.md#trying-a-release-candidate is kept."
+    },
+    {
+      "criterion": "The documented install commands stay at stable in both files: none is changed to a candidate's tag.",
+      "met": true,
+      "evidence": "The diff touches no install command; the @stable and #stable command lines remain in README.md and docs/guide/concepts.md."
+    },
+    {
+      "criterion": "Only these passages change, and no code. The go check (go run ./tools/check), which runs the repository's tests of the guide and the README, passes with no test changed to fit the wording.",
+      "met": true,
+      "evidence": "git diff HEAD changes only README.md, docs/guide/concepts.md and a driver check log; no code or test. The README paragraph is only rewrapped around the new sentence. checks/go.log: exit 0, with internal/cli and cmd/vloop passing."
+    }
+  ],
+  "findings": [],
+  "notes": "README.md is at 199 lines, just under its tested cap of under 200."
+}

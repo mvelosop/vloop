@@ -1,0 +1,49 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "In doctor's two \"not available\" warnings and in init's next steps, the commands are `claude plugin marketplace add mvelosop/vloop@<ref>` and `copilot plugin marketplace add mvelosop/vloop#<ref>`, unquoted, where <ref> is the binary's module version on a candidate (v0.15.0-rc.8) and `stable` on a release and on a build that is neither.",
+      "met": true,
+      "evidence": "internal/cli/doctor.go:1025 and :1072 and internal/cli/init.go:350,354 concatenate pluginRef(b.Module) unquoted; pluginRef (internal/cli/buildinfo.go:78-85) returns the module on a candidate, else channelStable."
+    },
+    {
+      "criterion": "On a release or a candidate each of those two warnings ends with `; if that installs another version than <version>, run vloop self-update here`, and init's next steps have the line `  if either installs another version than <version>: vloop self-update, here` right after the Copilot `or, for one session` line.",
+      "met": true,
+      "evidence": "otherVersionAdvice in internal/cli/doctor.go appends the exact clause to both warnings when isRelease(b.Module); internal/cli/init.go:357-359 prints the exact line after the Copilot `or, for one session` line."
+    },
+    {
+      "criterion": "A build that is neither (no module version, a pseudo-version, a + suffix) prints exactly today's texts, whatever its own version says.",
+      "met": true,
+      "evidence": "pluginRef gives stable and isRelease is false for kindNeither (empty module, pseudo-version, + suffix); the decision reads only b.Module. The refCases in internal/cli/plugin_ref_test.go cover all three with a candidate-looking version."
+    },
+    {
+      "criterion": "Nothing else in those texts changes, and the mismatch, not-enabled and cannot-read warnings gain neither a tag nor the new clause.",
+      "met": true,
+      "evidence": "The diff changes only the ref and the appended clause or line; the mismatch, not-enabled and cannot-read returns are untouched."
+    },
+    {
+      "criterion": "The declaration init and upgrade write in .claude/settings.json still has \"ref\": \"stable\", and vloop's section of CLAUDE.md still names stable in both commands, on a candidate too.",
+      "met": true,
+      "evidence": "The diff touches neither the settings declaration nor internal/install/section.go; plugin_ref_test.go asserts \"ref\": \"stable\" and both stable commands in CLAUDE.md for the candidate and the other cases."
+    },
+    {
+      "criterion": "Violations the review must rule on: stable replaced in the declaration or in the CLAUDE.md section; a pseudo-version or a checkout build's version suggested as a tag; a second place that tells a release from a candidate; any change to self-update.",
+      "met": true,
+      "evidence": "No change to the declaration, CLAUDE.md section or selfupdate.go; the only release/candidate test is classifyVersion, used through pluginRef and isRelease."
+    },
+    {
+      "criterion": "Committed Go tests in internal/cli cover both doctor warnings, whole, for a candidate, a release and neither, and a test of the vloop init command covers its whole next steps for the same three and the declaration still at stable on a candidate. Leaving any of these with no test for the go check to run is a violation.",
+      "met": true,
+      "evidence": "internal/cli/plugin_ref_test.go compares both doctor warnings whole and init's whole next steps for a candidate, a release and three neither builds, and checks the declaration; internal/cli ran uncached and passed in checks/go.log."
+    },
+    {
+      "criterion": "The tests that pin the \"not available\" texts and init's next steps of a build with no module version stay as they are. The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": "No earlier test file is modified in git diff HEAD; go.mod and go.sum are unchanged; .vloop/tmp/checks.json reports go exit 0."
+    }
+  ],
+  "findings": [],
+  "notes": "None. The guides are left to the next task."
+}

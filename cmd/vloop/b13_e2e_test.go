@@ -101,7 +101,7 @@ func TestWorkedExampleB13(t *testing.T) {
 	r.b13Stub(`[{"id":"vloop@vloop","version":"` + version + `","enabled":true}]`)
 	d = r.run(version, "doctor")
 	b5Code(t, d, 0)
-	b5Has(t, d, "✓ plugin")
+	b5Has(t, d, "✓ plugin "+version)
 
 	for _, c := range []struct {
 		name                 string
@@ -131,10 +131,7 @@ func TestWorkedExampleB13(t *testing.T) {
 
 	// No claude on PATH: both checks are not applicable.
 	r.b13Settings("", "", "")
-	sys := "/usr/bin" + string(os.PathListSeparator) + "/bin"
-	if _, err := exec.LookPath("git"); err != nil {
-		t.Skip("no git")
-	}
+	sys := toolPath(t)
 	cmd := exec.Command(b5Binary(t, version), "doctor")
 	cmd.Dir = r.dir
 	cmd.Env = append(cleanEnv(r.home), "PATH="+sys, "GIT_CONFIG_GLOBAL="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1")

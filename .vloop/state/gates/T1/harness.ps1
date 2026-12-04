@@ -1,16 +1,17 @@
-# Shared harness for the B49 gates: builds the fake go, the fake agents and a
-# vloop runner whose module version comes from the environment, then gives
-# each case a fresh home directory (HOME, USERPROFILE, CLAUDE_CONFIG_DIR), a
-# fresh GOBIN holding the runner, and a fresh agent call log. Nothing is
-# written inside the repository.
+# Shared harness for the B50 gates. It builds a vloop whose module version,
+# version and commit each case names, and stub tools; a case is a fresh git
+# repository, a fresh home and a PATH that holds only the stubs the case wants.
+# Nothing is written inside this repository, and no real agent can start.
 $ErrorActionPreference = "Stop"
-$script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
-$script:RealGo = (Get-Command go -ErrorAction Stop).Source
-$script:OriginalPath = $env:PATH
-$script:OriginalHome = $env:HOME
-$script:OriginalProfile = $env:USERPROFILE
-$script:CaseCount = 0
+$script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "../../../..")).Path
 $script:Utf8 = New-Object System.Text.UTF8Encoding $false
+$script:CaseCount = 0
+$script:Symbols = @{ "pass" = "✓"; "warning" = "!"; "problem" = "✗"; "n/a" = "-" }
+
+$script:Check = "[[check]]`nname = `"all`"`npaths = [`"**`"]`nrun = `"true`"`n"
+$script:OnClaude = "shell = `"pwsh`"`n`n" + $script:Check
+$script:WorkOnCopilot = "shell = `"pwsh`"`n`n[agent]`nwork = `"copilot`"`n`n" + $script:Check
+$script:AllOnCopilot = "shell = `"pwsh`"`n`n[agent]`nplan = `"copilot`"`ngate-review = `"copilot`"`nwork = `"copilot`"`nreview = `"copilot`"`nverify = `"copilot`"`nreview-brief = `"copilot`"`n`n" + $script:Check
 
 function Assert-Gate {
     param([bool]$Condition, [string]$Message)
@@ -19,219 +20,158 @@ function Assert-Gate {
 
 function Assert-Equal {
     param($Actual, $Expected, [string]$Message)
-    if ($Actual -cne $Expected) {
-        throw "$Message`nexpected: <$Expected>`nactual:   <$Actual>"
-    }
-}
-
-function Join-GateLines {
-    param([string[]]$Lines)
-    return ($Lines -join "`n")
-}
-
-function New-GateHarness {
-    param([string[]]$Agents = @("claude", "copilot"), [switch]$WithGit)
-    $temp = Join-Path ([IO.Path]::GetTempPath()) ("vloop-gate-" + [Guid]::NewGuid().ToString("N"))
-    $fake = Join-Path $temp "fake"
-    $pristine = Join-Path $temp "pristine"
-    New-Item -ItemType Directory -Force $fake, $pristine | Out-Null
-    $suffix = if ([OperatingSystem]::IsWindows()) { ".exe" } else { "" }
-    & $script:RealGo build -o (Join-Path $fake ("go" + $suffix)) (Join-Path $PSScriptRoot "fakego.go")
-    if ($LASTEXITCODE -ne 0) { throw "building the fake go failed" }
-    $agentExe = Join-Path $temp ("fakeagent" + $suffix)
-    & $script:RealGo build -o $agentExe (Join-Path $PSScriptRoot "fakeagent.go")
-    if ($LASTEXITCODE -ne 0) { throw "building the fake agent failed" }
-    foreach ($agent in $Agents) {
-        Copy-Item $agentExe (Join-Path $fake ($agent + $suffix))
-    }
-    $runner = Join-Path $pristine ("vloop" + $suffix)
-    Push-Location $script:RepoRoot
-    try {
-        & $script:RealGo build -o $runner (Join-Path $PSScriptRoot "runner.go")
-        if ($LASTEXITCODE -ne 0) { throw "building the vloop gate runner failed" }
-    } finally {
-        Pop-Location
-    }
-    $git = (Get-Command git -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    $env:PATH = $fake
-    if ($WithGit) {
-        # The fakes come first, so a real agent beside git is never reached.
-        $env:PATH = $fake + [IO.Path]::PathSeparator + (Split-Path -Parent $git)
-    }
-    return [pscustomobject]@{
-        Temp = $temp
-        Fake = $fake
-        Runner = $runner
-        Suffix = $suffix
-    }
-}
-
-function Remove-GateHarness {
-    param($H)
-    $env:PATH = $script:OriginalPath
-    if ($H) { Remove-Item $H.Temp -Recurse -Force -ErrorAction SilentlyContinue }
-}
-
-# A fresh case: the running vloop reports $Module, the fake go answers
-# @latest with $Latest and -versions with $Versions (the brief's worked
-# example by default). Every fake knob is cleared.
-function New-GateCase {
-    param($H, [string]$Module, [string]$Latest = "v0.14.0", [string]$Versions = "v0.13.0,v0.14.0,v0.15.0-rc.2,v0.15.0-rc.10,v0.15.0-rc.9")
-    $script:CaseCount++
-    $case = Join-Path $H.Temp ("case-" + $script:CaseCount)
-    $homeDir = Join-Path $case "home"
-    $gobin = Join-Path $case "gobin"
-    New-Item -ItemType Directory -Force $homeDir, $gobin | Out-Null
-    $exe = Join-Path $gobin ("vloop" + $H.Suffix)
-    Copy-Item $H.Runner $exe
-
-    $env:HOME = $homeDir
-    $env:USERPROFILE = $homeDir
-    $env:CLAUDE_CONFIG_DIR = Join-Path $homeDir ".claude"
-    $env:VLOOP_GATE_MODULE = $Module
-    $env:VLOOP_GATE_VERSION = $Module.TrimStart("v")
-    $env:VLOOP_GATE_COMMIT = "gate"
-    $env:FAKE_GOBIN = $gobin
-    $env:FAKE_GOPATH = ""
-    $env:FAKE_GO_LATEST = $Latest
-    $env:FAKE_GO_VERSIONS = $Versions
-    $env:FAKE_GO_LIST_FAIL = ""
-    $env:FAKE_GO_VERSIONS_FAIL = ""
-    $env:FAKE_GO_ENV_FAIL = ""
-    $env:FAKE_GO_INSTALL_FAIL = ""
-    $env:FAKE_GO_INSTALL_EXE = ""
-    $env:FAKE_GO_LOG = Join-Path $case "go.log"
-    $env:FAKE_AGENT_LOG = Join-Path $case "agent.log"
-    foreach ($k in @("CLAUDE", "COPILOT")) {
-        foreach ($knob in @("LIST", "LIST_FAIL", "ADD_FAIL", "BAD_REFS", "MARKETPLACE_FAIL", "UPDATE_FAIL")) {
-            Set-Item -Path ("env:FAKE_" + $k + "_" + $knob) -Value ""
-        }
-    }
-    $env:FAKE_CLAUDE_LIST = "[]"
-    $env:FAKE_COPILOT_LIST = "[]"
-    return [pscustomobject]@{
-        Dir = $case
-        Home = $homeDir
-        Exe = $exe
-        Gobin = $gobin
-        GobinShown = [IO.Path]::GetFullPath($gobin).Replace('\', '/')
-        AgentLog = $env:FAKE_AGENT_LOG
-        ClaudeSettings = Join-Path (Join-Path $homeDir ".claude") "settings.json"
-        CopilotSettings = Join-Path (Join-Path $homeDir ".copilot") "settings.json"
-    }
+    if ($Actual -cne $Expected) { throw "$Message`nexpected: <$Expected>`nactual:   <$Actual>" }
 }
 
 function Set-GateFile {
     param([string]$Path, [string]$Content)
     New-Item -ItemType Directory -Force (Split-Path -Parent $Path) | Out-Null
-    [IO.File]::WriteAllText($Path, ($Content -replace "`r`n", "`n"), $script:Utf8)
+    [IO.File]::WriteAllText($Path, $Content.Replace("`r`n", "`n"), $script:Utf8)
 }
 
-function Get-GateFile {
-    param([string]$Path)
-    if (-not (Test-Path -LiteralPath $Path)) { return $null }
-    return [IO.File]::ReadAllText($Path, $script:Utf8)
-}
-
-function Assert-FileBytes {
-    param([string]$Path, [string]$Expected, [string]$Message)
-    Assert-Gate (Test-Path -LiteralPath $Path) "$Message`n$Path does not exist"
-    $actual = [Convert]::ToBase64String([IO.File]::ReadAllBytes($Path))
-    $want = [Convert]::ToBase64String($script:Utf8.GetBytes(($Expected -replace "`r`n", "`n")))
-    if ($actual -cne $want) {
-        throw "$Message`nexpected bytes of: <$Expected>`nactual:            <$(Get-GateFile $Path)>"
+function New-GateHarness {
+    $temp = Join-Path ([IO.Path]::GetTempPath()) ("vloop-gate-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Force $temp | Out-Null
+    $suffix = if ($IsWindows) { ".exe" } else { "" }
+    $h = [pscustomobject]@{
+        Temp = $temp; Suffix = $suffix; Path = $env:PATH
+        Vloop = Join-Path $temp ("vloop" + $suffix); Fake = Join-Path $temp ("fake" + $suffix)
     }
-}
-
-# Structural equality of two JSON texts: parsed, key order kept.
-function Assert-JsonEqual {
-    param([string]$Actual, [string]$Expected, [string]$Message)
-    $a = ($Actual | ConvertFrom-Json) | ConvertTo-Json -Depth 32 -Compress
-    $e = ($Expected | ConvertFrom-Json) | ConvertTo-Json -Depth 32 -Compress
-    if ($a -cne $e) { throw "$Message`nexpected: <$e>`nactual:   <$a>" }
-}
-
-function Invoke-GateCommand {
-    param([string]$Exe, [string[]]$Arguments, [string]$WorkDir = $script:RepoRoot)
-    $id = [Guid]::NewGuid().ToString("N")
-    $stdout = Join-Path ([IO.Path]::GetTempPath()) ("vloop-gate-out-" + $id)
-    $stderr = Join-Path ([IO.Path]::GetTempPath()) ("vloop-gate-err-" + $id)
-    Push-Location $WorkDir
+    $git = (Get-Command git -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+    Push-Location $script:RepoRoot
     try {
-        & $Exe @Arguments 1> $stdout 2> $stderr
-        $code = $LASTEXITCODE
+        go build -o $h.Vloop (Join-Path $PSScriptRoot "runner.go")
+        if ($LASTEXITCODE -ne 0) { throw "building the gate's vloop failed" }
+        go build -o $h.Fake (Join-Path $PSScriptRoot "fake.go")
+        if ($LASTEXITCODE -ne 0) { throw "building the stub tools failed" }
     } finally {
         Pop-Location
     }
-    $out = if (Test-Path $stdout) { [IO.File]::ReadAllText($stdout, $script:Utf8).Replace("`r`n", "`n").TrimEnd("`n") } else { "" }
-    $err = if (Test-Path $stderr) { [IO.File]::ReadAllText($stderr, $script:Utf8).Replace("`r`n", "`n").TrimEnd("`n") } else { "" }
-    Remove-Item $stdout, $stderr -Force -ErrorAction SilentlyContinue
-    return [pscustomobject]@{ Code = $code; Out = $out; Err = $err }
+    # Nothing of the machine's vloop, git, GitHub or agent settings reaches a case.
+    foreach ($v in @(Get-ChildItem env: | Where-Object { $_.Name -match '^(VLOOP_|GIT_|COPILOT_|CLAUDE)' })) {
+        Remove-Item -LiteralPath ("env:" + $v.Name)
+    }
+    foreach ($k in @("GH_TOKEN", "GITHUB_TOKEN")) { Remove-Item -LiteralPath "env:$k" -ErrorAction SilentlyContinue }
+    $env:VLOOP_COPILOT_API_URL = "http://127.0.0.1:9"
+    $env:VLOOP_GITHUB_API_URL = "http://127.0.0.1:9"
+    $env:GIT_CONFIG_NOSYSTEM = "1"
+    $env:FAKE_REAL_GIT = $git
+    return $h
 }
 
-# The agent call log, one "<agent> <args>" per line, joined with LF.
-function Get-GateLog {
+function Remove-GateHarness {
+    param($H)
+    if ($H) {
+        $env:PATH = $H.Path
+        Remove-Item $H.Temp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Invoke-Tool {
+    param([string]$Exe, [string[]]$Arguments, [string]$WorkDir)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo $Exe
+    foreach ($a in $Arguments) { $psi.ArgumentList.Add($a) }
+    $psi.WorkingDirectory = $WorkDir
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = $script:Utf8
+    $psi.StandardErrorEncoding = $script:Utf8
+    # The directory a shell would report, not the one this gate runs in.
+    $psi.Environment["PWD"] = $WorkDir
+    $p = [System.Diagnostics.Process]::Start($psi)
+    $err = $p.StandardError.ReadToEndAsync()
+    $out = $p.StandardOutput.ReadToEnd()
+    $p.WaitForExit()
+    return [pscustomobject]@{
+        Code = $p.ExitCode
+        Out = $out.Replace("`r`n", "`n").TrimEnd("`n")
+        Err = $err.Result.Replace("`r`n", "`n").TrimEnd("`n")
+    }
+}
+
+# A fresh case. -Claude and -Copilot are what the agent's plugin list prints,
+# $null when that agent is not on PATH; {repo} in them is the case's
+# repository and {other} another folder. -Config is .vloop/config.toml.
+function New-GateCase {
+    param($H, [string]$Module = "", [string]$Version = "0.1.0", [string]$Commit = "c010",
+        $Claude = "[]", $Copilot = $null, [string]$ClaudeFail = "", [string]$CopilotFail = "",
+        [string]$Config = $script:OnClaude)
+    $script:CaseCount++
+    $dir = Join-Path $H.Temp ("case-" + $script:CaseCount)
+    $bin = Join-Path $dir "bin"
+    $homeDir = Join-Path $dir "home"
+    $repo = Join-Path $dir "repo"
+    $other = Join-Path $dir "other"
+    New-Item -ItemType Directory -Force $bin, $homeDir, $repo, $other | Out-Null
+    $tools = @("git")
+    if ($null -ne $Claude) { $tools += "claude" }
+    if ($null -ne $Copilot) { $tools += "copilot" }
+    foreach ($t in $tools) { Copy-Item $H.Fake (Join-Path $bin ($t + $H.Suffix)) }
+    $env:PATH = $bin
+    $env:HOME = $homeDir
+    $env:USERPROFILE = $homeDir
+    $env:GIT_CONFIG_GLOBAL = Join-Path $homeDir "gitconfig"
+    Set-GateFile $env:GIT_CONFIG_GLOBAL "[user]`n`tname = gate`n`temail = gate@example.com`n"
+    $env:VLOOP_GATE_MODULE = $Module
+    $env:VLOOP_GATE_VERSION = $Version
+    $env:VLOOP_GATE_COMMIT = $Commit
+    $git = Join-Path $bin ("git" + $H.Suffix)
+    foreach ($a in @(@("init", "-q", "-b", "main"), @("commit", "-q", "--allow-empty", "-m", "base"))) {
+        $r = Invoke-Tool $git $a $repo
+        Assert-Equal $r.Code 0 "git $($a -join ' '): $($r.Err)"
+    }
+    # As the agents record it: the resolved path.
+    $real = (Invoke-Tool $git @("rev-parse", "--show-toplevel") $repo).Out
+    $env:FAKE_AGENT_LOG = Join-Path $dir "agent.log"
+    $env:FAKE_CLAUDE_LIST = ([string]$Claude).Replace("{repo}", $real).Replace("{other}", $other.Replace("\", "/"))
+    $env:FAKE_COPILOT_LIST = [string]$Copilot
+    $env:FAKE_CLAUDE_LIST_FAIL = $ClaudeFail
+    $env:FAKE_COPILOT_LIST_FAIL = $CopilotFail
+    if ($Config) { Set-GateFile (Join-Path $repo ".vloop/config.toml") $Config }
+    return [pscustomobject]@{ Vloop = $H.Vloop; Repo = $repo; Log = $env:FAKE_AGENT_LOG }
+}
+
+function Invoke-Vloop {
+    param($Case, [string[]]$Arguments)
+    return Invoke-Tool $Case.Vloop $Arguments $Case.Repo
+}
+
+function Get-AgentCalls {
     param($Case)
-    if (-not (Test-Path $Case.AgentLog)) { return "" }
-    return [IO.File]::ReadAllText($Case.AgentLog).Replace("`r`n", "`n").TrimEnd("`n")
+    if (-not (Test-Path -LiteralPath $Case.Log)) { return @() }
+    return @([IO.File]::ReadAllLines($Case.Log))
 }
 
-function Assert-Result {
-    param($R, [string[]]$Lines, [string]$Message)
-    Assert-Equal $R.Code 0 "$Message`: exit code (stderr: $($R.Err))"
-    Assert-Equal $R.Out (Join-GateLines $Lines) "$Message`: stdout"
+# vloop doctor, as text and as --json. Lines is the rows as the text form
+# prints them, built from the JSON; the two forms must say the same.
+function Get-Doctor {
+    param($Case, [string]$What)
+    $text = Invoke-Vloop $Case @("doctor")
+    $json = Invoke-Vloop $Case @("doctor", "--json")
+    Assert-Equal $json.Code $text.Code "$What`: exit codes of doctor and doctor --json"
+    $doc = $json.Out | ConvertFrom-Json
+    $lines = @($doc.checks | ForEach-Object {
+            $l = $script:Symbols[$_.result] + " " + $_.name
+            if ($_.message) { $l += " " + $_.message }
+            $l
+        })
+    $shown = @($text.Out -split "`n")
+    Assert-Equal (($shown | Select-Object -SkipLast 1) -join "`n") ($lines -join "`n") "$What`: doctor's rows as text (actual) and as --json (expected)"
+    return [pscustomobject]@{
+        Code = $text.Code; Names = @($doc.checks | ForEach-Object { $_.name }); Lines = $lines; Summary = $shown[-1]; Text = $text.Out
+    }
 }
 
-function Assert-Log {
-    param($Case, [string[]]$Lines, [string]$Message)
-    Assert-Equal (Get-GateLog $Case) (Join-GateLines $Lines) "$Message`: agent calls"
+# The one row named $Name is exactly $Line.
+function Assert-Row {
+    param($Doctor, [string]$Name, [string]$Line, [string]$What)
+    $at = @(0..($Doctor.Names.Count - 1) | Where-Object { $Doctor.Names[$_] -ceq $Name })
+    Assert-Equal $at.Count 1 "$What`: number of $Name rows in`n$($Doctor.Text)`n"
+    Assert-Equal $Doctor.Lines[$at[0]] $Line "$What`: the $Name row"
 }
 
-# The two lines a run prints when neither agent has the vloop plugin.
-$script:NoPlugins = @("plugin claude: not installed", "plugin copilot: not installed")
-$script:Next = "next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository"
-$script:ClaudeUser = '[{"id":"vloop@vloop","version":"0.14.0","scope":"user","enabled":true}]'
-$script:CopilotVloop = '[{"name":"vloop","version":"0.14.0","enabled":true}]'
-
-function Assert-Refusal {
-    param($R, [int]$Code, [string]$Stderr, [string]$Message)
-    Assert-Equal $R.Code $Code "$Message`: exit code (stderr: $($R.Err))"
-    Assert-Equal $R.Err $Stderr "$Message`: stderr"
-    Assert-Equal $R.Out "" "$Message`: stdout"
-}
-
-# The line that tells a run it left the rc channel for the release $V.
-function Get-LeavingLine([string]$V) {
-    return "vloop $V is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate"
-}
-
-function Invoke-GateGit {
-    param([string]$Dir, [string[]]$Arguments)
-    $out = & git -C $Dir @Arguments 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "git $($Arguments -join ' ') failed: $out" }
-    return (@($out) -join "`n").Trim()
-}
-
-# A git repository of the case's own with one commit. Needs -WithGit.
-function New-GateRepo {
-    param($Case, [string]$Name = "repo", [string]$GoModule = "example.com/app")
-    $repo = Join-Path $Case.Dir $Name
-    New-Item -ItemType Directory -Force $repo | Out-Null
-    Invoke-GateGit $repo @("init", "-q", "-b", "main") | Out-Null
-    Invoke-GateGit $repo @("config", "user.name", "gate") | Out-Null
-    Invoke-GateGit $repo @("config", "user.email", "gate@example.com") | Out-Null
-    Set-GateFile (Join-Path $repo "go.mod") "module $GoModule`n`ngo 1.22`n"
-    Invoke-GateGit $repo @("add", "-A") | Out-Null
-    Invoke-GateGit $repo @("commit", "-q", "-m", "Initial") | Out-Null
-    return $repo
-}
-
-# The named row of vloop doctor --json, run in $Repo.
-function Get-DoctorRow {
-    param($Case, [string]$Repo, [string]$Name)
-    $r = Invoke-GateCommand $Case.Exe @("doctor", "--json") $Repo
-    $doc = $r.Out | ConvertFrom-Json
-    $row = @($doc.checks | Where-Object { $_.name -ceq $Name })
-    Assert-Equal $row.Count 1 "doctor has one $Name row ($($r.Out) $($r.Err))"
-    return $row[0]
+function Assert-NoRow {
+    param($Doctor, [string]$Name, [string]$What)
+    Assert-Gate ($Doctor.Names -cnotcontains $Name) "$What`: there is a $Name row in`n$($Doctor.Text)"
 }

@@ -274,7 +274,7 @@ func TestWorkedExampleB14Doctor(t *testing.T) {
 	r := newRunRepo(t)
 	guidelines := func(want string) {
 		t.Helper()
-		res := r.vloop("doctor")
+		res := r.doctor()
 		b5Code(t, res, 0)
 		if got := b14AfterLine(t, res.out, "gate edits"); got != want {
 			t.Fatalf("after the gate edits line %q, want %q in:\n%s", got, want, res.out)

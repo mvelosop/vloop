@@ -206,7 +206,7 @@ func main() {
 	if out, err := exec.Command("go", "build", "-o", filepath.Join(dir, name), src).CombinedOutput(); err != nil {
 		t.Fatalf("build agent stub: %v\n%s", err, out)
 	}
-	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+	t.Setenv("PATH", dir+string(os.PathListSeparator)+toolPath(t, "sh", "pwsh"))
 	marker := filepath.Join(dir, "agent-started")
 	t.Setenv("B40_AGENT_MARKER", marker)
 	return marker

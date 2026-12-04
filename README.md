@@ -72,10 +72,10 @@ copilot --plugin-dir "$(vloop plugin path)"
 
 ## Trying a release candidate
 
-`vloop self-update --channel rc` joins the candidates; without vloop installed, use
-`go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5`. `vloop self-update` pins each
-agent's vloop marketplace to the installed version, so the plugins follow the binary. Before you
-upgrade a repository to a candidate, read [Trying a release candidate](docs/guide/concepts.md#trying-a-release-candidate).
+`vloop self-update --channel rc` joins the candidates; without vloop installed, use `go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5`.
+`vloop self-update` pins each agent's vloop marketplace to the installed version, so the plugins follow the binary. To install the plugin on a
+candidate, use the commands `vloop doctor` prints, which name its tag, or, if the marketplace is already added, install it and run `vloop self-update`.
+Before you upgrade a repository to a candidate, read [Trying a release candidate](docs/guide/concepts.md#trying-a-release-candidate).
 
 ## Quickstart
 

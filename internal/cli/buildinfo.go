@@ -74,3 +74,12 @@ func classifyVersion(v string) versionKind {
 // isRelease reports a module version that was installed from a tag: a release
 // or a candidate.
 func isRelease(module string) bool { return classifyVersion(module) != kindNeither }
+
+// pluginRef is the marketplace ref the printed plugin commands name: a
+// candidate's own tag, else stable.
+func pluginRef(module string) string {
+	if classifyVersion(module) == kindCandidate {
+		return module
+	}
+	return channelStable
+}

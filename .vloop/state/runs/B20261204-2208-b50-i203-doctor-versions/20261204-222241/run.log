@@ -1,0 +1,48 @@
+checking the base: go
+the plan B20261204-0940-b49-i179-release-channels was for docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md — you asked for docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md: resetting and planning fresh
+planning from docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md using opus
+   plan · 6m54s · $2.59 · run $2.59 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+planned: B20261204-2208-b50-i203-doctor-versions — 4 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 6m07s · $0.67 · run $3.26 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/4 done ──
+   Show the versions in doctor and judge the plugin each agent really loads
+   work T1 · 16m36s · $1.02 · run $4.28 / $40.00
+   check go
+   review T1 · 1m13s · $0.56 · run $4.85 / $40.00
+   review: PASS
+   T1 done
+── iteration 2 (2 this run) · T2 · 1/4 done ──
+   Make doctor's and init's marketplace commands match the binary
+   work T2 · 8m46s · $0.30 · run $5.15 / $40.00
+   check go
+   review T2 · 0m25s · $0.25 · run $5.40 / $40.00
+   review: PASS
+   T2 done
+── iteration 3 (3 this run) · T3 · 2/4 done ──
+   Describe the versions and the candidate's plugin commands in the guides
+   work T3 · 8m19s · $0.27 · run $5.67 / $40.00
+   check go
+   review T3 · 0m32s · $0.23 · run $5.90 / $40.00
+   review: PASS
+   T3 done
+── iteration 4 (4 this run) · T4 · 3/4 done ──
+   Close: prove every contract together on the worked example
+   work T4 · 7m04s · $0.28 · run $6.18 / $40.00
+   check go
+   review T4 · 0m25s · $0.20 · run $6.38 / $40.00
+   review: PASS
+   T4 done
+   check go
+   verify · 1m46s · $0.54 · run $6.92 / $40.00
+verify: no findings; 4 example line(s) not run — see .vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241/reports/verify.json
+
+═══ complete ═══
+run:    B20261204-2208-b50-i203-doctor-versions/20261204-222241  (4 iteration(s) this run)
+plan:   4/4 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261204-2208-b50-i203-doctor-versions.md

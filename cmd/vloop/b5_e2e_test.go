@@ -55,7 +55,7 @@ func b5Binary(t *testing.T, version string) string {
 		t.Fatal(err)
 	}
 	ld := "-X main.commit=b5test"
-	if out, err := exec.Command("go", "build", "-overlay", ovp, "-ldflags", ld, "-o", p, ".").CombinedOutput(); err != nil {
+	if out, err := exec.Command("go", "build", "-buildvcs=false", "-overlay", ovp, "-ldflags", ld, "-o", p, ".").CombinedOutput(); err != nil {
 		t.Fatalf("build vloop %s: %v\n%s", version, err, out)
 	}
 	b5Bins[version] = p
@@ -152,7 +152,7 @@ func (r *b5Repo) run(version string, args ...string) result {
 	r.t.Helper()
 	cmd := exec.Command(b5Binary(r.t, version), args...)
 	cmd.Dir = r.dir
-	cmd.Env = append(cleanEnv(r.home), "PATH="+r.stub+string(os.PathListSeparator)+os.Getenv("PATH"),
+	cmd.Env = append(cleanEnv(r.home), "PATH="+r.stub+string(os.PathListSeparator)+toolPath(r.t, stubTools...),
 		"GIT_CONFIG_GLOBAL="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1", "GIT_TERMINAL_PROMPT=0")
 	var o, e bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &o, &e
@@ -253,8 +253,8 @@ func TestWorkedExampleB5Session(t *testing.T) {
 	b5Expect(t, r.run("0.1.0", "config", "get", "metrics.stacks"), 0, []string{"go,javascript,react"}, "")
 	b5Expect(t, r.run("0.1.0", "init"), 1, nil, "vloop: already initialized by vloop 0.1.0 — run vloop upgrade\n")
 
-	b5Expect(t, r.run("0.1.0", "doctor"), 0, []string{"✓ git", "✓ install", "✓ config", "! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (sh here): set it there", "✓ claude", "✓ trust", "✓ gate shell",
-		"- plan", "- branch", "✓ plugin", "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", "✓ guidelines 0 rule(s)", "- self-hosting", "doctor: 0 problem(s), 2 warning(s)"}, "")
+	b5Expect(t, r.run("0.1.0", "doctor"), 0, []string{"✓ vloop 0.1.0 (commit b5test)", "✓ git", "✓ install", "✓ config", "! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (sh here): set it there", "✓ claude", "✓ trust", "✓ gate shell",
+		"- plan", "- branch", "✓ plugin 0.1.0", "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", "✓ guidelines 0 rule(s)", "- self-hosting", "doctor: 0 problem(s), 2 warning(s)"}, "")
 
 	b5Expect(t, r.run("0.1.1", "upgrade"), 0, []string{"updated .vloop/README.md", "updated CLAUDE.md", "updated .vloop/install.json"}, "")
 	b5Expect(t, r.run("0.2.0", "upgrade"), 1, []string{"would update .vloop/README.md", "would update CLAUDE.md"},

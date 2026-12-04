@@ -101,6 +101,11 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	var checks []doctorCheck
 	add := func(name, result, msg string) { checks = append(checks, doctorCheck{name, result, msg}) }
 
+	// the run's preflight has no vloop row
+	if runBrief == nil {
+		add("vloop", resPass, doctorVersion(b))
+	}
+
 	isRepo, head := doctorGit(root, add)
 
 	doctorInstall(b, root, add)
@@ -156,7 +161,13 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	doctorPlanShell(root, plan, hasPlan, runBrief, vals, isRepo, add)
 
 	if !claudeUsed {
-		add("plugin", resNA, claudeNotInUse)
+		msg := claudeNotInUse
+		if runBrief == nil {
+			if v := unusedClaudePlugin(root); v != "" {
+				msg = v + " · " + claudeNotInUse
+			}
+		}
+		add("plugin", resNA, msg)
 	} else if !hasClaude {
 		add("plugin", resNA, "")
 	} else {
@@ -168,6 +179,13 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 			add("copilot plugin", resNA, "")
 		} else {
 			add(doctorCopilotPlugin(b, root))
+		}
+	}
+	// an installed copilot that no session in use runs on shows its plugin too;
+	// with a config that cannot be read, which agents are in use is not known
+	if cerr == nil && !copilotRow && runBrief == nil {
+		if v := unusedCopilotPlugin(root); v != "" {
+			add("copilot plugin", resNA, v+" · "+copilotNotInUse)
 		}
 	}
 	if !claudeUsed {
@@ -185,6 +203,21 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 
 	doctorSelfHosting(b, root, isRepo, head, add)
 	return checks
+}
+
+// doctorVersion is the vloop row's text: the version, and for a build that is
+// neither a release nor a candidate also its commit or, without one, its module.
+func doctorVersion(b Build) string {
+	known := b.Commit != "" && b.Commit != "unknown"
+	switch {
+	case isRelease(b.Module):
+		return b.Version
+	case known:
+		return fmt.Sprintf("%s (commit %s)", b.Version, b.Commit)
+	case b.Module != "":
+		return fmt.Sprintf("%s (module %s)", b.Version, b.Module)
+	}
+	return b.Version + " (commit unknown)"
 }
 
 // doctorInstall adds the install check: the stamp against this binary.
@@ -443,6 +476,9 @@ func copilotKeys(root string) []string {
 // claudeNotInUse is the message of the Claude rows when no session in use runs
 // on claude.
 const claudeNotInUse = "no session in use runs on claude"
+
+// copilotNotInUse is its counterpart in the copilot plugin row.
+const copilotNotInUse = "no session in use runs on copilot"
 
 // claudeInUse reports whether a session in use resolves to claude: agent.plan,
 // agent.gate-review, agent.work or agent.review; agent.verify while run.verify
@@ -934,35 +970,87 @@ func copilotPluginMatches(p copilotPluginEntry) bool {
 	return p.Name == "vloop"
 }
 
+// claudePluginInEffect is the plugin Claude loads in this repository: the
+// first listed entry that counts for it, is enabled and that the repository
+// does not opt out of, else nil. counted reports whether any entry counts.
+func claudePluginInEffect(root string, list []claudePluginEntry) (inEffect *claudePluginEntry, counted bool) {
+	optedOut := pluginOptedOut(root)
+	for i, p := range list {
+		if !claudePluginMatches(root, p) {
+			continue
+		}
+		counted = true
+		if p.Enabled && !optedOut {
+			return &list[i], true
+		}
+	}
+	return nil, counted
+}
+
+// shown is the entry's version and, when the list gives one, its scope.
+func (p claudePluginEntry) shown() string {
+	if p.Scope == "" {
+		return p.Version
+	}
+	return p.Version + " (" + p.Scope + ")"
+}
+
+// unusedClaudePlugin is the plugin in effect of a claude on PATH that no
+// session in use runs on, "" when there is none to show.
+func unusedClaudePlugin(root string) string {
+	var list []claudePluginEntry
+	if !pathHas("claude") || runPluginList("claude", root, &list) != nil {
+		return ""
+	}
+	if p, _ := claudePluginInEffect(root, list); p != nil {
+		return p.shown()
+	}
+	return ""
+}
+
 func doctorPlugin(b Build, root string) (string, string, string) {
 	var list []claudePluginEntry
 	if err := runPluginList("claude", root, &list); err != nil {
 		return "plugin", resWarning, "cannot read claude plugin list --json: " + err.Error()
 	}
-	optedOut := pluginOptedOut(root)
-	counted, found := false, ""
-	for _, p := range list {
-		if !claudePluginMatches(root, p) {
-			continue
-		}
-		counted = true
-		if !p.Enabled || optedOut {
-			continue
-		}
-		if p.Version == b.Version {
-			return "plugin", resPass, ""
-		}
-		if found == "" {
-			found = p.Version
-		}
-	}
+	p, counted := claudePluginInEffect(root, list)
 	switch {
-	case found != "":
-		return "plugin", resWarning, fmt.Sprintf("the vloop plugin is %s but this binary is %s — vloop run is unaffected; vloop self-update updates the binary and the plugin", found, b.Version)
+	case p != nil && p.Version == b.Version:
+		return "plugin", resPass, p.shown()
+	case p != nil:
+		return "plugin", resWarning, fmt.Sprintf("the vloop plugin is %s but this binary is %s — vloop run is unaffected; vloop self-update updates the binary and the plugin", p.Version, b.Version)
 	case counted:
 		return "plugin", resWarning, `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, claude plugin enable vloop@vloop --scope project (or with --scope user, if you disabled it for every repository), or start claude --plugin-dir "$(vloop plugin path)"`
 	}
-	return "plugin", resWarning, `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@stable if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
+	return "plugin", resWarning, `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@` + pluginRef(b.Module) + ` if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session` + otherVersionAdvice(b)
+}
+
+// copilotPluginInEffect is the first enabled entry named vloop, else nil.
+// counted reports whether any entry is named vloop.
+func copilotPluginInEffect(list []copilotPluginEntry) (inEffect *copilotPluginEntry, counted bool) {
+	for i, p := range list {
+		if !copilotPluginMatches(p) {
+			continue
+		}
+		counted = true
+		if p.Enabled {
+			return &list[i], true
+		}
+	}
+	return nil, counted
+}
+
+// unusedCopilotPlugin is the version of the plugin in effect of a copilot on
+// PATH that no session in use runs on, "" when there is none to show.
+func unusedCopilotPlugin(root string) string {
+	var list []copilotPluginEntry
+	if !pathHas("copilot") || runPluginList("copilot", root, &list) != nil {
+		return ""
+	}
+	if p, _ := copilotPluginInEffect(list); p != nil {
+		return p.Version
+	}
+	return ""
 }
 
 // doctorCopilotPlugin is the copilot plugin row: copilot plugin list --json,
@@ -972,29 +1060,26 @@ func doctorCopilotPlugin(b Build, root string) (string, string, string) {
 	if err := runPluginList("copilot", root, &list); err != nil {
 		return "copilot plugin", resWarning, "cannot read copilot plugin list --json: " + err.Error()
 	}
-	counted, found := false, ""
-	for _, p := range list {
-		if !copilotPluginMatches(p) {
-			continue
-		}
-		counted = true
-		if !p.Enabled {
-			continue
-		}
-		if p.Version == b.Version {
-			return "copilot plugin", resPass, ""
-		}
-		if found == "" {
-			found = p.Version
-		}
-	}
+	p, counted := copilotPluginInEffect(list)
 	switch {
-	case found != "":
-		return "copilot plugin", resWarning, fmt.Sprintf("the vloop plugin for copilot is %s but this binary is %s — vloop run is unaffected; vloop self-update updates the binary and the plugin", found, b.Version)
+	case p != nil && p.Version == b.Version:
+		return "copilot plugin", resPass, p.Version
+	case p != nil:
+		return "copilot plugin", resWarning, fmt.Sprintf("the vloop plugin for copilot is %s but this binary is %s — vloop run is unaffected; vloop self-update updates the binary and the plugin", p.Version, b.Version)
 	case counted:
 		return "copilot plugin", resWarning, `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, set enabledPlugins["vloop@vloop"] to true in .claude/settings.json and trust this folder in copilot, or start copilot --plugin-dir "$(vloop plugin path)"`
 	}
-	return "copilot plugin", resWarning, `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop#stable), or copilot --plugin-dir "$(vloop plugin path)" for one session`
+	return "copilot plugin", resWarning, `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop#` + pluginRef(b.Module) + `), or copilot --plugin-dir "$(vloop plugin path)" for one session` + otherVersionAdvice(b)
+}
+
+// otherVersionAdvice ends a "not available" warning with what to do when the
+// commands install another version. A build no tag names gets none:
+// self-update refuses a checkout build.
+func otherVersionAdvice(b Build) string {
+	if !isRelease(b.Module) {
+		return ""
+	}
+	return "; if that installs another version than " + b.Version + ", run vloop self-update here"
 }
 
 // userHomeDir is the seam through which doctor finds the user's home, so tests
