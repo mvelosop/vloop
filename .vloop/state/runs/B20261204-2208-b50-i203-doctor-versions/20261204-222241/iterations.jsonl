@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":227923,"exit":0,"name":"go"}],"ended":"2026-12-04T23:01:51Z","gate":{"duration_ms":36458,"exit":0},"iteration":1,"outcome":"done","run_id":"B20261204-2208-b50-i203-doctor-versions","schema":"iteration/v2","started":"2026-12-04T22:39:37Z","task":"T1"}

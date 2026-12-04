@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/4 done** · iteration 0
+**Status:** running · **1/4 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T22:39:37Z
+**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:01:51Z
 
 ## Progress
 
-- [ ] **T1** — Show the versions in doctor and judge the plugin each agent really loads
+- [x] **T1** — Show the versions in doctor and judge the plugin each agent really loads
 - [ ] **T2** — Make doctor's and init's marketplace commands match the binary
 - [ ] **T3** — Describe the versions and the candidate's plugin commands in the guides
 - [ ] **T4** — Close: prove every contract together on the worked example
@@ -17,7 +17,7 @@
 
 ### T1 — Show the versions in doctor and judge the plugin each agent really loads
 
-`pending` · depends on: none
+`done` · depends on: none
 
 A pasted vloop doctor output does not say which vloop or which plugins produced it, and one plugin at the right version hides an old one that Claude loads instead. This task adds the vloop row, puts the version in the plugin rows (also for an installed agent that no session in use runs on) and makes only the plugin in effect decide. T2 changes the advice in the same rows, so their texts outside V1 and V2 stay as they are here.
 

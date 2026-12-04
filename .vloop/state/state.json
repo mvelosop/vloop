@@ -5,9 +5,9 @@
   "base": "a677d27ae901f21e19bcbce7092e17fd7b541bcf",
   "branch": "B20261204-2208-b50-i203-doctor-versions",
   "status": "running",
-  "iteration": 0,
+  "iteration": 1,
   "created": "2026-12-04T22:26:32Z",
-  "updated": "2026-12-04T22:39:37Z",
+  "updated": "2026-12-04T23:01:51Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -64,7 +64,7 @@
         "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

@@ -10,3 +10,10 @@ planned: B20261204-2208-b50-i203-doctor-versions — 4 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 6m07s · $0.67 · run $3.26 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/4 done ──
+   Show the versions in doctor and judge the plugin each agent really loads
+   work T1 · 16m36s · $1.02 · run $4.28 / $40.00
+   check go
+   review T1 · 1m13s · $0.56 · run $4.85 / $40.00
+   review: PASS
+   T1 done

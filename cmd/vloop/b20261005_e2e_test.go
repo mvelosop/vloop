@@ -197,7 +197,7 @@ func TestWorkedExampleB11(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(fake), 0o755); err != nil {
 			t.Fatal(err)
 		}
-		r := s.run([]string{"PATH=" + bin + string(os.PathListSeparator) + os.Getenv("PATH")}, "doctor")
+		r := s.run([]string{"PATH=" + bin + string(os.PathListSeparator) + toolPath(t, "sh")}, "doctor")
 		if !strings.Contains(r.out+r.err, "! plugin /vloop:operate is not available in your interactive sessions") {
 			t.Errorf("doctor with no marketplace plugin: %s%s", r.out, r.err)
 		}

@@ -63,9 +63,10 @@ func TestWorkedExampleLocalConfigFirstBlock(t *testing.T) {
 		t.Fatalf(".gitignore lacks the local line:\n%s", s.read(".gitignore"))
 	}
 
+	path := "PATH=" + toolPath(t, "sh")
 	doctorRows := func() []string {
 		t.Helper()
-		r := s.run(nil, "doctor")
+		r := s.run([]string{path}, "doctor")
 		var rows []string
 		for _, l := range strings.Split(r.out, "\n") {
 			if strings.Contains(l, "config.local") {

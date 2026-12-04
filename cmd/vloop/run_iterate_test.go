@@ -579,9 +579,9 @@ func TestRunCompletePlanOfAnotherBriefIsNotValidated(t *testing.T) {
 
 	// The bare doctor passes the complete plan, text and --json.
 	want := "a complete plan of " + runBrief + " — the next brief's plan replaces it"
-	res := r.vloop("doctor")
+	res := r.doctor()
 	wantIn(t, "doctor", res.out, "✓ plan "+want)
-	res = r.vloop("--json", "doctor")
+	res = r.doctor("--json")
 	wantIn(t, "doctor --json", res.out, `"name":"plan","result":"pass","message":"`+want+`"`)
 
 	// A resume or a bare run validates it.

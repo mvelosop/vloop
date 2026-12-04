@@ -1,0 +1,69 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "vloop doctor's first row, in text and in --json, is named vloop and always a pass. Its text is `<version>` for a release or a candidate (also when it has a commit); else `<version> (commit <commit>)`; else, with the commit empty or unknown, `<version> (module <module>)`; else `<version> (commit unknown)`. It is also first with a config that cannot be read.",
+      "met": true,
+      "evidence": "internal/cli/doctor.go runDoctor adds the vloop row before the git check, only when runBrief is nil; doctorVersion gives the four forms and asks isRelease; TestDoctorVloopRow asserts the first --json row for each form and with an unreadable config; TestDoctorWorkedExampleText pins the text line"
+    },
+    {
+      "criterion": "The plugin in effect is the first entry of claude plugin list --json that counts for this repository (as claudePluginMatches says today), is enabled, and that the repository does not opt out of; Copilot's is the first enabled entry named vloop. Only that one decides: an old one listed first gives today's mismatch warning naming its version, although a later one matches.",
+      "met": true,
+      "evidence": "claudePluginInEffect returns the first listed entry that matches claudePluginMatches, is enabled and is not opted out; copilotPluginInEffect the first enabled vloop entry; doctorPlugin and doctorCopilotPlugin judge only that one; TestDoctorPluginInEffect and TestDoctorCopilotPluginInEffect cover the orders"
+    },
+    {
+      "criterion": "When they pass, the plugin row's text is `<plugin version> (<scope>)`, or the version alone for an entry without a scope, and the copilot plugin row's is `<plugin version>`.",
+      "met": true,
+      "evidence": "claudePluginEntry.shown() gives version (scope) or the version alone; doctorCopilotPlugin passes with p.Version; asserted in both InEffect tests"
+    },
+    {
+      "criterion": "For an agent that no session in use runs on, whose CLI is on PATH and whose plugin is in effect, at any version, the row is n/a: `<plugin version> (<scope>) · no session in use runs on claude` (the version alone without a scope), or `<plugin version> · no session in use runs on copilot`, the latter right after the plugin row. With no CLI, no plugin in effect, a list that cannot be read, or a config that cannot be read, the output is today's, with no copilot plugin row.",
+      "met": true,
+      "evidence": "runDoctor appends the n/a texts through unusedClaudePlugin and unusedCopilotPlugin, which need the CLI on PATH, a readable list and a plugin in effect; the copilot row requires cerr == nil and follows plugin; with an unreadable config claudeUsed is true and no unused row is added; TestDoctorCopilotNotInUse and TestDoctorClaudeNotInUse"
+    },
+    {
+      "criterion": "Every other text and result of both rows is unchanged (the mismatch, `installed but not enabled…` and `cannot read…` warnings, and the n/a with no text when an agent in use cannot run), and so are the exit codes, the problem and warning counts and the shape of the --json document.",
+      "met": true,
+      "evidence": "the diff leaves the mismatch, not-enabled and cannot-read strings and the empty n/a branches as they were; the new texts are on pass or n/a rows only, so counts and exit codes do not move; doctorCheck and the JSON document are not touched"
+    },
+    {
+      "criterion": "vloop run's preflight prints and refuses what it does today, has no vloop row and runs no plugin list of an agent that no session in use runs on.",
+      "met": true,
+      "evidence": "the vloop row, unusedClaudePlugin and unusedCopilotPlugin are all guarded by runBrief == nil; writeRunPreflightChecks prints no passing row, so the new pass texts do not show; TestPreflightListsNoPluginOfAnAgentNotInUse covers both agents"
+    },
+    {
+      "criterion": "Violations the review must rule on: a warning or a problem about an agent that no session in use runs on; a second place that tells a release from a candidate; vloop run's preflight listing plugins it does not list today; doctor reading another file of Claude's to find the plugin in effect.",
+      "met": true,
+      "evidence": "no warning or problem is added for an unused agent; the vloop row uses isRelease from buildinfo.go; preflight lists are guarded by runBrief; no new file of Claude's is read"
+    },
+    {
+      "criterion": "Committed Go tests in internal/cli, on the doctor tests' stub environment, cover each form of the vloop row, the two Claude entries in both orders, the project entry of another folder, the passing texts, both agents not in use (listed, not listed, list failing), the config that cannot be read, and the preflight running no new list. Leaving any of this behaviour with no test for the go check to run is a violation.",
+      "met": true,
+      "evidence": "internal/cli/doctor_versions_test.go on newDoctorEnv covers each vloop form, both Claude orders, another folder's project entry, the passing texts, both agents unused (listed, not listed, failing list), the unreadable config and the preflight; the go check ran internal/cli and passed"
+    },
+    {
+      "criterion": "An earlier test changes only where it pins what this contract changes, and only to the new behaviour: the exact doctor output (the vloop row, the passing rows' texts), the test that no copilot runs without a copilot key (it becomes: its failing list adds no row), the plugin n/a text where every session is on copilot and the stub claude lists vloop, and tests that pass a plugin row because any entry matches. The tests that pin the \"not available\" texts stay as they are.",
+      "met": true,
+      "evidence": "changed assertions: TestDoctorWorkedExampleText and TestWorkedExampleB5Session (vloop row, passing texts), TestWorkedExampleB13 (passing plugin text), TestDoctorNoCopilotPluginRow (a failing list adds no row, as the criterion states); other edits are PATH or -buildvcs only; the not-available texts are unchanged"
+    },
+    {
+      "criterion": "No test that runs doctor can start a real agent: each uses a PATH that holds only stubs and the tools it needs. In cmd/vloop that changes the PATH of the tests that run doctor with the machine's own: b5_e2e_test.go, b20261005_e2e_test.go, b40_mixed_os_test.go, b39_worked_example_test.go and any other found (run_harness_test.go also appends the machine's PATH). b5Binary builds with -buildvcs=false. The tests there that skip on Windows get the same changes.",
+      "met": true,
+      "evidence": "cmd/vloop/toolpath_test.go builds a PATH of the named tools only; every doctor invocation found by grep in cmd/vloop uses it, runRepo.doctor, b40StubAgent or the existing stub-only noClaudeRepo; internal/cli doctor tests use doctorEnv's PATH; b5Binary has -buildvcs=false"
+    },
+    {
+      "criterion": "The gate builds vloop from cli.Execute and cli.Build with its fields Version, Commit and Module, which exist today in internal/cli/root.go: they keep their names and meaning.",
+      "met": true,
+      "evidence": "internal/cli/root.go is not in the diff; doctor.go reads b.Version, b.Commit and b.Module"
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: go exit 0, its log shows every package ok; go.mod and go.sum are unchanged; no earlier assertion is loosened beyond the licensed changes"
+    }
+  ],
+  "findings": [],
+  "notes": "The Windows branch of toolPath in cmd/vloop/toolpath_test.go was not run on Windows here. Tests that only run vloop run in cmd/vloop still append the machine's PATH; the preflight lists no plugin of an unused agent, so this task does not change what they can start."
+}

@@ -195,7 +195,7 @@ func TestDoctorWorkedExampleText(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		wantShell = "pwsh"
 	}
-	want := "✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
+	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
 	if code != 0 || out != want {
 		t.Errorf("exit %d, output:\n%s\nwant:\n%s", code, out, want)
 	}
@@ -460,10 +460,7 @@ func TestDoctorNoCopilotPluginRow(t *testing.T) {
 	os.WriteFile(filepath.Join(e.stub, "copilot"), []byte("#!/bin/sh\necho x >> '"+e.stub+"/copilot.cwd'\nexit 3\n"), 0o755)
 	out, _ := e.run("--json", "doctor")
 	if strings.Contains(out, `"copilot plugin"`) {
-		t.Errorf("a copilot plugin row with no copilot key:\n%s", out)
-	}
-	if len(e.copilotCwds()) != 0 {
-		t.Error("copilot ran with no copilot key")
+		t.Errorf("a copilot plugin row for a failing list and no copilot key:\n%s", out)
 	}
 }
 
