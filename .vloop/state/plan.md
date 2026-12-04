@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/6 done** · iteration 5
+**Status:** running · **5/6 done** · iteration 6
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:33:29Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:46:47Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Add the rc channel to vloop self-update
 - [x] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
 - [x] **T4** — Move the stable branch when publish publishes a release · 1 attempt(s)
-- [ ] **T5** — Describe the two channels in the guides
+- [x] **T5** — Describe the two channels in the guides
 - [ ] **T6** — Close: prove every contract together and walk a whole release cycle
 
 ## Tasks
@@ -122,7 +122,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Describe the two channels in the guides
 
-`pending` · depends on: T4
+`done` · depends on: T4
 
 The guides still say that self-update never installs a candidate and that each next one must be named, which T2 made untrue. This task rewrites the passages the brief names so a reader learns the two channels, how to join rc, when it ends and how to go back, and so whoever releases knows that a release moves stable.
 

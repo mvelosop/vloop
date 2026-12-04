@@ -33,4 +33,6 @@ and prints what it would do.
 merge, finds the release commit on `main`, tags it (annotated), pushes the
 tag and creates the GitHub release. It then waits for the module proxy and
 installs the version into a temporary directory to prove the public install.
+Last, a release moves the `stable` branch on origin to the release commit,
+never by force; a candidate (a version with a suffix) does not move it.
 Done steps are skipped, so a re-run finishes an interrupted release.

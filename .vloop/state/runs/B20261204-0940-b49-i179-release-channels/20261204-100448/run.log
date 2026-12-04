@@ -58,3 +58,10 @@ committing the plan
    review T4 · 0m50s · $0.29 · run $8.62 / $40.00
    review: PASS
    T4 done
+── iteration 6 (6 this run) · T5 · 4/6 done ──
+   Describe the two channels in the guides
+   work T5 · 8m03s · $0.28 · run $8.90 / $40.00
+   check go
+   review T5 · 0m34s · $0.24 · run $9.14 / $40.00
+   review: PASS
+   T5 done

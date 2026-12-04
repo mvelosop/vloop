@@ -1,0 +1,44 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "docs/guide/concepts.md, Trying a release candidate, keeps its heading and says: stable is the default, for the binary and the marketplace; `vloop self-update --channel rc` joins rc; plain self-update on a candidate installs the next one; the release ends it, and you join again for the next cycle; `--channel stable` goes back to the latest release.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff: heading 'Trying a release candidate' unchanged; the new intro says stable is the default for the binary and the marketplace and gives `vloop self-update --channel rc`; the bullets say plain self-update on a candidate installs the next one, the release ends it and you join again with --channel rc, and `--channel stable` goes back to the latest release. This matches the channel and target logic in internal/cli/selfupdate.go."
+    },
+    {
+      "criterion": "The next-candidate bullet, which says plain self-update keeps the binary, is replaced. The Repositories bullet stays, and adds that going back leaves a repository upgraded on the candidate refused by the older vloop. The plugin bullet says that a marketplace added without stable follows main, which may carry a candidate, until self-update pins it.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff: the 'next candidate' bullet is rewritten; the Repositories bullet stays and adds that the older vloop reached with --channel stable refuses the repository; the plugin bullet says a marketplace added without stable follows main, which may carry a candidate, until self-update pins it, and keeps the pin to the installed tag."
+    },
+    {
+      "criterion": "docs/guide/concepts.md, release step 3, and tools/release/README.md, publish, both say that a release moves stable and a candidate does not.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md release step 3 and tools/release/README.md under publish both add that a release moves stable and a candidate does not; this agrees with moveStable in tools/release/publish.go."
+    },
+    {
+      "criterion": "README.md, Trying a release candidate, uses `vloop self-update --channel rc` instead of naming a version, keeps `go install github.com/mvelosop/vloop/cmd/vloop@<candidate>` as the way without vloop installed, and keeps its link to the guide.",
+      "met": true,
+      "evidence": "README.md diff: the first sentence now gives `vloop self-update --channel rc`, keeps `go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5` for those without vloop, and the link to docs/guide/concepts.md#trying-a-release-candidate is unchanged."
+    },
+    {
+      "criterion": "No sentence left in README.md or docs/guide/ says that self-update never installs a candidate, or that a candidate user must name the next one. No text shows a marketplace add command without stable, and no unrelated passage changes.",
+      "met": true,
+      "evidence": "Searched README.md and docs/guide/ for self-update, candidate and latest release: no sentence says self-update never installs a candidate or that the next one must be named. Every `marketplace add` there, wrapped lines included, carries @stable or #stable. The diff touches only the named passages. README.md's Install sentence on `latest release` follows an @latest install and stays true."
+    },
+    {
+      "criterion": "This task ships no behaviour, so it leaves no new test; docs/guide/commands.md stays what the generator writes.",
+      "met": true,
+      "evidence": "git diff HEAD changes only README.md, docs/guide/concepts.md and tools/release/README.md outside .vloop/; docs/guide/commands.md has no diff and no test was added."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes.",
+      "met": true,
+      "evidence": "checks.json: go exit 0; its log shows every package ok, including cmd/gendocs and tools/release."
+    }
+  ],
+  "findings": [],
+  "notes": "README.md is 199 lines, one under the cap that a test enforces."
+}

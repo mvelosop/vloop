@@ -41,3 +41,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** go run ./tools/release publish now ends, after the install check and before `published …`, by creating, fast-forwarding or keeping origin's stable branch for a release, and by saying a candidate does not move it; --dry-run prints the matching line.
 - **Files:** tools/release/publish.go, tools/release/main.go, tools/release/publish_test.go
 - **Notes for next iteration:** The implementation is in the previous T4 commit; this attempt only adds tests to tools/release/publish_test.go (install failure leaves stable unmoved; candidate and dry run never read stable, TestPublishStableNotRead). The previous check_failed was TestCloseRefusals/both_flags in internal/cli, where git commit in a temp repository failed with `unable to create temporary file: Invalid argument`; internal/cli does not depend on tools/release. moveStable and isAncestor are in tools/release/publish.go; git() in main.go returns a *gitError that unwraps to the exec error, text unchanged, so merge-base exit 1 is told from a git failure. No earlier test changed: e2e_test.go and TestPublishProxyAndRerun match publish output by suffix or substring. tools/release/README.md and the guides do not mention stable yet (C4, T5).
+
+## T5 — Describe the two channels in the guides
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The guides now describe the stable and rc channels: how to join rc, that the release ends it, how to go back, what going back does to an upgraded repository, and that a release moves the stable branch while a candidate does not.
+- **Files:** README.md, docs/guide/concepts.md, tools/release/README.md
+- **Notes for next iteration:** README.md is 199 lines and TestReadmeMatchesCommandTree caps it under 200: any added README line must be paid for by removing one. docs/guide/commands.md was not touched. No new test (docs only).
