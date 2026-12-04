@@ -69,7 +69,7 @@ func newSelfUpdate(b Build, g *Globals) *cobra.Command {
 	}
 	cmd.Flags().BoolVar(&check, "check", false, "report whether an update is available without installing")
 	cmd.Flags().StringVar(&channel, "channel", "", "follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's")
-	cmd.Flags().StringVar(&version, "version", "", "install the exact `version` instead of the latest release")
+	cmd.Flags().StringVar(&version, "version", "", "install the exact `version` instead of following a channel")
 	return cmd
 }
 

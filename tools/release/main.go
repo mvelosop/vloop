@@ -4,7 +4,8 @@
 //	release notes <from> <to>   the release notes for the range from..to, on stdout
 //	release paths               fail on a repository file path the module zip rejects
 //	release prepare <version>   check a release; --dry-run writes nothing
-//	release publish <version>   tag the merged release commit and create the GitHub release
+//	release publish <version>   tag the merged release commit, create the GitHub release and
+//	                            move the stable branch, unless it is a candidate
 package main
 
 import (
