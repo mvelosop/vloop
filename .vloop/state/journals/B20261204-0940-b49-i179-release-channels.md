@@ -55,3 +55,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The T1 to T5 pieces hold together: the T6 gate passed with no fix to the product code. internal/cli/selfupdate_test.go now has TestSelfUpdateChannelWholeCycle, which walks one machine from v0.14.0 through rc, the release and back with the Go fakes, asserting each step's output and that nothing is written in the home directory.
 - **Files:** internal/cli/selfupdate_test.go
 - **Notes for next iteration:** Only a test was added; no earlier test changed and no dependency was added. Inside a loop session, internal/cli tests inherit VLOOP_PLAN_SHA256, so the check and the gate were run with env -u VLOOP_PLAN_SHA256.
+
+## Run ended — complete
+
+- **Run:** `B20261204-0940-b49-i179-release-channels` · 7 iteration(s) this run
+- **Plan:** 6/6 done, 0 blocked

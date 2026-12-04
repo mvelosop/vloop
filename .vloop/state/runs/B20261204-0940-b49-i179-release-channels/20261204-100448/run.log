@@ -72,3 +72,11 @@ committing the plan
    review T6 · 0m49s · $0.18 · run $9.65 / $40.00
    review: PASS
    T6 done
+   check go
+   verify · 3m20s · $0.78 · run $10.43 / $40.00
+verify: 3 finding(s); 4 example line(s) not run — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/reports/verify.json
+
+═══ complete ═══
+run:    B20261204-0940-b49-i179-release-channels/20261204-100448  (7 iteration(s) this run)
+plan:   6/6 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261204-0940-b49-i179-release-channels.md
