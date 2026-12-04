@@ -359,6 +359,16 @@ func TestPublishStable(t *testing.T) {
 	r2 := f.release("v0.2.0")
 	f.release("v0.2.1-rc.1") // main is past the release commit
 	f.dryRun("v0.2.0", "stable: would move to v0.2.0")
+
+	// A release that does not install never reaches stable.
+	report := filepath.Join(f.stubs, "report")
+	if err := os.WriteFile(report, []byte("9.9.9\nv9.9.9\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f.failed("v0.2.0", "reports version 9.9.9", "")
+	if err := os.Remove(report); err != nil {
+		t.Fatal(err)
+	}
 	f.published("v0.2.0", "stable: created at v0.2.0", r2)
 	f.published("v0.2.0", "stable: already done", r2)
 
@@ -385,6 +395,28 @@ func TestPublishStable(t *testing.T) {
 	// A candidate does not look at it.
 	f.release("v0.5.0-rc.1")
 	f.published("v0.5.0-rc.1", "stable: not moved, v0.5.0-rc.1 is a candidate", aside)
+}
+
+// Neither a candidate nor a dry run reads stable: both succeed when every git
+// command that names it fails.
+func TestPublishStableNotRead(t *testing.T) {
+	f := newStableFixture(t)
+	f.release("v0.2.0")
+	f.release("v0.3.0-rc.1")
+	real, err := exec.LookPath("git")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stub := "#!/bin/sh\ncase \"$*\" in *refs/heads/stable*) echo planted >&2; exit 128;; esac\nexec \"" + real + "\" \"$@\"\n"
+	if err := os.WriteFile(filepath.Join(f.stubs, "git"), []byte(stub), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	f.dryRun("v0.2.0", "stable: would move to v0.2.0")
+	f.dryRun("v0.3.0-rc.1", "stable: not moved, v0.3.0-rc.1 is a candidate")
+	code, out, errs := pub(f.dir, "v0.3.0-rc.1")
+	if code != 0 || errs != "" || !strings.Contains(out, "\nstable: not moved, v0.3.0-rc.1 is a candidate\npublished ") {
+		t.Errorf("candidate: exit %d stdout %q stderr %q", code, out, errs)
+	}
 }
 
 // A git failure while reading stable or testing ancestry is reported: it is

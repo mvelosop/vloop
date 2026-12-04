@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "go run ./tools/release publish now ends, after the install check and before `published …`, by creating, fast-forwarding or keeping origin's stable branch for a release, and by saying a candidate does not move it; --dry-run prints the matching line.",
+  "files": ["tools/release/publish.go", "tools/release/main.go", "tools/release/publish_test.go"],
+  "verified": "vloop task gate T4 exited 0 (gate T4: pass); env -u VLOOP_PLAN_SHA256 go run ./tools/check exited 0, with internal/cli taken from the test cache.",
+  "notes": "The implementation is in the previous T4 commit; this attempt only adds tests to tools/release/publish_test.go (install failure leaves stable unmoved; candidate and dry run never read stable, TestPublishStableNotRead). The previous check_failed was TestCloseRefusals/both_flags in internal/cli, where git commit in a temp repository failed with `unable to create temporary file: Invalid argument`; internal/cli does not depend on tools/release. moveStable and isAncestor are in tools/release/publish.go; git() in main.go returns a *gitError that unwraps to the exec error, text unchanged, so merge-base exit 1 is told from a git failure. No earlier test changed: e2e_test.go and TestPublishProxyAndRerun match publish output by suffix or substring. tools/release/README.md and the guides do not mention stable yet (C4, T5)."
+}

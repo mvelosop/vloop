@@ -51,3 +51,10 @@ committing the plan
    work T4 · 9m55s · $0.41 · run $7.96 / $40.00
    check go
    CHECK FAIL T4 — check go failed — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/checks/004-go.fail.log; review skipped
+── iteration 5 (5 this run) · T4 · 3/6 done ──
+   Move the stable branch when publish publishes a release
+   work T4 · 4m54s · $0.38 · run $8.33 / $40.00
+   check go
+   review T4 · 0m50s · $0.29 · run $8.62 / $40.00
+   review: PASS
+   T4 done
