@@ -17,6 +17,13 @@ import (
 
 const selfUpdateModule = "github.com/mvelosop/vloop"
 
+// The release channels self-update follows. Nothing stores one: the running
+// vloop's version says which it is on, and --channel overrides it for one run.
+const (
+	channelStable = "stable"
+	channelRC     = "rc"
+)
+
 var selfUpdateExecutable = os.Executable
 var selfUpdateGOOS = runtime.GOOS
 var selfUpdateRemove = os.Remove
@@ -35,6 +42,7 @@ type selfUpdateDocument struct {
 	Schema    string             `json:"schema"`
 	Current   string             `json:"current"`
 	Target    string             `json:"target"`
+	Channel   string             `json:"channel"`
 	Newer     bool               `json:"newer"`
 	Installed bool               `json:"installed"`
 	Dir       string             `json:"dir"`
@@ -43,21 +51,39 @@ type selfUpdateDocument struct {
 
 func newSelfUpdate(b Build, g *Globals) *cobra.Command {
 	var check bool
-	var version string
+	var channel, version string
 	cmd := &cobra.Command{
-		Use:   "self-update [--check] [--version <v>]",
+		Use:   "self-update [--check] [--channel <c>] [--version <v>]",
 		Short: "Update the vloop binary and installed plugins",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return runSelfUpdate(b, g, check, cmd.Flags().Changed("version"), version, cmd.OutOrStdout())
+			opts := selfUpdateOptions{
+				check:      check,
+				explicit:   cmd.Flags().Changed("version"),
+				version:    version,
+				hasChannel: cmd.Flags().Changed("channel"),
+				channel:    channel,
+			}
+			return runSelfUpdate(b, g, opts, cmd.OutOrStdout())
 		},
 	}
 	cmd.Flags().BoolVar(&check, "check", false, "report whether an update is available without installing")
+	cmd.Flags().StringVar(&channel, "channel", "", "follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's")
 	cmd.Flags().StringVar(&version, "version", "", "install the exact `version` instead of the latest release")
 	return cmd
 }
 
-func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, out interface {
+// selfUpdateOptions are the command's flags; explicit and hasChannel say that
+// --version and --channel were given, even empty.
+type selfUpdateOptions struct {
+	check      bool
+	explicit   bool
+	version    string
+	hasChannel bool
+	channel    string
+}
+
+func runSelfUpdate(b Build, g *Globals, opts selfUpdateOptions, out interface {
 	Write([]byte) (int, error)
 }) error {
 	goPath, err := exec.LookPath("go")
@@ -68,23 +94,53 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 		return Problem(errors.New("this vloop was built from a checkout, not installed from a release — build it again from the checkout, or go install github.com/mvelosop/vloop/cmd/vloop@latest"))
 	}
 
-	target := requested
+	check, explicit := opts.check, opts.explicit
+	if opts.hasChannel {
+		if opts.channel != channelStable && opts.channel != channelRC {
+			return Usage(fmt.Errorf("--channel %s is not stable or rc", opts.channel))
+		}
+		if explicit {
+			return Usage(errors.New("--channel and --version cannot be used together"))
+		}
+	}
+
+	// With --version there is no channel.
+	channel, target := "", opts.version
 	if explicit {
 		if !strings.HasPrefix(target, "v") || !semver.IsValid(target) {
 			return Usage(fmt.Errorf("--version %s is not a version like v0.15.0", target))
 		}
 	} else {
-		target, err = latestVloopVersion(goPath)
-		if err != nil {
-			return Problem(fmt.Errorf("cannot find the latest release: %s", err))
+		channel = selfUpdateChannel(b.Module, opts)
+		if channel == channelRC {
+			target, err = newestVloopVersion(goPath)
+			if err != nil {
+				return Problem(fmt.Errorf("cannot find the newest version: %s", err))
+			}
+		} else {
+			target, err = latestVloopVersion(goPath)
+			if err != nil {
+				return Problem(fmt.Errorf("cannot find the latest release: %s", err))
+			}
 		}
 	}
 
 	newer := semver.Compare(target, b.Module) > 0
+	var installNeeded bool
+	switch {
+	case explicit:
+		installNeeded = target != b.Module
+	case channel == channelStable && classifyVersion(b.Module) == kindCandidate:
+		// Leaving the candidates was asked for, so it may go back.
+		installNeeded = true
+	default:
+		installNeeded = newer
+	}
 	doc := selfUpdateDocument{
 		Schema:  "self-update/v1",
 		Current: b.Module,
 		Target:  target,
+		Channel: channel,
 		Newer:   newer,
 		Plugins: []selfUpdatePlugin{},
 	}
@@ -96,24 +152,32 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 		if err != nil {
 			return err
 		}
-		label, action := "latest", "up to date"
-		if explicit {
-			label = "target"
-			action = "already running"
-			if target != b.Module {
+		label, shown, action := "latest", target, "up to date"
+		if channel == channelRC {
+			shown += " (rc channel)"
+		}
+		switch {
+		case explicit:
+			label, action = "target", "already running"
+			if installNeeded {
 				action = "vloop self-update --version " + target + " installs it"
 			}
-		} else if newer {
+		case installNeeded && opts.hasChannel:
+			action = "vloop self-update --channel " + channel + " installs it"
+		case installNeeded:
 			action = "vloop self-update installs it"
 		}
-		_, err = fmt.Fprintf(out, "%s   %s — %s\n", label, target, action)
+		_, err = fmt.Fprintf(out, "%s   %s — %s\n", label, shown, action)
 		return err
 	}
 
-	installNeeded := (explicit && target != b.Module) || (!explicit && newer)
 	if !installNeeded {
 		if !g.JSON && !explicit {
-			if _, err = fmt.Fprintf(out, "vloop %s is up to date (latest release %s)\n", b.Module, target); err != nil {
+			found := "latest release"
+			if channel == channelRC {
+				found = "newest on the rc channel:"
+			}
+			if _, err = fmt.Fprintf(out, "vloop %s is up to date (%s %s)\n", b.Module, found, target); err != nil {
 				return err
 			}
 		}
@@ -162,13 +226,20 @@ func runSelfUpdate(b Build, g *Globals, check, explicit bool, requested string, 
 		}
 	}
 
-	root, err := os.Getwd()
-	if err != nil {
-		return err
-	}
+	// tag is the version of the vloop left running.
 	tag := b.Module
 	if doc.Installed {
 		tag = target
+	}
+	if !g.JSON && channel == channelRC && classifyVersion(tag) == kindRelease {
+		if _, err := fmt.Fprintf(out, "vloop %s is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate\n", tag); err != nil {
+			return err
+		}
+	}
+
+	root, err := os.Getwd()
+	if err != nil {
+		return err
 	}
 	plugins, updated, err := updateSelfUpdatePlugins(root, tag, out, g.JSON)
 	if err != nil {
@@ -521,13 +592,27 @@ func installSelfUpdate(goPath, target, exe string) error {
 	return fmt.Errorf("go install failed: %s", line)
 }
 
-func latestVloopVersion(goPath string) (string, error) {
+// selfUpdateChannel is --channel's value, else rc when the running vloop is a
+// candidate, else stable.
+func selfUpdateChannel(running string, opts selfUpdateOptions) string {
+	if opts.hasChannel {
+		return opts.channel
+	}
+	if classifyVersion(running) == kindCandidate {
+		return channelRC
+	}
+	return channelStable
+}
+
+// goListVloop runs go list -m -json outside any module and returns what it
+// printed; a failure is the first line of go's output.
+func goListVloop(goPath string, args ...string) ([]byte, error) {
 	tmp, err := os.MkdirTemp("", "vloop-self-update-")
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	defer os.RemoveAll(tmp)
-	cmd := exec.Command(goPath, "list", "-m", "-json", selfUpdateModule+"@latest")
+	cmd := exec.Command(goPath, append([]string{"list", "-m", "-json"}, args...)...)
 	cmd.Dir = tmp
 	raw, err := cmd.CombinedOutput()
 	if err != nil {
@@ -535,7 +620,15 @@ func latestVloopVersion(goPath string) (string, error) {
 		if line == "" {
 			line = err.Error()
 		}
-		return "", errors.New(line)
+		return nil, errors.New(line)
+	}
+	return raw, nil
+}
+
+func latestVloopVersion(goPath string) (string, error) {
+	raw, err := goListVloop(goPath, selfUpdateModule+"@latest")
+	if err != nil {
+		return "", err
 	}
 	var module struct {
 		Version string `json:"Version"`
@@ -546,7 +639,36 @@ func latestVloopVersion(goPath string) (string, error) {
 	if !semver.IsValid(module.Version) {
 		return "", fmt.Errorf("go list -m -json returned no valid version")
 	}
+	// @latest falls back to a candidate or a pseudo-version when no release
+	// exists, and the stable channel takes neither.
+	if classifyVersion(module.Version) != kindRelease {
+		return "", fmt.Errorf("go list -m -json returned %s, which is not a release", module.Version)
+	}
 	return module.Version, nil
+}
+
+// newestVloopVersion is the highest release or candidate by semver precedence.
+func newestVloopVersion(goPath string) (string, error) {
+	raw, err := goListVloop(goPath, "-versions", selfUpdateModule)
+	if err != nil {
+		return "", err
+	}
+	var module struct {
+		Versions []string `json:"Versions"`
+	}
+	if err := json.Unmarshal(raw, &module); err != nil {
+		return "", fmt.Errorf("invalid go list -m -json output: %s", firstSelfUpdateLine(raw))
+	}
+	newest := ""
+	for _, v := range module.Versions {
+		if classifyVersion(v) != kindNeither && (newest == "" || semver.Compare(v, newest) > 0) {
+			newest = v
+		}
+	}
+	if newest == "" {
+		return "", errors.New("go list returned no versions")
+	}
+	return newest, nil
 }
 
 func selfUpdateInstallDir(goPath string) (string, error) {

@@ -32,3 +32,10 @@ committing the plan
    review T1 · 0m36s · $0.22 · run $5.93 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/6 done ──
+   Add the rc channel to vloop self-update
+   work T2 · 9m40s · $0.62 · run $6.55 / $40.00
+   check go
+   review T2 · 2m03s · $0.37 · run $6.91 / $40.00
+   review: PASS
+   T2 done

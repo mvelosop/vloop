@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "vloop self-update now has the stable and rc channels: inferred from the running binary and overridable with --channel, with the newest-version lookup, the new lines, `channel` in --json and in schemas/self-update.v1.json, and docs/guide/commands.md regenerated with cmd/gendocs.",
+  "files": ["internal/cli/selfupdate.go", "internal/cli/selfupdate_test.go", "schemas/self-update.v1.json", "docs/guide/commands.md"],
+  "verified": "vloop task gate T2 passed; go run ./tools/check (with VLOOP_PLAN_SHA256 unset) listed every package ok with no failure output.",
+  "notes": "Earlier tests changed in internal/cli/selfupdate_test.go, all per C3: TestSelfUpdateJSONNonCheckBranches (candidate now uses the -versions lookup; `channel` in both documents), TestSelfUpdateInstallLocationChecksOnlyWhenNeeded (candidate lookup and the rc up-to-date line), TestSelfUpdateInstalls (`channel`:\"\" in the --version document), TestSelfUpdateWorkedExampleFirstRunAndRepeat (the release line after leaving rc). The fake go and harness there gained FAKE_GO_VERSIONS and FAKE_GO_VERSIONS_FAIL. cmd/vloop/b44_selfupdate_e2e_test.go was read and needs no change: it runs a release on stable and compares no --json document. One addition beyond the contract's messages: if go's @latest returns something that is not a release (it falls back to a candidate when none exists), the stable channel exits 1 with `cannot find the latest release: go list -m -json returned <v>, which is not a release`, so stable never chooses a candidate."
+}

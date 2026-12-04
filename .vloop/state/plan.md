@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/6 done** · iteration 1
+**Status:** running · **2/6 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:41:53Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:57:31Z
 
 ## Progress
 
 - [x] **T1** — Make doctor accept an installed release candidate as a released binary
-- [ ] **T2** — Add the rc channel to vloop self-update
+- [x] **T2** — Add the rc channel to vloop self-update
 - [ ] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
 - [ ] **T4** — Move the stable branch when publish publishes a release
 - [ ] **T5** — Describe the two channels in the guides
@@ -42,7 +42,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Add the rc channel to vloop self-update
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 Today a candidate user must name every next candidate with --version, because plain self-update only knows the latest release. This task gives self-update two channels, stable and rc, inferred from the running binary and overridable for one run with --channel, so whoever opts in gets the newest candidate until the release replaces it. Nothing is stored: the running vloop's version is the only record of the channel. Everything after the choice of target (the install, the plugin pin) stays as B44 and B48 made it.
 

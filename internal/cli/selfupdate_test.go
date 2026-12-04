@@ -30,6 +30,21 @@ func main() {
 	log := os.Getenv("FAKE_GO_LOG")
 	dir, _ := os.Getwd()
 	_ = os.WriteFile(log, []byte(strings.Join(args, " ")+"\n"+dir+"\n"), 0o666)
+	if len(args) > 3 && args[0] == "list" && args[3] == "-versions" {
+		if fail := os.Getenv("FAKE_GO_VERSIONS_FAIL"); fail != "" {
+			fmt.Fprintln(os.Stderr, fail)
+			fmt.Fprintln(os.Stderr, "second line")
+			os.Exit(1)
+		}
+		quoted := []string{}
+		for _, v := range strings.Split(os.Getenv("FAKE_GO_VERSIONS"), ",") {
+			if v != "" {
+				quoted = append(quoted, fmt.Sprintf("%q", v))
+			}
+		}
+		fmt.Printf("{\"Path\":\"github.com/mvelosop/vloop\",\"Versions\":[%s]}\n", strings.Join(quoted, ","))
+		return
+	}
 	if len(args) > 1 && args[0] == "list" && args[1] == "-m" {
 		if os.Getenv("FAKE_GO_LIST_FAIL") != "" {
 			fmt.Fprintln(os.Stderr, "first error")
@@ -244,10 +259,10 @@ func TestSelfUpdateJSONNonCheckBranches(t *testing.T) {
 	t.Cleanup(h.restoreExecutable)
 
 	h.build.Module = "v0.15.0-rc.4"
-	t.Setenv("FAKE_GO_LATEST", "v0.14.0")
+	t.Setenv("FAKE_GO_VERSIONS", "v0.14.0")
 	code, out, errOut := h.run("--json", "self-update")
 	assertSelfUpdateResult(t, code, out, errOut, 0,
-		"{\"schema\":\"self-update/v1\",\"current\":\"v0.15.0-rc.4\",\"target\":\"v0.14.0\",\"newer\":false,\"installed\":false,\"dir\":\"\",\"plugins\":[]}\n",
+		"{\"schema\":\"self-update/v1\",\"current\":\"v0.15.0-rc.4\",\"target\":\"v0.14.0\",\"channel\":\"rc\",\"newer\":false,\"installed\":false,\"dir\":\"\",\"plugins\":[]}\n",
 		"",
 	)
 	assertSelfUpdateDocumentValid(t, out)
@@ -256,7 +271,7 @@ func TestSelfUpdateJSONNonCheckBranches(t *testing.T) {
 	t.Setenv("FAKE_GO_LATEST", "v0.15.0")
 	code, out, errOut = h.run("--json", "self-update")
 	assertSelfUpdateResult(t, code, out, errOut, 0,
-		fmt.Sprintf("{\"schema\":\"self-update/v1\",\"current\":\"v0.14.0\",\"target\":\"v0.15.0\",\"newer\":true,\"installed\":true,\"dir\":%q,\"plugins\":[]}\n",
+		fmt.Sprintf("{\"schema\":\"self-update/v1\",\"current\":\"v0.14.0\",\"target\":\"v0.15.0\",\"channel\":\"stable\",\"newer\":true,\"installed\":true,\"dir\":%q,\"plugins\":[]}\n",
 			displaySelfUpdatePath(h.gobin)),
 		"",
 	)
@@ -274,9 +289,9 @@ func TestSelfUpdateInstallLocationChecksOnlyWhenNeeded(t *testing.T) {
 	}
 
 	h.build.Module = "v0.15.0-rc.4"
-	t.Setenv("FAKE_GO_LATEST", "v0.14.0")
+	t.Setenv("FAKE_GO_VERSIONS", "v0.14.0")
 	code, out, errOut = h.run("self-update")
-	assertSelfUpdateResult(t, code, out, errOut, 0, "vloop v0.15.0-rc.4 is up to date (latest release v0.14.0)\n", "")
+	assertSelfUpdateResult(t, code, out, errOut, 0, "vloop v0.15.0-rc.4 is up to date (newest on the rc channel: v0.14.0)\n", "")
 
 	h.build.Module = "v0.14.0"
 	t.Setenv("FAKE_GO_LATEST", "v0.15.0")
@@ -357,7 +372,7 @@ func TestSelfUpdateInstalls(t *testing.T) {
 
 	code, out, errOut = h.run("--json", "self-update", "--version", "v0.13.0")
 	assertSelfUpdateResult(t, code, out, errOut, 0,
-		fmt.Sprintf("{\"schema\":\"self-update/v1\",\"current\":\"v0.14.0\",\"target\":\"v0.13.0\",\"newer\":false,\"installed\":true,\"dir\":%q,\"plugins\":[]}\n",
+		fmt.Sprintf("{\"schema\":\"self-update/v1\",\"current\":\"v0.14.0\",\"target\":\"v0.13.0\",\"channel\":\"\",\"newer\":false,\"installed\":true,\"dir\":%q,\"plugins\":[]}\n",
 			displaySelfUpdatePath(h.gobin)),
 		"",
 	)
@@ -627,6 +642,222 @@ func TestSelfUpdatePluginMarketplaceFailureAndCheckIsolation(t *testing.T) {
 	}
 }
 
+func selfUpdateLeaving(v string) string {
+	return "vloop " + v + " is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate\n"
+}
+
+const (
+	selfUpdateCandidates   = "v0.13.0,v0.14.0,v0.15.0-rc.2,v0.15.0-rc.10,v0.15.0-rc.9"
+	selfUpdateWithRelease  = "v0.13.0,v0.14.0,v0.15.0-rc.2,v0.15.0-rc.10,v0.15.0,v0.15.0-rc.9"
+	selfUpdateRCLookup     = "list -m -json -versions github.com/mvelosop/vloop"
+	selfUpdateStableLookup = "list -m -json github.com/mvelosop/vloop@latest"
+)
+
+// channelCase is a harness on the brief's worked example: @latest answers
+// v0.14.0 and -versions the given list.
+func channelCase(t *testing.T, running, versions string) *selfUpdateHarness {
+	t.Helper()
+	h := newSelfUpdateHarness(t)
+	t.Cleanup(h.restoreExecutable)
+	h.build = Build{Version: strings.TrimPrefix(running, "v"), Module: running}
+	t.Setenv("FAKE_GO_LATEST", "v0.14.0")
+	t.Setenv("FAKE_GO_VERSIONS", versions)
+	return h
+}
+
+func TestSelfUpdateChannelCheck(t *testing.T) {
+	for _, tc := range []struct {
+		running, channel, versions, second, lookup string
+	}{
+		{"v0.14.0", "", selfUpdateCandidates, "latest   v0.14.0 — up to date", selfUpdateStableLookup},
+		{"v0.13.0", "", selfUpdateCandidates, "latest   v0.14.0 — vloop self-update installs it", selfUpdateStableLookup},
+		{"v0.13.0", "stable", selfUpdateCandidates, "latest   v0.14.0 — vloop self-update --channel stable installs it", selfUpdateStableLookup},
+		{"v0.14.0", "stable", selfUpdateCandidates, "latest   v0.14.0 — up to date", selfUpdateStableLookup},
+		{"v0.14.0", "rc", selfUpdateCandidates, "latest   v0.15.0-rc.10 (rc channel) — vloop self-update --channel rc installs it", selfUpdateRCLookup},
+		{"v0.15.0-rc.9", "", selfUpdateCandidates, "latest   v0.15.0-rc.10 (rc channel) — vloop self-update installs it", selfUpdateRCLookup},
+		{"v0.15.0-beta.1", "", selfUpdateCandidates, "latest   v0.15.0-rc.10 (rc channel) — vloop self-update installs it", selfUpdateRCLookup},
+		{"v0.15.0-rc.10", "rc", selfUpdateCandidates, "latest   v0.15.0-rc.10 (rc channel) — up to date", selfUpdateRCLookup},
+		{"v0.15.0-rc.11", "", selfUpdateCandidates, "latest   v0.15.0-rc.10 (rc channel) — up to date", selfUpdateRCLookup},
+		{"v0.15.0-rc.10", "", selfUpdateWithRelease, "latest   v0.15.0 (rc channel) — vloop self-update installs it", selfUpdateRCLookup},
+		{"v0.15.0-rc.10", "stable", selfUpdateCandidates, "latest   v0.14.0 — vloop self-update --channel stable installs it", selfUpdateStableLookup},
+		{"v0.15.0-rc.9", "", "v0.14.0,v0.15.0-rc.10,v0.15.0-rc.10.0.20261204094055-abcdef123456,v0.15.1-0.20261204094055-abcdef123456,v2.0.0+incompatible", "latest   v0.15.0-rc.10 (rc channel) — vloop self-update installs it", selfUpdateRCLookup},
+	} {
+		t.Run(tc.running+" "+tc.channel, func(t *testing.T) {
+			h := channelCase(t, tc.running, tc.versions)
+			args := []string{"self-update", "--check"}
+			if tc.channel != "" {
+				args = append(args, "--channel", tc.channel)
+			}
+			code, out, errOut := h.run(args...)
+			assertSelfUpdateResult(t, code, out, errOut, 0, "current  "+tc.running+"\n"+tc.second+"\n", "")
+			raw, err := os.ReadFile(h.log)
+			if err != nil {
+				t.Fatal(err)
+			}
+			lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+			if len(lines) != 2 || lines[0] != tc.lookup {
+				t.Fatalf("go invocation: %q", raw)
+			}
+			if _, err := os.Stat(filepath.Join(lines[1], "go.mod")); !os.IsNotExist(err) {
+				t.Fatalf("lookup ran inside a module: %q", lines[1])
+			}
+		})
+	}
+}
+
+func TestSelfUpdateChannelInstalls(t *testing.T) {
+	for _, tc := range []struct {
+		name, running, channel, latest, versions string
+		target                                   string // "" when nothing is installed
+		upToDate                                 string
+		leaving                                  string
+	}{
+		{name: "release plain", running: "v0.14.0", versions: selfUpdateCandidates, upToDate: "vloop v0.14.0 is up to date (latest release v0.14.0)\n"},
+		{name: "release joins rc", running: "v0.14.0", channel: "rc", versions: selfUpdateCandidates, target: "v0.15.0-rc.10"},
+		{name: "candidate plain", running: "v0.15.0-rc.9", versions: selfUpdateCandidates, target: "v0.15.0-rc.10"},
+		{name: "candidate rc", running: "v0.15.0-rc.9", channel: "rc", versions: selfUpdateCandidates, target: "v0.15.0-rc.10"},
+		{name: "newest candidate", running: "v0.15.0-rc.10", versions: selfUpdateCandidates, upToDate: "vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)\n"},
+		{name: "candidate ahead of the list", running: "v0.15.0-rc.11", versions: selfUpdateCandidates, upToDate: "vloop v0.15.0-rc.11 is up to date (newest on the rc channel: v0.15.0-rc.10)\n"},
+		{name: "the release ends the cycle", running: "v0.15.0-rc.10", versions: selfUpdateWithRelease, target: "v0.15.0", leaving: "v0.15.0"},
+		{name: "release on rc, nothing newer", running: "v0.15.0", channel: "rc", versions: selfUpdateWithRelease, upToDate: "vloop v0.15.0 is up to date (newest on the rc channel: v0.15.0)\n", leaving: "v0.15.0"},
+		{name: "going back", running: "v0.15.0-rc.10", channel: "stable", versions: selfUpdateCandidates, target: "v0.14.0"},
+		{name: "candidate to a newer release", running: "v0.15.0-rc.10", channel: "stable", latest: "v0.15.0", versions: selfUpdateWithRelease, target: "v0.15.0"},
+		{name: "release never goes back", running: "v0.15.0", channel: "stable", versions: selfUpdateCandidates, upToDate: "vloop v0.15.0 is up to date (latest release v0.14.0)\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := channelCase(t, tc.running, tc.versions)
+			if tc.latest != "" {
+				t.Setenv("FAKE_GO_LATEST", tc.latest)
+			}
+			args := []string{"self-update"}
+			if tc.channel != "" {
+				args = append(args, "--channel", tc.channel)
+			}
+			want := tc.upToDate
+			if tc.target != "" {
+				want = "installing vloop " + tc.target + " (from " + tc.running + ")…\n" +
+					"installed vloop " + tc.target + " at " + displaySelfUpdatePath(h.gobin) + "\n"
+			}
+			if tc.leaving != "" {
+				want += selfUpdateLeaving(tc.leaving)
+			}
+			if tc.target != "" {
+				want += selfUpdateClaudeNext
+			}
+			code, out, errOut := h.run(args...)
+			assertSelfUpdateResult(t, code, out, errOut, 0, want, "")
+			if tc.target != "" {
+				raw, err := os.ReadFile(h.log)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got := strings.Split(string(raw), "\n")[0]; got != "install github.com/mvelosop/vloop/cmd/vloop@"+tc.target {
+					t.Fatalf("go invocation: %q", got)
+				}
+			}
+		})
+	}
+}
+
+func TestSelfUpdateChannelLeavingLineBeforePlugins(t *testing.T) {
+	h := claudePinCase(t, selfUpdateClaudePinned("v0.15.0-rc.9"))
+	h.build = Build{Version: "0.15.0-rc.9", Module: "v0.15.0-rc.9"}
+	t.Setenv("FAKE_GO_VERSIONS", selfUpdateWithRelease)
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 0,
+		"installing vloop v0.15.0 (from v0.15.0-rc.9)…\n"+
+			"installed vloop v0.15.0 at "+displaySelfUpdatePath(h.gobin)+"\n"+
+			selfUpdateLeaving("v0.15.0")+
+			"plugin claude: marketplace pinned to v0.15.0 (was v0.15.0-rc.9)\n"+
+			"plugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+}
+
+func TestSelfUpdateChannelUsageErrors(t *testing.T) {
+	h := channelCase(t, "v0.14.0", selfUpdateCandidates)
+	t.Setenv("FAKE_GO_LIST_FAIL", "looked up too early")
+	t.Setenv("FAKE_GO_VERSIONS_FAIL", "looked up too early")
+	for _, tc := range []struct {
+		args []string
+		err  string
+	}{
+		{[]string{"--channel", "beta"}, "vloop: --channel beta is not stable or rc\n"},
+		{[]string{"--channel="}, "vloop: --channel  is not stable or rc\n"},
+		{[]string{"--channel", "RC"}, "vloop: --channel RC is not stable or rc\n"},
+		{[]string{"--channel", "rc", "--version", "v0.14.0"}, "vloop: --channel and --version cannot be used together\n"},
+		{[]string{"--channel", "stable", "--version", "v0.14.0", "--check"}, "vloop: --channel and --version cannot be used together\n"},
+	} {
+		code, out, errOut := h.run(append([]string{"self-update"}, tc.args...)...)
+		assertSelfUpdateResult(t, code, out, errOut, 2, "", tc.err)
+	}
+	if _, err := os.Stat(h.log); !os.IsNotExist(err) {
+		t.Fatalf("go ran before the usage error: %v", err)
+	}
+	// B44's refusals come first.
+	h.build.Module = ""
+	code, out, errOut := h.run("self-update", "--channel", "beta")
+	assertSelfUpdateResult(t, code, out, errOut, 1, "", "vloop: this vloop was built from a checkout, not installed from a release — build it again from the checkout, or go install github.com/mvelosop/vloop/cmd/vloop@latest\n")
+	t.Setenv("PATH", t.TempDir())
+	code, out, errOut = h.run("self-update", "--channel", "beta")
+	assertSelfUpdateResult(t, code, out, errOut, 1, "", "vloop: self-update needs go on PATH — install the release by hand: go install github.com/mvelosop/vloop/cmd/vloop@latest\n")
+}
+
+func TestSelfUpdateChannelLookupFailures(t *testing.T) {
+	h := channelCase(t, "v0.15.0-rc.9", selfUpdateCandidates)
+	t.Setenv("FAKE_GO_VERSIONS_FAIL", "proxy down")
+	code, out, errOut := h.run("self-update")
+	assertSelfUpdateResult(t, code, out, errOut, 1, "", "vloop: cannot find the newest version: proxy down\n")
+	t.Setenv("FAKE_GO_VERSIONS_FAIL", "")
+	for _, versions := range []string{"", "v0.15.1-0.20261204094055-abcdef123456"} {
+		t.Setenv("FAKE_GO_VERSIONS", versions)
+		code, out, errOut = h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 1, "", "vloop: cannot find the newest version: go list returned no versions\n")
+	}
+	// go's @latest falls back to a candidate when there is no release; the
+	// stable channel does not take it.
+	t.Setenv("FAKE_GO_LATEST", "v0.15.0-rc.10")
+	code, out, errOut = h.run("self-update", "--channel", "stable")
+	assertSelfUpdateResult(t, code, out, errOut, 1, "", "vloop: cannot find the latest release: go list -m -json returned v0.15.0-rc.10, which is not a release\n")
+}
+
+func TestSelfUpdateChannelJSON(t *testing.T) {
+	const noPlugins = `"installed":false,"dir":"","plugins":[]}` + "\n"
+	for _, tc := range []struct {
+		name, running string
+		args          []string
+		want          string
+	}{
+		{"stable", "v0.14.0", []string{"--check"}, `{"schema":"self-update/v1","current":"v0.14.0","target":"v0.14.0","channel":"stable","newer":false,` + noPlugins},
+		{"rc", "v0.14.0", []string{"--channel", "rc", "--check"}, `{"schema":"self-update/v1","current":"v0.14.0","target":"v0.15.0-rc.10","channel":"rc","newer":true,` + noPlugins},
+		{"version", "v0.15.0-rc.9", []string{"--check", "--version", "v0.15.0-rc.10"}, `{"schema":"self-update/v1","current":"v0.15.0-rc.9","target":"v0.15.0-rc.10","channel":"","newer":true,` + noPlugins},
+		{"going back", "v0.15.0-rc.9", []string{"--channel", "stable"}, `{"schema":"self-update/v1","current":"v0.15.0-rc.9","target":"v0.14.0","channel":"stable","newer":false,"installed":true,"dir":"<DIR>","plugins":[]}` + "\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := channelCase(t, tc.running, selfUpdateCandidates)
+			code, out, errOut := h.run(append([]string{"--json", "self-update"}, tc.args...)...)
+			assertSelfUpdateResult(t, code, out, errOut, 0, strings.Replace(tc.want, "<DIR>", displaySelfUpdatePath(h.gobin), 1), "")
+			assertSelfUpdateDocumentValid(t, out)
+		})
+	}
+	t.Run("leaving rc stays one document", func(t *testing.T) {
+		h := channelCase(t, "v0.15.0-rc.10", selfUpdateWithRelease)
+		code, out, errOut := h.run("--json", "self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, fmt.Sprintf(`{"schema":"self-update/v1","current":"v0.15.0-rc.10","target":"v0.15.0","channel":"rc","newer":true,"installed":true,"dir":%q,"plugins":[]}`+"\n", displaySelfUpdatePath(h.gobin)), "")
+		assertSelfUpdateDocumentValid(t, out)
+	})
+	t.Run("schema", func(t *testing.T) {
+		const doc = `{"schema":"self-update/v1","current":"v0.14.0","target":"v0.14.0",%s"newer":false,"installed":false,"dir":"","plugins":[]}`
+		for field, valid := range map[string]bool{"": true, `"channel":"",`: true, `"channel":"beta",`: false, `"channel":1,`: false} {
+			violations, err := schema.Validate("self-update/v1", []byte(fmt.Sprintf(doc, field)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if (len(violations) == 0) != valid {
+				t.Errorf("channel %q: violations %+v", field, violations)
+			}
+		}
+	})
+}
+
 type selfUpdateHarness struct {
 	temp, gobin, log, executable string
 	agentLog, realGo, home       string
@@ -682,6 +913,8 @@ func newSelfUpdateHarness(t *testing.T) *selfUpdateHarness {
 	t.Setenv("FAKE_GOBIN", gobin)
 	t.Setenv("FAKE_GOPATH", "")
 	t.Setenv("FAKE_GO_LATEST", "v0.15.0")
+	t.Setenv("FAKE_GO_VERSIONS", "v0.14.0,v0.15.0")
+	t.Setenv("FAKE_GO_VERSIONS_FAIL", "")
 	t.Setenv("FAKE_GO_LIST_FAIL", "")
 	t.Setenv("FAKE_GO_ENV_FAIL", "")
 	t.Setenv("FAKE_GO_INSTALL_FAIL", "")
@@ -1445,6 +1678,7 @@ func TestSelfUpdateWorkedExampleFirstRunAndRepeat(t *testing.T) {
 	assertSelfUpdateResult(t, code, out, errOut, 0,
 		"installing vloop v0.15.0 (from v0.15.0-rc.6)…\n"+
 			"installed vloop v0.15.0 at "+displaySelfUpdatePath(h.gobin)+"\n"+
+			selfUpdateLeaving("v0.15.0")+
 			"plugin claude: marketplace pinned to v0.15.0 (was v0.14.0)\n"+
 			"plugin claude (user): updated\n"+
 			"plugin copilot: marketplace pinned to v0.15.0 (was unpinned)\n"+
