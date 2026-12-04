@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/6 done** · iteration 0
+**Status:** running · **1/6 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:27:15Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:41:53Z
 
 ## Progress
 
-- [ ] **T1** — Make doctor accept an installed release candidate as a released binary
+- [x] **T1** — Make doctor accept an installed release candidate as a released binary
 - [ ] **T2** — Add the rc channel to vloop self-update
 - [ ] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
 - [ ] **T4** — Move the stable branch when publish publishes a release
@@ -19,7 +19,7 @@
 
 ### T1 — Make doctor accept an installed release candidate as a released binary
 
-`pending` · depends on: none
+`done` · depends on: none
 
 In vloop's own repository, doctor's self-hosting row warns that a candidate installed with go install carries no commit, although an installed module never carries one and an installed release passes. This task teaches the version test what a candidate is: a tagged version with a pre-release suffix, never a pseudo-version or a version with a + suffix. The rc channel in T2 decides by the same distinction, so release, candidate and neither must be tellable apart in one place.
 

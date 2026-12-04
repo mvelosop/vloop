@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":199114,"exit":0,"name":"go"}],"ended":"2026-12-04T10:41:53Z","gate":{"duration_ms":8889,"exit":0},"iteration":1,"outcome":"done","run_id":"B20261204-0940-b49-i179-release-channels","schema":"iteration/v2","started":"2026-12-04T10:27:15Z","task":"T1"}

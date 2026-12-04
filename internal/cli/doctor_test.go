@@ -609,6 +609,39 @@ func TestDoctorSelfHostingInstalledRelease(t *testing.T) {
 	e.want("self-hosting", resWarning)
 }
 
+func TestDoctorSelfHostingInstalledCandidate(t *testing.T) {
+	e := newDoctorEnv(t)
+	e.write("go.mod", "module github.com/mvelosop/vloop\n\ngo 1.22\n")
+	for _, commit := range []string{"", "unknown"} {
+		e.build.Commit = commit
+		for _, v := range []string{"v0.15.0-rc.7", "v0.9.0-beta.1", "v0.8.0-rc1"} {
+			e.build.Module = v
+			if c := e.want("self-hosting", resPass); c.Message != "" {
+				t.Errorf("%s: message %q", v, c.Message)
+			}
+		}
+		for _, v := range []string{"v0.15.0-rc.7.0.20261204094055-abcdef123456", "v0.8.1-0.20260101000000-abcdef123456", "v0.15.0-rc.7+dirty", ""} {
+			e.build.Module = v
+			want := "this binary carries no commit — build releases with the stamped build in docs/guide/concepts.md"
+			if c := e.want("self-hosting", resWarning); c.Message != want {
+				t.Errorf("%q: message %q", v, c.Message)
+			}
+		}
+	}
+}
+
+func TestClassifyVersion(t *testing.T) {
+	for v, want := range map[string]versionKind{
+		"v0.8.0": kindRelease, "v0.15.0-rc.7": kindCandidate, "v0.9.0-beta.1": kindCandidate,
+		"v0.0.0-20260101000000-abcdef123456": kindNeither, "v0.8.0+dirty": kindNeither,
+		"v0.8": kindNeither, "(devel)": kindNeither, "": kindNeither,
+	} {
+		if got := classifyVersion(v); got != want {
+			t.Errorf("classifyVersion(%q) = %v, want %v", v, got, want)
+		}
+	}
+}
+
 // gateEditsEnv points the doctor's home seam at the fake home, so the test
 // sets it the same way on every OS.
 func gateEditsEnv(t *testing.T) *doctorEnv {

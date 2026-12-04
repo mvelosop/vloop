@@ -25,3 +25,10 @@ planned: B20261204-0940-b49-i179-release-channels — 6 tasks
 reviewing the gates using sonnet (round 2)
    gate review · 3m28s · $0.80 · run $5.40 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/6 done ──
+   Make doctor accept an installed release candidate as a released binary
+   work T1 · 10m34s · $0.31 · run $5.71 / $40.00
+   check go
+   review T1 · 0m36s · $0.22 · run $5.93 / $40.00
+   review: PASS
+   T1 done
