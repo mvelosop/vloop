@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/4 done** · iteration 2
+**Status:** running · **3/4 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:15:54Z
+**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:29:12Z
 
 ## Progress
 
 - [x] **T1** — Show the versions in doctor and judge the plugin each agent really loads
 - [x] **T2** — Make doctor's and init's marketplace commands match the binary
-- [ ] **T3** — Describe the versions and the candidate's plugin commands in the guides
+- [x] **T3** — Describe the versions and the candidate's plugin commands in the guides
 - [ ] **T4** — Close: prove every contract together on the worked example
 
 ## Tasks
@@ -71,7 +71,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Describe the versions and the candidate's plugin commands in the guides
 
-`pending` · depends on: T2
+`done` · depends on: T2
 
 The guides still describe doctor without its vloop row, and do not tell a candidate user how to install the matching plugin. This task brings the named passages of the concepts guide and the README in line with what T1 and T2 built. It changes documentation only.
 

@@ -24,3 +24,10 @@ committing the plan
    review T2 · 0m25s · $0.25 · run $5.40 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/4 done ──
+   Describe the versions and the candidate's plugin commands in the guides
+   work T3 · 8m19s · $0.27 · run $5.67 / $40.00
+   check go
+   review T3 · 0m32s · $0.23 · run $5.90 / $40.00
+   review: PASS
+   T3 done

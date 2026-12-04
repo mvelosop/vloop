@@ -5,9 +5,9 @@
   "base": "a677d27ae901f21e19bcbce7092e17fd7b541bcf",
   "branch": "B20261204-2208-b50-i203-doctor-versions",
   "status": "running",
-  "iteration": 2,
+  "iteration": 3,
   "created": "2026-12-04T22:26:32Z",
-  "updated": "2026-12-04T23:15:54Z",
+  "updated": "2026-12-04T23:29:12Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -138,7 +138,7 @@
         "Only these passages change, and no code. The go check (go run ./tools/check), which runs the repository's tests of the guide and the README, passes with no test changed to fit the wording."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

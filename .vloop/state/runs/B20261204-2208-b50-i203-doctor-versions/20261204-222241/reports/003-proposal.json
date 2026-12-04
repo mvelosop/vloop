@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "The concepts guide's doctor passage now lists the vloop row first, the versions and Claude's scope, which plugin the plugin row judges, and agents not in use; the guide's and README's release candidate text says how to install the matching plugin.",
+  "files": ["docs/guide/concepts.md", "README.md"],
+  "verified": "vloop task gate T3 passed; go run ./tools/check (with VLOOP_PLAN_SHA256 unset) passed with no test changed.",
+  "notes": "README.md is at its tested cap (under 200 lines, now 199), so the candidate paragraph keeps its 4 lines with longer ones; adding a line fails TestReadmeMatchesCommandTree. Documented install commands are still at stable; no code changed."
+}
