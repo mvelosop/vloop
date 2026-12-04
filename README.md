@@ -46,7 +46,7 @@ For an interactive Claude Code session with the plugin, install it from this
 repository's marketplace, run inside the repository:
 
 ```
-claude plugin marketplace add mvelosop/vloop
+claude plugin marketplace add mvelosop/vloop@stable
 claude plugin install vloop@vloop --scope project
 ```
 
@@ -58,7 +58,7 @@ folder in Copilot CLI installs it for that repository; in Claude Code, run the
 install above. To install it for Copilot CLI per user instead:
 
 ```
-copilot plugin marketplace add mvelosop/vloop
+copilot plugin marketplace add mvelosop/vloop#stable
 copilot plugin install vloop@vloop
 ```
 

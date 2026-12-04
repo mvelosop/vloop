@@ -135,10 +135,39 @@ func (n *jnode) write(b *bytes.Buffer, depth int) {
 
 func objectOf() *jnode { return &jnode{kind: 'o'} }
 
+// vloop's marketplace: its GitHub repository and the branch a declaration
+// names, which only releases move.
+const (
+	marketplaceRepo = "mvelosop/vloop"
+	marketplaceRef  = "stable"
+)
+
+// is reports whether n is the string s.
+func (n *jnode) is(s string) bool {
+	return n != nil && n.kind == 's' && bytes.Equal(n.raw, encodeScalar(s))
+}
+
+// addStableRef adds the ref, last in its source, to a marketplace entry whose
+// source is github vloop with none. Any ref and any other source were somebody's
+// choice and stay.
+func addStableRef(entry *jnode) bool {
+	if entry.kind != 'o' {
+		return false
+	}
+	src := entry.get("source")
+	if src == nil || src.kind != 'o' || !src.get("source").is("github") ||
+		!src.get("repo").is(marketplaceRepo) || src.get("ref") != nil {
+		return false
+	}
+	src.set("ref", &jnode{kind: 's', raw: encodeScalar(marketplaceRef)})
+	return true
+}
+
 // MergeClaudeSettings returns .claude/settings.json holding vloop's plugin
 // declaration: extraKnownMarketplaces.vloop and enabledPlugins["vloop@vloop"],
-// each added only when its key is absent. Everything else keeps its value and
-// order. changed is false when both entries were present; the file is then to
+// each added only when its key is absent; a present marketplace entry for github
+// mvelosop/vloop with no ref gains the stable one. Everything else keeps its
+// value and order. changed is false when nothing was added; the file is then to
 // be left alone. A file that is not a JSON object, or whose two keys are
 // present but not objects, is an error naming what to fix.
 func MergeClaudeSettings(existing []byte, exists bool) (out []byte, changed bool, err error) {
@@ -181,10 +210,13 @@ func MergeClaudeSettings(existing []byte, exists bool) (out []byte, changed bool
 	if mk.get("vloop") == nil {
 		src := &jnode{kind: 'o'}
 		src.set("source", &jnode{kind: 's', raw: encodeScalar("github")})
-		src.set("repo", &jnode{kind: 's', raw: encodeScalar("mvelosop/vloop")})
+		src.set("repo", &jnode{kind: 's', raw: encodeScalar(marketplaceRepo)})
+		src.set("ref", &jnode{kind: 's', raw: encodeScalar(marketplaceRef)})
 		entry := &jnode{kind: 'o'}
 		entry.set("source", src)
 		mk.set("vloop", entry)
+		changed = true
+	} else if addStableRef(mk.get("vloop")) {
 		changed = true
 	}
 	if pl.get("vloop@vloop") == nil {

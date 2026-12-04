@@ -39,3 +39,10 @@ committing the plan
    review T2 · 2m03s · $0.37 · run $6.91 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/6 done ──
+   Name the stable branch in the plugin declaration and in every marketplace command
+   work T3 · 5m48s · $0.41 · run $7.32 / $40.00
+   check go
+   review T3 · 1m22s · $0.22 · run $7.54 / $40.00
+   review: PASS
+   T3 done

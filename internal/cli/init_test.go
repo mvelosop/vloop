@@ -40,7 +40,7 @@ func TestInitWritesEverything(t *testing.T) {
 	if code != 0 || errs != "" {
 		t.Fatalf("code %d, stderr %q", code, errs)
 	}
-	for _, want := range []string{"detected stacks: go\n", "wrote .vloop/config.toml\n", "wrote .vloop/install.json\n", "wrote .vloop/install.json\nwrote .vloop/repo-guidelines.md\nwrote .vloop/README.md\n", "-primeros-pasos.loop-brief.md\n", "updated .gitignore\n", "wrote CLAUDE.md\n", "next:\n  vloop doctor\n  get /vloop:operate for your Claude Code sessions in this repository, once:\n    claude plugin marketplace add mvelosop/vloop\n    claude plugin install vloop@vloop --scope project\n  or, for one session: claude --plugin-dir \"$(vloop plugin path)\"\n  for Copilot CLI: trust this folder in copilot (the plugin is declared in .claude/settings.json), or once:\n    copilot plugin marketplace add mvelosop/vloop\n    copilot plugin install vloop@vloop\n  or, for one session: copilot --plugin-dir \"$(vloop plugin path)\"\n  then ask Claude Code for what you want (\"run the brief docs/briefs/<name>\"); /vloop:operate drives vloop\n"} {
+	for _, want := range []string{"detected stacks: go\n", "wrote .vloop/config.toml\n", "wrote .vloop/install.json\n", "wrote .vloop/install.json\nwrote .vloop/repo-guidelines.md\nwrote .vloop/README.md\n", "-primeros-pasos.loop-brief.md\n", "updated .gitignore\n", "wrote CLAUDE.md\n", "next:\n  vloop doctor\n  get /vloop:operate for your Claude Code sessions in this repository, once:\n    claude plugin marketplace add mvelosop/vloop@stable\n    claude plugin install vloop@vloop --scope project\n  or, for one session: claude --plugin-dir \"$(vloop plugin path)\"\n  for Copilot CLI: trust this folder in copilot (the plugin is declared in .claude/settings.json), or once:\n    copilot plugin marketplace add mvelosop/vloop#stable\n    copilot plugin install vloop@vloop\n  or, for one session: copilot --plugin-dir \"$(vloop plugin path)\"\n  then ask Claude Code for what you want (\"run the brief docs/briefs/<name>\"); /vloop:operate drives vloop\n"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output lacks %q:\n%s", want, out)
 		}
@@ -285,7 +285,7 @@ func TestInitWritesOwnedReadme(t *testing.T) {
 }
 
 const (
-	settingsFresh = "{\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"mvelosop/vloop\"\n      }\n    }\n  },\n  \"enabledPlugins\": {\n    \"vloop@vloop\": true\n  }\n}\n"
+	settingsFresh = "{\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"mvelosop/vloop\",\n        \"ref\": \"stable\"\n      }\n    }\n  },\n  \"enabledPlugins\": {\n    \"vloop@vloop\": true\n  }\n}\n"
 	settingsRef   = ".claude/settings.json"
 )
 
@@ -317,7 +317,7 @@ func TestInitSettingsMergesAfterTheKeysItKeeps(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "updated .claude/settings.json\n") {
 		t.Fatalf("code %d out %q", code, out)
 	}
-	want := "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(a && b)\"\n    ]\n  },\n  \"enabledPlugins\": {\n    \"other@x\": true,\n    \"vloop@vloop\": true\n  },\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"mvelosop/vloop\"\n      }\n    }\n  }\n}\n"
+	want := "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(a && b)\"\n    ]\n  },\n  \"enabledPlugins\": {\n    \"other@x\": true,\n    \"vloop@vloop\": true\n  },\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"mvelosop/vloop\",\n        \"ref\": \"stable\"\n      }\n    }\n  }\n}\n"
 	if got := readFile(t, d, settingsRef); got != want {
 		t.Errorf("settings = %q", got)
 	}
@@ -412,5 +412,48 @@ func TestInitSettingsRefusesSymlink(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(d, ".vloop")); err == nil {
 		t.Error("files were written")
+	}
+}
+
+// declarationCases are existing declarations and what init and upgrade leave of
+// them; an empty want means the file is not touched.
+var declarationCases = []struct{ name, in, want string }{
+	{
+		"no ref",
+		`{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop"},"autoUpdate":true}},"enabledPlugins":{"vloop@vloop":false},"n":1.50}`,
+		"{\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"mvelosop/vloop\",\n        \"ref\": \"stable\"\n      },\n      \"autoUpdate\": true\n    }\n  },\n  \"enabledPlugins\": {\n    \"vloop@vloop\": false\n  },\n  \"n\": 1.50\n}\n",
+	},
+	{
+		"no ref, keys swapped",
+		`{"extraKnownMarketplaces":{"vloop":{"source":{"repo":"mvelosop/vloop","source":"github"}}},"enabledPlugins":{"vloop@vloop":true}}`,
+		"{\n  \"extraKnownMarketplaces\": {\n    \"vloop\": {\n      \"source\": {\n        \"repo\": \"mvelosop/vloop\",\n        \"source\": \"github\",\n        \"ref\": \"stable\"\n      }\n    }\n  },\n  \"enabledPlugins\": {\n    \"vloop@vloop\": true\n  }\n}\n",
+	},
+	{"another ref", `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"main"}}},"enabledPlugins":{"vloop@vloop":true}}`, ""},
+	{"another repository", `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"someone/vloop"}}},"enabledPlugins":{"vloop@vloop":true}}`, ""},
+	{"another source", `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"directory","path":"../vloop"}}},"enabledPlugins":{"vloop@vloop":true}}`, ""},
+}
+
+func TestInitSettingsDeclarationRef(t *testing.T) {
+	for _, c := range declarationCases {
+		for _, dry := range []bool{true, false} {
+			args := []string{"init"}
+			verb, want := "kept", c.in
+			if c.want != "" {
+				verb, want = "updated", c.want
+			}
+			if dry {
+				args = append(args, "--dry-run")
+				verb = map[string]string{"kept": "would keep", "updated": "would update"}[verb]
+				want = c.in
+			}
+			d := initRepo(t, map[string]string{settingsRef: c.in})
+			out, errs, code := runPluginCLI(t, initBuild, d, args...)
+			if code != 0 || !strings.Contains(out, "\n"+verb+" .claude/settings.json\n") {
+				t.Errorf("%s %v: code %d out %q err %q", c.name, args, code, out, errs)
+			}
+			if got := readFile(t, d, settingsRef); got != want {
+				t.Errorf("%s %v: settings = %q", c.name, args, got)
+			}
+		}
 	}
 }

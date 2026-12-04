@@ -500,14 +500,14 @@ act on the declaration: install the plugin for the repository, from inside it
 (without `--scope project` it installs for every repository):
 
 ```
-claude plugin marketplace add mvelosop/vloop
+claude plugin marketplace add mvelosop/vloop@stable
 claude plugin install vloop@vloop --scope project
 ```
 
 For Copilot CLI, per user instead of by trust:
 
 ```
-copilot plugin marketplace add mvelosop/vloop
+copilot plugin marketplace add mvelosop/vloop#stable
 copilot plugin install vloop@vloop
 ```
 
@@ -522,7 +522,7 @@ folder. A `.github/copilot/settings.local.json` can opt one person out; it is a
 file that exists only in a repository that adds it.
 
 Or install per user, with the two commands above (`copilot plugin marketplace
-add mvelosop/vloop`, then `copilot plugin install vloop@vloop`).
+add mvelosop/vloop#stable`, then `copilot plugin install vloop@vloop`).
 
 Or, for one session, from inside the repository:
 

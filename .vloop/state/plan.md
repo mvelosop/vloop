@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/6 done** · iteration 2
+**Status:** running · **3/6 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:57:31Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:08:59Z
 
 ## Progress
 
 - [x] **T1** — Make doctor accept an installed release candidate as a released binary
 - [x] **T2** — Add the rc channel to vloop self-update
-- [ ] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
+- [x] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
 - [ ] **T4** — Move the stable branch when publish publishes a release
 - [ ] **T5** — Describe the two channels in the guides
 - [ ] **T6** — Close: prove every contract together and walk a whole release cycle
@@ -71,7 +71,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Name the stable branch in the plugin declaration and in every marketplace command
 
-`pending` · depends on: T2
+`done` · depends on: T2
 
 The documented marketplace commands follow main, which carries each candidate's plugin, so a new user gets a stable binary with a candidate's plugin. This task makes what vloop writes (the declaration in .claude/settings.json), prints and documents name the stable branch, which T4 makes publish move. A ref or another source that somebody chose is theirs and stays.
 

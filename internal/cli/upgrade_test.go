@@ -395,3 +395,38 @@ func TestUpgradeSettingsRefusesSymlink(t *testing.T) {
 		t.Error("wrote through the symlink")
 	}
 }
+
+func TestUpgradeSettingsDeclarationRef(t *testing.T) {
+	for _, c := range declarationCases {
+		for _, flag := range []string{"--dry-run", "--yes"} {
+			d := settingsUpgradeFixture(t, c.in)
+			out, errs, code := runPluginCLI(t, Build{Version: "0.1.0", Commit: "c"}, d, "upgrade", flag)
+			line, want := "", c.in
+			if c.want != "" {
+				line = "would update .claude/settings.json\n"
+				if flag == "--yes" {
+					line, want = "updated .claude/settings.json\n", c.want
+				}
+			}
+			reported := strings.Contains(out, ".claude/settings.json")
+			if code != 0 || reported != (line != "") || !strings.Contains(out, line) {
+				t.Errorf("%s %s: code %d out %q err %q", c.name, flag, code, out, errs)
+			}
+			if got := readFile(t, d, settingsRef); got != want {
+				t.Errorf("%s %s: settings = %q", c.name, flag, got)
+			}
+		}
+	}
+}
+
+func TestUpgradeSameVersionLeavesTheDeclarationWithoutRef(t *testing.T) {
+	d := upgradeFixture(t, "0.1.0")
+	in := declarationCases[0].in
+	if err := os.WriteFile(filepath.Join(d, settingsRef), []byte(in), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out, _, code := runPluginCLI(t, Build{Version: "0.1.0", Commit: "x"}, d, "upgrade")
+	if code != 0 || out != "already at 0.1.0\n" || readFile(t, d, settingsRef) != in {
+		t.Errorf("code %d out %q settings %q", code, out, readFile(t, d, settingsRef))
+	}
+}

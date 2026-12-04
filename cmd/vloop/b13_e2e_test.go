@@ -61,7 +61,7 @@ func b13After(t *testing.T, out string) string {
 func TestWorkedExampleB13(t *testing.T) {
 	t.Parallel()
 	const version = "0.9.0"
-	const pluginWarn = `! plugin /vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
+	const pluginWarn = `! plugin /vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@stable if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
 	const gateWarn = `! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json`
 	r := b5New(t, false, false)
 
@@ -71,11 +71,11 @@ func TestWorkedExampleB13(t *testing.T) {
 	lines := b5Lines(init.out)
 	wantNext := []string{"next:", "vloop doctor",
 		"get /vloop:operate for your Claude Code sessions in this repository, once:",
-		"claude plugin marketplace add mvelosop/vloop",
+		"claude plugin marketplace add mvelosop/vloop@stable",
 		"claude plugin install vloop@vloop --scope project",
 		`or, for one session: claude --plugin-dir "$(vloop plugin path)"`,
 		"for Copilot CLI: trust this folder in copilot (the plugin is declared in .claude/settings.json), or once:",
-		"copilot plugin marketplace add mvelosop/vloop",
+		"copilot plugin marketplace add mvelosop/vloop#stable",
 		"copilot plugin install vloop@vloop",
 		`or, for one session: copilot --plugin-dir "$(vloop plugin path)"`,
 		`then ask Claude Code for what you want ("run the brief docs/briefs/<name>"); /vloop:operate drives vloop`}

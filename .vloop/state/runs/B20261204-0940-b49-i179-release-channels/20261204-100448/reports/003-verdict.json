@@ -1,0 +1,54 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "The declaration init and upgrade write is `\"vloop\": {\"source\": {\"source\": \"github\", \"repo\": \"mvelosop/vloop\", \"ref\": \"stable\"}}`.",
+      "met": true,
+      "evidence": "internal/install/settings.go:210-217 builds source, repo, ref=stable in that order; settingsFresh in internal/cli/init_test.go pins the exact bytes"
+    },
+    {
+      "criterion": "An existing declaration whose source is github mvelosop/vloop with no ref gains \"ref\": \"stable\" last in its source, in init and in upgrade, with every other key and value kept in order; it is reported as `updated .claude/settings.json`, or `would update .claude/settings.json` with --dry-run, which writes nothing.",
+      "met": true,
+      "evidence": "addStableRef (internal/install/settings.go:153-163) appends ref last to a github mvelosop/vloop source with none; init and upgrade share MergeClaudeSettings; TestInitSettingsDeclarationRef and TestUpgradeSettingsDeclarationRef assert exact bytes, key order, 'updated' / 'would update', and an unwritten file on --dry-run"
+    },
+    {
+      "criterion": "A declaration with any ref, or with another source (a fork, a directory), is left byte for byte as it is and not reported as updated. Overwriting one is a violation.",
+      "met": true,
+      "evidence": "addStableRef returns false when any ref exists or source/repo differ; the 'another ref', 'another repository' and 'another source' cases assert identical bytes and no 'updated' line in both commands"
+    },
+    {
+      "criterion": "upgrade at the repository's own version still touches only .vloop/README.md.",
+      "met": true,
+      "evidence": "the diff changes no upgrade logic; TestUpgradeSameVersionLeavesTheDeclarationWithoutRef asserts 'already at 0.1.0' and an unchanged settings file"
+    },
+    {
+      "criterion": "Every command that adds the marketplace is `claude plugin marketplace add mvelosop/vloop@stable` or `copilot plugin marketplace add mvelosop/vloop#stable` in init's next steps, doctor's plugin and copilot plugin rows, vloop's CLAUDE.md section, README.md (Install) and docs/guide/concepts.md (the install commands and From Copilot CLI). Nothing else in those texts changes.",
+      "met": true,
+      "evidence": "init.go:350,354, doctor.go:965,997, section.go:32, README.md:49,61, docs/guide/concepts.md:503,510,525; git grep for 'marketplace add' finds no other product command to change, and the diff changes only the ref suffix"
+    },
+    {
+      "criterion": "Not changed: the commands self-update runs and names when it restores an unpinned entry, and this repository's own CLAUDE.md and .claude/settings.json, which the operator's vloop upgrade refreshes after the next release. Any edit to those two files is a violation.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go, CLAUDE.md and .claude/settings.json are not in git status"
+    },
+    {
+      "criterion": "Committed Go tests cover the declaration in init and upgrade: none, without a ref, with another ref, another repository, --dry-run, and upgrade at the same version. Behaviour left with no test for the go check to run is a violation.",
+      "met": true,
+      "evidence": "new tests in internal/cli/init_test.go (declarationCases, with and without --dry-run) and internal/cli/upgrade_test.go (--dry-run, --yes, same version); the no-declaration case is pinned by settingsFresh and the existing settings tests"
+    },
+    {
+      "criterion": "Earlier tests that pin the old commands or the old declaration change to the new text only: internal/cli/init_test.go, internal/cli/doctor_test.go, internal/cli/upgrade_test.go, internal/cli/b11_verify_test.go, internal/install/install_test.go, cmd/vloop/b13_e2e_test.go, and cmd/vloop/b5_e2e_test.go, which skips on Windows and must expect the two new commands in init's output.",
+      "met": true,
+      "evidence": "the changes to the listed earlier tests replace only the commands or the expected declaration (brief C2); cmd/vloop/b5_e2e_test.go:241,245 expect the two new commands"
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: go exit 0; its log shows every package ok, including cmd/vloop and internal/cli run uncached; go.mod and go.sum unchanged"
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}
