@@ -38,3 +38,11 @@ committing the plan
    review T4 · 0m25s · $0.20 · run $6.38 / $40.00
    review: PASS
    T4 done
+   check go
+   verify · 1m46s · $0.54 · run $6.92 / $40.00
+verify: no findings; 4 example line(s) not run — see .vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241/reports/verify.json
+
+═══ complete ═══
+run:    B20261204-2208-b50-i203-doctor-versions/20261204-222241  (4 iteration(s) this run)
+plan:   4/4 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261204-2208-b50-i203-doctor-versions.md

@@ -1,0 +1,26 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [],
+  "not_run": [
+    {
+      "line": "`vloop init` with module `v0.15.0-rc.8` ends with: next: …",
+      "reason": "vloop init is denied to verify; covered by TestInitNextStepsNameTheMatchingPlugin in internal/cli/plugin_ref_test.go"
+    },
+    {
+      "line": "A binary built from the work branch, run as `vloop doctor` in this repository",
+      "reason": "the operator's, at close"
+    },
+    {
+      "line": "In a throwaway home with the real Claude, the plugin at v0.14.0 for the project installed before a newer one for the user",
+      "reason": "needs a live model; the operator's, at close"
+    },
+    {
+      "line": "At the next candidate: the commands doctor prints install that candidate's plugin",
+      "reason": "the operator's, at close"
+    }
+  ],
+  "checked": { "example_lines": 18, "sentences": 32, "surfaces": 12 },
+  "notes": "No disagreement found. The worked example ran against a vloop built in .vloop/tmp from the same command tree, with the module version, version and commit of each case taken from the environment (the T1 gate's runner and stub tools, copied there); the rows matched as written. Extra cases were also run: entries without a scope, opted-out and disabled entries, failing lists and the --json document. A binary built from ./cmd/vloop showed the vloop row as version and commit. vloop run and vloop init were not run: the preflight and init sentences were checked by reading internal/cli and its tests. The test suite was not re-run."
+}
+
