@@ -1,0 +1,84 @@
+{
+ "schema": "verdict/v1",
+ "task": "T1",
+ "verdict": "PASS",
+ "criteria": [
+  {
+   "criterion": "For an agent whose vloop plugin B44's discovery found, self-update reads the Claude user settings file: $CLAUDE_CONFIG_DIR/settings.json when CLAUDE_CONFIG_DIR is set, else ~/.claude/settings.json. An agent without the plugin is untouched: no settings read, no call after plugin list.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "A missing file or no extraKnownMarketplaces.vloop entry is `undeclared`; an entry without ref is `unpinned`; otherwise the old pin is the entry's ref.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "A file that is not valid JSON or cannot be read prints `! plugin claude: cannot read <file>: <reason> \u2014 not pinned, plugin not updated` (<file> with the home directory as ~), result `failed`, message `<reason>`, and nothing else runs for claude; the file is unchanged.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "A source that is not {source: github, repo: mvelosop/vloop} (a directory, a URL, a fork) prints `! plugin claude: the vloop marketplace is not github mvelosop/vloop \u2014 not pinned`, writes nothing, then runs exactly B44's steps: claude plugin marketplace update vloop, then the updates.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "Already at the tag: no settings write, no pin line, claude plugin marketplace update vloop, then the updates, as B44.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "Otherwise, when an entry exists its ref is set to the tag; when there is none nothing is written. Then `claude plugin marketplace add mvelosop/vloop@<tag>` runs; on success `plugin claude: marketplace pinned to <tag> (was <old>)` is printed before that agent's updated lines, and each installation is updated as B44. The pin happens once, however many installations there are.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "The add fails when undeclared: nothing restored; `! plugin claude: cannot pin the marketplace to <tag>: <line> \u2014 left undeclared`, then B44's steps (marketplace update, the updates); <line> is the add's last line of output.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "The add fails when an entry existed: the file is written back byte for byte as read, `claude plugin marketplace add mvelosop/vloop@<old>` runs (`claude plugin marketplace add mvelosop/vloop` for unpinned), no plugin update runs, and the line is `! plugin claude: cannot pin the marketplace to <tag>: <line> \u2014 left at <old>, plugin not updated`; if the restoring add fails with <line2> the line ends `\u2026 \u2014 left at <old>, plugin not updated; and restoring <old> failed: <line2>; run claude plugin marketplace add mvelosop/vloop@<old> by hand` (without @<old> for unpinned). Result `failed`, message `<line>`.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "When ref exists only its value changes, in place: every other byte of the file is kept. When the entry has no ref, the member \"ref\": \"<tag>\" is added last in the source object and every other key and value keeps its order. The file is written whole, to a temporary file in the same directory then renamed, never left half-written.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "Violations the review must rule against: any write to the settings other than the vloop entry's ref; an entry created or removed by vloop writing the file (when undeclared only the agent's add creates it); marketplace remove called in any form; a plugin updated after its pin failed with an entry present; a settings file left changed after a failed pin; any changed message other than the new P1 lines.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "A plugin failure never changes the exit code (B44); --check still runs no agent command.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "The shared self-update harness in internal/cli/selfupdate_test.go sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR to the test's temporary directory for every self-update test, B44's included, and cmd/vloop/b44_selfupdate_e2e_test.go also sets CLAUDE_CONFIG_DIR into its temporary home (its cleanEnv clears HOME and USERPROFILE but not CLAUDE_CONFIG_DIR); no test reads or writes the real user settings, reaches the network or runs the real claude.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "Committed Go tests in internal/cli/selfupdate_test.go cover each case above (pinned, already at the tag, unpinned, undeclared, the failed add with and without an entry, the failed restore, the unreadable file, the foreign source), asserting the printed lines, the logged claude calls and the settings bytes; B44's Go fake claude is extended to log its calls, to handle marketplace add as the brief's table measures, and to fail a named call on request. A task that ships this behaviour and leaves no such test for the go check to run fails review.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: with no settings file the Claude case is undeclared, so `plugin marketplace add mvelosop/vloop@<tag>` replaces `plugin marketplace update vloop` in the Claude call logs, including B44's marketplace-failure test in internal/cli/selfupdate_test.go and the claude log and fake in cmd/vloop/b44_selfupdate_e2e_test.go. No check is weakened.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  },
+  {
+   "criterion": "The go check (go run ./tools/check) passes.",
+   "met": true,
+   "evidence": "internal/cli/selfupdate.go updateSelfUpdateClaude and internal/cli/selfupdate_pin.go implement it; internal/cli/selfupdate_test.go TestSelfUpdateClaude* cases cover it; go check log passes"
+  }
+ ],
+ "findings": [],
+ "notes": "Minor: a settings write failure is reported with the cannot read line (spec silent). Not a finding."
+}

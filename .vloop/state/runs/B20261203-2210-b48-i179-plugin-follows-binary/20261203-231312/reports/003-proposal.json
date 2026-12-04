@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "The --version plugin warning is gone and every self-update plugin entry reports ref, declared as an optional string in self-update/v1. Most of this was already committed by the halted earlier session; this one fixed ref when writing the settings file fails (old ref) or restoring it fails (the tag) and added tests.",
+  "files": ["internal/cli/selfupdate.go", "internal/cli/selfupdate_test.go", "schemas/self-update.v1.json"],
+  "verified": "vloop task gate T3 printed 'gate T3: pass'; go run ./tools/check with VLOOP_PLAN_SHA256 unset showed no failures.",
+  "notes": "The earlier session's T3 changes are in commit 465d31eb (the halted-run commit), so this iteration's diff shows only the follow-up: review T3 against base 0be02ab1. No test at the base asserted the --version warning, so none was changed; TestSelfUpdateVersionPrintsNoPluginWarning asserts its absence. selfUpdateWriteSettings is a test seam over writeFileAtomic. Inside a driver session go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is set."
+}

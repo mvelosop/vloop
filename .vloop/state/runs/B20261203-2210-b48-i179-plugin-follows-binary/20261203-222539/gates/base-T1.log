@@ -1,0 +1,7 @@
+[31;1mException: [0m~/source/personal/vloop/.vloop/state/gates/T1/harness.ps1:21[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  21 | [0m         [36;1mthrow "$Message`nexpected: <$Expected>`nactual:   <$Actual>"[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mpinned v0.14.0: stdout expected: <installing vloop v0.15.0 (from[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mv0.15.0-rc.6)… installed vloop v0.15.0 at[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m     | [31;1m$TMPDIR/vloop-gate-c1fb7b2b2b354e9193fc6ef233c8675c/case-1/gobin plugin claude: marketplace pinned to v0.15.0 (was v0.14.0) plugin claude (user): updated next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository> actual:   <installing vloop v0.15.0 (from v0.15.0-rc.6)… installed vloop v0.15.0 at $TMPDIR/vloop-gate-c1fb7b2b2b354e9193fc6ef233c8675c/case-1/gobin plugin claude (user): updated next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository>[0m

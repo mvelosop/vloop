@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "The T1-T4 gates and the whole worked example pass together with no product fix needed. Added the committed test that runs the worked example's first case and its repeat with both fake agents.",
+  "files": ["internal/cli/selfupdate_test.go"],
+  "verified": "vloop task gate T5 exited 0 (gate T5: pass); go run ./tools/check, with VLOOP_PLAN_SHA256 unset for that command, exited 0.",
+  "notes": "New test: TestSelfUpdateWorkedExampleFirstRunAndRepeat. No earlier test did the first run plus repeat with both agents. No product code changed. Inside a driver session go run ./tools/check needs VLOOP_PLAN_SHA256 unset, or the TestTaskGate* tests in internal/cli fail."
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.3069364,
+  "duration_ms": 373009,
+  "effort": null,
+  "ended": "2026-12-03T23:49:57Z",
+  "is_error": false,
+  "iteration": 5,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 51557,
+      "cache_read_input_tokens": 477944,
+      "cost_usd": 0.3069364,
+      "input_tokens": 22,
+      "output_tokens": 5287
+    }
+  },
+  "permission_denials": [
+    {
+      "file_path": "~/.claude/projects/-Users-USER-source-personal-vloop/057d06c9-6f87-4762-96ec-99ca5e581bc5/tool-results/b408fccsh.txt",
+      "tool_name": "Read"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261203-2210-b48-i179-plugin-follows-binary",
+  "schema": "session/v3",
+  "started": "2026-12-03T23:43:43Z",
+  "task": "T5",
+  "turns": 14,
+  "wall_ms": 373662
+}

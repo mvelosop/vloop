@@ -88,6 +88,7 @@ func main() {
 	switch {
 	case len(args) == 3 && args[0] == "plugin" && args[1] == "list" && args[2] == "--json":
 		fmt.Println("[{\"id\":\"vloop@vloop\",\"version\":\"0.14.0\",\"scope\":\"user\",\"enabled\":true}]")
+	case len(args) == 4 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "add" && args[3] == "mvelosop/vloop@v0.15.0":
 	case len(args) == 4 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "update" && args[3] == "vloop":
 	case len(args) == 5 && args[0] == "plugin" && args[1] == "update" && args[2] == "vloop@vloop" && args[3] == "--scope" && args[4] == "user":
 	default:
@@ -133,6 +134,7 @@ func TestSelfUpdateWorkedExampleIntegration(t *testing.T) {
 		"FAKE_GOBIN="+gobin,
 		"FAKE_GO_LOG="+goLog,
 		"FAKE_CLAUDE_LOG="+claudeLog,
+		"CLAUDE_CONFIG_DIR="+filepath.Join(home, ".claude"),
 	)
 
 	check := runSelfUpdateIntegration(t, vloop, work, env, "self-update", "--check")
@@ -146,6 +148,7 @@ func TestSelfUpdateWorkedExampleIntegration(t *testing.T) {
 	expect(t, updated, 0,
 		"installing vloop v0.15.0 (from v0.14.0)…\n"+
 			"installed vloop v0.15.0 at ~/go/bin\n"+
+			"plugin claude: marketplace pinned to v0.15.0 (was undeclared)\n"+
 			"plugin claude (user): updated\n"+
 			"next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository\n",
 		"",
@@ -159,7 +162,7 @@ func TestSelfUpdateWorkedExampleIntegration(t *testing.T) {
 	})
 	assertSelfUpdateIntegrationLog(t, claudeLog, []string{
 		"plugin list --json",
-		"plugin marketplace update vloop",
+		"plugin marketplace add mvelosop/vloop@v0.15.0",
 		"plugin update vloop@vloop --scope user",
 	})
 }

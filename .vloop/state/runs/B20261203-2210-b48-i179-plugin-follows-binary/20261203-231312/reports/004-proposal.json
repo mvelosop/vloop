@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "docs/guide/concepts.md and README.md now say vloop self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary; the claim that the marketplace follows the main branch is gone. docs/guide/commands.md needed no change.",
+  "files": ["README.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T4 exited 0 (gate T4: pass); env -u VLOOP_PLAN_SHA256 go run ./tools/check exited 0.",
+  "notes": "README.md must stay under 200 lines (TestReadmeMatchesCommandTree) and is at 199, so the two edited README passages use longer lines instead of adding any. Inside a driver session a plain go run ./tools/check fails the TestTaskGate* tests in internal/cli because VLOOP_PLAN_SHA256 is inherited by the tests; the passing check run above unset it for that command only."
+}

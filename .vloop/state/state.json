@@ -1,13 +1,13 @@
 {
   "schema": "state/v2",
-  "run_id": "B20261126-1843-b47-i160-vloop-folder-readme",
-  "brief": "docs/briefs/B20261126-1843-b47-i160-vloop-folder-readme.loop-brief.md",
-  "base": "6fbee5b7b53133af2f17e19317a3b203c904abe9",
-  "branch": "B20261126-1843-b47-i160-vloop-folder-readme",
+  "run_id": "B20261203-2210-b48-i179-plugin-follows-binary",
+  "brief": "docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md",
+  "base": "0be02ab141edfbe204926711732e79aa571f5d6c",
+  "branch": "B20261203-2210-b48-i179-plugin-follows-binary",
   "status": "complete",
-  "iteration": 4,
-  "created": "2026-11-26T20:40:41Z",
-  "updated": "2026-11-26T21:11:40Z",
+  "iteration": 5,
+  "created": "2026-12-03T22:41:00Z",
+  "updated": "2026-12-03T23:59:15Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -26,31 +26,49 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Generate the owned README during init",
-      "goal": "Make every newly initialized repository explain vloop and its .vloop folder in the repository's language. This establishes the generated file and output contract that later upgrades can reproduce and keep current.",
+      "title": "Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running",
+      "goal": "vloop self-update updates the Claude plugin from wherever the user's vloop marketplace points, so a marketplace pinned by hand to v0.14.0 left the plugin at 0.14.0 under a v0.15.0-rc.6 binary. This task makes self-update read Claude's user settings, move the vloop entry's ref to the tag (the target S1 installed, else the running module version) and re-add the marketplace at that tag before the per-installation updates, restoring the file exactly when the add fails. It also isolates every self-update test from the real user settings, which T2 and T3 build on.",
       "kind": "feature",
-      "fixtures": "f5222c60179882b4d41743d49e4cb1301c2ac8a2bb3f28820b81e439dfb00dfc",
+      "fixtures": "1d10cb5818b67880e60af80a5d302a58be12efb6afc12666e3538e38c847b1c4",
       "references": [
         {
+          "path": "docs/briefs/B20261126-1036-b44-i98-self-update.loop-brief.md",
+          "why": "S2's plugin discovery, update lines and exit-0 rule for plugin failures, which this task extends and must not change; the Go fakes the tests extend"
+        },
+        {
           "path": "docs/domain/domain-model.md",
-          "why": "C-4 requires generated prose to follow the repository language, while S-4 constrains where loop sessions themselves may write"
+          "why": "C-2: the settings path self-update prints uses ~ for the home directory"
         },
         {
           "path": "docs/domain/platform/platform-context.md",
-          "why": "C-2 and C-4 define relative paths in output and the language used by init-generated prose"
+          "why": "the platform context self-update belongs to; the settings read and write stay inside it"
         },
         {
-          "path": "internal/cli/init.go",
-          "why": "init.go owns the ordered write steps, language selection, existing-file handling, dry-run behavior, and output that R1 extends"
+          "path": "internal/cli/selfupdate.go",
+          "why": "runSelfUpdate and updateSelfUpdateClaude: where the pin replaces today's claude plugin marketplace update vloop, keeping every other line"
+        },
+        {
+          "path": "internal/cli/selfupdate_test.go",
+          "why": "the shared harness that must set HOME, USERPROFILE and CLAUDE_CONFIG_DIR for every self-update test, and the fakes the new cases join"
         }
       ],
       "depends_on": [],
       "acceptance": [
-        "vloop init writes .vloop/README.md in English or Spanish according to the same language selection as the other generated prose, using the binary's vloop version and LF line endings.",
-        "The README has only the four brief-named sections, stays within 400 words, describes vloop's workflow and three supported operating systems without quality claims or comparisons, gives the install, doctor, brief and maintenance commands, lists every named .vloop entry on its own line, and links to https://github.com/mvelosop/vloop.",
-        "The file begins with the ownership warning in the selected language, and init overwrites an existing .vloop/README.md rather than merging or keeping local edits.",
-        "Init prints wrote .vloop/README.md after the install stamp and any newly written guidelines line, and before the starter brief; existing guidelines remain silent, and no other init file or output changes.",
-        "Committed Go tests exercise both languages, version insertion, the folder inventory, overwrite behavior, output ordering, and the existing-guidelines case, including any earlier exact-output assertions that only gain the README line."
+        "For an agent whose vloop plugin B44's discovery found, self-update reads the Claude user settings file: $CLAUDE_CONFIG_DIR/settings.json when CLAUDE_CONFIG_DIR is set, else ~/.claude/settings.json. An agent without the plugin is untouched: no settings read, no call after plugin list.",
+        "A missing file or no extraKnownMarketplaces.vloop entry is `undeclared`; an entry without ref is `unpinned`; otherwise the old pin is the entry's ref.",
+        "A file that is not valid JSON or cannot be read prints `! plugin claude: cannot read <file>: <reason> — not pinned, plugin not updated` (<file> with the home directory as ~), result `failed`, message `<reason>`, and nothing else runs for claude; the file is unchanged.",
+        "A source that is not {source: github, repo: mvelosop/vloop} (a directory, a URL, a fork) prints `! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned`, writes nothing, then runs exactly B44's steps: claude plugin marketplace update vloop, then the updates.",
+        "Already at the tag: no settings write, no pin line, claude plugin marketplace update vloop, then the updates, as B44.",
+        "Otherwise, when an entry exists its ref is set to the tag; when there is none nothing is written. Then `claude plugin marketplace add mvelosop/vloop@<tag>` runs; on success `plugin claude: marketplace pinned to <tag> (was <old>)` is printed before that agent's updated lines, and each installation is updated as B44. The pin happens once, however many installations there are.",
+        "The add fails when undeclared: nothing restored; `! plugin claude: cannot pin the marketplace to <tag>: <line> — left undeclared`, then B44's steps (marketplace update, the updates); <line> is the add's last line of output.",
+        "The add fails when an entry existed: the file is written back byte for byte as read, `claude plugin marketplace add mvelosop/vloop@<old>` runs (`claude plugin marketplace add mvelosop/vloop` for unpinned), no plugin update runs, and the line is `! plugin claude: cannot pin the marketplace to <tag>: <line> — left at <old>, plugin not updated`; if the restoring add fails with <line2> the line ends `… — left at <old>, plugin not updated; and restoring <old> failed: <line2>; run claude plugin marketplace add mvelosop/vloop@<old> by hand` (without @<old> for unpinned). Result `failed`, message `<line>`.",
+        "When ref exists only its value changes, in place: every other byte of the file is kept. When the entry has no ref, the member \"ref\": \"<tag>\" is added last in the source object and every other key and value keeps its order. The file is written whole, to a temporary file in the same directory then renamed, never left half-written.",
+        "Violations the review must rule against: any write to the settings other than the vloop entry's ref; an entry created or removed by vloop writing the file (when undeclared only the agent's add creates it); marketplace remove called in any form; a plugin updated after its pin failed with an entry present; a settings file left changed after a failed pin; any changed message other than the new P1 lines.",
+        "A plugin failure never changes the exit code (B44); --check still runs no agent command.",
+        "The shared self-update harness in internal/cli/selfupdate_test.go sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR to the test's temporary directory for every self-update test, B44's included, and cmd/vloop/b44_selfupdate_e2e_test.go also sets CLAUDE_CONFIG_DIR into its temporary home (its cleanEnv clears HOME and USERPROFILE but not CLAUDE_CONFIG_DIR); no test reads or writes the real user settings, reaches the network or runs the real claude.",
+        "Committed Go tests in internal/cli/selfupdate_test.go cover each case above (pinned, already at the tag, unpinned, undeclared, the failed add with and without an entry, the failed restore, the unreadable file, the foreign source), asserting the printed lines, the logged claude calls and the settings bytes; B44's Go fake claude is extended to log its calls, to handle marketplace add as the brief's table measures, and to fail a named call on request. A task that ships this behaviour and leaves no such test for the go check to run fails review.",
+        "Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: with no settings file the Claude case is undeclared, so `plugin marketplace add mvelosop/vloop@<tag>` replaces `plugin marketplace update vloop` in the Claude call logs, including B44's marketplace-failure test in internal/cli/selfupdate_test.go and the claude log and fake in cmd/vloop/b44_selfupdate_e2e_test.go. No check is weakened.",
+        "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
       "status": "done",
@@ -59,33 +77,43 @@
     },
     {
       "id": "T2",
-      "title": "Reconcile the owned README during upgrade",
-      "goal": "Keep an initialized repository's README identical to what the current binary generates, even when the install version is already current. This adds restoration and dry-run reporting without changing upgrade's existing file or breaking-change behavior.",
+      "title": "Pin the Copilot vloop marketplace the same way, with its new marketplace update",
+      "goal": "The Copilot plugin is updated from an unpinned marketplace that follows main, and B44 never refreshes that marketplace before the update. This task applies P1's five steps to Copilot: its settings file under the home directory, `#` instead of `@` in the add, and a `copilot plugin marketplace update vloop` after any write, so that the Copilot plugin also follows the binary. It reuses the settings read and write T1 built rather than duplicating them.",
       "kind": "feature",
-      "fixtures": "ae0aeeb1b0d4cfd0ea75e25a683db6f616c381a78582cbe8c7c0cbb9b9d71f53",
+      "fixtures": "4ff8aa87d26578c3c624aff7e737506d1b10c99491cdf4a84e58d58380fca01a",
       "references": [
         {
+          "path": "docs/briefs/B20261126-1036-b44-i98-self-update.loop-brief.md",
+          "why": "S2's Copilot discovery and update line (copilot plugin update vloop@vloop) that the foreign-source and undeclared fallbacks keep exactly"
+        },
+        {
           "path": "docs/domain/domain-model.md",
-          "why": "C-4 requires upgrade's generated prose to follow the resolved language, and S-4 makes the repository's own README an operator-time output rather than a plan artifact"
+          "why": "C-2: ~/.copilot/settings.json is printed with the home directory as ~"
         },
         {
-          "path": "docs/domain/platform/platform-context.md",
-          "why": "configuration resolves the language for upgrade and C-2 governs the relative paths and separators in its messages"
+          "path": "internal/cli/selfupdate.go",
+          "why": "updateSelfUpdateCopilot: where the pin goes, before today's single update"
         },
         {
-          "path": "internal/cli/upgrade.go",
-          "why": "upgrade.go owns same-version return behavior, the change list, dry-run and breaking gates, and the existing output that R2 extends"
+          "path": "internal/cli/selfupdate_test.go",
+          "why": "the fakes and Copilot tests the new cases join, and the call log the new marketplace update changes"
         }
       ],
       "depends_on": [
         "T1"
       ],
       "acceptance": [
-        "At a normal, breaking, or same-version upgrade, a missing or non-identical .vloop/README.md is generated in the configured language using the current binary version; an identical file causes no README line.",
-        "A real same-version repair prints updated .vloop/README.md before already at <version>; --dry-run prints would update .vloop/README.md before already at <version> and leaves the file byte-for-byte unchanged.",
-        "A breaking upgrade without --yes includes .vloop/README.md in the proposed changes when it needs repair and writes nothing; --yes or a normal upgrade applies the repair alongside the existing upgrade writes.",
-        "For the same language and version, init and upgrade produce byte-identical README content, and no other upgrade file's content or output changes.",
-        "Committed Go tests cover missing, edited, current, dry-run, same-version, and breaking-upgrade cases in both language resolution and exact-output contexts, including earlier tests changed only by the new README line."
+        "self-update reads Copilot's user settings at ~/.copilot/settings.json from the home directory (COPILOT_HOME does not move it), with the same entry shape and the same undeclared / unpinned / old-ref reading as Claude, only for an agent whose vloop plugin B44's discovery found.",
+        "Unreadable or not JSON: `! plugin copilot: cannot read <file>: <reason> — not pinned, plugin not updated`, result failed, message <reason>, nothing run after plugin list, the file unchanged.",
+        "Foreign source: `! plugin copilot: the vloop marketplace is not github mvelosop/vloop — not pinned`, then exactly B44's step, `copilot plugin update vloop@vloop`, with no marketplace update.",
+        "Already at the tag: no write, no pin line, `copilot plugin marketplace update vloop`, then `copilot plugin update vloop@vloop`.",
+        "An entry with another ref or none: its ref set to the tag (bytes kept as in T1; ref added last when absent), then `copilot plugin marketplace update vloop`, then `plugin copilot: marketplace pinned to <tag> (was <old>)`, then `copilot plugin update vloop@vloop`.",
+        "Undeclared: nothing written, `copilot plugin marketplace add mvelosop/vloop#<tag>` (never @<tag>), then the pinned line and the update. If that add fails: `! plugin copilot: cannot pin the marketplace to <tag>: <line> — left undeclared`, then B44's `copilot plugin update vloop@vloop`.",
+        "The marketplace update fails with an entry present: the file written back byte for byte, `copilot plugin marketplace update vloop` run to restore, no plugin update, `! plugin copilot: cannot pin the marketplace to <tag>: <line> — left at <old>, plugin not updated`; if the restoring update fails with <line2> the line ends `… plugin not updated; and restoring <old> failed: <line2>; run copilot plugin marketplace update vloop by hand`. Result failed, message <line>.",
+        "The same violations as T1 apply to Copilot's file: only the vloop entry's ref is ever written, no entry created or removed by writing the file, no marketplace remove (with or without --force), no plugin update after a failed pin with an entry present, no file left changed after a failed pin. The settings read and write are shared with Claude's, not a second copy.",
+        "Committed Go tests in internal/cli/selfupdate_test.go cover the Copilot cases (pinned, unpinned, already at the tag, undeclared and its failed add, the failed marketplace update and failed restore, foreign source, unreadable file), asserting lines, logged copilot calls and settings bytes; a task that ships this and leaves no such test for the go check fails review.",
+        "Earlier tests change only where they pin the Copilot call log, to include the new marketplace update where the contract adds it; no check is weakened.",
+        "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
       "status": "done",
@@ -94,14 +122,26 @@
     },
     {
       "id": "T3",
-      "title": "Document the owned README lifecycle",
-      "goal": "Make the setup guide tell repository users that init creates the folder README and upgrade refreshes or restores it. This keeps the documented setup and lifecycle aligned with the two command changes.",
-      "kind": "docs",
-      "fixtures": "2eb0cf8f27d65fbd66dcc5dc425518f936b9db3f33100d1ba1d8e48ef39db74e",
+      "title": "Drop the --version plugin warning and report each agent's ref in --json and the schema",
+      "goal": "With the plugins pinned to the binary's tag, the `! with --version, the plugins still update to their latest release…` warning is false, and a script reading --json cannot tell where each marketplace now points. This task removes the warning, adds an always-present `ref` to every plugin entry of self-update/v1 (the ref of the agent's vloop entry after the run), and declares it in the schema as an optional string, so the schema stays v1 (C-3).",
+      "kind": "feature",
+      "fixtures": "45b3d3efaadb3e0d186e5085b40cd4352e67d17a17d1e5fd290e019157b986a9",
       "references": [
         {
-          "path": "docs/guide/concepts.md",
-          "why": "the brief names this guide's Setting up a repository section as the place to document the new init and upgrade behavior"
+          "path": "schemas/self-update.v1.json",
+          "why": "the document that gains ref as an optional string under plugins items; required stays as it is"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "C-3: an optional key keeps self-update/v1 at v1"
+        },
+        {
+          "path": "internal/cli/selfupdate.go",
+          "why": "selfUpdatePlugin and the --version warning in runSelfUpdate"
+        },
+        {
+          "path": "internal/cli/selfupdate_test.go",
+          "why": "the test that pins the --version warning and the JSON tests the ref joins"
         }
       ],
       "depends_on": [
@@ -109,8 +149,14 @@
         "T2"
       ],
       "acceptance": [
-        "The Setting up a repository section says: `init` writes `.vloop/README.md`, and `upgrade` rewrites or restores it.",
-        "The guide change is limited to that lifecycle sentence and does not alter the documented behavior of any other file init or upgrade writes."
+        "The line `! with --version, the plugins still update to their latest release, which may differ from vloop <target>` is no longer printed in any mode.",
+        "With --version, each agent is pinned to the target exactly as without it (the tag is the target S1 installed, else the running module version).",
+        "Every --json plugin entry carries \"ref\", always present: the tag after a successful pin or when already at it, the old tag after a restore, and \"\" when the entry has no ref after the run, there is no entry, its source is foreign, the file could not be read, the plugin is not installed, or its plugin list failed. Claude entries keep their scope; Copilot entries still have none.",
+        "schemas/self-update.v1.json declares ref under plugins items as an optional string (not in required), and the schema stays self-update/v1; every --json document self-update prints validates against it.",
+        "--check is unchanged: it installs nothing, pins nothing, runs no agent command, and its --json has an empty plugins array.",
+        "Committed Go tests in internal/cli/selfupdate_test.go assert the absent warning, ref in --json for the success, restore and empty cases, and validate the documents against the schema; a task that ships this and leaves no such test for the go check fails review.",
+        "The earlier test that pinned the --version warning changes only to assert its absence; no check is weakened.",
+        "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
       "status": "done",
@@ -119,35 +165,56 @@
     },
     {
       "id": "T4",
-      "title": "Verify the README workflow end to end",
-      "goal": "Prove that generation, restoration, dry-run behavior and documentation compose into the operator workflow specified by the brief. This closes the plan only when the built CLI replays every worked-example line in a temporary repository.",
-      "kind": "test",
-      "fixtures": "2b54fbcfeb4d52ad40e9ca89a1f4e4d54e962622ca0a2d4f9e79d58775c50ce2",
+      "title": "Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary",
+      "goal": "The release-candidate guidance says the plugin comes from a marketplace that follows main, which after T1–T3 is only true for someone who updates plugins by hand. This task rewrites those passages in docs/guide/concepts.md and README.md so users know vloop self-update pins each agent's marketplace to the installed version's tag, and regenerates docs/guide/commands.md if any help text changed.",
+      "kind": "docs",
+      "fixtures": "f9b218ec3b786eb73c180cea03a4643e2b091b5db896edcfd584c42e0705ac50",
       "references": [
         {
           "path": "docs/guide/concepts.md",
-          "why": "the setup flow and folder layout named here must agree with the end-to-end init and upgrade behavior"
-        },
-        {
-          "path": "internal/cli/init.go",
-          "why": "the close oracle observes init through its public output and generated files while preserving the existing ordered steps"
-        },
-        {
-          "path": "internal/cli/upgrade.go",
-          "why": "the close oracle observes upgrade through its public same-version, dry-run and write messages without changing its other contracts"
+          "why": "\"Trying a release candidate\" and the vloop self-update paragraph under setting up a repository: the two passages this task rewrites, leaving the rest as is"
         }
       ],
       "depends_on": [
-        "T1",
-        "T2",
         "T3"
       ],
       "acceptance": [
-        "Every earlier task's planner-owned gate passes against the completed tree, and the close gate builds the CLI and runs the brief's worked example line by line in a temporary git repository.",
-        "The workflow proves init output ordering, the version-bearing owned README, missing-file restoration, non-writing dry-run, overwrite of a local edit, and silence for a current file at the same version.",
-        "No gate creates or changes a file in the repository, and the temporary repository is removed after the workflow whether a command passes or fails."
+        "docs/guide/concepts.md, \"Trying a release candidate\": the \"The plugin\" bullet says vloop self-update pins each agent's vloop marketplace to the installed version's tag, so the plugins follow the binary, candidates included, and that someone who updates plugins by hand without self-update follows the marketplace's current state, which on main may be a candidate. The sentence that the plugin comes from the marketplace, which follows the main branch, is gone.",
+        "The \"The next candidate\" bullet keeps its text exactly.",
+        "docs/guide/concepts.md, the paragraph beginning \"Before upgrading repositories, run `vloop self-update`\": gains one sentence that it pins each agent's vloop marketplace in that agent's user settings.",
+        "README.md, \"Trying a release candidate\" and the \"To update later\" sentence: each says the same in one sentence (self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary).",
+        "docs/guide/commands.md equals what go run ./cmd/gendocs generates.",
+        "No other passage of either document changes; the wording reads as the rest of the guide does. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.",
+        "The go check (go run ./tools/check) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
+      "status": "done",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T5",
+      "title": "Close: every gate at once and the worked example line by line",
+      "goal": "The earlier tasks each prove one part of the contract; this one proves they hold together, by running every earlier gate and then the brief's whole worked example with the fakes, including the run after the run and the --version move back to a candidate. It fixes whatever small gap that exposes and adds nothing new.",
+      "kind": "test",
+      "fixtures": "d63cbbb5ba0cccba1f91b0cc645106e65464ae10ce09b0cfca027258815902e8",
+      "references": [
+        {
+          "path": "internal/cli/selfupdate_test.go",
+          "why": "where a committed worked-example test, if one is missing, joins the others"
+        }
+      ],
+      "depends_on": [
+        "T4"
+      ],
+      "acceptance": [
+        "Every line of the brief's worked example holds with both agents present: the first run, the same again, --version v0.15.0-rc.6 from v0.15.0, the operator's case, the failed add, undeclared and its failed add, the file that is not JSON, the directory source, and --json.",
+        "The T1–T4 gates pass together.",
+        "internal/cli/selfupdate_test.go has a committed test running the worked example's first case and its repeat with both fake agents, asserting the printed lines, both call logs and both settings files; if T1–T3 already left one, nothing is added.",
+        "Any fix this task makes stays within the brief's contract and changes no message the brief does not name.",
+        "The go check (go run ./tools/check) passes."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
       "status": "done",
       "attempts": 0,
       "notes": ""

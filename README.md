@@ -38,8 +38,8 @@ The file to put that line in, per shell, is in
 [docs/guide/concepts.md](docs/guide/concepts.md#setting-up-a-repository).
 On Windows, PowerShell users can find the `Path` command in
 [docs/guide/concepts.md](docs/guide/concepts.md#setting-up-a-repository). To
-update later, `vloop self-update` installs the latest release and updates the
-plugins; then run `vloop upgrade` in each repository.
+update later, `vloop self-update` installs the latest release and pins each agent's vloop
+marketplace to it, so the plugins follow the binary; then run `vloop upgrade` in each repository.
 
 The plugin ships inside the binary, and `vloop run` hands it to its own sessions.
 For an interactive Claude Code session with the plugin, install it from this
@@ -73,9 +73,9 @@ copilot --plugin-dir "$(vloop plugin path)"
 ## Trying a release candidate
 
 `@latest` and `vloop self-update` never install one; name it, as in
-`go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5`. Before you
-upgrade a repository to a candidate, read [Trying a release
-candidate](docs/guide/concepts.md#trying-a-release-candidate).
+`go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5`. `vloop self-update` pins each
+agent's vloop marketplace to the installed version, so the plugins follow the binary. Before you
+upgrade a repository to a candidate, read [Trying a release candidate](docs/guide/concepts.md#trying-a-release-candidate).
 
 ## Quickstart
 

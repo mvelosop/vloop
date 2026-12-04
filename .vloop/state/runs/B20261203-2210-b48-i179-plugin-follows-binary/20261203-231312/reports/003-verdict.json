@@ -1,0 +1,49 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "The line `! with --version, the plugins still update to their latest release, which may differ from vloop <target>` is no longer printed in any mode.",
+      "met": true,
+      "evidence": "The Fprintf block is removed from runSelfUpdate (commit 465d31eb, part of this task); git grep outside .vloop and briefs finds the text only in the test's absence assertion at internal/cli/selfupdate_test.go:1286."
+    },
+    {
+      "criterion": "With --version, each agent is pinned to the target exactly as without it (the tag is the target S1 installed, else the running module version).",
+      "met": true,
+      "evidence": "runSelfUpdate sets tag = b.Module, or target when doc.Installed, with no branch on explicit; TestSelfUpdateVersionPrintsNoPluginWarning asserts the pin to v0.14.0 under --version."
+    },
+    {
+      "criterion": "Every --json plugin entry carries \"ref\", always present: the tag after a successful pin or when already at it, the old tag after a restore, and \"\" when the entry has no ref after the run, there is no entry, its source is foreign, the file could not be read, the plugin is not installed, or its plugin list failed. Claude entries keep their scope; Copilot entries still have none.",
+      "met": true,
+      "evidence": "selfUpdatePlugin.Ref is tagged json:\"ref\" without omitempty; selfupdate.go passes the tag on success and already-at-tag, oldRef on restore and failed write, tag when the restoring write fails, and empty for foreign, unreadable, not installed, failed list and failed undeclared add. Claude entries keep Scope; Copilot sets none."
+    },
+    {
+      "criterion": "schemas/self-update.v1.json declares ref under plugins items as an optional string (not in required), and the schema stays self-update/v1; every --json document self-update prints validates against it.",
+      "met": true,
+      "evidence": "schemas/self-update.v1.json adds ref {type: string} under plugins items, required and the schema const unchanged; selfUpdateRefs validates the documents through schema.Validate."
+    },
+    {
+      "criterion": "--check is unchanged: it installs nothing, pins nothing, runs no agent command, and its --json has an empty plugins array.",
+      "met": true,
+      "evidence": "The check branch returns before updateSelfUpdatePlugins with the empty Plugins slice; the diff does not touch it; test 'check has no plugins' asserts an empty array."
+    },
+    {
+      "criterion": "Committed Go tests in internal/cli/selfupdate_test.go assert the absent warning, ref in --json for the success, restore and empty cases, and validate the documents against the schema; a task that ships this and leaves no such test for the go check fails review.",
+      "met": true,
+      "evidence": "TestSelfUpdateVersionPrintsNoPluginWarning and TestSelfUpdateJSONPluginRef cover absence, success, restore, empty cases and write failures, each JSON case validated by assertSelfUpdateDocumentValid."
+    },
+    {
+      "criterion": "The earlier test that pinned the --version warning changes only to assert its absence; no check is weakened.",
+      "met": true,
+      "evidence": "No test at base 0be02ab1 asserted the warning (git grep finds it only in selfupdate.go there), so none needed changing; git diff dad78056 over *_test.go removes no lines."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: go exit 0; its log shows all packages ok, including internal/cli."
+    }
+  ],
+  "findings": [],
+  "notes": "Most of T3 landed in the halted-run commit 465d31eb, so it was reviewed as the diff from dad78056 to the working tree. The guides are T4's."
+}

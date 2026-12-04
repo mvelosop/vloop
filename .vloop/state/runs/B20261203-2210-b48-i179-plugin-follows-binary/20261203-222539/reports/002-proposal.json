@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "self-update now pins the Copilot vloop marketplace to the tag as it does Claude's: ~/.copilot/settings.json read and written through T1's shared helpers, `#` in the add for an undeclared marketplace, and a `copilot plugin marketplace update vloop` after any write or when already at the tag, restoring the file and the marketplace when that update fails.",
+  "files": ["internal/cli/selfupdate.go", "internal/cli/selfupdate_pin.go", "internal/cli/selfupdate_test.go"],
+  "verified": "vloop task gate T2 exited 0 (pass); go test ./internal/cli -run SelfUpdate passes; go run ./tools/check fails only the five TestTaskGate* tests, which fail inside a driver session.",
+  "notes": "failClaudePin became failPin(agent, ...), shared by both agents. A marketplace update that fails when already at the tag reports '! plugin copilot: copilot plugin marketplace update vloop failed: <msg> — run it by hand' and skips the plugin update, as Claude does. The fake agent in selfupdate_test.go: marketplace add accepts '#<ref>', and marketplace update fails for refs in FAKE_<AGENT>_BAD_REFS when the settings file named by FAKE_<AGENT>_SETTINGS holds that ref. Earlier test changed per the contract (new marketplace add/pin line for Copilot): TestSelfUpdatePluginsReuseDoctorDiscovery. The five TestTaskGate* failures in internal/cli ('the plan was changed during this session') happen only inside a driver session, as T1 noted."
+}

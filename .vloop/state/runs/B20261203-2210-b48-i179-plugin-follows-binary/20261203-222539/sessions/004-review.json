@@ -1,0 +1,28 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.127645,
+  "duration_ms": 11354,
+  "effort": null,
+  "ended": "2026-12-03T22:57:34Z",
+  "is_error": false,
+  "iteration": 1,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 25618,
+      "cache_read_input_tokens": 140230,
+      "cost_usd": 0.127645,
+      "input_tokens": 10,
+      "output_tokens": 1113
+    }
+  },
+  "permission_denials": [],
+  "phase": "review",
+  "run_id": "B20261203-2210-b48-i179-plugin-follows-binary",
+  "schema": "session/v3",
+  "started": "2026-12-03T22:57:22Z",
+  "task": "T1",
+  "turns": 5,
+  "wall_ms": 12325
+}

@@ -1,0 +1,29 @@
+── iteration 3 (1 this run) · T3 · 2/5 done ──
+   Drop the --version plugin warning and report each agent's ref in --json and the schema
+   work T3 · 8m45s · $0.42 · run $0.42 / $40.00
+   check go
+   review T3 · 0m35s · $0.34 · run $0.76 / $40.00
+   review: PASS
+   T3 done
+── iteration 4 (2 this run) · T4 · 3/5 done ──
+   Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
+   work T4 · 13m35s · $0.35 · run $1.11 / $40.00
+   check go
+   review T4 · 0m30s · $0.19 · run $1.30 / $40.00
+   review: PASS
+   T4 done
+── iteration 5 (3 this run) · T5 · 4/5 done ──
+   Close: every gate at once and the worked example line by line
+   work T5 · 6m14s · $0.31 · run $1.60 / $40.00
+   check go
+   review T5 · 0m22s · $0.16 · run $1.76 / $40.00
+   review: PASS
+   T5 done
+   check go
+   verify · 1m58s · $0.56 · run $2.32 / $40.00
+verify: 2 finding(s); 2 example line(s) not run — see .vloop/state/runs/B20261203-2210-b48-i179-plugin-follows-binary/20261203-231312/reports/verify.json
+
+═══ complete ═══
+run:    B20261203-2210-b48-i179-plugin-follows-binary/20261203-231312  (3 iteration(s) this run)
+plan:   5/5 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261203-2210-b48-i179-plugin-follows-binary.md
