@@ -1,0 +1,12 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All four gates fail on the base at behavioural assertions: no vloop row (T1, and T4 through T1), stable where the candidate's tag is expected (T2), the guide not naming the vloop row (T3); each takes seconds. On the base, T1's preflight block, T2's builds that are neither and its other-warnings block pass, and the project-entry fixtures read back as intended (this repository counts, another folder does not). The remaining new-behaviour texts were compared with the brief by reading; they were not run against an implementation."
+}
+

@@ -1,0 +1,12 @@
+checking the base: go
+the plan B20261204-0940-b49-i179-release-channels was for docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md — you asked for docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md: resetting and planning fresh
+planning from docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md using opus
+   plan · 6m54s · $2.59 · run $2.59 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+planned: B20261204-2208-b50-i203-doctor-versions — 4 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 6m07s · $0.67 · run $3.26 / $40.00
+committing the plan
