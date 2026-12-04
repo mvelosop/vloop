@@ -121,6 +121,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | halt | halt | no | no-options | [I20261102-004525-acceptance-halted-twice-at-the-gate-revi](I20261102-004525-acceptance-halted-twice-at-the-gate-revi.md) |
 | halt | halt | partly | no-options | [I20261102-202406-run-1-halted-refs-moved-the-operator-s-a](I20261102-202406-run-1-halted-refs-moved-the-operator-s-a.md) |
 | halt | halt | partly | no-options | [I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w](I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w.md) |
+| halt | halt | yes | no-options | [I20261204-000938-b48-s-run-was-started-on-the-wrong-claud](I20261204-000938-b48-s-run-was-started-on-the-wrong-claud.md) |
 | halt | repair | partly | no-options | [I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur](I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur.md) |
 | halt | repair | yes | no-options | [I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th](I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th.md) |
 | halt | repair | partly | recommended | [I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio](I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio.md) |
@@ -234,6 +235,9 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261127-202947-verify-found-the-guide-s-vloop-layout-li](I20261127-202947-verify-found-the-guide-s-vloop-layout-li.md) |
 | verify | verification-finding | partly | no-options | [I20261127-202948-verify-noted-upgrade-s-help-still-says-i](I20261127-202948-verify-noted-upgrade-s-help-still-says-i.md) |
 | verify | verification-finding | partly | no-options | [I20261127-202949-the-verify-fence-denies-vloop-init-so-al](I20261127-202949-the-verify-fence-denies-vloop-init-so-al.md) |
+| verify | verification-finding | partly | no-options | [I20261204-000946-self-update-replaced-a-symlinked-setting](I20261204-000946-self-update-replaced-a-symlinked-setting.md) |
+| verify | verification-finding | partly | no-options | [I20261204-000947-a-settings-file-that-could-not-be-writte](I20261204-000947-a-settings-file-that-could-not-be-writte.md) |
+| verify | verification-finding | partly | no-options | [I20261204-000948-p4-kept-the-guide-s-next-candidate-bulle](I20261204-000948-p4-kept-the-guide-s-next-candidate-bulle.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
