@@ -1,0 +1,36 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 1.4149836000000002,
+  "duration_ms": 119769,
+  "effort": null,
+  "ended": "2026-12-04T09:44:38Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "opus",
+  "models_used": {
+    "claude-opus-5-5": {
+      "cache_creation_input_tokens": 127770,
+      "cache_read_input_tokens": 681758,
+      "cost_usd": 1.4149836000000002,
+      "input_tokens": 18,
+      "output_tokens": 12820
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "cd ~/source/personal/vloop; git merge-base --is-ancestor 'v0.14.0^{commit}' main \u0026\u0026 echo ancestor; git tag --sort=version:refname | tail -15; git ls-remote --heads origin | head; cd $(mktemp -d) \u0026\u0026 go…",
+      "tool_name": "Bash"
+    },
+    {
+      "command": "cd ~/source/personal/vloop; grep -rnE 'settings\\.json|extraKnown|\"repo\"|MergeClaude' cmd internal --include='*_test.go' | cut -c1-280; git merge-base --is-ancestor 'v0.14.0^{commit}' main \u0026\u0026 echo ance…",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "review-brief",
+  "run_id": "B20261204-0940-b49-i179-release-channels",
+  "schema": "session/v5",
+  "started": "2026-12-04T09:42:38Z",
+  "turns": 23,
+  "wall_ms": 120629
+}
