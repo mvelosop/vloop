@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "On a candidate, doctor's two \"not available\" warnings and init's next steps now name the candidate's own tag; on a release or a candidate they also say to run vloop self-update when another version gets installed. Builds that are neither print the same texts as before.",
+  "files": ["internal/cli/buildinfo.go", "internal/cli/doctor.go", "internal/cli/init.go", "internal/cli/plugin_ref_test.go"],
+  "verified": "vloop task gate T2 printed 'gate T2: pass'; env -u VLOOP_PLAN_SHA256 go run ./tools/check passed.",
+  "notes": "pluginRef (internal/cli/buildinfo.go) picks the ref from classifyVersion. The declaration and the CLAUDE.md section are untouched. No earlier test changed. The guides are untouched (T3)."
+}

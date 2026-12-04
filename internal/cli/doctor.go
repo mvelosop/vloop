@@ -1022,7 +1022,7 @@ func doctorPlugin(b Build, root string) (string, string, string) {
 	case counted:
 		return "plugin", resWarning, `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, claude plugin enable vloop@vloop --scope project (or with --scope user, if you disabled it for every repository), or start claude --plugin-dir "$(vloop plugin path)"`
 	}
-	return "plugin", resWarning, `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@stable if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
+	return "plugin", resWarning, `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@` + pluginRef(b.Module) + ` if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session` + otherVersionAdvice(b)
 }
 
 // copilotPluginInEffect is the first enabled entry named vloop, else nil.
@@ -1069,7 +1069,17 @@ func doctorCopilotPlugin(b Build, root string) (string, string, string) {
 	case counted:
 		return "copilot plugin", resWarning, `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, set enabledPlugins["vloop@vloop"] to true in .claude/settings.json and trust this folder in copilot, or start copilot --plugin-dir "$(vloop plugin path)"`
 	}
-	return "copilot plugin", resWarning, `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop#stable), or copilot --plugin-dir "$(vloop plugin path)" for one session`
+	return "copilot plugin", resWarning, `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop#` + pluginRef(b.Module) + `), or copilot --plugin-dir "$(vloop plugin path)" for one session` + otherVersionAdvice(b)
+}
+
+// otherVersionAdvice ends a "not available" warning with what to do when the
+// commands install another version. A build no tag names gets none:
+// self-update refuses a checkout build.
+func otherVersionAdvice(b Build) string {
+	if !isRelease(b.Module) {
+		return ""
+	}
+	return "; if that installs another version than " + b.Version + ", run vloop self-update here"
 }
 
 // userHomeDir is the seam through which doctor finds the user's home, so tests

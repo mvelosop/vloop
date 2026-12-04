@@ -1,0 +1,350 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261204-2208-b50-i203-doctor-versions.loop-brief",
+  "run_id": "B20261204-2208-b50-i203-doctor-versions",
+  "status": "ready",
+  "merged": null,
+  "tasks": {
+    "planned": 4,
+    "done": 1,
+    "blocked": 0,
+    "first_pass": 1,
+    "estimate": {
+      "min": 3,
+      "max": 4
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 103,
+      "test": 245,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 36,
+        "test": 22,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 103,
+      "test": 245,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 36,
+        "test": 22,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 2.378640776699029,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 1068807,
+    "work_ms": 996051,
+    "review_ms": 72756,
+    "plan_ms": 413716,
+    "gates_ms": 36458,
+    "checks_ms": 227923,
+    "gate_review_ms": 366904,
+    "wall_ms": null
+  },
+  "rate": {
+    "code_per_min": 5.7821477591370565,
+    "code_test_per_min": 19.535800195919375
+  },
+  "cost": {
+    "total_usd": 4.8488666,
+    "plan_usd": 2.5938448,
+    "work_usd": 1.0241491,
+    "review_usd": 0.5640142,
+    "gate_review_usd": 0.6668585,
+    "per_1000_code_lines_usd": 47.076374757281556
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 112,
+    "output": 90914,
+    "cache_read": 5185762,
+    "cache_creation": 531001,
+    "cache_hit_ratio": 0.9070973215261835
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 0,
+    "escaped": 0,
+    "total": 0,
+    "removal_efficiency": null
+  },
+  "interventions": {
+    "total": 0,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 0
+    }
+  },
+  "instructions": {
+    "plan": 4999,
+    "gate_review": 2416,
+    "work": 2483,
+    "review": 2504,
+    "verify": 2157,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 4,
+  "iterations": 1,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 103,
+        "test": 245,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 36,
+          "test": 22,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 1068807,
+      "cost_usd": 1.5881633000000002,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 2.378640776699029,
+      "per_1000_code_lines_usd": 15.419061165048545
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "fix",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "test",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 413716,
+      "cost_usd": 2.5938448,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 32,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "python3 - \u003c\u003c'E'\np='.vloop/state/gates/T4/gate.ps1'\ns=open(p).read()\ns=s.replace(\"\"\"$($rcHere.Replace('project', 'user'))]\\\"\"\"\",\"\"\"$($user.Replace('0.1.0', '0.15.0-rc.8'))]\\\"\"\"\")\nopen(p,'w').write(s)\np…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 366904,
+      "cost_usd": 0.6668585,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 23,
+      "permission_denials": 3,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; cat internal/cli/doctor.go internal/cli/buildinfo.go internal/cli/version.go; sed -n '/func printInitNext/,+60p' internal/cli/init.go; grep -n \"Trying a release candidate\" …"
+        },
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/c2f5ddfc-e8de-413e-a0a1-b62038f12294/tool-results/bk1dr5f9c.txt"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; R=.vloop/tmp/gr-ref; rm -rf $R; mkdir -p $R/.vloop/state; git archive HEAD | tar -x -C $R; rm -rf $R/.vloop/state/gates; cp -R .vloop/state/gates $R/.vloop/state/gates; cat…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 996051,
+      "cost_usd": 1.0241491,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 28,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 72756,
+      "cost_usd": 0.5640142,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 18,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}

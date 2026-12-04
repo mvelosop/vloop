@@ -17,3 +17,10 @@ committing the plan
    review T1 · 1m13s · $0.56 · run $4.85 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/4 done ──
+   Make doctor's and init's marketplace commands match the binary
+   work T2 · 8m46s · $0.30 · run $5.15 / $40.00
+   check go
+   review T2 · 0m25s · $0.25 · run $5.40 / $40.00
+   review: PASS
+   T2 done

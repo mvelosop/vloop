@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/4 done** · iteration 1
+**Status:** running · **2/4 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:01:51Z
+**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:15:54Z
 
 ## Progress
 
 - [x] **T1** — Show the versions in doctor and judge the plugin each agent really loads
-- [ ] **T2** — Make doctor's and init's marketplace commands match the binary
+- [x] **T2** — Make doctor's and init's marketplace commands match the binary
 - [ ] **T3** — Describe the versions and the candidate's plugin commands in the guides
 - [ ] **T4** — Close: prove every contract together on the worked example
 
@@ -46,7 +46,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Make doctor's and init's marketplace commands match the binary
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 On a candidate, doctor and vloop init suggest the marketplace at stable, so whoever follows them gets the latest release's plugin with the candidate's binary. This task makes the suggested commands name the candidate's own tag, and adds what to do when they install another version, because an agent that already knows the marketplace keeps its old ref. What a repository commits and shares stays at stable, since people on different versions share it.
 
