@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/4 done** · iteration 3
+**Status:** running · **4/4 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:29:12Z
+**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:42:06Z
 
 ## Progress
 
 - [x] **T1** — Show the versions in doctor and judge the plugin each agent really loads
 - [x] **T2** — Make doctor's and init's marketplace commands match the binary
 - [x] **T3** — Describe the versions and the candidate's plugin commands in the guides
-- [ ] **T4** — Close: prove every contract together on the worked example
+- [x] **T4** — Close: prove every contract together on the worked example
 
 ## Tasks
 
@@ -94,7 +94,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Close: prove every contract together on the worked example
 
-`pending` · depends on: T3
+`done` · depends on: T3
 
 Each earlier task was judged on its own piece. This one proves that they hold at once, with the brief's worked example line by line and one candidate user going from init to the matching plugin. It fixes what that shows, and leaves the worked example as a committed test.
 

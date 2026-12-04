@@ -6,9 +6,9 @@
   "merged": null,
   "tasks": {
     "planned": 4,
-    "done": 2,
+    "done": 3,
     "blocked": 0,
-    "first_pass": 2,
+    "first_pass": 3,
     "estimate": {
       "min": 3,
       "max": 4
@@ -18,24 +18,24 @@
     "delivered": {
       "code": 129,
       "test": 313,
-      "docs": 0,
+      "docs": 28,
       "other": 0,
       "deleted": {
         "code": 42,
         "test": 22,
-        "docs": 0,
+        "docs": 17,
         "other": 0
       }
     },
     "churn": {
       "code": 129,
       "test": 313,
-      "docs": 0,
+      "docs": 28,
       "other": 0,
       "deleted": {
         "code": 42,
         "test": 22,
-        "docs": 0,
+        "docs": 17,
         "other": 0
       }
     },
@@ -43,26 +43,26 @@
     "rework": 1
   },
   "time": {
-    "agent_ms": 1619696,
-    "work_ms": 1521910,
-    "review_ms": 97786,
+    "agent_ms": 2150729,
+    "work_ms": 2020624,
+    "review_ms": 130105,
     "plan_ms": 413716,
-    "gates_ms": 46396,
-    "checks_ms": 470062,
+    "gates_ms": 46980,
+    "checks_ms": 688427,
     "gate_review_ms": 366904,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 4.77867451669943,
-    "code_test_per_min": 16.37344291768332
+    "code_per_min": 3.5987797625828266,
+    "code_test_per_min": 12.330702752415576
   },
   "cost": {
-    "total_usd": 5.4021168,
+    "total_usd": 5.9013082,
     "plan_usd": 2.5938448,
-    "work_usd": 1.3228848000000002,
-    "review_usd": 0.8185287,
+    "work_usd": 1.5947557000000003,
+    "review_usd": 1.0458492,
     "gate_review_usd": 0.6668585,
-    "per_1000_code_lines_usd": 41.87687441860465
+    "per_1000_code_lines_usd": 45.74657519379845
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 140,
-    "output": 98763,
-    "cache_read": 5733804,
-    "cache_creation": 635976,
-    "cache_hit_ratio": 0.9001375213503466
+    "input": 176,
+    "output": 108301,
+    "cache_read": 6408478,
+    "cache_creation": 720044,
+    "cache_hit_ratio": 0.8989689281268473
   },
   "models": {
     "plan": [
@@ -153,7 +153,7 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 4,
-  "iterations": 2,
+  "iterations": 3,
   "iterations_per_closed": 1,
   "by_task": [
     {
@@ -210,22 +210,24 @@
       "id": "T3",
       "area": null,
       "kind": "docs",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
         "code": 0,
         "test": 0,
-        "docs": 0,
+        "docs": 28,
         "other": 0,
         "deleted": {
           "code": 0,
           "test": 0,
-          "docs": 0,
+          "docs": 17,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
+      "agent_ms": 531033,
+      "cost_usd": 0.49919140000000006,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
       "test_code_ratio": null,
       "per_1000_code_lines_usd": null
     },
@@ -382,6 +384,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 7,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 498714,
+      "cost_usd": 0.2718709,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 15,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/20261204-222241",
+      "seq": 8,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 32319,
+      "cost_usd": 0.2273205,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 10,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

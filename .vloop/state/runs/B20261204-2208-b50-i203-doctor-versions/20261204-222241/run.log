@@ -31,3 +31,10 @@ committing the plan
    review T3 · 0m32s · $0.23 · run $5.90 / $40.00
    review: PASS
    T3 done
+── iteration 4 (4 this run) · T4 · 3/4 done ──
+   Close: prove every contract together on the worked example
+   work T4 · 7m04s · $0.28 · run $6.18 / $40.00
+   check go
+   review T4 · 0m25s · $0.20 · run $6.38 / $40.00
+   review: PASS
+   T4 done

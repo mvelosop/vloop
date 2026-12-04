@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "The T1-T3 contracts and the worked example hold together with no code fix needed. One committed test now covers the worked example's candidate case, from init through the mismatch warning to the matching project plugin.",
+  "files": ["internal/cli/candidate_plugin_test.go"],
+  "verified": "vloop task gate T4 passed; go run ./tools/check (with VLOOP_PLAN_SHA256 unset) passed.",
+  "notes": "The other worked-example cases were already tested by T1/T2 and earlier tests (internal/cli/doctor_versions_test.go, plugin_ref_test.go, doctor_test.go), so they were not duplicated. No earlier test changed."
+}
