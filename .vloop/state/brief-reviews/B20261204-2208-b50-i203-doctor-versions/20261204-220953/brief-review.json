@@ -1,0 +1,32 @@
+{"schema": "brief-review/v1", "brief": "B20261204-2208-b50-i203-doctor-versions.loop-brief", "verdict": "FIX",
+ "findings": [
+  {"kind": "rule", "section": "Constraints (Gates follow the diff surface)",
+   "summary": "The brief tells gates to run named tests in internal/cli and cites P-8, which forbids a gate from running a test a task writes.",
+   "evidence": "docs/domain/domain-model.md P-8: a gate 'never runs the repository's suite, a check, or a test a task writes'. plugin/skills/gate-review/SKILL.md classes such a gate as task-reach. The tests for V1-V3 are written by the tasks. B49's brief had the same sentence, and its gates (.vloop/state/gates/T1, T3) used their own harness instead.",
+   "fix": "Say that each gate drives the built command through the planner's own harness in its gate folder (stub agents, injected module, version and commit), and never runs the suite, a check or a test a task writes (P-8). The tasks' tests run in the check."},
+  {"kind": "consistency", "section": "Constraints (No test runs the real agents / No task may weaken a check)",
+   "summary": "Existing cmd/vloop tests run doctor with the real PATH, so they would start the real copilot after V1; the list of allowed test changes does not permit fixing their PATH.",
+   "evidence": "cmd/vloop/b5_e2e_test.go:155 (also used by the B13 tests), cmd/vloop/b20261005_e2e_test.go:200 and cmd/vloop/b40_mixed_os_test.go:209 put only a stub claude before the real PATH. cmd/vloop/b39_worked_example_test.go:68 runs doctor with the inherited PATH. The allowed changes are only those that pin behaviour the contract changes.",
+   "fix": "Add to the allowed changes: the PATH of those tests, with nothing else in them changed, and assign it to task 1."},
+  {"kind": "consistency", "section": "V1 (An agent that no session in use runs on)",
+   "summary": "With a config that cannot be read, the contract does not say whether copilot counts as not in use, so doctor could claim 'no session in use runs on copilot' without knowing it.",
+   "evidence": "internal/cli/doctor.go runDoctor: on a config error claudeUsed is true, but the copilot keys are never read and copilotRow stays false. Testing only !copilotRow would print the new n/a row.",
+   "fix": "State that with a config that cannot be read there is no copilot plugin row, as today, and add the case to the worked example."},
+  {"kind": "runnability", "section": "V3 / Constraints (tests that stay as they are)",
+   "summary": "Unsure: at a clean checkout of a tagged commit, the B5 and B13 end-to-end tests may build a binary whose module is the tag, so after V3 init and doctor would print the tag and the new clause, and the check would fail there.",
+   "evidence": "b5Binary (cmd/vloop/b5_e2e_test.go:58) builds without -buildvcs=false, unlike cmd/vloop/e2e_test.go:60, and Go stamps the main module's version from a VCS tag. Those tests pin the stable texts. Not executed. Building with that function's flags at tag v0.15.0-rc.8 and running vloop version would settle it.",
+   "fix": "Allow b5Binary to add -buildvcs=false, so the binary is always neither and its vloop row is '<version> (commit b5test)'."}
+ ],
+ "decisions": [
+  "The advice is to run self-update, not to remove and re-add the marketplace. Agree: removing it uninstalls Claude's plugins (B48).",
+  "The self-update clause is also printed on a release. Agree.",
+  "The mismatch warnings keep their text. Agree.",
+  "The install order decides which Claude plugin is judged, not the scope. It follows the measurement on Claude Code 2.1.337 and may change with a later version.",
+  "The suggested commands have no quotes, although issue #203 asked for them. This departs from the issue, so confirm it.",
+  "A release or a candidate shows only its version in the vloop row, without the commit or the module. Not listed under 'Decided here'.",
+  "For an agent not in use, an unreadable plugin list is silent. Not listed under 'Decided here'.",
+  "Bare doctor runs one more plugin list, about 0.6 s, when an agent not in use is installed. Not listed under 'Decided here'."
+ ],
+ "checked": "Facts against doctor.go, init.go, buildinfo.go, version.go, run.go, selfupdate.go, the doctor and end-to-end tests, the guides, B48 and B49; consistency of the texts with the worked example; P-8; task order. Not checked: issue #203's text and the agents' measurements.",
+ "header": "Reviewed 2026-12-04: FIX, 4 findings"}
+
