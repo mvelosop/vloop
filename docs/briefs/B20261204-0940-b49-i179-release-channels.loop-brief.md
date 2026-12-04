@@ -2,7 +2,7 @@
 name: B20261204-0940-b49-i179-release-channels.loop-brief
 description: Give vloop two release channels, stable by default through a stable branch that the marketplace instructions and declarations name, and rc on request through vloop self-update --channel
 kind: brief
-status: draft
+status: ready
 created: 2026-12-04
 seeds: Issue #179 (release channels), the half B48 left open; the operator asked on 2026-12-04 for the usual two-channel pattern, stable by default and candidates on request
 depends-on: [B20261203-2210-b48-i179-plugin-follows-binary.loop-brief]
