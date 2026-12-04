@@ -1,0 +1,6 @@
+[31;1mException: [0m~/source/personal/vloop/.vloop/state/gates/T1/harness.ps1:151[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m 151 | [0m …  if ($a -cne $e) { [36;1mthrow "$Message`nexpected: <$e>`nactual:   <$a>"[0m }[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1minit, no settings: the declaration expected:[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1m<{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"stable"}}},"enabledPlugins":{"vloop@vloop":true}}> actual:   <{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop"}}},"enabledPlugins":{"vloop@vloop":true}}>[0m

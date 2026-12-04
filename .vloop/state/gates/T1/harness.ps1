@@ -1,4 +1,4 @@
-# Shared harness for the B48 gates: builds the fake go, the fake agents and a
+# Shared harness for the B49 gates: builds the fake go, the fake agents and a
 # vloop runner whose module version comes from the environment, then gives
 # each case a fresh home directory (HOME, USERPROFILE, CLAUDE_CONFIG_DIR), a
 # fresh GOBIN holding the runner, and a fresh agent call log. Nothing is
@@ -7,6 +7,8 @@ $ErrorActionPreference = "Stop"
 $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
 $script:RealGo = (Get-Command go -ErrorAction Stop).Source
 $script:OriginalPath = $env:PATH
+$script:OriginalHome = $env:HOME
+$script:OriginalProfile = $env:USERPROFILE
 $script:CaseCount = 0
 $script:Utf8 = New-Object System.Text.UTF8Encoding $false
 
@@ -28,7 +30,7 @@ function Join-GateLines {
 }
 
 function New-GateHarness {
-    param([string[]]$Agents = @())
+    param([string[]]$Agents = @("claude", "copilot"), [switch]$WithGit)
     $temp = Join-Path ([IO.Path]::GetTempPath()) ("vloop-gate-" + [Guid]::NewGuid().ToString("N"))
     $fake = Join-Path $temp "fake"
     $pristine = Join-Path $temp "pristine"
@@ -50,7 +52,12 @@ function New-GateHarness {
     } finally {
         Pop-Location
     }
+    $git = (Get-Command git -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     $env:PATH = $fake
+    if ($WithGit) {
+        # The fakes come first, so a real agent beside git is never reached.
+        $env:PATH = $fake + [IO.Path]::PathSeparator + (Split-Path -Parent $git)
+    }
     return [pscustomobject]@{
         Temp = $temp
         Fake = $fake
@@ -65,10 +72,11 @@ function Remove-GateHarness {
     if ($H) { Remove-Item $H.Temp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
-# A fresh case: the running vloop reports $Module, the latest release is
-# $Latest. Every fake knob is cleared.
+# A fresh case: the running vloop reports $Module, the fake go answers
+# @latest with $Latest and -versions with $Versions (the brief's worked
+# example by default). Every fake knob is cleared.
 function New-GateCase {
-    param($H, [string]$Module = "v0.15.0-rc.6", [string]$Latest = "v0.15.0")
+    param($H, [string]$Module, [string]$Latest = "v0.14.0", [string]$Versions = "v0.13.0,v0.14.0,v0.15.0-rc.2,v0.15.0-rc.10,v0.15.0-rc.9")
     $script:CaseCount++
     $case = Join-Path $H.Temp ("case-" + $script:CaseCount)
     $homeDir = Join-Path $case "home"
@@ -82,10 +90,13 @@ function New-GateCase {
     $env:CLAUDE_CONFIG_DIR = Join-Path $homeDir ".claude"
     $env:VLOOP_GATE_MODULE = $Module
     $env:VLOOP_GATE_VERSION = $Module.TrimStart("v")
+    $env:VLOOP_GATE_COMMIT = "gate"
     $env:FAKE_GOBIN = $gobin
     $env:FAKE_GOPATH = ""
     $env:FAKE_GO_LATEST = $Latest
+    $env:FAKE_GO_VERSIONS = $Versions
     $env:FAKE_GO_LIST_FAIL = ""
+    $env:FAKE_GO_VERSIONS_FAIL = ""
     $env:FAKE_GO_ENV_FAIL = ""
     $env:FAKE_GO_INSTALL_FAIL = ""
     $env:FAKE_GO_INSTALL_EXE = ""
@@ -176,6 +187,51 @@ function Assert-Log {
     Assert-Equal (Get-GateLog $Case) (Join-GateLines $Lines) "$Message`: agent calls"
 }
 
+# The two lines a run prints when neither agent has the vloop plugin.
+$script:NoPlugins = @("plugin claude: not installed", "plugin copilot: not installed")
 $script:Next = "next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository"
 $script:ClaudeUser = '[{"id":"vloop@vloop","version":"0.14.0","scope":"user","enabled":true}]'
 $script:CopilotVloop = '[{"name":"vloop","version":"0.14.0","enabled":true}]'
+
+function Assert-Refusal {
+    param($R, [int]$Code, [string]$Stderr, [string]$Message)
+    Assert-Equal $R.Code $Code "$Message`: exit code (stderr: $($R.Err))"
+    Assert-Equal $R.Err $Stderr "$Message`: stderr"
+    Assert-Equal $R.Out "" "$Message`: stdout"
+}
+
+# The line that tells a run it left the rc channel for the release $V.
+function Get-LeavingLine([string]$V) {
+    return "vloop $V is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate"
+}
+
+function Invoke-GateGit {
+    param([string]$Dir, [string[]]$Arguments)
+    $out = & git -C $Dir @Arguments 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "git $($Arguments -join ' ') failed: $out" }
+    return (@($out) -join "`n").Trim()
+}
+
+# A git repository of the case's own with one commit. Needs -WithGit.
+function New-GateRepo {
+    param($Case, [string]$Name = "repo", [string]$GoModule = "example.com/app")
+    $repo = Join-Path $Case.Dir $Name
+    New-Item -ItemType Directory -Force $repo | Out-Null
+    Invoke-GateGit $repo @("init", "-q", "-b", "main") | Out-Null
+    Invoke-GateGit $repo @("config", "user.name", "gate") | Out-Null
+    Invoke-GateGit $repo @("config", "user.email", "gate@example.com") | Out-Null
+    Set-GateFile (Join-Path $repo "go.mod") "module $GoModule`n`ngo 1.22`n"
+    Invoke-GateGit $repo @("add", "-A") | Out-Null
+    Invoke-GateGit $repo @("commit", "-q", "-m", "Initial") | Out-Null
+    return $repo
+}
+
+# The named row of vloop doctor --json, run in $Repo.
+function Get-DoctorRow {
+    param($Case, [string]$Repo, [string]$Name)
+    $r = Invoke-GateCommand $Case.Exe @("doctor", "--json") $Repo
+    $doc = $r.Out | ConvertFrom-Json
+    $row = @($doc.checks | Where-Object { $_.name -ceq $Name })
+    Assert-Equal $row.Count 1 "doctor has one $Name row ($($r.Out) $($r.Err))"
+    return $row[0]
+}

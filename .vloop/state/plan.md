@@ -1,44 +1,36 @@
-# Plan — B20261203-2210-b48-i179-plugin-follows-binary
+# Plan — B20261204-0940-b49-i179-release-channels
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** complete · **5/5 done** · iteration 5
+**Status:** running · **0/6 done** · iteration 0
 
-**Brief:** `docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md` · **Updated:** 2026-12-03T23:59:15Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T10:27:15Z
 
 ## Progress
 
-- [x] **T1** — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
-- [x] **T2** — Pin the Copilot vloop marketplace the same way, with its new marketplace update
-- [x] **T3** — Drop the --version plugin warning and report each agent's ref in --json and the schema
-- [x] **T4** — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
-- [x] **T5** — Close: every gate at once and the worked example line by line
+- [ ] **T1** — Make doctor accept an installed release candidate as a released binary
+- [ ] **T2** — Add the rc channel to vloop self-update
+- [ ] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
+- [ ] **T4** — Move the stable branch when publish publishes a release
+- [ ] **T5** — Describe the two channels in the guides
+- [ ] **T6** — Close: prove every contract together and walk a whole release cycle
 
 ## Tasks
 
-### T1 — Pin the Claude vloop marketplace to the tag of the vloop self-update leaves running
+### T1 — Make doctor accept an installed release candidate as a released binary
 
-`done` · depends on: none
+`pending` · depends on: none
 
-vloop self-update updates the Claude plugin from wherever the user's vloop marketplace points, so a marketplace pinned by hand to v0.14.0 left the plugin at 0.14.0 under a v0.15.0-rc.6 binary. This task makes self-update read Claude's user settings, move the vloop entry's ref to the tag (the target S1 installed, else the running module version) and re-add the marketplace at that tag before the per-installation updates, restoring the file exactly when the add fails. It also isolates every self-update test from the real user settings, which T2 and T3 build on.
+In vloop's own repository, doctor's self-hosting row warns that a candidate installed with go install carries no commit, although an installed module never carries one and an installed release passes. This task teaches the version test what a candidate is: a tagged version with a pre-release suffix, never a pseudo-version or a version with a + suffix. The rc channel in T2 decides by the same distinction, so release, candidate and neither must be tellable apart in one place.
 
 **Acceptance**
 
-- For an agent whose vloop plugin B44's discovery found, self-update reads the Claude user settings file: $CLAUDE_CONFIG_DIR/settings.json when CLAUDE_CONFIG_DIR is set, else ~/.claude/settings.json. An agent without the plugin is untouched: no settings read, no call after plugin list.
-- A missing file or no extraKnownMarketplaces.vloop entry is `undeclared`; an entry without ref is `unpinned`; otherwise the old pin is the entry's ref.
-- A file that is not valid JSON or cannot be read prints `! plugin claude: cannot read <file>: <reason> — not pinned, plugin not updated` (&lt;file&gt; with the home directory as ~), result `failed`, message `<reason>`, and nothing else runs for claude; the file is unchanged.
-- A source that is not {source: github, repo: mvelosop/vloop} (a directory, a URL, a fork) prints `! plugin claude: the vloop marketplace is not github mvelosop/vloop — not pinned`, writes nothing, then runs exactly B44's steps: claude plugin marketplace update vloop, then the updates.
-- Already at the tag: no settings write, no pin line, claude plugin marketplace update vloop, then the updates, as B44.
-- Otherwise, when an entry exists its ref is set to the tag; when there is none nothing is written. Then `claude plugin marketplace add mvelosop/vloop@<tag>` runs; on success `plugin claude: marketplace pinned to <tag> (was <old>)` is printed before that agent's updated lines, and each installation is updated as B44. The pin happens once, however many installations there are.
-- The add fails when undeclared: nothing restored; `! plugin claude: cannot pin the marketplace to <tag>: <line> — left undeclared`, then B44's steps (marketplace update, the updates); &lt;line&gt; is the add's last line of output.
-- The add fails when an entry existed: the file is written back byte for byte as read, `claude plugin marketplace add mvelosop/vloop@<old>` runs (`claude plugin marketplace add mvelosop/vloop` for unpinned), no plugin update runs, and the line is `! plugin claude: cannot pin the marketplace to <tag>: <line> — left at <old>, plugin not updated`; if the restoring add fails with &lt;line2&gt; the line ends `… — left at <old>, plugin not updated; and restoring <old> failed: <line2>; run claude plugin marketplace add mvelosop/vloop@<old> by hand` (without @&lt;old&gt; for unpinned). Result `failed`, message `<line>`.
-- When ref exists only its value changes, in place: every other byte of the file is kept. When the entry has no ref, the member "ref": "&lt;tag&gt;" is added last in the source object and every other key and value keeps its order. The file is written whole, to a temporary file in the same directory then renamed, never left half-written.
-- Violations the review must rule against: any write to the settings other than the vloop entry's ref; an entry created or removed by vloop writing the file (when undeclared only the agent's add creates it); marketplace remove called in any form; a plugin updated after its pin failed with an entry present; a settings file left changed after a failed pin; any changed message other than the new P1 lines.
-- A plugin failure never changes the exit code (B44); --check still runs no agent command.
-- The shared self-update harness in internal/cli/selfupdate_test.go sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR to the test's temporary directory for every self-update test, B44's included, and cmd/vloop/b44_selfupdate_e2e_test.go also sets CLAUDE_CONFIG_DIR into its temporary home (its cleanEnv clears HOME and USERPROFILE but not CLAUDE_CONFIG_DIR); no test reads or writes the real user settings, reaches the network or runs the real claude.
-- Committed Go tests in internal/cli/selfupdate_test.go cover each case above (pinned, already at the tag, unpinned, undeclared, the failed add with and without an entry, the failed restore, the unreadable file, the foreign source), asserting the printed lines, the logged claude calls and the settings bytes; B44's Go fake claude is extended to log its calls, to handle marketplace add as the brief's table measures, and to fail a named call on request. A task that ships this behaviour and leaves no such test for the go check to run fails review.
-- Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: with no settings file the Claude case is undeclared, so `plugin marketplace add mvelosop/vloop@<tag>` replaces `plugin marketplace update vloop` in the Claude call logs, including B44's marketplace-failure test in internal/cli/selfupdate_test.go and the claude log and fake in cmd/vloop/b44_selfupdate_e2e_test.go. No check is weakened.
-- The go check (go run ./tools/check) passes.
+- In a repository whose go.mod declares github.com/mvelosop/vloop, with commit unknown or empty, doctor's self-hosting row passes with an empty message for an installed candidate (v0.15.0-rc.7, v0.9.0-beta.1, v0.8.0-rc1) as it does for an installed release (v0.8.0).
+- The row still warns `this binary carries no commit — build releases with the stamped build in docs/guide/concepts.md`, text unchanged, for a pseudo-version (v0.15.0-rc.7.0.20261204094055-abcdef123456, v0.8.1-0.20260101000000-abcdef123456), for a + suffix (v0.15.0-rc.7+dirty) and for a build with no module version.
+- A candidate is any tagged version with a pre-release suffix, beta and rc alike; a pseudo-version treated as a candidate is a violation. Release, candidate and neither are decided in one place that T2 can use, not by a second version test at a call site.
+- isRelease's table in internal/cli/root_test.go changes only as the brief says: v0.8.0-rc1 becomes true, and the malformed v0.0.0-20260101-abcdef becomes v0.0.0-20260101000000-abcdef123456, still false. No other row changes its value.
+- Committed Go tests in internal/cli cover the doctor row for an installed candidate (pass) and for both pseudo-versions above (warning); shipping the change with no such test for the go check to run is a violation.
+- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
 
 <details><summary>verify command</summary>
 
@@ -48,25 +40,26 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 </details>
 
-### T2 — Pin the Copilot vloop marketplace the same way, with its new marketplace update
+### T2 — Add the rc channel to vloop self-update
 
-`done` · depends on: T1
+`pending` · depends on: T1
 
-The Copilot plugin is updated from an unpinned marketplace that follows main, and B44 never refreshes that marketplace before the update. This task applies P1's five steps to Copilot: its settings file under the home directory, `#` instead of `@` in the add, and a `copilot plugin marketplace update vloop` after any write, so that the Copilot plugin also follows the binary. It reuses the settings read and write T1 built rather than duplicating them.
+Today a candidate user must name every next candidate with --version, because plain self-update only knows the latest release. This task gives self-update two channels, stable and rc, inferred from the running binary and overridable for one run with --channel, so whoever opts in gets the newest candidate until the release replaces it. Nothing is stored: the running vloop's version is the only record of the channel. Everything after the choice of target (the install, the plugin pin) stays as B44 and B48 made it.
 
 **Acceptance**
 
-- self-update reads Copilot's user settings at ~/.copilot/settings.json from the home directory (COPILOT_HOME does not move it), with the same entry shape and the same undeclared / unpinned / old-ref reading as Claude, only for an agent whose vloop plugin B44's discovery found.
-- Unreadable or not JSON: `! plugin copilot: cannot read <file>: <reason> — not pinned, plugin not updated`, result failed, message &lt;reason&gt;, nothing run after plugin list, the file unchanged.
-- Foreign source: `! plugin copilot: the vloop marketplace is not github mvelosop/vloop — not pinned`, then exactly B44's step, `copilot plugin update vloop@vloop`, with no marketplace update.
-- Already at the tag: no write, no pin line, `copilot plugin marketplace update vloop`, then `copilot plugin update vloop@vloop`.
-- An entry with another ref or none: its ref set to the tag (bytes kept as in T1; ref added last when absent), then `copilot plugin marketplace update vloop`, then `plugin copilot: marketplace pinned to <tag> (was <old>)`, then `copilot plugin update vloop@vloop`.
-- Undeclared: nothing written, `copilot plugin marketplace add mvelosop/vloop#<tag>` (never @&lt;tag&gt;), then the pinned line and the update. If that add fails: `! plugin copilot: cannot pin the marketplace to <tag>: <line> — left undeclared`, then B44's `copilot plugin update vloop@vloop`.
-- The marketplace update fails with an entry present: the file written back byte for byte, `copilot plugin marketplace update vloop` run to restore, no plugin update, `! plugin copilot: cannot pin the marketplace to <tag>: <line> — left at <old>, plugin not updated`; if the restoring update fails with &lt;line2&gt; the line ends `… plugin not updated; and restoring <old> failed: <line2>; run copilot plugin marketplace update vloop by hand`. Result failed, message &lt;line&gt;.
-- The same violations as T1 apply to Copilot's file: only the vloop entry's ref is ever written, no entry created or removed by writing the file, no marketplace remove (with or without --force), no plugin update after a failed pin with an entry present, no file left changed after a failed pin. The settings read and write are shared with Claude's, not a second copy.
-- Committed Go tests in internal/cli/selfupdate_test.go cover the Copilot cases (pinned, unpinned, already at the tag, undeclared and its failed add, the failed marketplace update and failed restore, foreign source, unreadable file), asserting lines, logged copilot calls and settings bytes; a task that ships this and leaves no such test for the go check fails review.
-- Earlier tests change only where they pin the Copilot call log, to include the new marketplace update where the contract adds it; no check is weakened.
-- The go check (go run ./tools/check) passes.
+- `--channel` with anything but stable or rc, the empty value included, exits 2 with `vloop: --channel <value> is not stable or rc`; with --version it exits 2 with `vloop: --channel and --version cannot be used together`. Both come after B44's go and checkout refusals and before any lookup.
+- The channel is --channel's value, else rc when the running vloop is a candidate, else stable. On rc the target is the newest version, installed when newer than the running one. On stable the target is the latest release (found as today with go list -m -json github.com/mvelosop/vloop@latest), installed when newer from a release, and always from a candidate, so it may go back. Plain self-update never goes back.
+- The newest version is the highest by semver precedence among the releases and candidates in the Versions of `go list -m -json -versions github.com/mvelosop/vloop`, run outside any module: rc.10 is above rc.9, and v0.15.0 above v0.15.0-rc.10. Pseudo-versions and versions with a + suffix are never chosen. A failure exits 1 with `vloop: cannot find the newest version: <first line of go's output>`; a list with no release or candidate, with `vloop: cannot find the newest version: go list returned no versions`.
+- Nothing to install on rc prints `vloop <running> is up to date (newest on the rc channel: <target>)`; on stable the line is today's.
+- When the channel is rc and the vloop left running is a release, `vloop <v> is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate` is printed once, after the installed or up-to-date line and before the plugin lines. It is not printed with --check, --json or --version, nor on the stable channel.
+- --check's second line is `latest   <target> (rc channel) — <action>` on rc and `latest   <target> — <action>` on stable; &lt;action&gt; is `up to date` when nothing would be installed, else `vloop self-update installs it`, or `vloop self-update --channel <c> installs it` when the flag was given.
+- --json gains "channel" right after "target": "stable", "rc", or "" with --version. newer still means the target is above the running version, so it is false when going back. schemas/self-update.v1.json declares channel as an optional string with those three values, and the schema stays self-update/v1.
+- The flag's help is ``follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's``, the usage line is `vloop self-update [--check] [--channel <c>] [--version <v>]`, and docs/guide/commands.md is regenerated with the repository's generator, not edited by hand.
+- Violations the review must rule on: the channel stored in any file or setting; the stable channel ever choosing a candidate; a pseudo-version treated as a candidate; a second definition of what a release or a candidate is beside T1's; any change to B48's pin, or to what --version does or prints.
+- Committed Go tests in internal/cli/selfupdate_test.go, on B48's isolated harness with Go fakes and never shell scripts, cover each row of the channel table, the two usage errors, both lookup failures, the release that ends the cycle, going back, and the --json documents validated against the schema. Behaviour left with no test for the go check to run is a violation, and so is a test that touches the network, the real agents or the real user settings.
+- Earlier self-update tests change only where the running binary is a candidate (the lookup, the up-to-date line and, where the target is a release, the new line) or where an exact --json document gains channel; cmd/vloop/b44_selfupdate_e2e_test.go is read for both.
+- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
 
 <details><summary>verify command</summary>
 
@@ -76,22 +69,23 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 </details>
 
-### T3 — Drop the --version plugin warning and report each agent's ref in --json and the schema
+### T3 — Name the stable branch in the plugin declaration and in every marketplace command
 
-`done` · depends on: T1, T2
+`pending` · depends on: T2
 
-With the plugins pinned to the binary's tag, the `! with --version, the plugins still update to their latest release…` warning is false, and a script reading --json cannot tell where each marketplace now points. This task removes the warning, adds an always-present `ref` to every plugin entry of self-update/v1 (the ref of the agent's vloop entry after the run), and declares it in the schema as an optional string, so the schema stays v1 (C-3).
+The documented marketplace commands follow main, which carries each candidate's plugin, so a new user gets a stable binary with a candidate's plugin. This task makes what vloop writes (the declaration in .claude/settings.json), prints and documents name the stable branch, which T4 makes publish move. A ref or another source that somebody chose is theirs and stays.
 
 **Acceptance**
 
-- The line `! with --version, the plugins still update to their latest release, which may differ from vloop <target>` is no longer printed in any mode.
-- With --version, each agent is pinned to the target exactly as without it (the tag is the target S1 installed, else the running module version).
-- Every --json plugin entry carries "ref", always present: the tag after a successful pin or when already at it, the old tag after a restore, and "" when the entry has no ref after the run, there is no entry, its source is foreign, the file could not be read, the plugin is not installed, or its plugin list failed. Claude entries keep their scope; Copilot entries still have none.
-- schemas/self-update.v1.json declares ref under plugins items as an optional string (not in required), and the schema stays self-update/v1; every --json document self-update prints validates against it.
-- --check is unchanged: it installs nothing, pins nothing, runs no agent command, and its --json has an empty plugins array.
-- Committed Go tests in internal/cli/selfupdate_test.go assert the absent warning, ref in --json for the success, restore and empty cases, and validate the documents against the schema; a task that ships this and leaves no such test for the go check fails review.
-- The earlier test that pinned the --version warning changes only to assert its absence; no check is weakened.
-- The go check (go run ./tools/check) passes.
+- The declaration init and upgrade write is `"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "stable"}}`.
+- An existing declaration whose source is github mvelosop/vloop with no ref gains "ref": "stable" last in its source, in init and in upgrade, with every other key and value kept in order; it is reported as `updated .claude/settings.json`, or `would update .claude/settings.json` with --dry-run, which writes nothing.
+- A declaration with any ref, or with another source (a fork, a directory), is left byte for byte as it is and not reported as updated. Overwriting one is a violation.
+- upgrade at the repository's own version still touches only .vloop/README.md.
+- Every command that adds the marketplace is `claude plugin marketplace add mvelosop/vloop@stable` or `copilot plugin marketplace add mvelosop/vloop#stable` in init's next steps, doctor's plugin and copilot plugin rows, vloop's CLAUDE.md section, README.md (Install) and docs/guide/concepts.md (the install commands and From Copilot CLI). Nothing else in those texts changes.
+- Not changed: the commands self-update runs and names when it restores an unpinned entry, and this repository's own CLAUDE.md and .claude/settings.json, which the operator's vloop upgrade refreshes after the next release. Any edit to those two files is a violation.
+- Committed Go tests cover the declaration in init and upgrade: none, without a ref, with another ref, another repository, --dry-run, and upgrade at the same version. Behaviour left with no test for the go check to run is a violation.
+- Earlier tests that pin the old commands or the old declaration change to the new text only: internal/cli/init_test.go, internal/cli/doctor_test.go, internal/cli/upgrade_test.go, internal/cli/b11_verify_test.go, internal/install/install_test.go, cmd/vloop/b13_e2e_test.go, and cmd/vloop/b5_e2e_test.go, which skips on Windows and must expect the two new commands in init's output.
+- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
 
 <details><summary>verify command</summary>
 
@@ -101,21 +95,22 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 </details>
 
-### T4 — Rewrite the guides: self-update pins each agent's marketplace, so the plugins follow the binary
+### T4 — Move the stable branch when publish publishes a release
 
-`done` · depends on: T3
+`pending` · depends on: T3
 
-The release-candidate guidance says the plugin comes from a marketplace that follows main, which after T1–T3 is only true for someone who updates plugins by hand. This task rewrites those passages in docs/guide/concepts.md and README.md so users know vloop self-update pins each agent's marketplace to the installed version's tag, and regenerates docs/guide/commands.md if any help text changed.
+The marketplace commands T3 writes follow a branch named stable, so something must keep that branch at the latest release. This task makes it the last step of go run ./tools/release publish, after the public install is proven, so a release that does not install never reaches the users who follow stable. A candidate never touches the branch, and what cannot be fast-forwarded is the operator's to decide.
 
 **Acceptance**
 
-- docs/guide/concepts.md, "Trying a release candidate": the "The plugin" bullet says vloop self-update pins each agent's vloop marketplace to the installed version's tag, so the plugins follow the binary, candidates included, and that someone who updates plugins by hand without self-update follows the marketplace's current state, which on main may be a candidate. The sentence that the plugin comes from the marketplace, which follows the main branch, is gone.
-- The "The next candidate" bullet keeps its text exactly.
-- docs/guide/concepts.md, the paragraph beginning "Before upgrading repositories, run `vloop self-update`": gains one sentence that it pins each agent's vloop marketplace in that agent's user settings.
-- README.md, "Trying a release candidate" and the "To update later" sentence: each says the same in one sentence (self-update pins each agent's vloop marketplace to the installed version, so the plugins follow the binary).
-- docs/guide/commands.md equals what go run ./cmd/gendocs generates.
-- No other passage of either document changes; the wording reads as the rest of the guide does. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
-- The go check (go run ./tools/check) passes.
+- For a candidate, stable is neither read nor written, and `stable: not moved, <version> is a candidate` is printed.
+- For a release, refs/heads/stable on origin is compared with the release commit. Absent: created there, `stable: created at <version>`. The same commit: `stable: already done`. An ancestor: moved to the release commit, `stable: moved to <version>`. A descendant: nothing written, `stable: kept, it is already past <version>`. Anything else: nothing written, exit 1 with `release: stable is not an ancestor of <version> — move it by hand, then publish again`, also when the commit stable points at exists only on origin.
+- The step runs after the install check and its line comes right before `published …`; when the step fails, `published …` is not printed. A failed push exits 1 with `release: <git's error>`, and publishing again finishes the step.
+- --dry-run prints, after its install: line and before `dry run: nothing written`, the candidate line above, or `stable: would move to <version>` for a release, and reads or writes nothing for it.
+- Violations the review must rule on: a push of stable that is forced in any spelling; stable moved by anything but publish of a release, or to anything but the release commit; a git failure while reading stable or testing ancestry taken for an absent branch or for `not an ancestor` instead of being reported.
+- Committed Go tests in tools/release/publish_test.go cover the worked example's release lines in order, each asserting where stable is on the local bare origin, plus both dry runs and the failed push, with the gh and go stubs those tests already have; they skip on Windows as the others do. Behaviour left with no test for the go check to run is a violation, and so is a test that reaches the network or GitHub, or moves a ref of this repository.
+- Earlier tests that pin exact publish output change only by the stable line; tools/release/e2e_test.go and tools/release/publish_test.go, which both skip on Windows, are read for it.
+- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
 
 <details><summary>verify command</summary>
 
@@ -125,24 +120,48 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 </details>
 
-### T5 — Close: every gate at once and the worked example line by line
+### T5 — Describe the two channels in the guides
 
-`done` · depends on: T4
+`pending` · depends on: T4
 
-The earlier tasks each prove one part of the contract; this one proves they hold together, by running every earlier gate and then the brief's whole worked example with the fakes, including the run after the run and the --version move back to a candidate. It fixes whatever small gap that exposes and adds nothing new.
+The guides still say that self-update never installs a candidate and that each next one must be named, which T2 made untrue. This task rewrites the passages the brief names so a reader learns the two channels, how to join rc, when it ends and how to go back, and so whoever releases knows that a release moves stable.
 
 **Acceptance**
 
-- Every line of the brief's worked example holds with both agents present: the first run, the same again, --version v0.15.0-rc.6 from v0.15.0, the operator's case, the failed add, undeclared and its failed add, the file that is not JSON, the directory source, and --json.
-- The T1–T4 gates pass together.
-- internal/cli/selfupdate_test.go has a committed test running the worked example's first case and its repeat with both fake agents, asserting the printed lines, both call logs and both settings files; if T1–T3 already left one, nothing is added.
-- Any fix this task makes stays within the brief's contract and changes no message the brief does not name.
+- docs/guide/concepts.md, Trying a release candidate, keeps its heading and says: stable is the default, for the binary and the marketplace; `vloop self-update --channel rc` joins rc; plain self-update on a candidate installs the next one; the release ends it, and you join again for the next cycle; `--channel stable` goes back to the latest release.
+- The next-candidate bullet, which says plain self-update keeps the binary, is replaced. The Repositories bullet stays, and adds that going back leaves a repository upgraded on the candidate refused by the older vloop. The plugin bullet says that a marketplace added without stable follows main, which may carry a candidate, until self-update pins it.
+- docs/guide/concepts.md, release step 3, and tools/release/README.md, publish, both say that a release moves stable and a candidate does not.
+- README.md, Trying a release candidate, uses `vloop self-update --channel rc` instead of naming a version, keeps `go install github.com/mvelosop/vloop/cmd/vloop@<candidate>` as the way without vloop installed, and keeps its link to the guide.
+- No sentence left in README.md or docs/guide/ says that self-update never installs a candidate, or that a candidate user must name the next one. No text shows a marketplace add command without stable, and no unrelated passage changes.
+- This task ships no behaviour, so it leaves no new test; docs/guide/commands.md stays what the generator writes.
 - The go check (go run ./tools/check) passes.
 
 <details><summary>verify command</summary>
 
 ```sh
 pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
+```
+
+</details>
+
+### T6 — Close: prove every contract together and walk a whole release cycle
+
+`pending` · depends on: T5
+
+Each earlier task was judged on its own piece. This one proves that the pieces hold at once, with the brief's worked example and one machine going from a release to a candidate, through the release that ends the cycle, and back, its channel known only from the vloop that runs. It fixes what that shows and leaves the committed test of the cycle.
+
+**Acceptance**
+
+- The T1 to T5 gates pass together, and with them every line of the brief's worked example: self-update, the release tool and the declaration.
+- A machine on v0.14.0 joins rc; plain self-update takes it to the next candidate, then to the release with the leaving line; plain self-update then stays on the release although a newer candidate exists; --channel rc joins again, and --channel stable goes back. No file is written in the home directory on the way.
+- internal/cli/selfupdate_test.go has a committed test that walks that cycle with the Go fakes and asserts the printed lines of each step; if T2 already left one, nothing is added. Leaving the cycle with no test for the go check to run is a violation.
+- Any fix made here stays within the brief's contract and changes no message the brief does not name; none edits this repository's own CLAUDE.md or .claude/settings.json.
+- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T6/gate.ps1
 ```
 
 </details>
