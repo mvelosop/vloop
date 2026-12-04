@@ -279,8 +279,8 @@ vloop self-update --version v0.15.0-rc.5     # with vloop already installed
 ```
 
 - **The next candidate:** on a candidate, plain `vloop self-update` reports the
-  latest release as up to date and changes nothing; name the next candidate
-  with `--version` again.
+  latest release as up to date and keeps the binary, and pins the plugins to the
+  candidate you are running; name the next candidate with `--version` again.
 - **Repositories:** once `vloop upgrade` runs in a repository on a candidate,
   an older vloop refuses that repository (`set up by vloop …, newer than this
   binary`). Upgrade a repository to a candidate only when the whole team moves

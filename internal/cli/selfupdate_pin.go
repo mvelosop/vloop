@@ -205,8 +205,12 @@ func pinSkipRest(dec *json.Decoder) error {
 }
 
 // writeFileAtomic writes data whole: to a temporary file in the same
-// directory, then renamed over path.
+// directory, then renamed over path. A symbolic link is followed, so a
+// settings file kept elsewhere stays linked.
 func writeFileAtomic(path string, data []byte) error {
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		path = resolved
+	}
 	mode := fs.FileMode(0o644)
 	if info, err := os.Stat(path); err == nil {
 		mode = info.Mode().Perm()
@@ -244,6 +248,20 @@ func pinOld(state vloopMarketplace) string {
 		return "unpinned"
 	}
 	return state.ref
+}
+
+// pinFileReason is a file error's reason without the paths the operating
+// system's error carries: the message already names the file (C-2).
+func pinFileReason(err error) string {
+	var pathErr *fs.PathError
+	if errors.As(err, &pathErr) {
+		return pathErr.Err.Error()
+	}
+	var linkErr *os.LinkError
+	if errors.As(err, &linkErr) {
+		return linkErr.Err.Error()
+	}
+	return err.Error()
 }
 
 func pinFailureMessage(raw []byte, err error) string {

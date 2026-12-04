@@ -1477,3 +1477,83 @@ func TestSelfUpdateWorkedExampleFirstRunAndRepeat(t *testing.T) {
 		"copilot plugin update vloop@vloop")
 	assertSettings()
 }
+
+// A settings file kept elsewhere and linked (dotfiles) stays a link, and the
+// file it points at carries the pin, or its old bytes after a failed pin.
+func TestSelfUpdateKeepsASymlinkedSettingsFile(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	for _, agent := range []string{"claude", "copilot"} {
+		for _, fails := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s fails=%v", agent, fails), func(t *testing.T) {
+				var h *selfUpdateHarness
+				var link string
+				if agent == "claude" {
+					h = claudePinCase(t, before)
+					link = h.claudeSettingsFile()
+				} else {
+					h = copilotPinCase(t, before)
+					link = h.copilotSettingsFile()
+				}
+				target := filepath.Join(t.TempDir(), "dotfiles-settings.json")
+				if err := os.Rename(link, target); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink(target, link); err != nil {
+					t.Skipf("symlinks unavailable: %v", err)
+				}
+				want := selfUpdateClaudePinned("v0.14.0")
+				if fails {
+					t.Setenv("FAKE_CLAUDE_BAD_REFS", "v0.14.0")
+					t.Setenv("FAKE_COPILOT_BAD_REFS", "v0.14.0")
+					want = before
+				}
+				code, out, errOut := h.run("self-update")
+				if code != 0 || errOut != "" {
+					t.Fatalf("code=%d stderr=%q", code, errOut)
+				}
+				if strings.Contains(out, "cannot pin") != fails {
+					t.Fatalf("output: %q", out)
+				}
+				info, err := os.Lstat(link)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if info.Mode()&os.ModeSymlink == 0 {
+					t.Fatal("the link was replaced by a regular file")
+				}
+				got, err := os.ReadFile(target)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if string(got) != want {
+					t.Fatalf("linked file:\n%s\nwant:\n%s", got, want)
+				}
+			})
+		}
+	}
+}
+
+// A settings file that can be read but not written is reported as such, with
+// no path from the operating system's error (C-2).
+func TestSelfUpdateUnwritableSettings(t *testing.T) {
+	before := selfUpdateClaudePinned("v0.13.0")
+	for _, agent := range []string{"claude", "copilot"} {
+		t.Run(agent, func(t *testing.T) {
+			var h *selfUpdateHarness
+			if agent == "claude" {
+				h = claudePinCase(t, before)
+			} else {
+				h = copilotPinCase(t, before)
+			}
+			original := selfUpdateWriteSettings
+			t.Cleanup(func() { selfUpdateWriteSettings = original })
+			selfUpdateWriteSettings = func(path string, _ []byte) error {
+				return &os.PathError{Op: "open", Path: path + ".tmp", Err: errors.New("permission denied")}
+			}
+			code, out, errOut := h.run("self-update")
+			assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+				"! plugin "+agent+": cannot write ~/."+agent+"/settings.json: permission denied — not pinned, plugin not updated\n", "")
+			assertSelfUpdateCalls(t, h.agentCalls(t), agent+" plugin list --json")
+		})
+	}
+}
