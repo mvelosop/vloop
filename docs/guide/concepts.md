@@ -270,27 +270,36 @@ notes on the [releases page](https://github.com/mvelosop/vloop/releases).
 
 ### Trying a release candidate
 
-`go install …@latest` and `vloop self-update` install the latest release, never
-a release candidate. To try one, name it:
+vloop has two release channels. `stable` is the default, for the binary and the
+marketplace: `go install …@latest` installs the latest release, `vloop
+self-update` on a release follows releases, and the documented marketplace
+commands add the marketplace at the `stable` branch. The `rc` channel adds
+release candidates. Join it with:
 
 ```
-go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5
-vloop self-update --version v0.15.0-rc.5     # with vloop already installed
+vloop self-update --channel rc
+go install github.com/mvelosop/vloop/cmd/vloop@v0.15.0-rc.5     # without vloop installed
 ```
 
-- **The next candidate:** on a candidate, plain `vloop self-update` reports the
-  latest release as up to date and keeps the binary, and pins the plugins to the
-  candidate you are running; name the next candidate with `--version` again.
+Nothing stores the channel: a machine is on `rc` while its vloop is a candidate.
+
+- **The next candidate:** on a candidate, plain `vloop self-update` installs the
+  next one, the newest version on the `rc` channel.
+- **The release** ends it: once it is the newest version, `vloop self-update`
+  installs it and follows releases from then on. To try the next cycle's
+  candidates, join again with `--channel rc`.
+- **Going back:** `vloop self-update --channel stable` goes back to the latest
+  release, even when that is older than the candidate you are running.
 - **Repositories:** once `vloop upgrade` runs in a repository on a candidate,
   an older vloop refuses that repository (`set up by vloop …, newer than this
-  binary`). Upgrade a repository to a candidate only when the whole team moves
-  to it.
+  binary`), and that includes the one you go back to with `--channel stable`.
+  Upgrade a repository to a candidate only when the whole team moves to it.
 - **The plugin** follows the binary: `vloop self-update` pins each agent's vloop
-  marketplace to the installed version's tag, candidates included. Someone who
-  updates plugins by hand, without self-update, follows the marketplace's
-  current state, which on `main` may be a candidate. A stable vloop with a
-  candidate's plugin makes `vloop doctor` warn about the mismatch; `vloop run`
-  is unaffected, since its sessions use the plugin inside the binary.
+  marketplace to the installed version's tag, candidates included. A marketplace
+  added without `stable` follows `main`, which may carry a candidate, until
+  `self-update` pins it. A stable vloop with a candidate's plugin makes `vloop
+  doctor` warn about the mismatch; `vloop run` is unaffected, since its sessions
+  use the plugin inside the binary.
 
 ## What is redacted
 
@@ -413,9 +422,11 @@ Release steps, as vloop's own releases are made with `tools/release`:
 2. **Merge**: the operator squash-merges the PR to the default branch.
 3. **Publish**: `go run ./tools/release publish <version>` tags the merge commit
    (annotated), pushes the tag, creates the GitHub release with its notes, then
-   waits for the module proxy and proves the public install. A re-run finishes an
-   interrupted release. A version with a suffix (`0.9.0-beta.1`) is a
-   pre-release; upgrading to or from one needs `vloop upgrade --yes`.
+   waits for the module proxy and proves the public install. A release then
+   moves the `stable` branch to its commit; a candidate does not move it. A
+   re-run finishes an interrupted release. A version with a suffix
+   (`0.9.0-beta.1`) is a pre-release; upgrading to or from one needs `vloop
+   upgrade --yes`.
 4. **Install** the released vloop wherever it runs.
 5. **Upgrade the repository** with `vloop upgrade --yes` on its own branch, in
    its own PR: it refreshes the install stamp and the `CLAUDE.md` section. The
@@ -500,14 +511,14 @@ act on the declaration: install the plugin for the repository, from inside it
 (without `--scope project` it installs for every repository):
 
 ```
-claude plugin marketplace add mvelosop/vloop
+claude plugin marketplace add mvelosop/vloop@stable
 claude plugin install vloop@vloop --scope project
 ```
 
 For Copilot CLI, per user instead of by trust:
 
 ```
-copilot plugin marketplace add mvelosop/vloop
+copilot plugin marketplace add mvelosop/vloop#stable
 copilot plugin install vloop@vloop
 ```
 
@@ -522,7 +533,7 @@ folder. A `.github/copilot/settings.local.json` can opt one person out; it is a
 file that exists only in a repository that adds it.
 
 Or install per user, with the two commands above (`copilot plugin marketplace
-add mvelosop/vloop`, then `copilot plugin install vloop@vloop`).
+add mvelosop/vloop#stable`, then `copilot plugin install vloop@vloop`).
 
 Or, for one session, from inside the repository:
 

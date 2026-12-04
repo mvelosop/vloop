@@ -113,7 +113,7 @@ func TestResolveBuild(t *testing.T) {
 			t.Errorf("%s: got commit %q module %q, want %q %q", c.name, b.Commit, b.Module, c.commit, c.module)
 		}
 	}
-	for v, want := range map[string]bool{"v0.8.0": true, "v0.8.0-rc1": false, "v0.0.0-20260101-abcdef": false, "": false} {
+	for v, want := range map[string]bool{"v0.8.0": true, "v0.8.0-rc1": true, "v0.0.0-20260101000000-abcdef123456": false, "": false} {
 		if isRelease(v) != want {
 			t.Errorf("isRelease(%q) = %v", v, !want)
 		}

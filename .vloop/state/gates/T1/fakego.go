@@ -12,6 +12,15 @@ import (
 func main() {
 	args := os.Args[1:]
 	if len(args) >= 2 && args[0] == "list" && args[1] == "-m" {
+		// The lookups run outside any module.
+		if _, err := os.Stat("go.mod"); err == nil {
+			fmt.Fprintln(os.Stderr, "fake go: list ran inside a module")
+			os.Exit(1)
+		}
+		if has(args, "-versions") {
+			listVersions(args)
+			return
+		}
 		if os.Getenv("FAKE_GO_LIST_FAIL") != "" {
 			fmt.Fprintln(os.Stderr, "first line")
 			fmt.Fprintln(os.Stderr, os.Getenv("FAKE_GO_LIST_FAIL"))
@@ -85,4 +94,32 @@ func main() {
 	}
 	fmt.Fprintln(os.Stderr, "unexpected fake go arguments:", strings.Join(args, " "))
 	os.Exit(1)
+}
+
+func has(args []string, want string) bool {
+	for _, a := range args {
+		if a == want {
+			return true
+		}
+	}
+	return false
+}
+
+// listVersions answers go list -m -json -versions <module> as the real one
+// does: every tagged version, and no Version. An empty list has no Versions.
+func listVersions(args []string) {
+	if args[len(args)-1] != "github.com/mvelosop/vloop" || !has(args, "-json") {
+		fmt.Fprintln(os.Stderr, "unexpected fake go arguments:", strings.Join(args, " "))
+		os.Exit(1)
+	}
+	if msg := os.Getenv("FAKE_GO_VERSIONS_FAIL"); msg != "" {
+		fmt.Fprintln(os.Stderr, msg)
+		fmt.Fprintln(os.Stderr, "second line")
+		os.Exit(1)
+	}
+	fmt.Print("{\n\t\"Path\": \"github.com/mvelosop/vloop\"")
+	if v := os.Getenv("FAKE_GO_VERSIONS"); v != "" {
+		fmt.Print(",\n\t\"Versions\": [\n\t\t\"" + strings.Join(strings.Split(v, ","), "\",\n\t\t\"") + "\"\n\t]")
+	}
+	fmt.Print("\n}\n")
 }

@@ -4,7 +4,8 @@
 //	release notes <from> <to>   the release notes for the range from..to, on stdout
 //	release paths               fail on a repository file path the module zip rejects
 //	release prepare <version>   check a release; --dry-run writes nothing
-//	release publish <version>   tag the merged release commit and create the GitHub release
+//	release publish <version>   tag the merged release commit, create the GitHub release and
+//	                            move the stable branch, unless it is a candidate
 package main
 
 import (
@@ -61,10 +62,20 @@ func git(dir string, args ...string) (string, error) {
 		if msg == "" {
 			msg = err.Error()
 		}
-		return "", fmt.Errorf("git %s: %s", args[0], msg)
+		return "", &gitError{msg: fmt.Sprintf("git %s: %s", args[0], msg), err: err}
 	}
 	return out.String(), nil
 }
+
+// gitError is a failed git run: its text is git's own, and it unwraps to the
+// process error, which holds the exit status.
+type gitError struct {
+	msg string
+	err error
+}
+
+func (e *gitError) Error() string { return e.msg }
+func (e *gitError) Unwrap() error { return e.err }
 
 // Control characters that cannot occur in a subject or a trailer value.
 const (

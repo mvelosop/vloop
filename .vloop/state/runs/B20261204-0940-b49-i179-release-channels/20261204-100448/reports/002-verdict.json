@@ -1,0 +1,69 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`--channel` with anything but stable or rc, the empty value included, exits 2 with `vloop: --channel <value> is not stable or rc`; with --version it exits 2 with `vloop: --channel and --version cannot be used together`. Both come after B44's go and checkout refusals and before any lookup.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: runSelfUpdate checks hasChannel (flag Changed) after the go and checkoutBuild refusals and before any lookup, returning Usage with both exact messages; internal/cli/selfupdate_test.go TestSelfUpdateChannelUsageErrors asserts exit 2, the empty value, the order and that go never ran."
+    },
+    {
+      "criterion": "The channel is --channel's value, else rc when the running vloop is a candidate, else stable. On rc the target is the newest version, installed when newer than the running one. On stable the target is the latest release (found as today with go list -m -json github.com/mvelosop/vloop@latest), installed when newer from a release, and always from a candidate, so it may go back. Plain self-update never goes back.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: selfUpdateChannel gives the flag, else rc for kindCandidate, else stable; installNeeded is newer, or always for stable from a candidate; stable uses latestVloopVersion (@latest). internal/cli/selfupdate_test.go TestSelfUpdateChannelCheck and TestSelfUpdateChannelInstalls cover the rows, including a release never going back."
+    },
+    {
+      "criterion": "The newest version is the highest by semver precedence among the releases and candidates in the Versions of `go list -m -json -versions github.com/mvelosop/vloop`, run outside any module: rc.10 is above rc.9, and v0.15.0 above v0.15.0-rc.10. Pseudo-versions and versions with a + suffix are never chosen. A failure exits 1 with `vloop: cannot find the newest version: <first line of go's output>`; a list with no release or candidate, with `vloop: cannot find the newest version: go list returned no versions`.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: newestVloopVersion runs list -m -json -versions through goListVloop in a fresh temp dir, filters with classifyVersion != kindNeither and compares with semver.Compare; both failure messages are exact. internal/cli/selfupdate_test.go TestSelfUpdateChannelLookupFailures and the rc.9/rc.10/v0.15.0 and pseudo-version/+incompatible cases."
+    },
+    {
+      "criterion": "Nothing to install on rc prints `vloop <running> is up to date (newest on the rc channel: <target>)`; on stable the line is today's.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: the up-to-date line uses 'newest on the rc channel:' on rc and 'latest release' otherwise; internal/cli/selfupdate_test.go asserts both lines exactly."
+    },
+    {
+      "criterion": "When the channel is rc and the vloop left running is a release, `vloop <v> is a release: vloop self-update follows releases from now on, and vloop self-update --channel rc moves to the next candidate` is printed once, after the installed or up-to-date line and before the plugin lines. It is not printed with --check, --json or --version, nor on the stable channel.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: the leaving line is guarded by !g.JSON, channel==rc and classifyVersion(tag)==kindRelease; --check returns earlier and --version leaves channel empty; it sits before updateSelfUpdatePlugins. internal/cli/selfupdate_test.go TestSelfUpdateChannelLeavingLineBeforePlugins and the 'leaving rc stays one document' case."
+    },
+    {
+      "criterion": "--check's second line is `latest   <target> (rc channel) — <action>` on rc and `latest   <target> — <action>` on stable; <action> is `up to date` when nothing would be installed, else `vloop self-update installs it`, or `vloop self-update --channel <c> installs it` when the flag was given.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: --check builds shown with ' (rc channel)' and the three actions, adding --channel <c> when the flag was given; internal/cli/selfupdate_test.go TestSelfUpdateChannelCheck asserts the exact second lines."
+    },
+    {
+      "criterion": "--json gains \"channel\" right after \"target\": \"stable\", \"rc\", or \"\" with --version. newer still means the target is above the running version, so it is false when going back. schemas/self-update.v1.json declares channel as an optional string with those three values, and the schema stays self-update/v1.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate.go: Channel field follows Target and is empty with --version; newer is semver.Compare > 0. schemas/self-update.v1.json adds optional channel with enum stable, rc, empty; schema id unchanged. internal/cli/selfupdate_test.go TestSelfUpdateChannelJSON validates the documents and rejects other values."
+    },
+    {
+      "criterion": "The flag's help is ``follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's``, the usage line is `vloop self-update [--check] [--channel <c>] [--version <v>]`, and docs/guide/commands.md is regenerated with the repository's generator, not edited by hand.",
+      "met": true,
+      "evidence": "Flag help and Use line match in selfupdate.go; docs/guide/commands.md carries them, and TestCommandsReferenceIsCurrent (internal/cli/commands_doc_test.go), passing in the go check, shows the page equals a fresh generation."
+    },
+    {
+      "criterion": "Violations the review must rule on: the channel stored in any file or setting; the stable channel ever choosing a candidate; a pseudo-version treated as a candidate; a second definition of what a release or a candidate is beside T1's; any change to B48's pin, or to what --version does or prints.",
+      "met": true,
+      "evidence": "Diff: nothing writes a channel; latestVloopVersion now rejects a non-release so stable never picks a candidate; classification reuses T1's classifyVersion; B48's pin code is untouched and --version output is unchanged (only the JSON gains channel)."
+    },
+    {
+      "criterion": "Committed Go tests in internal/cli/selfupdate_test.go, on B48's isolated harness with Go fakes and never shell scripts, cover each row of the channel table, the two usage errors, both lookup failures, the release that ends the cycle, going back, and the --json documents validated against the schema. Behaviour left with no test for the go check to run is a violation, and so is a test that touches the network, the real agents or the real user settings.",
+      "met": true,
+      "evidence": "internal/cli/selfupdate_test.go: new table tests on newSelfUpdateHarness with the Go fake extended for -versions; HOME, USERPROFILE and CLAUDE_CONFIG_DIR are redirected by the harness; go check log shows internal/cli ok."
+    },
+    {
+      "criterion": "Earlier self-update tests change only where the running binary is a candidate (the lookup, the up-to-date line and, where the target is a release, the new line) or where an exact --json document gains channel; cmd/vloop/b44_selfupdate_e2e_test.go is read for both.",
+      "met": true,
+      "evidence": "Changed earlier tests in internal/cli/selfupdate_test.go: JSONNonCheckBranches and InstallLocationChecksOnlyWhenNeeded (candidate uses -versions, rc up-to-date line, channel key: C3), Installs (channel \"\" with --version: C3 --json), WorkedExampleFirstRunAndRepeat (rc.6 to v0.15.0 prints the leaving line: C3). cmd/vloop/b44_selfupdate_e2e_test.go runs a release on stable with no --json document and is unchanged."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": "checks.json: go exit 0; the log lists every package ok. The diff does not touch go.mod, and no earlier assertion is loosened."
+    }
+  ],
+  "findings": [],
+  "notes": "Minor test weakness, not blocking: in TestSelfUpdateChannelCheck the 'lookup ran inside a module' assertion stats go.mod in a temp dir already removed, so it cannot fail; the lookup does use a fresh temp dir. The stable channel adds one refusal beyond the brief's messages (@latest returning a non-release), which follows from the rule that stable never chooses a candidate."
+}

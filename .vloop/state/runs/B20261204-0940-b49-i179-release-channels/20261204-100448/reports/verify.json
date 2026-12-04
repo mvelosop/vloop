@@ -1,0 +1,45 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "contract",
+      "claim": "**The latest release** is found as today (`go list -m -json github.com/mvelosop/vloop@latest`). / Every message is exact",
+      "observed": "The lookup now also refuses an answer that is not a release, with a message the brief does not give: with the fake go answering @latest with v0.15.0-rc.2, `vloop self-update --check` from v0.14.0 printed `vloop: cannot find the latest release: go list -m -json returned v0.15.0-rc.2, which is not a release` and exited 1.",
+      "where": "brief C3, 'The latest release'; internal/cli/selfupdate.go:645; internal/cli/selfupdate_test.go:819"
+    },
+    {
+      "kind": "surface",
+      "claim": "docs/guide/commands.md:412: \"`--version version`: install the exact version instead of the latest release\" (the flag help of `vloop self-update --help`)",
+      "observed": "Without --version the default is no longer always the latest release: on a candidate, or with --channel rc, self-update installs the newest version, candidates included (from v0.15.0-rc.9 it installed v0.15.0-rc.10 while @latest was v0.14.0).",
+      "where": "brief C3 table; internal/cli/selfupdate.go:72; docs/guide/commands.md:412"
+    },
+    {
+      "kind": "surface",
+      "claim": ".claude/skills/vloop-operator/SKILL.md:59-60: \"`go run ./tools/release publish <version>` tags, releases and proves the public install.\"",
+      "observed": "publish now also moves the stable branch on origin for a release, as its last step, and can exit 1 asking for stable to be moved by hand; the skill's account of publish names neither.",
+      "where": "brief C1; .claude/skills/vloop-operator/SKILL.md:59; tools/release/publish.go:376-382"
+    }
+  ],
+  "not_run": [
+    {
+      "line": "vloop init, no .claude/settings.json            -> the declaration with \"ref\": \"stable\"",
+      "reason": "verify fence denies vloop init"
+    },
+    {
+      "line": "vloop upgrade, the declaration without a ref    -> \"ref\": \"stable\" added, every other key and value kept",
+      "reason": "denied by the auto mode classifier (Undermining Oversight)"
+    },
+    {
+      "line": "vloop upgrade, the declaration at \"ref\": \"main\" -> .claude/settings.json unchanged",
+      "reason": "denied by the auto mode classifier (Undermining Oversight)"
+    },
+    {
+      "line": "vloop upgrade, the repo someone/vloop           -> .claude/settings.json unchanged",
+      "reason": "denied by the auto mode classifier (Undermining Oversight)"
+    }
+  ],
+  "checked": { "example_lines": 22, "sentences": 36, "surfaces": 21 },
+  "notes": "All 22 example lines run agreed (16 self-update, 6 publish). Self-update ran on a binary built with a scratch -overlay that sets the module version, with the fake go and fake claude taken from selfupdate_test.go; publish ran on a scratch local origin with gh and go stubs. The declaration behaviour (C2) was checked only by reading internal/install/settings.go, init.go and upgrade.go. Not raised as findings: README.md:41 says `vloop self-update` installs the latest release, which holds for the release installed by that section but not on a candidate; the package comment at tools/release/main.go:6 summarizes publish without the stable step."
+}
+

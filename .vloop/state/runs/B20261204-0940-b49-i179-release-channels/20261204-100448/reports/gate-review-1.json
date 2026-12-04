@@ -1,0 +1,32 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "FAIL",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {
+      "task": "T4",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "summary": "On Windows, a declared platform, no correct publish can pass: .vloop/state/gates/T4/fake.go takes the extension from os.Args[0], but tools/release/publish.go runs exec.Command(\"go\", ...), so os.Args[0] is the bare \"go\" and ext is empty. The fake go install then writes GOBIN/vloop, while installCheck runs GOBIN/vloop.exe, so every publish that is not a dry run fails at the install check. Take the extension from runtime.GOOS or os.Executable() instead (as T1/fakego.go does with runtime.GOOS), and keep the name switch working when os.Args[0] has no extension.",
+          "kind": "unpassable"
+        }
+      ]
+    },
+    {"task": "T5", "verdict": "PASS", "findings": []},
+    {
+      "task": "T6",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "summary": ".vloop/state/gates/T6/gate.ps1 runs the T4 gate and requires exit 0, so on Windows it fails for the same fake-go fault as T4: .vloop/state/gates/T4/fake.go names the installed binary without .exe. Fixing the T4 fake fixes this.",
+          "kind": "unpassable"
+        }
+      ]
+    }
+  ],
+  "notes": "The T1 to T5 gates were run on the base on macOS; each failed at a behavioural assertion in under 5 s. T6 was judged from its base log, which stops at the T1 gate. The Windows fault was found by reading fake.go, publish.go and Go's os/exec (Args[0] is the name as passed); no Windows host was available. No reference implementation was run (the command that would have set up a copy was denied), so assertions past each first base failure, T6's cycle walk included, were checked only by reading the gates against the code. Not a finding: the T3 gate sets model.review to a Copilot model without clearing COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, so on a machine with one set, config set would ask Copilot over the network; clearing them in the gate would avoid it."
+}
+

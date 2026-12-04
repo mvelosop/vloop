@@ -1,0 +1,82 @@
+checking the base: go
+the plan B20261203-2210-b48-i179-plugin-follows-binary was for docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md — you asked for docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md: resetting and planning fresh
+planning from docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md using opus
+   plan · 11m37s · $3.16 · run $3.16 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+checking the gate of T5 on the base
+checking the gate of T6 on the base
+planned: B20261204-0940-b49-i179-release-channels — 6 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 2m28s · $0.79 · run $3.95 / $40.00
+  gate T4 (unpassable): On Windows, a declared platform, no correct publish can pass: .vloop/state/gates/T4/fake.go takes the extension from os.Args[0], but tools/release/publish.go runs exec.Command("go", ...), so os.Args[0] is the bare "go" and ext is empty. The fake go install then writes GOBIN/vloop, while installCheck runs GOBIN/vloop.exe, so every publish that is not a dry run fails at the install check. Take the extension from runtime.GOOS or os.Executable() instead (as T1/fakego.go does with runtime.GOOS), and keep the name switch working when os.Args[0] has no extension.
+  gate T6 (unpassable): .vloop/state/gates/T6/gate.ps1 runs the T4 gate and requires exit 0, so on Windows it fails for the same fake-go fault as T4: .vloop/state/gates/T4/fake.go names the installed binary without .exe. Fixing the T4 fake fixes this.
+sending 2 problem(s) back to the plan session
+   plan · 0m57s · $0.66 · run $4.60 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+checking the gate of T5 on the base
+checking the gate of T6 on the base
+planned: B20261204-0940-b49-i179-release-channels — 6 tasks
+reviewing the gates using sonnet (round 2)
+   gate review · 3m28s · $0.80 · run $5.40 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/6 done ──
+   Make doctor accept an installed release candidate as a released binary
+   work T1 · 10m34s · $0.31 · run $5.71 / $40.00
+   check go
+   review T1 · 0m36s · $0.22 · run $5.93 / $40.00
+   review: PASS
+   T1 done
+── iteration 2 (2 this run) · T2 · 1/6 done ──
+   Add the rc channel to vloop self-update
+   work T2 · 9m40s · $0.62 · run $6.55 / $40.00
+   check go
+   review T2 · 2m03s · $0.37 · run $6.91 / $40.00
+   review: PASS
+   T2 done
+── iteration 3 (3 this run) · T3 · 2/6 done ──
+   Name the stable branch in the plugin declaration and in every marketplace command
+   work T3 · 5m48s · $0.41 · run $7.32 / $40.00
+   check go
+   review T3 · 1m22s · $0.22 · run $7.54 / $40.00
+   review: PASS
+   T3 done
+── iteration 4 (4 this run) · T4 · 3/6 done ──
+   Move the stable branch when publish publishes a release
+   work T4 · 9m55s · $0.41 · run $7.96 / $40.00
+   check go
+   CHECK FAIL T4 — check go failed — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/checks/004-go.fail.log; review skipped
+── iteration 5 (5 this run) · T4 · 3/6 done ──
+   Move the stable branch when publish publishes a release
+   work T4 · 4m54s · $0.38 · run $8.33 / $40.00
+   check go
+   review T4 · 0m50s · $0.29 · run $8.62 / $40.00
+   review: PASS
+   T4 done
+── iteration 6 (6 this run) · T5 · 4/6 done ──
+   Describe the two channels in the guides
+   work T5 · 8m03s · $0.28 · run $8.90 / $40.00
+   check go
+   review T5 · 0m34s · $0.24 · run $9.14 / $40.00
+   review: PASS
+   T5 done
+── iteration 7 (7 this run) · T6 · 5/6 done ──
+   Close: prove every contract together and walk a whole release cycle
+   work T6 · 6m24s · $0.33 · run $9.47 / $40.00
+   check go
+   review T6 · 0m49s · $0.18 · run $9.65 / $40.00
+   review: PASS
+   T6 done
+   check go
+   verify · 3m20s · $0.78 · run $10.43 / $40.00
+verify: 3 finding(s); 4 example line(s) not run — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/reports/verify.json
+
+═══ complete ═══
+run:    B20261204-0940-b49-i179-release-channels/20261204-100448  (7 iteration(s) this run)
+plan:   6/6 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261204-0940-b49-i179-release-channels.md

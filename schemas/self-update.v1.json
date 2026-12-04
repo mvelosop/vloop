@@ -8,6 +8,7 @@
     "schema": { "const": "self-update/v1" },
     "current": { "type": "string" },
     "target": { "type": "string" },
+    "channel": { "type": "string", "enum": ["stable", "rc", ""] },
     "newer": { "type": "boolean" },
     "installed": { "type": "boolean" },
     "dir": { "type": "string" },

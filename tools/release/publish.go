@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -17,6 +18,9 @@ import (
 var proxyInterval = 30 * time.Second
 
 const pluginJSON = "plugin/.claude-plugin/plugin.json"
+
+// stableRef is the branch on origin that follows the latest release.
+const stableRef = "refs/heads/stable"
 
 // findReleaseCommit returns the newest commit on origin/main whose subject
 // starts "Release <version>" and whose plugin.json holds the version.
@@ -151,9 +155,71 @@ func installCheck(module, version string) (string, string, error) {
 	return r.Version, r.Module, nil
 }
 
+// isAncestor reports whether commit a is b or one of its ancestors. Only git's
+// exit status 1 means no; every other failure is an error.
+func isAncestor(dir, a, b string) (bool, error) {
+	_, err := git(dir, "merge-base", "--is-ancestor", a, b)
+	if err == nil {
+		return true, nil
+	}
+	var exit *exec.ExitError
+	if errors.As(err, &exit) && exit.ExitCode() == 1 {
+		return false, nil
+	}
+	return false, err
+}
+
+// moveStable brings stable on origin to the release commit rc of version and
+// returns the line that says what it did. The push is a plain one, so origin
+// accepts only a new branch or a fast-forward.
+func moveStable(dir, version, rc string) (string, error) {
+	out, err := gitOut(dir, "ls-remote", "origin", stableRef)
+	if err != nil {
+		return "", err
+	}
+	at := ""
+	for _, l := range strings.Split(out, "\n") {
+		// The pattern also matches longer names that end in it.
+		if f := strings.Fields(l); len(f) == 2 && f[1] == stableRef {
+			at = f[0]
+		}
+	}
+	line := "stable: created at " + version
+	switch at {
+	case rc:
+		return "stable: already done", nil
+	case "":
+	default:
+		// The commit stable points at may exist only on origin.
+		if _, err := git(dir, "fetch", "--quiet", "--no-tags", "origin", stableRef); err != nil {
+			return "", err
+		}
+		behind, err := isAncestor(dir, at, rc)
+		if err != nil {
+			return "", err
+		}
+		if !behind {
+			past, err := isAncestor(dir, rc, at)
+			if err != nil {
+				return "", err
+			}
+			if past {
+				return "stable: kept, it is already past " + version, nil
+			}
+			return "", fmt.Errorf("stable is not an ancestor of %s — move it by hand, then publish again", version)
+		}
+		line = "stable: moved to " + version
+	}
+	if _, err := git(dir, "push", "-q", "origin", rc+":"+stableRef); err != nil {
+		return "", err
+	}
+	return line, nil
+}
+
 // publish finds the release commit before any write, then tags it, pushes the
-// tag, creates the GitHub release and proves the public install. Each step
-// already done is skipped, so a re-run finishes an interrupted release.
+// tag, creates the GitHub release, proves the public install and, for a release
+// that is not a candidate, moves stable to it. Each step already done is
+// skipped, so a re-run finishes an interrupted release.
 func publish(dir string, args []string, stdout, stderr io.Writer) int {
 	usage := func() int {
 		fmt.Fprintln(stderr, "usage: release publish <version> [--wait <duration>] [--dry-run]")
@@ -284,9 +350,16 @@ func publish(dir string, args []string, stdout, stderr io.Writer) int {
 		url = strings.TrimSpace(so.String())
 	}
 
+	candidate := len(v.pre) > 0
+	notMoved := "stable: not moved, " + version + " is a candidate"
 	if dryRun {
 		fmt.Fprintf(stdout, "proxy: would wait up to %s for go list -m %s@%s\n", wait, module, version)
 		fmt.Fprintf(stdout, "install: would go install %s/cmd/vloop@%s into a temporary GOBIN and check what it reports\n", module, version)
+		if candidate {
+			fmt.Fprintln(stdout, notMoved)
+		} else {
+			fmt.Fprintf(stdout, "stable: would move to %s\n", version)
+		}
 		fmt.Fprintln(stdout, "dry run: nothing written")
 		return 0
 	}
@@ -300,6 +373,13 @@ func publish(dir string, args []string, stdout, stderr io.Writer) int {
 	if gotV != strings.TrimPrefix(version, "v") || gotM != version {
 		return fail("go install %s/cmd/vloop@%s reports version %s, module %s", module, version, gotV, gotM)
 	}
+	stable := notMoved
+	if !candidate {
+		if stable, err = moveStable(dir, version, rc); err != nil {
+			return fail("%s", err)
+		}
+	}
+	fmt.Fprintln(stdout, stable)
 	fmt.Fprintf(stdout, "published %s: %s\n", version, url)
 	fmt.Fprintf(stdout, "install: go install %s/cmd/vloop@%s\n", module, version)
 	fmt.Fprintln(stdout, "then: vloop self-update, and vloop upgrade in each repository")

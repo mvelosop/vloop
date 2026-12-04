@@ -353,10 +353,10 @@ func TestDoctorPlugin(t *testing.T) {
 }
 
 const (
-	noPluginMsg    = `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
+	noPluginMsg    = `/vloop:operate is not available in your interactive sessions — claude plugin install vloop@vloop --scope project installs it for this repository (after claude plugin marketplace add mvelosop/vloop@stable if claude does not know the marketplace), or claude --plugin-dir "$(vloop plugin path)" for one session`
 	notEnabledMsg  = `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, claude plugin enable vloop@vloop --scope project (or with --scope user, if you disabled it for every repository), or start claude --plugin-dir "$(vloop plugin path)"`
 	oldPluginMsg   = "the vloop plugin is 0.0.9 but this binary is 0.1.0 — vloop run is unaffected; vloop self-update updates the binary and the plugin"
-	noCopilotMsg   = `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop), or copilot --plugin-dir "$(vloop plugin path)" for one session`
+	noCopilotMsg   = `/vloop:operate is not available in your copilot sessions — trusting this folder in copilot installs it when .claude/settings.json declares it (vloop init writes the declaration), or copilot plugin install vloop@vloop (after copilot plugin marketplace add mvelosop/vloop#stable), or copilot --plugin-dir "$(vloop plugin path)" for one session`
 	notEnabledCopi = `installed but not enabled for this repository — vloop run is unaffected (its sessions load the plugin with --plugin-dir); for /vloop:operate here, set enabledPlugins["vloop@vloop"] to true in .claude/settings.json and trust this folder in copilot, or start copilot --plugin-dir "$(vloop plugin path)"`
 	oldCopilotMsg  = "the vloop plugin for copilot is 0.0.9 but this binary is 0.1.0 — vloop run is unaffected; vloop self-update updates the binary and the plugin"
 )
@@ -609,6 +609,39 @@ func TestDoctorSelfHostingInstalledRelease(t *testing.T) {
 	e.want("self-hosting", resWarning)
 }
 
+func TestDoctorSelfHostingInstalledCandidate(t *testing.T) {
+	e := newDoctorEnv(t)
+	e.write("go.mod", "module github.com/mvelosop/vloop\n\ngo 1.22\n")
+	for _, commit := range []string{"", "unknown"} {
+		e.build.Commit = commit
+		for _, v := range []string{"v0.15.0-rc.7", "v0.9.0-beta.1", "v0.8.0-rc1"} {
+			e.build.Module = v
+			if c := e.want("self-hosting", resPass); c.Message != "" {
+				t.Errorf("%s: message %q", v, c.Message)
+			}
+		}
+		for _, v := range []string{"v0.15.0-rc.7.0.20261204094055-abcdef123456", "v0.8.1-0.20260101000000-abcdef123456", "v0.15.0-rc.7+dirty", ""} {
+			e.build.Module = v
+			want := "this binary carries no commit — build releases with the stamped build in docs/guide/concepts.md"
+			if c := e.want("self-hosting", resWarning); c.Message != want {
+				t.Errorf("%q: message %q", v, c.Message)
+			}
+		}
+	}
+}
+
+func TestClassifyVersion(t *testing.T) {
+	for v, want := range map[string]versionKind{
+		"v0.8.0": kindRelease, "v0.15.0-rc.7": kindCandidate, "v0.9.0-beta.1": kindCandidate,
+		"v0.0.0-20260101000000-abcdef123456": kindNeither, "v0.8.0+dirty": kindNeither,
+		"v0.8": kindNeither, "(devel)": kindNeither, "": kindNeither,
+	} {
+		if got := classifyVersion(v); got != want {
+			t.Errorf("classifyVersion(%q) = %v, want %v", v, got, want)
+		}
+	}
+}
+
 // gateEditsEnv points the doctor's home seam at the fake home, so the test
 // sets it the same way on every OS.
 func gateEditsEnv(t *testing.T) *doctorEnv {
@@ -697,7 +730,7 @@ func TestDoctorGateEditsOrderAndUnreadable(t *testing.T) {
 func TestDoctorGateEditsNoClaudeAndWritesNothing(t *testing.T) {
 	e := gateEditsEnv(t)
 	// init declares the plugin in .claude/settings.json; doctor adds nothing to it.
-	declared := `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop"}}},"enabledPlugins":{"vloop@vloop":true}}`
+	declared := `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"stable"}}},"enabledPlugins":{"vloop@vloop":true}}`
 	e.settings("project", declared)
 	assertOnlySettings := func(when string) {
 		t.Helper()

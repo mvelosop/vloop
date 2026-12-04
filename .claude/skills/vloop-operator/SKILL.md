@@ -56,8 +56,9 @@ operator; it may belong in `domain-model.md`.
 
 Only when the operator asks for one: `go run ./tools/release prepare <version>`
 opens the release PR; merge it on the operator's go-ahead; then
-`go run ./tools/release publish <version>` tags, releases and proves the public
-install. Record a `ceremony` intervention for it. Then install the release and
+`go run ./tools/release publish <version>` tags, releases, proves the public
+install and, for a release that is not a candidate, moves the `stable` branch.
+Record a `ceremony` intervention for it. Then install the release and
 `vloop upgrade` in each repository that uses vloop. See `tools/release/README.md`.
 
 ## The acceptance briefs' flaws stay where they are

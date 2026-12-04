@@ -1,0 +1,49 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "For a candidate, stable is neither read nor written, and `stable: not moved, <version> is a candidate` is printed.",
+      "met": true,
+      "evidence": "tools/release/publish.go publish: candidate = len(v.pre)>0 and moveStable runs only if !candidate; the notMoved line is printed. TestPublishStableNotRead fails every git command naming refs/heads/stable and the candidate publish still succeeds with that line."
+    },
+    {
+      "criterion": "For a release, refs/heads/stable on origin is compared with the release commit. Absent: created there, `stable: created at <version>`. The same commit: `stable: already done`. An ancestor: moved to the release commit, `stable: moved to <version>`. A descendant: nothing written, `stable: kept, it is already past <version>`. Anything else: nothing written, exit 1 with `release: stable is not an ancestor of <version> — move it by hand, then publish again`, also when the commit stable points at exists only on origin.",
+      "met": true,
+      "evidence": "publish.go moveStable: ls-remote with an exact ref match; absent creates, same commit is already done, ancestor is pushed (moved), descendant is kept, otherwise the exact error; it fetches stable first so an origin-only commit resolves. TestPublishStable asserts each line and origin's stable, including the origin-only aside commit."
+    },
+    {
+      "criterion": "The step runs after the install check and its line comes right before `published …`; when the step fails, `published …` is not printed. A failed push exits 1 with `release: <git's error>`, and publishing again finishes the step.",
+      "met": true,
+      "evidence": "moveStable is called after the installCheck comparison and its line is printed right before `published`; errors return through fail() first. The push is a plain one and its error surfaces as `release: git push: ...`. The test covers the install failure and a refused push (receive.hideRefs), then a successful re-publish."
+    },
+    {
+      "criterion": "--dry-run prints, after its install: line and before `dry run: nothing written`, the candidate line above, or `stable: would move to <version>` for a release, and reads or writes nothing for it.",
+      "met": true,
+      "evidence": "publish.go dryRun branch prints the candidate or `stable: would move to` line between `install:` and `dry run: nothing written` and returns without calling moveStable; the dryRun helper checks position and unchanged state, and TestPublishStableNotRead shows nothing is read."
+    },
+    {
+      "criterion": "Violations the review must rule on: a push of stable that is forced in any spelling; stable moved by anything but publish of a release, or to anything but the release commit; a git failure while reading stable or testing ancestry taken for an absent branch or for `not an ancestor` instead of being reported.",
+      "met": true,
+      "evidence": "Push refspec is rc:refs/heads/stable with no + or force flag; moveStable is its only writer, reached only from publish for a non-candidate, with the release commit. isAncestor treats only exit status 1 as no (main.go gitError unwraps to ExitError); ls-remote and fetch errors return. TestPublishStableGitFailure plants failures in ls-remote, fetch and merge-base."
+    },
+    {
+      "criterion": "Committed Go tests in tools/release/publish_test.go cover the worked example's release lines in order, each asserting where stable is on the local bare origin, plus both dry runs and the failed push, with the gh and go stubs those tests already have; they skip on Windows as the others do. Behaviour left with no test for the go check to run is a violation, and so is a test that reaches the network or GitHub, or moves a ref of this repository.",
+      "met": true,
+      "evidence": "tools/release/publish_test.go TestPublishStable follows the worked example in order with stable asserted on the bare origin, both dry runs and the failed push; fixtures come from prepared(), which skips on Windows, with stubbed gh and go and temporary repositories only."
+    },
+    {
+      "criterion": "Earlier tests that pin exact publish output change only by the stable line; tools/release/e2e_test.go and tools/release/publish_test.go, which both skip on Windows, are read for it.",
+      "met": true,
+      "evidence": "No earlier test changed (the diff of publish_test.go only appends); e2e_test.go and TestPublishProxyAndRerun match publish output by suffix or substring, which the stable line before `published` leaves true."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/checks/go.log shows every package ok including tools/release, exit 0 in checks.json; go.mod untouched and no earlier test weakened."
+    }
+  ],
+  "findings": [],
+  "notes": "The implementation is in the earlier T4 commit (check_failed); this attempt adds tests only. That failure was in internal/cli TestCloseRefusals (git could not write a commit object), unrelated to tools/release. The guides and tools/release/README.md do not mention stable yet (C4, T5)."
+}

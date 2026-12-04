@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "The guides now describe the stable and rc channels: how to join rc, that the release ends it, how to go back, what going back does to an upgraded repository, and that a release moves the stable branch while a candidate does not.",
+  "files": ["README.md", "docs/guide/concepts.md", "tools/release/README.md"],
+  "verified": "vloop task gate T5 printed 'gate T5: pass'; env -u VLOOP_PLAN_SHA256 go run ./tools/check showed every package ok and no failure.",
+  "notes": "README.md is 199 lines and TestReadmeMatchesCommandTree caps it under 200: any added README line must be paid for by removing one. docs/guide/commands.md was not touched. No new test (docs only)."
+}

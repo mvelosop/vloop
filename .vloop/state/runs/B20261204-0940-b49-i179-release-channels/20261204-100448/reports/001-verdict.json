@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "In a repository whose go.mod declares github.com/mvelosop/vloop, with commit unknown or empty, doctor's self-hosting row passes with an empty message for an installed candidate (v0.15.0-rc.7, v0.9.0-beta.1, v0.8.0-rc1) as it does for an installed release (v0.8.0).",
+      "met": true,
+      "evidence": "internal/cli/buildinfo.go classifyVersion returns kindCandidate for a full pre-release version, and isRelease is true for it, so doctor.go:759 passes with an empty message; TestDoctorSelfHostingInstalledCandidate covers v0.15.0-rc.7, v0.9.0-beta.1, v0.8.0-rc1 with commit empty and unknown; the v0.8.0 pass is unchanged and in TestDoctorSelfHostingInstalledRelease."
+    },
+    {
+      "criterion": "The row still warns `this binary carries no commit — build releases with the stamped build in docs/guide/concepts.md`, text unchanged, for a pseudo-version (v0.15.0-rc.7.0.20261204094055-abcdef123456, v0.8.1-0.20260101000000-abcdef123456), for a + suffix (v0.15.0-rc.7+dirty) and for a build with no module version.",
+      "met": true,
+      "evidence": "classifyVersion returns kindNeither through checkoutBuild (empty, +, pseudo-version); doctor.go:762 warning text is not in the diff; the new test asserts the exact text for both pseudo-versions, v0.15.0-rc.7+dirty and an empty module."
+    },
+    {
+      "criterion": "A candidate is any tagged version with a pre-release suffix, beta and rc alike; a pseudo-version treated as a candidate is a violation. Release, candidate and neither are decided in one place that T2 can use, not by a second version test at a call site.",
+      "met": true,
+      "evidence": "classifyVersion in buildinfo.go is the single release/candidate/neither decision, reuses checkoutBuild so pseudo-versions are never candidates; isRelease is derived from it and its only non-test caller is doctor.go:759."
+    },
+    {
+      "criterion": "isRelease's table in internal/cli/root_test.go changes only as the brief says: v0.8.0-rc1 becomes true, and the malformed v0.0.0-20260101-abcdef becomes v0.0.0-20260101000000-abcdef123456, still false. No other row changes its value.",
+      "met": true,
+      "evidence": "The only change to root_test.go is the table line: v0.8.0-rc1 true, the malformed row replaced by v0.0.0-20260101000000-abcdef123456 false; v0.8.0 and empty keep their values."
+    },
+    {
+      "criterion": "Committed Go tests in internal/cli cover the doctor row for an installed candidate (pass) and for both pseudo-versions above (warning); shipping the change with no such test for the go check to run is a violation.",
+      "met": true,
+      "evidence": "internal/cli/doctor_test.go adds TestDoctorSelfHostingInstalledCandidate (pass for candidates, warning for both pseudo-versions) and TestClassifyVersion."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": "checks.json: go exit 0, checks/go.log shows all packages ok including internal/cli; golang.org/x/mod was already imported by selfupdate.go, go.mod is unchanged, and no earlier test is weakened beyond the licensed table rows (brief, Constraints)."
+    }
+  ],
+  "findings": [],
+  "notes": "Earlier test change licensed by C5 and the brief's Constraints (isRelease table). T2: isRelease is true for candidates too; use classifyVersion to tell a release from a candidate."
+}

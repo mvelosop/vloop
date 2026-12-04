@@ -1,5 +1,5 @@
-// A fake claude or copilot for the B48 gates. It follows the agents'
-// marketplace behaviour as the brief measured it ("What the agents do"):
+// A fake claude or copilot for the B49 gates. It follows the agents'
+// marketplace behaviour as the brief measured it (B48, "What the agents do"):
 // the user settings file, the add that writes the user entry when there is
 // none and is refused when an entry with another source exists, a tag that
 // does not exist failing the add (claude) or the marketplace update

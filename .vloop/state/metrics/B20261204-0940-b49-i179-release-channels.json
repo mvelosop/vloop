@@ -1,0 +1,722 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261204-0940-b49-i179-release-channels.loop-brief",
+  "run_id": "B20261204-0940-b49-i179-release-channels",
+  "status": "consumed",
+  "merged": null,
+  "tasks": {
+    "planned": 6,
+    "done": 6,
+    "blocked": 0,
+    "first_pass": 5,
+    "estimate": {
+      "min": 5,
+      "max": 6
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 294,
+      "test": 594,
+      "docs": 37,
+      "other": 0,
+      "deleted": {
+        "code": 41,
+        "test": 20,
+        "docs": 24,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 294,
+      "test": 594,
+      "docs": 37,
+      "other": 0,
+      "deleted": {
+        "code": 41,
+        "test": 20,
+        "docs": 24,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 2.020408163265306,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 3691340,
+    "work_ms": 3317932,
+    "review_ms": 373408,
+    "plan_ms": 754149,
+    "gates_ms": 104898,
+    "checks_ms": 1519608,
+    "gate_review_ms": 355832,
+    "verify_ms": 200348,
+    "wall_ms": 7058000
+  },
+  "rate": {
+    "code_per_min": 4.778752431366387,
+    "code_test_per_min": 14.433782853922965
+  },
+  "cost": {
+    "total_usd": 10.4298405,
+    "plan_usd": 3.8144644000000003,
+    "work_usd": 2.7321869000000003,
+    "review_usd": 1.5190368,
+    "gate_review_usd": 1.5834017999999999,
+    "per_1000_code_lines_usd": 35.475647959183675,
+    "verify_usd": 0.7807506000000001
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 364,
+    "output": 193788,
+    "cache_read": 11872843,
+    "cache_creation": 1349179,
+    "cache_hit_ratio": 0.897934986922935
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ],
+    "verify": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null,
+    "verify": null
+  },
+  "defects": {
+    "in_loop": 1,
+    "operator": 2,
+    "escaped": 0,
+    "total": 3,
+    "removal_efficiency": 1
+  },
+  "interventions": {
+    "total": 2,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 2
+    }
+  },
+  "instructions": {
+    "plan": 4999,
+    "gate_review": 2416,
+    "work": 2483,
+    "review": 2504,
+    "verify": 2157,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 13,
+  "iterations": 7,
+  "iterations_per_closed": 1.1666666666666667,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "fix",
+      "attempts": 1,
+      "churn": {
+        "code": 28,
+        "test": 32,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 5,
+          "test": 1,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 669986,
+      "cost_usd": 0.5289467,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.1428571428571428,
+      "per_1000_code_lines_usd": 18.89095357142857
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 141,
+        "test": 231,
+        "docs": 2,
+        "other": 0,
+        "deleted": {
+          "code": 25,
+          "test": 6,
+          "docs": 1,
+          "other": 0
+        }
+      },
+      "agent_ms": 702893,
+      "cost_usd": 0.9853053,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.6382978723404256,
+      "per_1000_code_lines_usd": 6.98798085106383
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 37,
+        "test": 87,
+        "docs": 5,
+        "other": 0,
+        "deleted": {
+          "code": 8,
+          "test": 13,
+          "docs": 5,
+          "other": 0
+        }
+      },
+      "agent_ms": 430517,
+      "cost_usd": 0.6308255,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 2.3513513513513513,
+      "per_1000_code_lines_usd": 17.04933783783784
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "feature",
+      "attempts": 2,
+      "churn": {
+        "code": 88,
+        "test": 187,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 3,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 938769,
+      "cost_usd": 1.0781362,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 2.125,
+      "per_1000_code_lines_usd": 12.25154772727273
+    },
+    {
+      "id": "T5",
+      "area": null,
+      "kind": "docs",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 30,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 18,
+          "other": 0
+        }
+      },
+      "agent_ms": 517083,
+      "cost_usd": 0.5182274,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T6",
+      "area": null,
+      "kind": "test",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 57,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 432092,
+      "cost_usd": 0.5097826000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 696817,
+      "cost_usd": 3.1571700000000003,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 41,
+      "permission_denials": 5,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd .vloop/state/gates\nsed -i '' -E 's/function Git\\(/function RepoGit(/; s/(^|[( =])Git \\$/\\1RepoGit $/g' T4/gate.ps1; grep -n \"Git \\$\" T4/gate.ps1 | head -40\npython3 - \u003c\u003c'E'\np='T5/gate.ps1'\ns=open(p)…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "F=~/.claude/projects/-Users-USER-source-personal-vloop/091c02d0-6888-49ad-a099-770cc90a51f9/tool-results/b5t2m6tjv.txt; grep -n \"^==\" $F; awk '/^== T2/{f=1} /^== T3/{f=0} f' $F | grep -v \"^next:\\|^ins…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "F=~/.claude/projects/-Users-USER-source-personal-vloop/091c02d0-6888-49ad-a099-770cc90a51f9/tool-results/b5t2m6tjv.txt; awk '/^== T3/{f=1} f' $F | cut -c1-330"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "rm -rf .vloop/tmp/soft\ncat \u003e .vloop/tmp/mkplan.py \u003c\u003c'E'\nimport json,subprocess\nB48=\"docs/briefs/B20261203-2210-b48-i179-plugin-follows-binary.loop-brief.md\"\nB44=\"docs/briefs/B20261126-1036-b44-i98-sel…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "rm -r .vloop/tmp/soft; ls .vloop/tmp"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 148237,
+      "cost_usd": 0.7880942999999999,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 24,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; rm -rf .vloop/tmp/gate-ref; mkdir -p .vloop/tmp/gate-ref \u0026\u0026 git archive HEAD | tar -x -C .vloop/tmp/gate-ref \u0026\u0026 mkdir -p .vloop/tmp/gate-ref/.vloop/state \u0026\u0026 cp -R .vloop/st…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 57332,
+      "cost_usd": 0.6572944,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 10,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "d=$(mktemp -d \"${TMPDIR:-/tmp}/ref.XXXXXX\"); mkdir -p $d/tools $d/.vloop/state\ncp go.mod go.sum $d/; cp -R tools/release $d/tools/; cp -R .vloop/state/gates $d/.vloop/state/\n[ -d vendor ] \u0026\u0026 cp -R ven…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 207595,
+      "cost_usd": 0.7953075000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 26,
+      "permission_denials": 2,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; git check-ignore -v .vloop/tmp/gate-ref; mkdir -p .vloop/tmp/gate-ref \u0026\u0026 git archive HEAD | tar -x -C .vloop/tmp/gate-ref \u0026\u0026 rm -rf .vloop/tmp/gate-ref/.vloop/state/gates \u0026…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; cat \u003e .vloop/tmp/gate-verdict.json \u003c\u003c'EOF'\n{\n  \"schema\": \"gate-verdict/v2\",\n  \"verdict\": \"PASS\",\n  \"tasks\": [\n    {\"task\": \"T1\", \"verdict\": \"PASS\", \"findings\": []},\n    {\"t…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 633630,
+      "cost_usd": 0.30936620000000004,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 18,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 36356,
+      "cost_usd": 0.21958049999999998,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 7,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 580117,
+      "cost_usd": 0.6201558,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 15,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 8,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 122776,
+      "cost_usd": 0.3651495,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 17,
+      "permission_denials": 2,
+      "denials": [
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/95d17d63-39f0-4816-a383-9247f8280f85/tool-results/b0q69ahb8.txt"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; t=$(mktemp -d); go run ./cmd/gendocs \"$t/commands.md\" \u0026\u0026 diff \"$t/commands.md\" docs/guide/commands.md \u0026\u0026 echo SAME; rm -rf \"$t\"; vloop schema validate --help | head -3; gre…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 9,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 348202,
+      "cost_usd": 0.4102672,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 14,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 10,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 82315,
+      "cost_usd": 0.2205583,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 11,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 4,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 595192,
+      "cost_usd": 0.41440350000000004,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 13,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 12,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 5,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 293865,
+      "cost_usd": 0.3763773,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 12,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 13,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 5,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 49712,
+      "cost_usd": 0.2873554,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 14,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 6,
+      "task": "T5",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 483402,
+      "cost_usd": 0.2755421,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 14,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/c4e17bdd-1165-4c5a-b2fa-597695a91bbc/tool-results/bsi4yzbns.txt"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 15,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 6,
+      "task": "T5",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 33681,
+      "cost_usd": 0.24268530000000002,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 10,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 16,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 7,
+      "task": "T6",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 383524,
+      "cost_usd": 0.32607480000000005,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 14,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 17,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 7,
+      "task": "T6",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 48568,
+      "cost_usd": 0.18370780000000003,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 18,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 200348,
+      "cost_usd": 0.7807506000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 38,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cat \u003e .vloop/tmp/vfy/src/up.sh \u003c\u003c'EOF'\n#!/bin/sh\nV=~/source/personal/vloop/.vloop/tmp/vfy\nD=$V/up1\ncd \"$D\" || exit 99\nmkdir -p .vloop .claude \"$V/up-home\"\nrun(){\n echo \"=== upgrade: $1\"\n printf '{\"sch…"
+        }
+      ],
+      "is_error": false
+    }
+  ]
+}

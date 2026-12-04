@@ -111,6 +111,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | run | halt | partly | no-options | [I20260930-2159-t8-gate-wrote-toml-into-the-wrong-table](I20260930-2159-t8-gate-wrote-toml-into-the-wrong-table.md) |
 | run | repair | no | recommended | [I20261005-1204-t](I20261005-1204-t.md) |
 | run | repair | no | no-options | [I20261005-1205-no-brief](I20261005-1205-no-brief.md) |
+| run | verification-finding | yes | no-options | [I20261204-121532-a-check-failed-on-a-git-error-in-an-unre](I20261204-121532-a-check-failed-on-a-git-error-in-an-unre.md) |
 | halt | context-supply | no | no-options | [I20261011-1027-operator-allowed-the-assistant-to-edit-g](I20261011-1027-operator-allowed-the-assistant-to-edit-g.md) |
 | halt | context-supply | partly | no-options | [I20261012-0235-b14-t2-s-hidden-flag-confirmed-by-the-op](I20261012-0235-b14-t2-s-hidden-flag-confirmed-by-the-op.md) |
 | halt | context-supply | partly | no-options | [I20261014-1823-t14-s-before-after-real-data-comparison](I20261014-1823-t14-s-before-after-real-data-comparison.md) |
@@ -238,6 +239,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261204-000946-self-update-replaced-a-symlinked-setting](I20261204-000946-self-update-replaced-a-symlinked-setting.md) |
 | verify | verification-finding | partly | no-options | [I20261204-000947-a-settings-file-that-could-not-be-writte](I20261204-000947-a-settings-file-that-could-not-be-writte.md) |
 | verify | verification-finding | partly | no-options | [I20261204-000948-p4-kept-the-guide-s-next-candidate-bulle](I20261204-000948-p4-kept-the-guide-s-next-candidate-bulle.md) |
+| verify | verification-finding | partly | no-options | [I20261204-121531-stale-texts-after-the-channels-version-h](I20261204-121531-stale-texts-after-the-channels-version-h.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
