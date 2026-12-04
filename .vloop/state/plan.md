@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/6 done** · iteration 6
+**Status:** running · **6/6 done** · iteration 7
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:46:47Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:59:28Z
 
 ## Progress
 
@@ -13,7 +13,7 @@
 - [x] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
 - [x] **T4** — Move the stable branch when publish publishes a release · 1 attempt(s)
 - [x] **T5** — Describe the two channels in the guides
-- [ ] **T6** — Close: prove every contract together and walk a whole release cycle
+- [x] **T6** — Close: prove every contract together and walk a whole release cycle
 
 ## Tasks
 
@@ -146,7 +146,7 @@ pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
 
 ### T6 — Close: prove every contract together and walk a whole release cycle
 
-`pending` · depends on: T5
+`done` · depends on: T5
 
 Each earlier task was judged on its own piece. This one proves that the pieces hold at once, with the brief's worked example and one machine going from a release to a candidate, through the release that ends the cycle, and back, its channel known only from the vloop that runs. It fixes what that shows and leaves the committed test of the cycle.
 

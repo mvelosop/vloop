@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T6",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "The T1 to T5 gates pass together, and with them every line of the brief's worked example: self-update, the release tool and the declaration.",
+      "met": true,
+      "evidence": "The driver re-ran the T6 gate before this review; .vloop/state/gates/T6/gate.ps1 runs the T1 to T5 gates and asserts each exits 0. No product code changed in this task."
+    },
+    {
+      "criterion": "A machine on v0.14.0 joins rc; plain self-update takes it to the next candidate, then to the release with the leaving line; plain self-update then stays on the release although a newer candidate exists; --channel rc joins again, and --channel stable goes back. No file is written in the home directory on the way.",
+      "met": true,
+      "evidence": "The gate's seven-step walk asserts rc join, next candidate, release with the leaving line, staying on the release despite v0.16.0-rc.1, --channel rc again and --channel stable back, then zero files under the case's home. TestSelfUpdateChannelWholeCycle in internal/cli/selfupdate_test.go walks the same cycle."
+    },
+    {
+      "criterion": "internal/cli/selfupdate_test.go has a committed test that walks that cycle with the Go fakes and asserts the printed lines of each step; if T2 already left one, nothing is added. Leaving the cycle with no test for the go check to run is a violation.",
+      "met": true,
+      "evidence": "git diff HEAD adds TestSelfUpdateChannelWholeCycle: exact stdout, empty stderr and exit 0 per step, the running version carried from each install, including selfUpdateLeaving at the release step, and a walk of the home that fails on any file. The go check log shows internal/cli ok, run uncached."
+    },
+    {
+      "criterion": "Any fix made here stays within the brief's contract and changes no message the brief does not name; none edits this repository's own CLAUDE.md or .claude/settings.json.",
+      "met": true,
+      "evidence": "git diff HEAD touches only that test file among product files; CLAUDE.md and .claude/settings.json are unchanged and no message changed."
+    },
+    {
+      "criterion": "The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: go exit 0, log shows every package ok. go.mod and go.sum are unchanged, and the test diff is purely additive."
+    }
+  ],
+  "findings": [],
+  "notes": "The work session reports that internal/cli tests inherit VLOOP_PLAN_SHA256 inside a loop session and that it unset it to run the gate and the check."
+}

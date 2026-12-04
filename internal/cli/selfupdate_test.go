@@ -858,6 +858,64 @@ func TestSelfUpdateChannelJSON(t *testing.T) {
 	})
 }
 
+// One machine goes from a release to a candidate, through the release that ends
+// the cycle, and back. Each run's channel comes only from the vloop that runs it.
+func TestSelfUpdateChannelWholeCycle(t *testing.T) {
+	const (
+		released  = selfUpdateCandidates + ",v0.15.0"
+		nextCycle = released + ",v0.16.0-rc.1"
+	)
+	h := channelCase(t, "v0.14.0", selfUpdateCandidates)
+	installed := func(from, to string) string {
+		return "installing vloop " + to + " (from " + from + ")…\n" +
+			"installed vloop " + to + " at " + displaySelfUpdatePath(h.gobin) + "\n"
+	}
+	running := "v0.14.0"
+	for i, step := range []struct {
+		latest, versions string
+		args             []string
+		target, want     string // target is "" when nothing is installed
+	}{
+		{"v0.14.0", "v0.14.0,v0.15.0-rc.9", []string{"--channel", "rc"},
+			"v0.15.0-rc.9", installed("v0.14.0", "v0.15.0-rc.9")},
+		{"v0.14.0", selfUpdateCandidates, nil,
+			"v0.15.0-rc.10", installed("v0.15.0-rc.9", "v0.15.0-rc.10")},
+		{"v0.15.0", released, nil,
+			"v0.15.0", installed("v0.15.0-rc.10", "v0.15.0") + selfUpdateLeaving("v0.15.0")},
+		{"v0.15.0", nextCycle, nil,
+			"", "vloop v0.15.0 is up to date (latest release v0.15.0)\n"},
+		{"v0.15.0", nextCycle, []string{"--channel", "rc"},
+			"v0.16.0-rc.1", installed("v0.15.0", "v0.16.0-rc.1")},
+		{"v0.15.0", nextCycle, []string{"--channel", "stable"},
+			"v0.15.0", installed("v0.16.0-rc.1", "v0.15.0")},
+		{"v0.15.0", nextCycle, nil,
+			"", "vloop v0.15.0 is up to date (latest release v0.15.0)\n"},
+	} {
+		t.Setenv("FAKE_GO_LATEST", step.latest)
+		t.Setenv("FAKE_GO_VERSIONS", step.versions)
+		h.build = Build{Version: strings.TrimPrefix(running, "v"), Module: running}
+		want := step.want
+		if step.target != "" {
+			want += selfUpdateClaudeNext
+		}
+		code, out, errOut := h.run(append([]string{"self-update"}, step.args...)...)
+		if code != 0 || out != want || errOut != "" {
+			t.Fatalf("step %d: code=%d stdout=%q stderr=%q; want 0 %q", i+1, code, out, errOut, want)
+		}
+		if step.target != "" {
+			running = step.target
+		}
+	}
+	if err := filepath.WalkDir(h.home, func(path string, d os.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			t.Errorf("the channel is stored nowhere, but the home holds %s", path)
+		}
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
 type selfUpdateHarness struct {
 	temp, gobin, log, executable string
 	agentLog, realGo, home       string

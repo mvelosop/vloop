@@ -48,3 +48,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The guides now describe the stable and rc channels: how to join rc, that the release ends it, how to go back, what going back does to an upgraded repository, and that a release moves the stable branch while a candidate does not.
 - **Files:** README.md, docs/guide/concepts.md, tools/release/README.md
 - **Notes for next iteration:** README.md is 199 lines and TestReadmeMatchesCommandTree caps it under 200: any added README line must be paid for by removing one. docs/guide/commands.md was not touched. No new test (docs only).
+
+## T6 — Close: prove every contract together and walk a whole release cycle
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The T1 to T5 pieces hold together: the T6 gate passed with no fix to the product code. internal/cli/selfupdate_test.go now has TestSelfUpdateChannelWholeCycle, which walks one machine from v0.14.0 through rc, the release and back with the Go fakes, asserting each step's output and that nothing is written in the home directory.
+- **Files:** internal/cli/selfupdate_test.go
+- **Notes for next iteration:** Only a test was added; no earlier test changed and no dependency was added. Inside a loop session, internal/cli tests inherit VLOOP_PLAN_SHA256, so the check and the gate were run with env -u VLOOP_PLAN_SHA256.

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T6",
+  "outcome": "done",
+  "summary": "The T1 to T5 pieces hold together: the T6 gate passed with no fix to the product code. internal/cli/selfupdate_test.go now has TestSelfUpdateChannelWholeCycle, which walks one machine from v0.14.0 through rc, the release and back with the Go fakes, asserting each step's output and that nothing is written in the home directory.",
+  "files": ["internal/cli/selfupdate_test.go"],
+  "verified": "vloop task gate T6 (run with VLOOP_PLAN_SHA256 unset) printed 'gate T6: pass (50.767s)'; go run ./tools/check, also with it unset, exited 0.",
+  "notes": "Only a test was added; no earlier test changed and no dependency was added. Inside a loop session, internal/cli tests inherit VLOOP_PLAN_SHA256, so the check and the gate were run with env -u VLOOP_PLAN_SHA256."
+}
