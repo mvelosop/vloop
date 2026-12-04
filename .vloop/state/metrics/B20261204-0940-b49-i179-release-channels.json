@@ -2,7 +2,7 @@
   "schema": "metrics/v4",
   "brief": "B20261204-0940-b49-i179-release-channels.loop-brief",
   "run_id": "B20261204-0940-b49-i179-release-channels",
-  "status": "ready",
+  "status": "consumed",
   "merged": null,
   "tasks": {
     "planned": 6,
@@ -50,19 +50,21 @@
     "gates_ms": 104898,
     "checks_ms": 1519608,
     "gate_review_ms": 355832,
-    "wall_ms": null
+    "verify_ms": 200348,
+    "wall_ms": 7058000
   },
   "rate": {
     "code_per_min": 4.778752431366387,
     "code_test_per_min": 14.433782853922965
   },
   "cost": {
-    "total_usd": 9.6490899,
+    "total_usd": 10.4298405,
     "plan_usd": 3.8144644000000003,
     "work_usd": 2.7321869000000003,
     "review_usd": 1.5190368,
     "gate_review_usd": 1.5834017999999999,
-    "per_1000_code_lines_usd": 32.82003367346939
+    "per_1000_code_lines_usd": 35.475647959183675,
+    "verify_usd": 0.7807506000000001
   },
   "credits": {
     "total": 0,
@@ -72,11 +74,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 320,
-    "output": 174905,
-    "cache_read": 10165157,
-    "cache_creation": 1243913,
-    "cache_hit_ratio": 0.8909465799661507
+    "input": 364,
+    "output": 193788,
+    "cache_read": 11872843,
+    "cache_creation": 1349179,
+    "cache_hit_ratio": 0.897934986922935
   },
   "models": {
     "plan": [
@@ -89,6 +91,9 @@
       "claude-sonnet-5-5"
     ],
     "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
       "claude-sonnet-5-5"
     ]
   },
@@ -105,6 +110,9 @@
     "second-review": [],
     "gate-review": [
       "claude"
+    ],
+    "verify": [
+      "claude"
     ]
   },
   "second_review": {
@@ -119,23 +127,24 @@
     "plan": null,
     "work": null,
     "review": null,
-    "gate-review": null
+    "gate-review": null,
+    "verify": null
   },
   "defects": {
     "in_loop": 1,
-    "operator": 0,
+    "operator": 2,
     "escaped": 0,
-    "total": 1,
+    "total": 3,
     "removal_efficiency": 1
   },
   "interventions": {
-    "total": 0,
+    "total": 2,
     "by_agreement": {
       "recommended": 0,
       "other-option": 0,
       "adjusted": 0,
       "different": 0,
-      "no-options": 0
+      "no-options": 2
     }
   },
   "instructions": {
@@ -152,7 +161,7 @@
   "lead_time": {
     "plan_to_merge_ms": null
   },
-  "permission_denials": 12,
+  "permission_denials": 13,
   "iterations": 7,
   "iterations_per_closed": 1.1666666666666667,
   "by_task": [
@@ -683,6 +692,30 @@
       "turns": 7,
       "permission_denials": 0,
       "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 18,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 200348,
+      "cost_usd": 0.7807506000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 38,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cat \u003e .vloop/tmp/vfy/src/up.sh \u003c\u003c'EOF'\n#!/bin/sh\nV=~/source/personal/vloop/.vloop/tmp/vfy\nD=$V/up1\ncd \"$D\" || exit 99\nmkdir -p .vloop .claude \"$V/up-home\"\nrun(){\n echo \"=== upgrade: $1\"\n printf '{\"sch…"
+        }
+      ],
       "is_error": false
     }
   ]
