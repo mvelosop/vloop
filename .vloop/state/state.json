@@ -5,9 +5,9 @@
   "base": "7afd57b20f457c2e81779d000b95ea35cccf5a31",
   "branch": "B20261204-0940-b49-i179-release-channels",
   "status": "running",
-  "iteration": 3,
+  "iteration": 4,
   "created": "2026-12-04T10:30:00Z",
-  "updated": "2026-12-04T11:08:59Z",
+  "updated": "2026-12-04T11:23:20Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -170,8 +170,8 @@
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
       "status": "pending",
-      "attempts": 0,
-      "notes": ""
+      "attempts": 1,
+      "notes": "check go failed — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/checks/004-go.fail.log"
     },
     {
       "id": "T5",

@@ -6,9 +6,9 @@
   "merged": null,
   "tasks": {
     "planned": 6,
-    "done": 2,
+    "done": 3,
     "blocked": 0,
-    "first_pass": 2,
+    "first_pass": 3,
     "estimate": {
       "min": 5,
       "max": 6
@@ -16,53 +16,53 @@
   },
   "size": {
     "delivered": {
-      "code": 169,
-      "test": 263,
-      "docs": 2,
+      "code": 206,
+      "test": 350,
+      "docs": 7,
       "other": 0,
       "deleted": {
-        "code": 30,
-        "test": 7,
-        "docs": 1,
+        "code": 38,
+        "test": 20,
+        "docs": 6,
         "other": 0
       }
     },
     "churn": {
-      "code": 169,
-      "test": 263,
-      "docs": 2,
+      "code": 206,
+      "test": 350,
+      "docs": 7,
       "other": 0,
       "deleted": {
-        "code": 30,
-        "test": 7,
-        "docs": 1,
+        "code": 38,
+        "test": 20,
+        "docs": 6,
         "other": 0
       }
     },
-    "test_code_ratio": 1.5562130177514792,
+    "test_code_ratio": 1.6990291262135921,
     "rework": 1
   },
   "time": {
-    "agent_ms": 1372879,
-    "work_ms": 1213747,
-    "review_ms": 159132,
+    "agent_ms": 1803396,
+    "work_ms": 1561949,
+    "review_ms": 241447,
     "plan_ms": 754149,
-    "gates_ms": 22607,
-    "checks_ms": 411018,
+    "gates_ms": 36906,
+    "checks_ms": 629981,
     "gate_review_ms": 355832,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 7.385938600561302,
-    "code_test_per_min": 18.880032399067943
+    "code_per_min": 6.853735951504827,
+    "code_test_per_min": 18.49843295648876
   },
   "cost": {
-    "total_usd": 6.912118200000001,
+    "total_usd": 7.5429437,
     "plan_usd": 3.8144644000000003,
-    "work_usd": 0.9295220000000001,
-    "review_usd": 0.58473,
+    "work_usd": 1.3397892,
+    "review_usd": 0.8052883,
     "gate_review_usd": 1.5834017999999999,
-    "per_1000_code_lines_usd": 40.90010769230769
+    "per_1000_code_lines_usd": 36.61623155339806
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 188,
-    "output": 129660,
-    "cache_read": 7367820,
-    "cache_creation": 742782,
-    "cache_hit_ratio": 0.9083973324423391
+    "input": 216,
+    "output": 139693,
+    "cache_read": 8001015,
+    "cache_creation": 859562,
+    "cache_hit_ratio": 0.902968278347096
   },
   "models": {
     "plan": [
@@ -153,7 +153,7 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 11,
-  "iterations": 2,
+  "iterations": 3,
   "iterations_per_closed": 1,
   "by_task": [
     {
@@ -210,24 +210,26 @@
       "id": "T3",
       "area": null,
       "kind": "feature",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
-        "code": 0,
-        "test": 0,
-        "docs": 0,
+        "code": 37,
+        "test": 87,
+        "docs": 5,
         "other": 0,
         "deleted": {
-          "code": 0,
-          "test": 0,
-          "docs": 0,
+          "code": 8,
+          "test": 13,
+          "docs": 5,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
-      "test_code_ratio": null,
-      "per_1000_code_lines_usd": null
+      "agent_ms": 430517,
+      "cost_usd": 0.6308255,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 2.3513513513513513,
+      "per_1000_code_lines_usd": 17.04933783783784
     },
     {
       "id": "T4",
@@ -499,6 +501,44 @@
           "text": "cd ~/source/personal/vloop; t=$(mktemp -d); go run ./cmd/gendocs \"$t/commands.md\" \u0026\u0026 diff \"$t/commands.md\" docs/guide/commands.md \u0026\u0026 echo SAME; rm -rf \"$t\"; vloop schema validate --help | head -3; gre…"
         }
       ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 9,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 348202,
+      "cost_usd": 0.4102672,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 14,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448",
+      "seq": 10,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 82315,
+      "cost_usd": 0.2205583,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 11,
+      "permission_denials": 0,
+      "denials": [],
       "is_error": false
     }
   ]

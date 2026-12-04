@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/6 done** · iteration 3
+**Status:** running · **3/6 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:08:59Z
+**Brief:** `docs/briefs/B20261204-0940-b49-i179-release-channels.loop-brief.md` · **Updated:** 2026-12-04T11:23:20Z
 
 ## Progress
 
 - [x] **T1** — Make doctor accept an installed release candidate as a released binary
 - [x] **T2** — Add the rc channel to vloop self-update
 - [x] **T3** — Name the stable branch in the plugin declaration and in every marketplace command
-- [ ] **T4** — Move the stable branch when publish publishes a release
+- [ ] **T4** — Move the stable branch when publish publishes a release · 1 attempt(s)
 - [ ] **T5** — Describe the two channels in the guides
 - [ ] **T6** — Close: prove every contract together and walk a whole release cycle
 
@@ -97,7 +97,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Move the stable branch when publish publishes a release
 
-`pending` · depends on: T3
+`pending` · 1 attempt(s) · depends on: T3
 
 The marketplace commands T3 writes follow a branch named stable, so something must keep that branch at the latest release. This task makes it the last step of go run ./tools/release publish, after the public install is proven, so a release that does not install never reaches the users who follow stable. A candidate never touches the branch, and what cannot be fast-forwarded is the operator's to decide.
 
@@ -111,6 +111,8 @@ The marketplace commands T3 writes follow a branch named stable, so something mu
 - Committed Go tests in tools/release/publish_test.go cover the worked example's release lines in order, each asserting where stable is on the local bare origin, plus both dry runs and the failed push, with the gh and go stubs those tests already have; they skip on Windows as the others do. Behaviour left with no test for the go check to run is a violation, and so is a test that reaches the network or GitHub, or moves a ref of this repository.
 - Earlier tests that pin exact publish output change only by the stable line; tools/release/e2e_test.go and tools/release/publish_test.go, which both skip on Windows, are read for it.
 - The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
+
+**From the last attempt:** check go failed — see .vloop/state/runs/B20261204-0940-b49-i179-release-channels/20261204-100448/checks/004-go.fail.log
 
 <details><summary>verify command</summary>
 

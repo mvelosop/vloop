@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -247,4 +248,175 @@ func TestPublishProxyAndRerun(t *testing.T) {
 		t.Errorf("release created %d times", n)
 	}
 	_ = origin
+}
+
+// stableFixture is a prepared repository with gh and go stubs that serve every
+// version asked of it through release.
+type stableFixture struct {
+	t                  *testing.T
+	dir, origin, stubs string
+}
+
+func newStableFixture(t *testing.T) *stableFixture {
+	t.Helper()
+	proxyInterval = 10 * time.Millisecond
+	dir, origin := prepared(t)
+	f := &stableFixture{t: t, dir: dir, origin: origin, stubs: os.Getenv("STUBS")}
+	goStub(t, f.stubs)
+	gh := "#!/bin/sh\ncase \"$1 $2\" in \"release view\") exit 1;; esac\necho https://github.example/releases/tag/$3\n"
+	if err := os.WriteFile(filepath.Join(f.stubs, "gh"), []byte(gh), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func (f *stableFixture) git(d string, a ...string) string {
+	f.t.Helper()
+	out, err := git(d, a...)
+	if err != nil {
+		f.t.Fatal(err)
+	}
+	return strings.TrimSpace(out)
+}
+
+// release pushes a release commit for v to main and has the proxy serve v.
+func (f *stableFixture) release(v string) string {
+	f.t.Helper()
+	p := filepath.Join(f.dir, pluginJSON)
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		f.t.Fatal(err)
+	}
+	pj := "{\n  \"name\": \"vloop\",\n  \"version\": \"" + strings.TrimPrefix(v, "v") + "\"\n}\n"
+	if err := os.WriteFile(p, []byte(pj), 0o644); err != nil {
+		f.t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(f.stubs, "proxy-"+v), nil, 0o644); err != nil {
+		f.t.Fatal(err)
+	}
+	f.git(f.dir, "add", "-A")
+	f.git(f.dir, "commit", "-q", "-m", "Release "+v)
+	f.git(f.dir, "push", "-q", "origin", "main")
+	return f.git(f.dir, "rev-parse", "HEAD")
+}
+
+// stable is where stable is on origin, "" when there is none.
+func (f *stableFixture) stable() string {
+	f.t.Helper()
+	return f.git(f.origin, "for-each-ref", "--format=%(objectname)", "refs/heads/stable")
+}
+
+func (f *stableFixture) published(v, line, at string) {
+	f.t.Helper()
+	code, out, errs := pub(f.dir, v)
+	want := "\n" + line + "\n" +
+		"published " + v + ": https://github.example/releases/tag/" + v + "\n" +
+		"install: go install github.com/mvelosop/vloop/cmd/vloop@" + v + "\n" +
+		"then: vloop self-update, and vloop upgrade in each repository\n"
+	if code != 0 || errs != "" || !strings.HasSuffix(out, want) || strings.Count(out, "stable:") != 1 {
+		f.t.Fatalf("publish %s: exit %d stdout %q stderr %q; want %q", v, code, out, errs, line)
+	}
+	if got := f.stable(); got != at {
+		f.t.Fatalf("publish %s: stable at %q, want %q", v, got, at)
+	}
+}
+
+// failed publishes v, expects one release: line holding want and no published
+// line, and stable still at at.
+func (f *stableFixture) failed(v, want, at string) {
+	f.t.Helper()
+	code, out, errs := pub(f.dir, v)
+	if code != 1 || !strings.HasPrefix(errs, "release: ") || strings.Count(errs, "\n") != 1 ||
+		!strings.Contains(errs, want) || strings.Contains(out, "published ") || strings.Contains(out, "stable:") {
+		f.t.Fatalf("publish %s: exit %d stdout %q stderr %q; want %q", v, code, out, errs, want)
+	}
+	if got := f.stable(); got != at {
+		f.t.Fatalf("publish %s: stable at %q, want %q", v, got, at)
+	}
+}
+
+func (f *stableFixture) dryRun(v, line string) {
+	f.t.Helper()
+	before := state(f.t, f.dir, f.origin)
+	code, out, errs := pub(f.dir, v, "--dry-run")
+	lines := strings.Split(strings.TrimSuffix(out, "\n"), "\n")
+	n := len(lines)
+	if code != 0 || errs != "" || n < 3 || !strings.HasPrefix(lines[n-3], "install: would go install ") ||
+		lines[n-2] != line || lines[n-1] != "dry run: nothing written" {
+		f.t.Fatalf("dry run %s: exit %d stdout %q stderr %q", v, code, out, errs)
+	}
+	if after := state(f.t, f.dir, f.origin); after != before {
+		f.t.Errorf("dry run %s wrote:\n%s\n---\n%s", v, before, after)
+	}
+}
+
+func TestPublishStable(t *testing.T) {
+	f := newStableFixture(t)
+
+	f.release("v0.2.0-rc.1")
+	f.dryRun("v0.2.0-rc.1", "stable: not moved, v0.2.0-rc.1 is a candidate")
+	f.published("v0.2.0-rc.1", "stable: not moved, v0.2.0-rc.1 is a candidate", "")
+
+	r2 := f.release("v0.2.0")
+	f.release("v0.2.1-rc.1") // main is past the release commit
+	f.dryRun("v0.2.0", "stable: would move to v0.2.0")
+	f.published("v0.2.0", "stable: created at v0.2.0", r2)
+	f.published("v0.2.0", "stable: already done", r2)
+
+	// The push fails; publishing again finishes the step.
+	r3 := f.release("v0.3.0")
+	f.git(f.origin, "config", "receive.hideRefs", "refs/heads/stable")
+	f.failed("v0.3.0", "release: git push: ", r2)
+	f.git(f.origin, "config", "--unset", "receive.hideRefs")
+	f.published("v0.3.0", "stable: moved to v0.3.0", r3)
+	f.published("v0.2.0", "stable: kept, it is already past v0.2.0", r3)
+
+	// A commit outside main that only origin has.
+	other := filepath.Join(t.TempDir(), "other")
+	f.git(f.dir, "clone", "-q", f.origin, other)
+	f.git(other, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "Aside")
+	aside := f.git(other, "rev-parse", "HEAD")
+	f.git(other, "push", "-q", "origin", "HEAD:refs/heads/stable")
+	if _, err := git(f.dir, "cat-file", "-e", aside); err == nil {
+		t.Fatal("the fixture: the commit is already local")
+	}
+	f.release("v0.4.0")
+	f.failed("v0.4.0", "release: stable is not an ancestor of v0.4.0 — move it by hand, then publish again\n", aside)
+
+	// A candidate does not look at it.
+	f.release("v0.5.0-rc.1")
+	f.published("v0.5.0-rc.1", "stable: not moved, v0.5.0-rc.1 is a candidate", aside)
+}
+
+// A git failure while reading stable or testing ancestry is reported: it is
+// neither an absent branch nor `not an ancestor`.
+func TestPublishStableGitFailure(t *testing.T) {
+	f := newStableFixture(t)
+	r2 := f.release("v0.2.0")
+	f.published("v0.2.0", "stable: created at v0.2.0", r2)
+	f.release("v0.3.0")
+	real, err := exec.LookPath("git")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for sub, args := range map[string]string{
+		"ls-remote":  "ls-remote origin refs/heads/stable",
+		"fetch":      "fetch --quiet --no-tags origin refs/heads/stable",
+		"merge-base": "merge-base --is-ancestor",
+	} {
+		stub := "#!/bin/sh\ncase \"$*\" in *\"" + args + "\"*) echo planted >&2; exit 128;; esac\nexec \"" + real + "\" \"$@\"\n"
+		p := filepath.Join(f.stubs, "git")
+		if err := os.WriteFile(p, []byte(stub), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		code, out, errs := pub(f.dir, "v0.3.0")
+		if err := os.Remove(p); err != nil {
+			t.Fatal(err)
+		}
+		if code != 1 || errs != "release: git "+sub+": planted\n" || strings.Contains(out, "published ") {
+			t.Errorf("%s fails: exit %d stdout %q stderr %q", sub, code, out, errs)
+		}
+		if got := f.stable(); got != r2 {
+			t.Errorf("%s fails: stable at %q, want %q", sub, got, r2)
+		}
+	}
 }
