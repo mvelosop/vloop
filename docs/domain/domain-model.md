@@ -218,7 +218,7 @@ marked.
 
 - **S-1** A session is a fresh process; sessions share nothing but files.
 - **S-2** Sessions never commit, never set status and never move git refs. The
-  fence denies the commands. The fence is advisory; the driver is the boundary. It halts (exit 9) if a ref, a key of `.git/config` or the git hooks change during a session or a gate — a key of `.git/config` changes, other than those `run.git-config-ignore` and the built-in editor keys ignore — and restores what a session changed among the driver's inputs. For a Copilot session it also halts (exit 9) when a call that ran is one the fence denies, or when the binary the fence hook runs changed.
+  fence denies the commands. The fence is advisory; the driver is the boundary. It halts (exit 9) if a ref, a key of `.git/config` or the git hooks change during a session or a gate — a key of `.git/config` changes, other than those `run.git-config-ignore` and the built-in editor keys ignore — and restores what a session changed among the driver's inputs. For a Copilot session it also halts (exit 9) when a call that ran is one the fence denies, or when the binary the fence hook runs changed. Refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge`, for any branch name, are not watched: a push or a fetch changes them.
 - **S-4** A session writes nothing under `.git/` and nothing under `.vloop/` but `.vloop/tmp/` — the plan session also writes the plan and its gate folders.
 - **S-3** A work session does exactly one task. A review session judges it
   independently, from the diff and the acceptance, not from the proposal's
@@ -229,7 +229,8 @@ marked.
 - **R-1** The driver makes exactly one commit per iteration, covering code,
   plan, journal and telemetry together.
 - **R-2** A run happens on a work branch named for the run id, never on the
-  default branch. *(Enforced by `vloop run`, which creates the work branch.)*
+  default branch. *(Enforced by `vloop run`, which creates the work branch before
+  the base checks and commits the run's empty plan there.)*
 - **R-3** A run ends with one of the driver's exit codes: 0 complete, 1
   preflight, 2 blocked, 3 stalled, 4 max iterations, 5 not converging, 6 cost
   ceiling, 7 session error, 8 repeat blocked, 9 refs or repository configuration moved, or a Copilot session got past its fence.

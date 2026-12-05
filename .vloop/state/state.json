@@ -5,9 +5,9 @@
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
   "status": "running",
-  "iteration": 5,
+  "iteration": 6,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T11:31:27Z",
+  "updated": "2026-12-05T11:41:19Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -215,8 +215,8 @@
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
       "status": "pending",
-      "attempts": 0,
-      "notes": ""
+      "attempts": 1,
+      "notes": "check go failed — see .vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704/checks/006-go.fail.log"
     },
     {
       "id": "T6",

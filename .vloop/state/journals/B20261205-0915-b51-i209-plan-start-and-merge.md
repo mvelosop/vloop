@@ -41,3 +41,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** vloop's CLAUDE.md section now carries V5's merge-rule paragraph between the interactive paragraph and the Written by line, so vloop init writes it and vloop upgrade rewrites an older section with it.
 - **Files:** internal/install/section.go, cmd/vloop/b51_e2e_test.go
 - **Notes for next iteration:** New test TestB51Section; no earlier test changed (the tests that check the section use substrings and still pass). This repository's CLAUDE.md is untouched: vloop upgrade writes it at release. go test ./... passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. The playbook's merge commands that the paragraph points to are T5's.
+
+## T5 — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
+
+- **Outcome:** check_failed (review: skipped)
+- **Summary:** The operate playbook now has the draft pull request step, the go-ahead that covers it, and the merge-of-default-branch step with V5's commands; the domain model, plan and run documents and the guide's concepts describe the start commit, the halt while planning, planning a started plan again and the narrowed guard.
+- **Files:** plugin/skills/operate/SKILL.md, docs/domain/domain-model.md, docs/domain/execution/plan.md, docs/domain/execution/run.md, docs/guide/concepts.md
+- **Notes for next iteration:** Documentation only; no help text changed, so docs/guide/commands.md was not regenerated. Beyond the named sentences, statements the new behaviour made false were corrected: check-gap halt keeps no task (playbook exit table row 2, plan.md, concepts.md), the exit 9 rows say the halt commits nothing, concepts.md says the previous plan's gates are replaced when planning of the next brief starts, and run.md's preflight paragraph puts the base checks after the start commit. go test ./internal/... in this session fails only TestTaskGate* of internal/cli, on the inherited VLOOP_PLAN_SHA256 that earlier entries describe.

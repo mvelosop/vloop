@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "The operate playbook now has the draft pull request step, the go-ahead that covers it, and the merge-of-default-branch step with V5's commands; the domain model, plan and run documents and the guide's concepts describe the start commit, the halt while planning, planning a started plan again and the narrowed guard.",
+  "files": ["plugin/skills/operate/SKILL.md", "docs/domain/domain-model.md", "docs/domain/execution/plan.md", "docs/domain/execution/run.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T5 exited 0 and printed ok docs.",
+  "notes": "Documentation only; no help text changed, so docs/guide/commands.md was not regenerated. Beyond the named sentences, statements the new behaviour made false were corrected: check-gap halt keeps no task (playbook exit table row 2, plan.md, concepts.md), the exit 9 rows say the halt commits nothing, concepts.md says the previous plan's gates are replaced when planning of the next brief starts, and run.md's preflight paragraph puts the base checks after the start commit. go test ./internal/... in this session fails only TestTaskGate* of internal/cli, on the inherited VLOOP_PLAN_SHA256 that earlier entries describe."
+}

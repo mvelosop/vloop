@@ -28,19 +28,23 @@ run.log                     the driver's own log (the shell loop's is loop.log)
 The run folder of a run that halted during acceptance (exit 9) is kept, not
 deleted: the plan commit that follows the resumed acceptance includes it, with
 the folder of the run that resumed, so the brief owns both and its metrics count
-both plan sessions.
+both plan sessions. A controlled halt while planning commits its run folder with
+the halted plan, as `[vloop] halted <run id>` (see
+[plan](plan.md#halts-while-planning)).
 
 The driver buffers `run.log` and writes it only just before each commit, and
 the metrics snapshot into the next commit, so no tracked file is dirty while a
 session or a gate runs. Before each commit it checks that HEAD is where it was
-(a session or gate that moved refs, a key of `.git/config` outside `run.git-config-ignore` and the built-in editor keys, or the git hooks halts the run, exit 9; so does a Copilot session that ran a call its fence denies, FENCE BYPASSED, or whose fence hook's binary changed, HOOK CHANGED). A gate that disputes itself
+(a session or gate that moved refs, a key of `.git/config` outside `run.git-config-ignore` and the built-in editor keys, or the git hooks halts the run, exit 9; refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge`, for any branch name, are not watched, so a push or a fetch does not halt it; so does a Copilot session that ran a call its fence denies, FENCE BYPASSED, or whose fence hook's binary changed, HOOK CHANGED). A gate that disputes itself
 (`gate_dispute` in a proposal) blocks its task at once and charges no attempt.
 
 Before planning, the preflight requires a `ready` brief that passes the check,
-with its dependencies consumed, and a clean tree (R-4), at least one check, every
-check passing on the base, and the gate scratch folders git-ignored. The run folder a
-refusal before planning leaves for the same run id does not make the tree dirty;
-the plan commit records it. Every gate and session
+with its dependencies consumed, and a clean tree (R-4), at least one check, and
+the gate scratch folders git-ignored. The driver then starts the run: the work
+branch, and an empty plan committed as `[vloop] start <run id>` (see
+[plan](plan.md#the-start-of-a-run)). Every check must then pass on the base before
+the plan session. A run folder left uncommitted for the same run id does not make
+the tree dirty; the plan commit records it. Every gate and session
 runs under a timeout — `run.gate-timeout` and `run.session-timeout`, in minutes
 — and leaves no process behind; a timed-out gate fails like any failed gate and is not re-run.
 
@@ -79,9 +83,10 @@ The driver **clears** `.vloop/tmp/` — every entry but `.running`, the run's
 lock — at run start, before every work session, before the final pass and
 before the verify session (S1), so no session's scratch reaches a check. It is
 not cleared between the plan session's rounds or between a work session and its
-review: those hand-offs survive. A resume of a plan still
-`planning` resumes acceptance (see [plan](plan.md#acceptance)). v1 records stay
-readable.
+review: those hand-offs survive. A resume of a started plan (no tasks,
+`planning` or `halted`) plans it again; a resume of a `planning` or `halted` plan
+with tasks, no passed gate review and iteration 0 resumes acceptance (see
+[plan](plan.md#acceptance)). v1 records stay readable.
 
 The shell loop writes `gate_fail` and `review_fail` for the middle two; vloop
 reads both spellings.
@@ -93,7 +98,9 @@ telemetry (R-1). Subjects:
 
 | Subject | When |
 | --- | --- |
+| `[vloop] start <run id>` | when a fresh plan starts, before the base checks: the empty plan |
 | `[vloop] plan <run id>` | after planning |
+| `[vloop] halted <run id>` | at a controlled halt while planning |
 | `[vloop] <task>: <outcome>` | after each iteration |
 | `[vloop] run <run id>/<folder>: <status>` | at the end of a run |
 | `[vloop] close <run id>` | at close, with `Vloop-Brief: <name>` (M-6) |
@@ -124,7 +131,7 @@ with one exit code (R-3):
 | 6 | cost ceiling | yes, with a higher ceiling |
 | 7 | session error | no |
 | 8 | repeat blocked, nothing changed | no |
-| 9 | refs or repository configuration moved, or a Copilot session got past its fence; nothing committed | no — restore the refs first; during acceptance, resumable once restored, by resuming acceptance (no second plan session) |
+| 9 | refs or repository configuration moved, or a Copilot session got past its fence; the halt commits nothing | no — restore the refs first; during acceptance, resumable once restored, by resuming acceptance (no second plan session) |
 
 ## Gaps
 

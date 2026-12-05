@@ -9,7 +9,9 @@ You are the operator's hands in an interactive session — not a loop session. T
 loop's sessions do one task and never commit; you drive a whole brief and may
 commit on the work branch. **Merging, pushing, opening pull requests, resolving a
 gate dispute and anything else outward-facing wait for the operator's explicit
-go-ahead, every time.** An earlier yes does not carry to the next one.
+go-ahead, every time.** An earlier yes does not carry to the next one. The
+go-ahead to run a brief also covers pushing its work branch and opening its draft
+pull request at the start of the run, and nothing else.
 
 You start from a `ready` brief, or mark a reviewed `draft` ready on the
 operator's word. You never write one: when a run or a
@@ -32,7 +34,16 @@ interventions and the earlier run records may already hold the answer.
    `--plan-only` first when the operator wants to see the task split. **Ask the
    operator to close any editor open on the repository**: a key it writes into
    `.git/config` halts the run with exit 9.
-4. Resuming is `vloop run` again on the work branch. Resuming from another branch
+4. As soon as `vloop status` shows `<run id> — planning`, push the work branch
+   (`git push -u origin <run id>`) and open the pull request as a draft
+   (`gh pr create --draft --head <run id>`), titled with the brief's title, its
+   body linking the brief's ticket from `seeds:` — `Closes #<n>` for a GitHub
+   issue, the issue key for Linear — so the tracker moves the ticket to In
+   progress (in GitHub Projects, the "Pull request linked to issue" workflow
+   enabled in the project). Pushing during the run is safe because the guard
+   ignores what a push changes. With no remote or no `gh`, skip this step and
+   tell the operator.
+5. Resuming is `vloop run` again on the work branch. Resuming from another branch
    than the one that planned needs the brief path again.
 
 ## 2. When it halts
@@ -44,7 +55,7 @@ and the blocked task's `notes` (`vloop task show <id>`).
 | --- | --- | --- |
 | 0 | complete | verify (step 3) |
 | 1 | preflight or a plan that is not fit | read the message, fix the cause, run again; tell the operator if it is the plan |
-| 2 | blocked: tasks remain, none can run; or a **check-gap halt**: a criterion needs a check no gate may hold; nothing was kept. Add the named check to `.vloop/config.toml`, commit it, re-run (P-8) | read the notes; usually a design question → the operator |
+| 2 | blocked: tasks remain, none can run; or a **check-gap halt**: a criterion needs a check no gate may hold; no task was kept. Add the named check to `.vloop/config.toml`, commit it, re-run (P-8) | read the notes; usually a design question → the operator |
 | 3 | stalled | read the notes; a gate dispute is step 2a, anything else the operator decides |
 | 4 | max iterations | resumable; tell the operator, resume if they agree |
 | 5 | not converging | no resume as is; report what the journal shows |
@@ -170,11 +181,23 @@ intervention migrate` brings older records to the current version.
    verification-finding interventions, snapshots the metrics, writes the run record, marks the brief
    consumed and commits, and prints the trailer for the merge. A plan that did
    not complete is closed with `--abandon "<reason>"`.
-4. With the operator's go-ahead only: squash-merge the work branch into the
-   default branch with a message ending in the printed trailer, `Vloop-Brief:
-   <brief name>`. **Keep the work branch**: its per-iteration commits are the
-   evidence of the run.
-5. Check that nothing on the local default branch is missing from the remote one
+4. When the default branch has moved, or the pull request conflicts, bring it in
+   first — a merge, never a rebase — and keep the work branch's current plan
+   whole:
+
+       git merge --no-ff --no-commit <default branch>
+       git rm -rqf --ignore-unmatch -- .vloop/state/state.json .vloop/state/plan.md .vloop/state/gates
+       git checkout HEAD -- .vloop/state
+       git commit --no-edit
+
+   Resolve any other conflict before the commit. Then check the outcome, not the
+   flags: the first line of `vloop status` names the work branch's run id.
+5. With the operator's go-ahead only: push the work branch, mark the pull request
+   ready (`gh pr ready <run id>`; open it if there is none), and squash-merge the
+   work branch into the default branch with a message ending in the printed
+   trailer, `Vloop-Brief: <brief name>`. **Keep the work branch**: its
+   per-iteration commits are the evidence of the run.
+6. Check that nothing on the local default branch is missing from the remote one
    before moving it to match.
 
 ## Lessons, where they bite

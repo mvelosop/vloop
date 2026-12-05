@@ -59,3 +59,8 @@ committing the plan
    review T4 · 0m19s · $0.12 · run $10.20 / $40.00
    review: PASS
    T4 done
+── iteration 6 (6 this run) · T5 · 4/6 done ──
+   Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
+   work T5 · 4m57s · $0.60 · run $10.80 / $40.00
+   check go
+   CHECK FAIL T5 — check go failed — see .vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704/checks/006-go.fail.log; review skipped

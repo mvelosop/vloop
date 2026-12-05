@@ -43,10 +43,12 @@ The **driver** is `vloop run` itself: the deterministic half of the loop. It
 plans nothing and judges nothing. It starts every session, runs every gate and
 check, owns every status change and makes every commit. It is also the boundary
 the permission fence only advises on: a session that moves a ref, a key of
-`.git/config` or the git hooks halts the run with exit 9, and so does a Copilot
-session that ran a call its fence denies or changed its hook's binary (see [Exit
-codes](#exit-codes)), and the driver restores what a session changed among its
-inputs.
+`.git/config` or the git hooks halts the run with exit 9 (refs under
+refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge`,
+for any branch name, are ignored, so a push or a fetch does not), and so does a
+Copilot session that ran a call its fence denies or changed its hook's binary
+(see [Exit codes](#exit-codes)), and the driver restores what a session changed
+among its inputs.
 
 | Who | Does | Never does |
 | --- | --- | --- |
@@ -157,12 +159,17 @@ nobody points at is a convention that gets broken.
 
 ## Plans and tasks
 
-The plan is `.vloop/state/state.json` (schema `state/v2`): a list of tasks, each
-with a goal, acceptance criteria, a `verify` command, its dependencies, its
-references and a status. The work session only proposes an outcome; the gate and
-the review decide. `vloop status` and `vloop task list` read the plan, and the
-`vloop task` commands that change it refuse a result that fails `vloop task
-validate`.
+The plan is `.vloop/state/state.json` (schema `state/v2`): a list of tasks,
+each with a goal, acceptance criteria, a `verify` command, its dependencies,
+its references and a status. A run starts with an empty plan committed: before
+the base checks, `vloop run` makes the work branch, replaces the previous plan
+with one with no tasks, `planning`, and commits it as `[vloop] start <run id>`.
+A halt before the plan is accepted, other than exit 9, leaves the plan `halted`
+and commits it as `[vloop] halted <run id>`; `vloop run` then plans an empty
+one again, or resumes the acceptance of one that has tasks. The work session
+only proposes an outcome; the gate and the review decide. `vloop status` and
+`vloop task list` read the plan, and the `vloop task` commands that change it
+refuse a result that fails `vloop task validate`.
 
 ## Keeping the machine awake
 
@@ -219,9 +226,9 @@ expected outputs) lives in the task's gate folder, `.vloop/state/gates/<id>/`.
 The plan session writes it, the plan stamps it, and the work session cannot
 change it: the driver restores it from the stamp. `state.json`, `plan.md` and
 `.vloop/state/gates/` belong to the current plan, and there is one plan per
-repository. `vloop brief close` keeps them; they are replaced when the next
-brief is planned, or when a new plan is rejected as unfit. Earlier plans' gate
-folders live in git history. `vloop task verify <id>
+repository. `vloop brief close` keeps them; they are replaced when `vloop run`
+starts planning the next brief, and a new plan rejected as unfit is discarded.
+Earlier plans' gate folders live in git history. `vloop task verify <id>
 [<command>]` replaces a gate's command, its fixtures or both, and records the
 old ones, the reason and who replaced them.
 
@@ -238,15 +245,16 @@ refused; both go back to the plan session. Then a separate gate-review session
 sends its findings back to the plan session; after two rounds a plan still
 failing is saved blocked and the run ends with exit 2. A finding of kind
 `check-gap` (a criterion that only a check could judge, which no gate may hold)
-halts the run at once with exit 2 and keeps nothing: add the named check to
+halts the run at once with exit 2 and keeps no task: add the named check to
 `.vloop/config.toml`, commit it, and run again. Amend the gates, then
 `vloop run` again to resume.
 
-The plan is stamped on load and stays `planning` until acceptance passes. If a
-gate or the review halts the run during acceptance (exit 9), restore what moved
-and run `vloop run <brief>` again: it prints `resuming acceptance of <run id>:
-round <n>`, runs no second plan session, re-runs the base gates of the round and
-goes on to the gate review. Work never starts without a passed gate review.
+The plan is stamped on load and stays `planning` until acceptance passes or a
+halt makes it `halted`. If a gate or the review halts the run during acceptance
+(exit 9), restore what moved and run `vloop run <brief>` again: it prints
+`resuming acceptance of <run id>: round <n>`, runs no second plan session,
+re-runs the base gates of the round and goes on to the gate review. Work never
+starts without a passed gate review.
 
 **Checks.** A `[[check]]` in `.vloop/config.toml` is a command that proves a
 part of the repository still works, scoped by path globs. The driver runs every
@@ -333,7 +341,7 @@ adds its own, one per way a run can end:
 | `6` | cost ceiling: `run.cost-ceiling` is reached | yes, with a higher ceiling |
 | `7` | session error: a session failed to run | no |
 | `8` | repeat blocked: a task blocked twice with nothing changed | no |
-| `9` | refs or repository configuration moved, or a Copilot session got past its fence: a session or a gate changed a ref, a key of `.git/config` (other than those `run.git-config-ignore` and the built-in editor keys ignore) or the git hooks, or a Copilot session ran a call its fence denies (FENCE BYPASSED, the calls named) or the binary its fence hook runs changed (HOOK CHANGED); nothing was committed. The message names the key | no — restore the refs first; during acceptance, once restored, `vloop run` resumes acceptance, and the halted run's folder is kept and committed with the plan; after FENCE BYPASSED or HOOK CHANGED, inspect the work tree and the named calls first |
+| `9` | refs or repository configuration moved, or a Copilot session got past its fence: a session or a gate changed a ref, a key of `.git/config` (other than those `run.git-config-ignore` and the built-in editor keys ignore) or the git hooks (refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge` are ignored), or a Copilot session ran a call its fence denies (FENCE BYPASSED, the calls named) or the binary its fence hook runs changed (HOOK CHANGED); the halt committed nothing. The message names the key | no — restore the refs first; during acceptance, once restored, `vloop run` resumes acceptance, and the halted run's folder is kept and committed with the plan; after FENCE BYPASSED or HOOK CHANGED, inspect the work tree and the named calls first |
 
 While it runs, `vloop run` prints one line per finished session: its phase and
 task, how long it took, what it cost and the run's spend against the ceiling,
