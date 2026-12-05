@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/6 done** · iteration 3
+**Status:** running · **3/6 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:08:20Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:22:01Z
 
 ## Progress
 
 - [x] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
 - [x] **T2** — Show an empty plan in vloop status and vloop doctor
-- [ ] **T3** — Let the guard ignore what a push or a fetch changes
+- [x] **T3** — Let the guard ignore what a push or a fetch changes
 - [ ] **T4** — Write the merge rule into vloop's section of CLAUDE.md
 - [ ] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
 - [ ] **T6** — Close: prove the whole worked example and every earlier gate together
@@ -68,7 +68,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Let the guard ignore what a push or a fetch changes
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 With the start commit in place (T1), the operator can push the work branch and open a draft pull request while the run plans — but a push moves a remote-tracking ref and writes `branch.<name>.remote` and `branch.<name>.merge`, and the guard halts the run with exit 9. This task narrows the guard of S-2 so refs under refs/remotes/ and those two keys, for any branch, no longer halt a run, in every session, gate and check, the base checks included (V4). Everything else the guard watches still halts, with today's messages.
 

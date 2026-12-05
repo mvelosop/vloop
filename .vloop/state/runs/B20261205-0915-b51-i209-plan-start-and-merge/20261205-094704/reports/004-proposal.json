@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "The guard of S-2 now ignores every ref under refs/remotes/ and the .git/config keys branch.<name>.remote and branch.<name>.merge for any branch, so a push or a fetch no longer halts a run; everything else it watches still halts as before.",
+  "files": ["internal/gitcfg/gitcfg.go", "internal/driver/gitguard.go", "internal/driver/plan.go", "internal/driver/gitguard_test.go", "cmd/vloop/b51_e2e_test.go", "cmd/vloop/run_halt_test.go"],
+  "verified": "vloop task gate T3 exited 0 and printed ok guard, ok push, gate T3: pass.",
+  "notes": "The upstream patterns are gitcfg.UpstreamIgnores, separate from the editor patterns in BuiltinIgnores. refsState now also trims every for-each-ref line: before, only the last line lost its trailing space, so a remote ref sorting after the last local ref made that local ref show as moved (covered by TestRefsStateIgnoresRemoteTrackingRefs). One earlier test changed, only to the new behaviour (V4, remote-tracking refs no longer halt): TestRun44RefsMovedHalts, subtest 'the work session plants a remote ref and repoints origin/HEAD', now wants exit 0, no REFS MOVED and one T1 commit. New tests: TestB51PushDuringRun, TestB51GuardStillHalts, TestGitGuardIgnoresUpstreamKeys. go test ./... passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. Domain and guide documents are T5's."
+}

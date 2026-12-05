@@ -130,7 +130,12 @@ func OnDefaultBranch(root string) bool {
 	return cur == "main" || cur == "master"
 }
 
-// refsState is every ref and where HEAD points, one per line.
+// remoteRefs is where the remote-tracking refs live. A push or a fetch moves
+// them, so the guard of S-2 does not watch them.
+const remoteRefs = "refs/remotes/"
+
+// refsState is where HEAD points and every ref outside refs/remotes/, one per
+// line.
 func refsState(root string) []string {
 	head, err := git(root, "symbolic-ref", "-q", "HEAD")
 	if err != nil || head == "" {
@@ -138,8 +143,14 @@ func refsState(root string) []string {
 	}
 	lines := []string{"HEAD -> " + head}
 	refs, _ := git(root, "for-each-ref", "--format=%(refname) %(objectname) %(symref)")
-	if refs != "" {
-		lines = append(lines, strings.Split(refs, "\n")...)
+	for _, l := range strings.Split(refs, "\n") {
+		// A ref that is no symref ends in a space, which git() trims from the
+		// last line only: trim them all, so a ref does not look moved when one
+		// after it comes or goes.
+		l = strings.TrimSpace(l)
+		if l != "" && !strings.HasPrefix(l, remoteRefs) {
+			lines = append(lines, l)
+		}
 	}
 	return lines
 }

@@ -5,9 +5,9 @@
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
   "status": "running",
-  "iteration": 3,
+  "iteration": 4,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T11:08:20Z",
+  "updated": "2026-12-05T11:22:01Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -138,7 +138,7 @@
         "Earlier tests change only where they pin the guard halting on a remote-tracking ref or an upstream key, and only to the new behaviour."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

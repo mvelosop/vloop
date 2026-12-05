@@ -261,6 +261,50 @@ func TestB51RefsMovedCommitsNothing(t *testing.T) {
 	r.wantSubject(b51Start)
 }
 
+// A push on the base and a fetch in the plan session halt nothing.
+func TestB51PushDuringRun(t *testing.T) {
+	t.Parallel()
+	r := b51Repo(t, "git push -q -u origin "+runID)
+	// A branch of origin this clone has no remote-tracking ref for, so the
+	// fetch creates one.
+	r.git("push", "-q", "origin", "main:refs/heads/elsewhere")
+	r.git("update-ref", "-d", "refs/remotes/origin/elsewhere")
+	r.scripted(planJSON(t, planTask("T1", nil)),
+		`if [ "$PHASE" = plan ]; then git fetch -q origin; fi`+"\n"+defaultScript)
+	res := r.vloop("run", "--plan-only", runBrief)
+	wantExit(t, res, 0)
+	wantNotIn(t, "output", r.outputs(res), "REFS MOVED")
+	r.wantSubject(b51Plan)
+	r.git("rev-parse", "--verify", "refs/remotes/origin/"+runID)
+	r.git("rev-parse", "--verify", "refs/remotes/origin/elsewhere")
+	if got := strings.TrimSpace(r.git("config", "branch."+runID+".remote")); got != "origin" {
+		t.Errorf("branch.%s.remote is %q, want origin", runID, got)
+	}
+}
+
+// Everything else the guard watches still halts, and commits nothing.
+func TestB51GuardStillHalts(t *testing.T) {
+	t.Parallel()
+	changed := func(key string) string {
+		return "plan changed .git/config (" + key + ") — nothing was committed; restore it, then re-run"
+	}
+	moved := "REFS MOVED plan — the planning session changed git refs; nothing was committed"
+	for name, c := range map[string]struct{ git, line string }{
+		"hooks path":    {"config core.hooksPath x", changed("core.hookspath")},
+		"local branch":  {"branch other HEAD", moved},
+		"branch rebase": {"config branch." + runID + ".rebase true", changed("branch." + runID + ".rebase")},
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := b51Repo(t, "true")
+			r.script(`if [ "$PHASE" = plan ]; then git ` + c.git + `; fi` + "\n")
+			res := r.vloop("run", "--plan-only", runBrief)
+			wantExit(t, res, 9)
+			wantIn(t, "stderr", res.err, c.line)
+			r.wantSubject(b51Start)
+		})
+	}
+}
+
 // A started plan in planning, as the start commit leaves it.
 func TestB51StatusDoctor(t *testing.T) {
 	t.Parallel()
