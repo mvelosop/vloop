@@ -35,8 +35,9 @@ func newRun(b Build, g *Globals) *cobra.Command {
 		Long: `Plan a brief into tasks and work them one by one on a work branch.
 
 The brief is the argument or, when omitted, the newest brief with status ready;
-a plan already in progress is resumed. A run plans the brief (a plan session, a
-gate review, one commit), then per task: a work session, its gate, an
+a plan already in progress is resumed. A run starts by committing an empty plan of
+the brief on the work branch, then plans it (a plan session, a gate review, one
+commit; a halt while planning is committed too), then per task: a work session, its gate, an
 independent review session and one commit.
 
 To resume a run that halted, fix what it reported and run vloop run again on the

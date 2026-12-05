@@ -176,6 +176,9 @@ func planRejected(t *testing.T, r *runRepo, res result) {
 	if n := r.planCommits(); n != 0 {
 		t.Errorf("a plan that was refused was committed (%d plan commits)", n)
 	}
+	// The halt is committed (B51), so the message must not say nothing was.
+	wantNotIn(t, "stderr", res.err, "nothing was committed")
+	wantIn(t, "stderr", res.err, "the plan was discarded and the halt committed")
 	r.wantHaltedEmpty()
 	if n := r.sessions(); n != 1 {
 		t.Errorf("%d sessions were started, want only the plan session", n)

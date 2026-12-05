@@ -915,7 +915,7 @@ func (p *Planner) acceptPlan(t term, runID, briefPath, branch string, gateTimeou
 			p.held = nil
 			_ = os.Remove(state.Path(root))
 			_ = os.RemoveAll(filepath.Join(root, filepath.FromSlash(state.GatesDir)))
-			return nil, nil, halt(ExitPreflight, "the plan is not fit (%d problem(s)) after %d rounds, nothing was committed — see above and %s", len(problems), planRounds, relRunDir(root, t.r.RunDir)+"run.log")
+			return nil, nil, halt(ExitPreflight, "the plan is not fit (%d problem(s)) after %d rounds, the plan was discarded and the halt committed — see above and %s", len(problems), planRounds, relRunDir(root, t.r.RunDir)+"run.log")
 		}
 		t.say("sending %d problem(s) back to the plan session", len(problems))
 		if err := writeProblems(root, problems); err != nil {
@@ -959,7 +959,7 @@ func (p *Planner) loadPlan(t term) (*state.Plan, error) {
 		}
 		_ = os.Remove(state.Path(root))
 		_ = os.RemoveAll(filepath.Join(root, filepath.FromSlash(state.GatesDir)))
-		return halt(ExitPreflight, "the plan is not fit (%d problem(s)), nothing was committed — see above and %s", len(problems), relRunDir(root, t.r.RunDir)+"run.log")
+		return halt(ExitPreflight, "the plan is not fit (%d problem(s)), the plan was discarded and the halt committed — see above and %s", len(problems), relRunDir(root, t.r.RunDir)+"run.log")
 	}
 
 	if !json.Valid(data) {
