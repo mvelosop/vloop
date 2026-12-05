@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/6 done** · iteration 2
+**Status:** running · **2/6 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T10:58:19Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:08:20Z
 
 ## Progress
 
 - [x] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
-- [ ] **T2** — Show an empty plan in vloop status and vloop doctor
+- [x] **T2** — Show an empty plan in vloop status and vloop doctor
 - [ ] **T3** — Let the guard ignore what a push or a fetch changes
 - [ ] **T4** — Write the merge rule into vloop's section of CLAUDE.md
 - [ ] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
@@ -45,7 +45,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Show an empty plan in vloop status and vloop doctor
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Once a run starts with an empty plan (T1), `vloop status` and `vloop doctor` would show it as `0/0 done`, which says nothing useful. This task gives an empty plan (a plan with no tasks) its own exact texts, planning or halted, in status and in doctor's plan row (V3), and keeps the --json shape. It does not depend on T1's code: an empty plan written by hand is enough to exercise it.
 

@@ -735,7 +735,8 @@ func doctorPlanShell(root string, plan doctorPlanInfo, hasPlan bool, runBrief *s
 		case len(rep.Problems) > 0:
 			add("plan", resProblem, fmt.Sprintf("%d problem(s) — run vloop task validate", len(rep.Problems)))
 		default:
-			add("plan", resPass, "")
+			result, msg := doctorStartedPlan(root)
+			add("plan", result, msg)
 		}
 		if (plan.Status == "running" || plan.Status == "planning") && isRepo && doctorOnDefaultBranch(root) {
 			add("branch", resProblem, "a run happens on a work branch, not the default branch")
@@ -743,6 +744,19 @@ func doctorPlanShell(root string, plan doctorPlanInfo, hasPlan bool, runBrief *s
 			add("branch", resPass, "")
 		}
 	}
+}
+
+// doctorStartedPlan is the plan row of a valid plan: a pass with no message,
+// except for a plan with no tasks yet, planning or halted while planning.
+func doctorStartedPlan(root string) (result, msg string) {
+	p, err := state.Load(root)
+	switch {
+	case err != nil || !p.Started():
+		return resPass, ""
+	case p.Status == "halted":
+		return resWarning, "halted while planning " + p.Brief + " — vloop run plans it again"
+	}
+	return resPass, "planning " + p.Brief + " — no tasks yet"
 }
 
 func doctorPlanReplaced(plan doctorPlanInfo, runBrief *string) bool {

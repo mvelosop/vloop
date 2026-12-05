@@ -260,3 +260,21 @@ func TestB51RefsMovedCommitsNothing(t *testing.T) {
 	wantExit(t, r.vloop("run", "--plan-only", runBrief), 9)
 	r.wantSubject(b51Start)
 }
+
+// A started plan in planning, as the start commit leaves it.
+func TestB51StatusDoctor(t *testing.T) {
+	t.Parallel()
+	r := b51Repo(t, "true")
+	r.script(`if [ "$PHASE" = plan ]; then cp .vloop/state/state.json "$dir/started.json"; fi` + "\n")
+	wantExit(t, r.vloop("run", "--plan-only", runBrief), 1)
+	// The plan session saw the plan in planning; put it back after the halt.
+	r.write(".vloop/state/state.json", r.stubFile("started.json")+"\n")
+
+	res := r.vloop("status")
+	wantExit(t, res, 0)
+	if want := runID + " — planning · no tasks yet\n"; res.out != want {
+		t.Errorf("status: %q, want %q", res.out, want)
+	}
+	res = r.vloop("doctor")
+	wantIn(t, "stdout", res.out, "✓ plan planning "+runBrief+" — no tasks yet\n")
+}

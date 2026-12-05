@@ -146,6 +146,14 @@ func runningLine(root string, r driver.Running) string {
 	return fmt.Sprintf("%s · $%.2f of $%.2f", line, r.Spent, costCeiling(root))
 }
 
+// startedLine is the one line status prints for a plan with no tasks yet.
+func startedLine(p *state.Plan) string {
+	if p.Status == "halted" {
+		return p.RunID + " — halted · no tasks yet · vloop run plans it again"
+	}
+	return p.RunID + " — " + p.Status + " · no tasks yet"
+}
+
 func newStatus(g *Globals) *cobra.Command {
 	var markdown bool
 	cmd := &cobra.Command{
@@ -199,8 +207,12 @@ func newStatus(g *Globals) *cobra.Command {
 					Running   *runningJSON `json:"running,omitempty"`
 				}{p.RunID, p.Status, p.Iteration, done, len(p.Tasks), blocked, taskLines(p), rj})
 			}
-			fmt.Fprintf(out, "%s — %s · %d/%d done · %d blocked · iteration %d\n",
-				p.RunID, p.Status, done, len(p.Tasks), blocked, p.Iteration)
+			if p.Started() {
+				fmt.Fprintln(out, startedLine(p))
+			} else {
+				fmt.Fprintf(out, "%s — %s · %d/%d done · %d blocked · iteration %d\n",
+					p.RunID, p.Status, done, len(p.Tasks), blocked, p.Iteration)
+			}
 			if running != nil {
 				root, _ := g.root()
 				fmt.Fprintln(out, runningLine(root, *running))
