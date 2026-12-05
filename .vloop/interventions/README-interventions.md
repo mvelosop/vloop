@@ -277,6 +277,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | next | ceremony | partly | no-options | [I20261204-092634-release-v0-15-0-rc-7-and-this-repository](I20261204-092634-release-v0-15-0-rc-7-and-this-repository.md) |
 | next | ceremony | partly | no-options | [I20261204-220114-release-v0-15-0-rc-8-and-this-repository](I20261204-220114-release-v0-15-0-rc-8-and-this-repository.md) |
 | next | ceremony | partly | no-options | [I20261205-073005-release-v0-15-0-rc-9-and-this-repository](I20261205-073005-release-v0-15-0-rc-9-and-this-repository.md) |
+| next | ceremony | partly | no-options | [I20261205-161417-release-v0-15-0-rc-10-and-this-repositor](I20261205-161417-release-v0-15-0-rc-10-and-this-repositor.md) |
 | next | decision | no | recommended | [I20261006-1237-renumbered-to-0-8-0-before-going-public](I20261006-1237-renumbered-to-0-8-0-before-going-public.md) |
 | next | decision | no | recommended | [I20261014-1110-defects-narrowed-to-escapes-operator-fin](I20261014-1110-defects-narrowed-to-escapes-operator-fin.md) |
 | next | direction | no | no-options | [I20260929-2130-the-metrics-and-defects-design-before-b2](I20260929-2130-the-metrics-and-defects-design-before-b2.md) |
