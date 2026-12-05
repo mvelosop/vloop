@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.589591,
+  "duration_ms": 331759,
+  "effort": null,
+  "ended": "2026-12-05T10:11:50Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 91447,
+      "cache_read_input_tokens": 635630,
+      "cost_usd": 0.589591,
+      "input_tokens": 20,
+      "output_tokens": 16020
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "cd ~/source/personal/vloop; sed -n 217,240p docs/domain/domain-model.md; sed -n 21,36p plugin/skills/operate/SKILL.md; sed -n 156,180p plugin/skills/operate/SKILL.md; sed -n 40,50p docs/guide/concepts…",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "gate-review",
+  "run_id": "B20261205-0915-b51-i209-plan-start-and-merge",
+  "schema": "session/v3",
+  "started": "2026-12-05T10:06:17Z",
+  "turns": 18,
+  "wall_ms": 332304
+}

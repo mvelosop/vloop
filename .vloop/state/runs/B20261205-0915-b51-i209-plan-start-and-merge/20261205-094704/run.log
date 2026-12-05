@@ -1,0 +1,27 @@
+checking the base: go
+the plan B20261204-2208-b50-i203-doctor-versions was for docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md — you asked for docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md: resetting and planning fresh
+planning from docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md using opus
+   plan · 12m45s · $4.15 · run $4.15 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+checking the gate of T5 on the base
+checking the gate of T6 on the base
+planned: B20261205-0915-b51-i209-plan-start-and-merge — 6 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 5m32s · $0.59 · run $4.74 / $40.00
+  gate T5 (not-contract): scenarioDocs in .vloop/state/gates/T1/b51.go matches multi-word phrases against raw markdown, so a correct hard-wrapped document fails: 'Pull request linked to issue', 'git push -u origin <run id>', 'gh pr create --draft --head <run id>', 'gh pr ready <run id>', 'Closes #<n>' and '— planning' in the playbook, 'base check' in R-2, 'start commit' in plan.md and 'empty plan' in concepts.md. The brief itself wraps 'Pull request linked to / issue' across lines 320-321, and the playbook and R-2 are hard-wrapped. Match these on the flat() text (including the index comparisons in section 1), as needText already does.
+  gate T6 (not-contract): the close gate runs the same 'docs' scenario of .vloop/state/gates/T1/b51.go, so it has T5's line-wrap sensitivity: a correct document that wraps inside one of those phrases fails it. Fixing the shared harness fixes both.
+sending 2 problem(s) back to the plan session
+   plan · 2m13s · $0.44 · run $5.19 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+checking the gate of T5 on the base
+checking the gate of T6 on the base
+planned: B20261205-0915-b51-i209-plan-start-and-merge — 6 tasks
+reviewing the gates using sonnet (round 2)
+   gate review · 5m46s · $0.78 · run $5.97 / $40.00
+committing the plan

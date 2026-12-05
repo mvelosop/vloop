@@ -1,0 +1,3 @@
+FAIL status-doctor: planning: vloop status
+expected: <B20990101-0000-b — planning · no tasks yet>
+actual:   <B20990101-0000-b — planning · 0/0 done · 0 blocked · iteration 0>

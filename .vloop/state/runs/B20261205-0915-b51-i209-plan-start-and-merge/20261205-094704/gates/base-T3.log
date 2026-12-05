@@ -1,0 +1,9 @@
+FAIL guard: branch other HEAD: the halt names a remote-tracking ref:
+REFS MOVED plan — the planning session changed git refs; nothing was committed:
+     after:  refs/heads/other a1bc80f4dfec936555f0d1e1140afbff7d570632 
+     after:  refs/remotes/origin/elsewhere a1bc80f4dfec936555f0d1e1140afbff7d570632 
+restore them (git branch -m, git switch, git update-ref -d, git remote set-head), then re-run
+vloop: REFS MOVED plan — the planning session changed git refs; nothing was committed
+FAIL push: vloop run exit code (stdout: checking the base: all stderr: vloop: check all fails on the base — fix it before planning: .vloop/state/runs/B20990101-0000-b/20261205-101512/checks/base-all.log)
+expected: <0>
+actual:   <1>

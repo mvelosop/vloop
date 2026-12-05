@@ -1,0 +1,3 @@
+FAIL section: vloop init: occurrences of V5's paragraph in CLAUDE.md
+expected: <1>
+actual:   <0>
