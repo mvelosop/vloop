@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/6 done** · iteration 0
+**Status:** running · **0/6 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T10:22:08Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T10:45:58Z
 
 ## Progress
 
-- [ ] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning
+- [ ] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
 - [ ] **T2** — Show an empty plan in vloop status and vloop doctor
 - [ ] **T3** — Let the guard ignore what a push or a fetch changes
 - [ ] **T4** — Write the merge rule into vloop's section of CLAUDE.md
@@ -19,7 +19,7 @@
 
 ### T1 — Start every fresh plan with a committed empty plan, and record a halt while planning
 
-`pending` · depends on: none
+`pending` · 1 attempt(s) · depends on: none
 
 Today the previous brief's finished plan stays visible, in the tree and on the remote, for the first minutes of a run, and a halt while planning leaves nothing committed. This task makes `vloop run` make the work branch, replace the previous plan with an empty `planning` plan of the new brief and commit it as `[vloop] start <run id>` before the base checks (V1), and record every controlled halt before acceptance as a committed `halted` plan that `vloop run` plans again from round 1 (V2). It is the foundation the guard change (T3) and the close (T6) build on; the status and doctor texts for the empty plan are T2's, not this task's.
 
@@ -34,6 +34,8 @@ Today the previous brief's finished plan stays visible, in the tree and on the r
 - Violations the review must rule on: a commit on the default branch by the driver, in any path; a new commit whose subject is `[vloop] plan <run id>`, or a change to how metrics or `vloop intervention show` find a run; a started plan resumed as an acceptance or refused for want of --replan; exit 9 while planning committing anything; the driver pushing, fetching or calling gh.
 - Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51BaseCheckHalt, TestB51NoPlanHalt and TestB51AcceptanceHalt, with stub agents and a bare `origin` in a temporary directory, asserting their worked-example blocks' lines that this task owns (commit subjects, the plan's fields, exit codes, the branch). The worked example's acceptance halt (a gate review exiting non-zero) is not a halt today — a non-zero exit is a FAIL verdict sent back to the planner — so TestB51AcceptanceHalt halts in acceptance in a way that halts today, such as a gate review that times out (exit 7). A task that ships this behaviour and leaves no such test is a violation.
 - Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: a halt while planning that committed nothing, a failing base check that created no branch, the commits a run makes before `[vloop] plan`, a plan session that sees no state.json. No test or check is weakened or skipped to pass.
+
+**From the last attempt:** A started plan of a brief that has a journal (planned with --replan, then halted or left planning) is refused by a plain `vloop run`: preflight in internal/driver/plan.go passes p.Replan=false to brief.Plannable, so 'already run' counts; the contract says it is planned again with no --replan. No test covers it.
 
 <details><summary>verify command</summary>
 

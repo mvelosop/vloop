@@ -25,3 +25,9 @@ planned: B20261205-0915-b51-i209-plan-start-and-merge — 6 tasks
 reviewing the gates using sonnet (round 2)
    gate review · 5m46s · $0.78 · run $5.97 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/6 done ──
+   Start every fresh plan with a committed empty plan, and record a halt while planning
+   work T1 · 17m37s · $1.21 · run $7.18 / $40.00
+   check go
+   review T1 · 1m28s · $0.52 · run $7.71 / $40.00
+   review: FAIL

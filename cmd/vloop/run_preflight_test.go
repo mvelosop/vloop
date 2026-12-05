@@ -162,9 +162,10 @@ func TestRunBaseCheckFailureRefuses(t *testing.T) {
 	if !r.has(strings.Replace(m[1], "base-web", "base-api", 1)) {
 		t.Error("the passing check before it has no base log")
 	}
-	if r.sessions() != 0 || r.has(".vloop/state/state.json") || r.branch() != "main" {
-		t.Error("the refusal ran a session, wrote a plan or made a branch")
+	if r.sessions() != 0 || r.branch() != runID {
+		t.Errorf("the refusal ran a session or left the work branch (on %s)", r.branch())
 	}
+	r.wantHaltedEmpty()
 }
 
 func TestRunCopiesChecksIntoThePlan(t *testing.T) {

@@ -278,9 +278,7 @@ func TestRunRefusesStrayGateFolder(t *testing.T) {
 	if n := r.planCommits(); n != 0 {
 		t.Errorf("%d plan commit(s) after a refused plan", n)
 	}
-	if r.has(".vloop/state/gates/T9") || r.has(".vloop/state/state.json") {
-		t.Error("the refused plan left its state or gate folder behind")
-	}
+	r.wantHaltedEmpty()
 }
 
 // TestRunRefusesChangedGateFixtures: resuming a plan whose gate folder no

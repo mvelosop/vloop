@@ -42,7 +42,7 @@ func TestRunFenceBackstopBypassed(t *testing.T) {
 		t.Errorf("no line naming the call:\n%s", res.err)
 	}
 	wantIn(t, "stderr", res.err, "FENCE BYPASSED work — the session ran 1 call(s) its fence denies; nothing from it was used")
-	if subs := r.subjects("main..HEAD"); len(subs) != 1 || subs[0] != "[vloop] plan "+runID {
+	if subs := r.subjects("main..HEAD"); len(subs) != 2 || subs[0] != "[vloop] plan "+runID || subs[1] != "[vloop] start "+runID {
 		t.Errorf("commits after the plan: %v", subs)
 	}
 }
