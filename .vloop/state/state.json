@@ -5,9 +5,9 @@
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
   "status": "running",
-  "iteration": 4,
+  "iteration": 5,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T11:22:01Z",
+  "updated": "2026-12-05T11:31:27Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -166,7 +166,7 @@
         "Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51Section (vloop init in a temporary repository, then vloop upgrade in one whose section is an older version's: CLAUDE.md holds the paragraph, once, between the interactive paragraph and `Written by vloop`). Tests that pin the exact section (such as internal/cli/init_test.go and cmd/vloop/b5_e2e_test.go, if they do) change only to the new text."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

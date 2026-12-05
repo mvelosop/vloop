@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/6 done** · iteration 4
+**Status:** running · **4/6 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:22:01Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:31:27Z
 
 ## Progress
 
 - [x] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
 - [x] **T2** — Show an empty plan in vloop status and vloop doctor
 - [x] **T3** — Let the guard ignore what a push or a fetch changes
-- [ ] **T4** — Write the merge rule into vloop's section of CLAUDE.md
+- [x] **T4** — Write the merge rule into vloop's section of CLAUDE.md
 - [ ] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
 - [ ] **T6** — Close: prove the whole worked example and every earlier gate together
 
@@ -90,7 +90,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Write the merge rule into vloop's section of CLAUDE.md
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Nothing tells a repository that uses vloop how the current plan survives a merge of the default branch; an earlier project resolved it the wrong way and lost task records. This task adds V5's paragraph to vloop's section of CLAUDE.md, which `vloop init` writes and `vloop upgrade` rewrites, so every repository gets the rule. The playbook's commands it points to are T5's.
 

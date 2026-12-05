@@ -34,3 +34,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The guard of S-2 now ignores every ref under refs/remotes/ and the .git/config keys branch.<name>.remote and branch.<name>.merge for any branch, so a push or a fetch no longer halts a run; everything else it watches still halts as before.
 - **Files:** internal/gitcfg/gitcfg.go, internal/driver/gitguard.go, internal/driver/plan.go, internal/driver/gitguard_test.go, cmd/vloop/b51_e2e_test.go, cmd/vloop/run_halt_test.go
 - **Notes for next iteration:** The upstream patterns are gitcfg.UpstreamIgnores, separate from the editor patterns in BuiltinIgnores. refsState now also trims every for-each-ref line: before, only the last line lost its trailing space, so a remote ref sorting after the last local ref made that local ref show as moved (covered by TestRefsStateIgnoresRemoteTrackingRefs). One earlier test changed, only to the new behaviour (V4, remote-tracking refs no longer halt): TestRun44RefsMovedHalts, subtest 'the work session plants a remote ref and repoints origin/HEAD', now wants exit 0, no REFS MOVED and one T1 commit. New tests: TestB51PushDuringRun, TestB51GuardStillHalts, TestGitGuardIgnoresUpstreamKeys. go test ./... passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. Domain and guide documents are T5's.
+
+## T4 — Write the merge rule into vloop's section of CLAUDE.md
+
+- **Outcome:** done (review: PASS)
+- **Summary:** vloop's CLAUDE.md section now carries V5's merge-rule paragraph between the interactive paragraph and the Written by line, so vloop init writes it and vloop upgrade rewrites an older section with it.
+- **Files:** internal/install/section.go, cmd/vloop/b51_e2e_test.go
+- **Notes for next iteration:** New test TestB51Section; no earlier test changed (the tests that check the section use substrings and still pass). This repository's CLAUDE.md is untouched: vloop upgrade writes it at release. go test ./... passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. The playbook's merge commands that the paragraph points to are T5's.

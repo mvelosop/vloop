@@ -322,3 +322,42 @@ func TestB51StatusDoctor(t *testing.T) {
 	res = r.vloop("doctor")
 	wantIn(t, "stdout", res.out, "✓ plan planning "+runBrief+" — no tasks yet\n")
 }
+
+const b51Merge = "When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict."
+
+// b51WantSection asserts the merge rule is in CLAUDE.md once, between the
+// interactive paragraph and the Written by line, a blank line from each.
+func b51WantSection(t *testing.T, md, version string) {
+	t.Helper()
+	if n := strings.Count(md, b51Merge); n != 1 {
+		t.Fatalf("CLAUDE.md holds the merge rule %d times:\n%s", n, md)
+	}
+	before, after, _ := strings.Cut(md, "\n\n"+b51Merge+"\n\n")
+	last := before[strings.LastIndex(before, "\n")+1:]
+	if !strings.HasPrefix(last, "In an interactive session you are the operator's hands") {
+		t.Errorf("the paragraph before the merge rule is %q", last)
+	}
+	if !strings.HasPrefix(after, "Written by vloop "+version+".\n") {
+		t.Errorf("after the merge rule: %q", after)
+	}
+}
+
+func TestB51Section(t *testing.T) {
+	t.Parallel()
+	r := b5New(t, false, false)
+	r.write("go.mod", "module example.com/shop\n")
+	b5Code(t, r.run("0.1.0", "init"), 0)
+	md := r.read("CLAUDE.md")
+	b51WantSection(t, md, "0.1.0")
+
+	// An older version's section lacks the merge rule.
+	above := "# Shop\n\nOur own text.\n\n"
+	old := above + strings.Replace(md, b51Merge+"\n\n", "", 1)
+	r.write("CLAUDE.md", old)
+	b5Code(t, r.run("0.2.0", "upgrade", "--yes"), 0)
+	got := r.read("CLAUDE.md")
+	b51WantSection(t, got, "0.2.0")
+	if !strings.HasPrefix(got, above+"<!-- vloop:begin -->") {
+		t.Errorf("text outside the markers changed: %q", got)
+	}
+}
