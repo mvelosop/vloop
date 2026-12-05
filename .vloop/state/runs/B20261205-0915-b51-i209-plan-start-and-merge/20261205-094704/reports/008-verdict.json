@@ -1,0 +1,24 @@
+{
+  "schema": "verdict/v1",
+  "task": "T6",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51PushDuringRun, TestB51GuardStillHalts, TestB51BaseCheckHalt, TestB51NoPlanHalt, TestB51AcceptanceHalt, TestB51StatusDoctor and TestB51Section, each asserting every line of its worked-example block (TestB51AcceptanceHalt with a halt that halts, as T1 states), and the `go` check runs them and passes.",
+      "met": true,
+      "evidence": "cmd/vloop/b51_e2e_test.go holds all eight tests (lines 81, 144, 197, 221, 301, 322, 345, 381). Read against the brief's blocks, their lines are asserted, with this diff adding the plan session's status and doctor, the halted status and doctor texts, the 0/2 status and the draft refusal compared with a fresh plan's. TestB51AcceptanceHalt halts by gate review timeout (exit 7). The go check log shows cmd/vloop ok in 192s, not cached, exit 0."
+    },
+    {
+      "criterion": "During a run, the plan session sees `vloop status` print `<run id> — planning · no tasks yet` followed by the running line, and doctor's plan row `✓ plan planning <brief> — no tasks yet`; after a halt while planning, status prints `<run id> — halted · no tasks yet · vloop run plans it again` and doctor `! plan halted while planning <brief> — vloop run plans it again`.",
+      "met": true,
+      "evidence": "b51_e2e_test.go:85-99 asserts the status first line followed by 'running: plan for ' and the doctor planning row inside the plan session; lines 156-157 and 211 assert the halted status and doctor warning. The go check passed, and the T6 gate log shows status-doctor, base-check-halt and no-plan-halt ok."
+    },
+    {
+      "criterion": "Every earlier task's acceptance still holds; any fix this task makes stays within the brief's contract and changes no earlier test except to the new behaviour.",
+      "met": true,
+      "evidence": "The diff changes only this brief's own test file, with no production code. The one replaced assertion (draft refusal) is made stricter. The T6 gate log shows every scenario ok, and the go check exits 0."
+    }
+  ],
+  "findings": [],
+  "notes": "none"
+}

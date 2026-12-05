@@ -69,16 +69,34 @@ func (r *runRepo) wantSubject(want string) {
 	}
 }
 
+func (r *runRepo) wantStatusLine(want string) {
+	r.t.Helper()
+	res := r.vloop("status")
+	wantExit(r.t, res, 0)
+	if res.out != want {
+		r.t.Errorf("status: %q, want %q", res.out, want)
+	}
+}
+
 func TestB51StartCommit(t *testing.T) {
 	t.Parallel()
 	r := b51Repo(t, "true")
 	main := strings.TrimSpace(r.git("rev-parse", "main"))
-	r.scripted(planJSON(t, planTask("T1", nil), planTask("T2", nil)), b51Observe+defaultScript)
+	see := `if [ "$PHASE" = plan ]; then
+  '` + binPath + `' status > "$dir/seen.status"
+  '` + binPath + `' doctor > "$dir/seen.doctor"
+fi
+`
+	r.scripted(planJSON(t, planTask("T1", nil), planTask("T2", nil)), b51Observe+see+defaultScript)
 	res := r.vloop("run", "--plan-only", runBrief)
 	wantExit(t, res, 0)
 	wantIn(t, "stdout", res.out, "created and switched to branch "+runID+"\n",
 		"the plan A was for "+b51Old+" — you asked for "+runBrief+": resetting and planning fresh")
 
+	if got := r.stubFile("seen.status"); !strings.HasPrefix(got, runID+" — planning · no tasks yet\nrunning: plan for ") {
+		t.Errorf("the plan session's status: %q", got)
+	}
+	wantIn(t, "the plan session's doctor", r.stubFile("seen.doctor"), "✓ plan planning "+runBrief+" — no tasks yet")
 	if got := r.stubFile("seen.subject"); got != b51Start {
 		t.Errorf("the plan session sees %q, want %q", got, b51Start)
 	}
@@ -135,13 +153,25 @@ func TestB51BaseCheckHalt(t *testing.T) {
 		t.Errorf("on %s after %d sessions", r.branch(), r.sessions())
 	}
 	r.wantHaltedEmpty()
+	r.wantStatusLine(runID + " — halted · no tasks yet · vloop run plans it again\n")
+	wantIn(t, "stdout", r.vloop("doctor").out, "! plan halted while planning "+runBrief+" — vloop run plans it again\n")
 
-	// A started plan gets the brief check a fresh one gets.
-	r.write(runBrief, strings.Replace(runBriefText(), "status: ready", "status: draft", 1))
+	// A started plan gets the brief check a fresh one gets: the refusal is the
+	// one a fresh plan of the same draft brief gets.
+	draft := strings.Replace(runBriefText(), "status: ready", "status: draft", 1)
+	fresh := b51Repo(t, "true")
+	fresh.write(runBrief, draft)
+	fresh.commitAll("draft")
+	refused := fresh.vloop("run", "--plan-only", runBrief)
+	wantExit(t, refused, 1)
+	wantIn(t, "stderr", refused.err, "draft")
+	r.write(runBrief, draft)
 	r.commitAll("draft")
 	res = r.vloop("run", "--plan-only")
 	wantExit(t, res, 1)
-	wantIn(t, "stderr", res.err, "draft")
+	if res.err != refused.err {
+		t.Errorf("the started plan's refusal %q, the fresh one's %q", res.err, refused.err)
+	}
 	if r.sessions() != 0 {
 		t.Error("a draft brief was planned")
 	}
@@ -178,6 +208,7 @@ func TestB51NoPlanHalt(t *testing.T) {
 			wantIn(t, "stderr", res.err, "vloop: planning produced no .vloop/state/state.json\n")
 			r.wantHaltedEmpty()
 			r.wantSubject(b51Halted)
+			r.wantStatusLine(runID + " — halted · no tasks yet · vloop run plans it again\n")
 			if r.b51State()["brief"] != runBrief {
 				t.Errorf("the halted plan: %v", r.b51State())
 			}
@@ -203,6 +234,11 @@ func TestB51AcceptanceHalt(t *testing.T) {
 	}
 	if s := r.git("status", "--porcelain", "--", ".vloop/state"); s != "" {
 		t.Errorf(".vloop/state is not committed: %q", s)
+	}
+	status := r.vloop("status")
+	wantExit(t, status, 0)
+	if want := runID + " — halted · 0/2 done · 0 blocked · iteration 0\n"; !strings.HasPrefix(status.out, want) {
+		t.Errorf("status: %q, want first %q", status.out, want)
 	}
 
 	res = r.vloop("run", "--plan-only")

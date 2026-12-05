@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/6 done** · iteration 7
+**Status:** running · **6/6 done** · iteration 8
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:49:30Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T12:03:58Z
 
 ## Progress
 
@@ -13,7 +13,7 @@
 - [x] **T3** — Let the guard ignore what a push or a fetch changes
 - [x] **T4** — Write the merge rule into vloop's section of CLAUDE.md
 - [x] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents · 1 attempt(s)
-- [ ] **T6** — Close: prove the whole worked example and every earlier gate together
+- [x] **T6** — Close: prove the whole worked example and every earlier gate together
 
 ## Tasks
 
@@ -135,7 +135,7 @@ pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
 
 ### T6 — Close: prove the whole worked example and every earlier gate together
 
-`pending` · depends on: T1, T2, T3, T4, T5
+`done` · depends on: T1, T2, T3, T4, T5
 
 Each earlier task was judged on its own part; this task proves they hold together on the brief's worked example, block by block, with stub agents. It reconciles cmd/vloop/b51_e2e_test.go with the worked example line by line, filling any assertion an earlier task left out, and fixes what a block shows broken. Its gate runs every scenario at once, the status and doctor texts during a real run included.
 
