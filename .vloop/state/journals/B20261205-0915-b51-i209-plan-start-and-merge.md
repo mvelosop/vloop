@@ -62,3 +62,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** cmd/vloop/b51_e2e_test.go now asserts the worked-example lines earlier tasks left out: the plan session's vloop status (with the running line) and doctor plan row, the halted status and doctor texts, the 0/2 status after an acceptance halt, and a started draft brief refused with the same message as a fresh one. No block showed anything broken, so no production code changed.
 - **Files:** cmd/vloop/b51_e2e_test.go
 - **Notes for next iteration:** Test-only change, additions to this brief's own test file plus a wantStatusLine helper; no assertion removed or weakened. TestB51AcceptanceHalt halts by gate review timeout (exit 7), as T1 states, because a non-zero gate review is a FAIL verdict; it takes about 60s, as does TestB51PlanningAgainStartsAtRoundOne. In a loop session go test needs VLOOP_PLAN_SHA256 unset, or the TestTaskGate* tests of internal/cli fail.
+
+## Run ended — complete
+
+- **Run:** `B20261205-0915-b51-i209-plan-start-and-merge` · 8 iteration(s) this run
+- **Plan:** 6/6 done, 0 blocked

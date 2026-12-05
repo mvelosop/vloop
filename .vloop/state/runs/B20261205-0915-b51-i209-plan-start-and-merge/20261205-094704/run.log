@@ -78,3 +78,11 @@ committing the plan
    review T6 · 0m27s · $0.22 · run $12.41 / $40.00
    review: PASS
    T6 done
+   check go
+   verify · 3m04s · $0.87 · run $13.28 / $40.00
+verify: 4 finding(s); 13 example line(s) not run — see .vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704/reports/verify.json
+
+═══ complete ═══
+run:    B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704  (8 iteration(s) this run)
+plan:   6/6 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261205-0915-b51-i209-plan-start-and-merge.md

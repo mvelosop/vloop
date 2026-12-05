@@ -1,0 +1,87 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "surface",
+      "claim": "\"the plan is not fit (%d problem(s)) after %d rounds, nothing was committed — see above and %s\" and \"the plan is not fit (%d problem(s)), nothing was committed — see above and %s\"",
+      "observed": "Both halts are exit 1 after the start commit, with no plan kept, so recordHalt then commits `[vloop] halted <run id>` with the empty plan and the run folder. Before that, `[vloop] start <run id>` was committed too. The message still says nothing was committed. Found by reading the code; vloop run was not executed.",
+      "where": "brief V2 (a plan that is not fit after its rounds is committed halted); internal/driver/plan.go:918 and internal/driver/plan.go:962; recordHalt in the same file"
+    },
+    {
+      "kind": "surface",
+      "claim": "docs/guide/configuration.md:60: \"added to the built-in `branch.*.vscode-merge-base` and `branch.*.github-pr-*` (VS Code's and its GitHub Pull Requests extension's bookkeeping), which are always applied. The guard compares entries, not bytes, so any other key added, removed or changed halts the run (exit 9) and is named.\"",
+      "observed": "The guard now also always ignores `branch.*.remote` and `branch.*.merge` (internal/gitcfg/gitcfg.go UpstreamIgnores, applied in internal/driver/gitguard.go). Those keys can be added or changed without a halt, and this row does not name them.",
+      "where": "brief V4; docs/guide/configuration.md:60"
+    },
+    {
+      "kind": "surface",
+      "claim": "docs/domain/execution/session.md:119-121: \"A session or gate that moves any ref, `.git/config` or the git hooks halts the run with exit 9 and nothing is committed.\"",
+      "observed": "refsState now leaves out every ref under refs/remotes/, and the config guard leaves out `branch.<name>.remote` and `branch.<name>.merge`. Moving those does not halt the run.",
+      "where": "brief V4; docs/domain/execution/session.md:119; internal/driver/plan.go refsState"
+    },
+    {
+      "kind": "surface",
+      "claim": "internal/cli/run.go:38-39 (vloop run --help): \"A run plans the brief (a plan session, a gate review, one commit)\"",
+      "observed": "Planning now makes two commits on a run that succeeds: `[vloop] start <run id>` before the base checks, then `[vloop] plan <run id>` after acceptance. The help text mentions neither the start commit nor the empty plan.",
+      "where": "brief V1 step 4; internal/cli/run.go:39; internal/driver/plan.go (commitState with `[vloop] start `, commitPlan)"
+    }
+  ],
+  "not_run": [
+    {
+      "line": "vloop run docs/briefs/B20990101-0000-b.loop-brief.md      (on main; the stub plan session first records what it sees)",
+      "reason": "verify fence denies vloop run; covered by TestB51StartCommit (not re-run here)"
+    },
+    {
+      "line": "the same, with the check pushing (git push -u origin B20990101-0000-b) while it runs on the base, and the stub plan session running git fetch origin",
+      "reason": "needs vloop run; covered by TestB51PushDuringRun"
+    },
+    {
+      "line": "the same, with the stub plan session changing core.hooksPath",
+      "reason": "needs vloop run; covered by TestB51GuardStillHalts"
+    },
+    {
+      "line": "the same, with the stub plan session moving a local branch (git branch other HEAD)",
+      "reason": "needs vloop run; covered by TestB51GuardStillHalts"
+    },
+    {
+      "line": "the same, with the stub plan session setting branch.B20990101-0000-b.rebase true",
+      "reason": "needs vloop run; covered by TestB51GuardStillHalts"
+    },
+    {
+      "line": "the same, with the check failing on the base",
+      "reason": "needs vloop run; covered by TestB51BaseCheckHalt"
+    },
+    {
+      "line": "set the brief to status: draft, commit, vloop run (on the branch, no brief named)",
+      "reason": "needs vloop run; covered by TestB51BaseCheckHalt"
+    },
+    {
+      "line": "set it ready again, fix the check, commit, vloop run (on the branch, no brief named)",
+      "reason": "needs vloop run; covered by TestB51BaseCheckHalt"
+    },
+    {
+      "line": "the same, with the stub plan session leaving the empty plan untouched",
+      "reason": "needs vloop run; covered by TestB51NoPlanHalt"
+    },
+    {
+      "line": "the same, with the stub gate-review session exiting non-zero",
+      "reason": "needs vloop run; TestB51AcceptanceHalt halts by a gate review timeout instead (see notes)"
+    },
+    {
+      "line": "vloop run (on the branch, no brief named), with a passing stub gate review",
+      "reason": "needs vloop run; covered by TestB51AcceptanceHalt"
+    },
+    {
+      "line": "vloop status, vloop doctor on a started plan in planning",
+      "reason": "the scratch setup call (a compound command with git symbolic-ref) was denied, not retried; covered by TestB51StatusDoctor"
+    },
+    {
+      "line": "vloop init in a temporary repository; then vloop upgrade in one whose section is an older version's",
+      "reason": "verify fence denies vloop init; covered by TestB51Section"
+    }
+  ],
+  "checked": { "example_lines": 0, "sentences": 36, "surfaces": 16 },
+  "notes": "The binary was built into .vloop/tmp/ but no example ran, so the contract and surface passes rest on reading the diff and the code, not on observed runs. My one scratch setup call chained several commands, against the skill's one-command rule, and was denied. .vloop/tmp/checks.json was absent, so 'covered by' names committed tests that I did not run or see results for. The V5 merge commands were not run; their text in /vloop:operate section 5 matches the brief, and so does the paragraph in internal/install/section.go. Worked example against behaviour, from reading internal/driver/gatereview.go: a gate-review session that exits non-zero and leaves no verdict is ruled a FAIL and goes back to the planner. It is not the 'halts as today, exit 1' of the TestB51AcceptanceHalt block. A second failure saves the plan blocked (exit 2). The committed test uses a gate-review timeout (exit 7), as the plan's T1 acceptance says. V6 says /vloop:operate 'changes in three places' (plus V5's step); the diff also rewords and rewraps much of the older prose. The journal gives the reason as the 1,800-word ceiling in internal/budget, and I saw no rule dropped in the word diff."
+}
+

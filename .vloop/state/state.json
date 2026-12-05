@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md",
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
-  "status": "running",
+  "status": "complete",
   "iteration": 8,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T12:03:58Z",
+  "updated": "2026-12-05T12:10:26Z",
   "shell": "pwsh",
   "checks": [
     {
