@@ -18,24 +18,24 @@
     "delivered": {
       "code": 241,
       "test": 494,
-      "docs": 0,
+      "docs": 144,
       "other": 0,
       "deleted": {
         "code": 39,
         "test": 28,
-        "docs": 0,
+        "docs": 62,
         "other": 0
       }
     },
     "churn": {
       "code": 241,
       "test": 494,
-      "docs": 0,
+      "docs": 144,
       "other": 0,
       "deleted": {
         "code": 39,
         "test": 28,
-        "docs": 0,
+        "docs": 62,
         "other": 0
       }
     },
@@ -43,26 +43,26 @@
     "rework": 1
   },
   "time": {
-    "agent_ms": 2718766,
-    "work_ms": 2469640,
+    "agent_ms": 3015579,
+    "work_ms": 2766453,
     "review_ms": 249126,
     "plan_ms": 898300,
-    "gates_ms": 143011,
-    "checks_ms": 1083198,
+    "gates_ms": 144177,
+    "checks_ms": 1298474,
     "gate_review_ms": 678190,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 5.318589389450949,
-    "code_test_per_min": 16.22059419604335
+    "code_per_min": 4.795099050630078,
+    "code_test_per_min": 14.624057270593806
   },
   "cost": {
-    "total_usd": 10.2003369,
+    "total_usd": 10.7981026,
     "plan_usd": 4.5967682,
-    "work_usd": 2.6602094000000003,
+    "work_usd": 3.2579751000000003,
     "review_usd": 1.5716051,
     "gate_review_usd": 1.3717542,
-    "per_1000_code_lines_usd": 42.32504937759336
+    "per_1000_code_lines_usd": 44.80540497925311
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 376,
-    "output": 209478,
-    "cache_read": 14506288,
-    "cache_creation": 1088948,
-    "cache_hit_ratio": 0.9301518914422852
+    "input": 400,
+    "output": 222843,
+    "cache_read": 15307165,
+    "cache_creation": 1184943,
+    "cache_hit_ratio": 0.9281283962390681
   },
   "models": {
     "plan": [
@@ -122,10 +122,10 @@
     "gate-review": null
   },
   "defects": {
-    "in_loop": 1,
+    "in_loop": 2,
     "operator": 0,
     "escaped": 0,
-    "total": 1,
+    "total": 2,
     "removal_efficiency": 1
   },
   "interventions": {
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 13,
-  "iterations": 5,
-  "iterations_per_closed": 1.25,
+  "iterations": 6,
+  "iterations_per_closed": 1.5,
   "by_task": [
     {
       "id": "T1",
@@ -260,22 +260,24 @@
       "id": "T5",
       "area": null,
       "kind": "docs",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
         "code": 0,
         "test": 0,
-        "docs": 0,
+        "docs": 144,
         "other": 0,
         "deleted": {
           "code": 0,
           "test": 0,
-          "docs": 0,
+          "docs": 62,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
+      "agent_ms": 296813,
+      "cost_usd": 0.5977657000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
       "test_code_ratio": null,
       "per_1000_code_lines_usd": null
     },
@@ -629,6 +631,25 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 5,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 15,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 6,
+      "task": "T5",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 296813,
+      "cost_usd": 0.5977657000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 21,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

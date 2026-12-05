@@ -5,9 +5,9 @@
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
   "status": "running",
-  "iteration": 6,
+  "iteration": 7,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T11:41:19Z",
+  "updated": "2026-12-05T11:49:30Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -214,9 +214,9 @@
         "Every statement matches what T1–T4 built; no document promises a status, an exit code or a commit the code does not make. Nothing outside these documents and the playbook changes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 1,
-      "notes": "check go failed — see .vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704/checks/006-go.fail.log"
+      "notes": ""
     },
     {
       "id": "T6",

@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/6 done** · iteration 6
+**Status:** running · **5/6 done** · iteration 7
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:41:19Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T11:49:30Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Show an empty plan in vloop status and vloop doctor
 - [x] **T3** — Let the guard ignore what a push or a fetch changes
 - [x] **T4** — Write the merge rule into vloop's section of CLAUDE.md
-- [ ] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents · 1 attempt(s)
+- [x] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents · 1 attempt(s)
 - [ ] **T6** — Close: prove the whole worked example and every earlier gate together
 
 ## Tasks
@@ -111,7 +111,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
 
-`pending` · 1 attempt(s) · depends on: T1, T2, T3, T4
+`done` · 1 attempt(s) · depends on: T1, T2, T3, T4
 
 The behaviour of T1 to T4 must be what the operator's playbook and the domain documents say. This task adds V5's merge step and V6's draft pull request to `/vloop:operate`, and updates the domain model, the plan and run documents and the guide's concepts for the start commit, the halt while planning and the narrowed guard (V7). It is documentation only; if it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 
@@ -124,8 +124,6 @@ The behaviour of T1 to T4 must be what the operator's playbook and the domain do
 - docs/domain/execution/plan.md: the lifecycle starts at `planning` with the start commit, an empty plan; it has `planning → halted` for a controlled halt while planning and `halted → planning` when `vloop run` plans a started plan again; the text says what V1 and V2 say. docs/domain/execution/run.md: the commits table gains `[vloop] start <run id>` and `[vloop] halted <run id>`; the run folder of a halt while planning is committed with the halt; the guard text matches S-2 (refs/remotes/, `branch.<name>.remote`, `branch.<name>.merge`); a started plan is planned again, and a halted or planning plan with tasks resumes acceptance.
 - docs/guide/concepts.md: the exit-code table's row 9 and the exit 9 paragraph near line 46 name the refs and keys the guard ignores; the plan section says a run starts with an empty plan committed. docs/guide/commands.md is regenerated only if a help text changed.
 - Every statement matches what T1–T4 built; no document promises a status, an exit code or a commit the code does not make. Nothing outside these documents and the playbook changes.
-
-**From the last attempt:** check go failed — see .vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704/checks/006-go.fail.log
 
 <details><summary>verify command</summary>
 

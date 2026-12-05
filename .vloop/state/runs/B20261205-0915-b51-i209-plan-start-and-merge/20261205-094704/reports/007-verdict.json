@@ -1,0 +1,44 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "The playbook's opening rule keeps that merging, pushing, opening pull requests … wait for the operator's explicit go-ahead, every time, and adds that the go-ahead to run a brief also covers pushing its work branch and opening its draft pull request at the start of the run, and nothing else.",
+      "met": true,
+      "evidence": "plugin/skills/operate/SKILL.md:9-14 keeps the bold rule that merging, pushing, opening pull requests and other outward-facing actions wait for the explicit go-ahead every time, and adds that the go-ahead to run a brief also covers pushing the work branch and opening the draft pull request at the start of the run, and nothing else."
+    },
+    {
+      "criterion": "Section 1 gains a step after `vloop run`: as soon as `vloop status` shows `<run id> — planning`, push the work branch (`git push -u origin <run id>`) and open the pull request as a draft (`gh pr create --draft --head <run id>`), titled with the brief's title, its body linking the brief's ticket from `seeds:` — `Closes #<n>` for a GitHub issue, the issue key for Linear — so the tracker moves the ticket to In progress (in GitHub Projects, the \"Pull request linked to issue\" workflow enabled in the project). It says pushing during the run is safe because the guard ignores what a push changes, and that with no remote or no gh the step is skipped and the operator told.",
+      "met": true,
+      "evidence": "SKILL.md:35-43 is step 4, after vloop run: waits for `<run id> — planning`, `git push -u origin <run id>`, `gh pr create --draft --head <run id>`, brief's title, `Closes #<n>` or the Linear key from seeds:, In progress with the GitHub Projects workflow, push safe because the guard ignores what a push changes, skipped and operator told with no remote or gh."
+    },
+    {
+      "criterion": "Section 5 gains, before the squash-merge, V5's step verbatim: the sentence `When the default branch has moved, or the pull request conflicts, bring it in first — a merge, never a rebase — and keep the work branch's current plan whole:`, the four commands `git merge --no-ff --no-commit <default branch>`, `git rm -rqf --ignore-unmatch -- .vloop/state/state.json .vloop/state/plan.md .vloop/state/gates`, `git checkout HEAD -- .vloop/state`, `git commit --no-edit`, one per line in that order, then `Resolve any other conflict before the commit. Then check the outcome, not the flags: the first line of `vloop status` names the work branch's run id.` Its merge step, with the operator's go-ahead, pushes the work branch, marks the pull request ready (`gh pr ready <run id>`; opens it if there is none), and squash-merges as today, with the trailer. Step 2 of section 1 (make the branch, commit the brief there) stays.",
+      "met": true,
+      "evidence": "SKILL.md:173-183 has V5's sentence, the four commands one per line in order and the closing two sentences; :184-188 pushes, runs `gh pr ready <run id>` or opens the PR, and squash-merges with the Vloop-Brief trailer, after the merge step; step 2 of section 1 (:25-27) is kept."
+    },
+    {
+      "criterion": "docs/domain/domain-model.md: S-2 says refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge` are not watched; R-2's note says `vloop run` makes the work branch before the base checks.",
+      "met": true,
+      "evidence": "docs/domain/domain-model.md S-2 now names refs/remotes/ and branch.<name>.remote/.merge as not watched; R-2's note says vloop run creates the work branch before the base checks and commits the empty plan there."
+    },
+    {
+      "criterion": "docs/domain/execution/plan.md: the lifecycle starts at `planning` with the start commit, an empty plan; it has `planning → halted` for a controlled halt while planning and `halted → planning` when `vloop run` plans a started plan again; the text says what V1 and V2 say. docs/domain/execution/run.md: the commits table gains `[vloop] start <run id>` and `[vloop] halted <run id>`; the run folder of a halt while planning is committed with the halt; the guard text matches S-2 (refs/remotes/, `branch.<name>.remote`, `branch.<name>.merge`); a started plan is planned again, and a halted or planning plan with tasks resumes acceptance.",
+      "met": true,
+      "evidence": "plan.md has the diagram transitions [*]->planning (start commit), planning->halted, halted->planning and the sections on the start of a run and halts while planning following V1 and V2; run.md has both new commit rows, the halted run folder committed with the halt, the guard text matching S-2, and the resume rules for started and planning/halted plans with tasks."
+    },
+    {
+      "criterion": "docs/guide/concepts.md: the exit-code table's row 9 and the exit 9 paragraph near line 46 name the refs and keys the guard ignores; the plan section says a run starts with an empty plan committed. docs/guide/commands.md is regenerated only if a help text changed.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md row 9 and the driver paragraph near line 46 name the ignored refs and keys; the Plans and tasks section says a run starts with an empty plan committed. No help text changed, and commands.md is untouched."
+    },
+    {
+      "criterion": "Every statement matches what T1–T4 built; no document promises a status, an exit code or a commit the code does not make. Nothing outside these documents and the playbook changes.",
+      "met": true,
+      "evidence": "Checked against internal/driver/plan.go (Plan, recordHalt, emptyPlan, loadPlan, acceptPlan, needsAcceptance, refsState), internal/driver/gitguard.go, internal/gitcfg/gitcfg.go (UpstreamIgnores) and state.Plan.Started. The diff from the T4 commit touches only the four documents and the playbook outside .vloop/. The go check log passes, internal/budget included (ceiling unchanged, no test changed)."
+    }
+  ],
+  "findings": [],
+  "notes": "Not blocking: the 'Plans and tasks' paragraph of docs/guide/concepts.md says any halt before acceptance other than exit 9 leaves the plan halted, without repeating the exception that a plan the gate review failed twice is saved blocked (stated later in that file and in plan.md). In internal/driver/plan.go the 'plan is not fit' halt messages still say 'nothing was committed' although a '[vloop] halted' commit now follows; the brief kept messages unchanged, so the operator may want it in a later brief. The playbook was reworded to fit its 1,800-word ceiling; no rule was found lost, and it has about 5 words of headroom."
+}
