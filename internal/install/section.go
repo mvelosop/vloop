@@ -31,6 +31,8 @@ Sessions started by the vloop loop (plan, gate review, work, review, second revi
 
 In an interactive session you are the operator's hands: follow the operator's playbook (/vloop:operate), not these session rules. To write a brief, follow /vloop:create-brief; to review one, run /vloop:review-brief in a separate session. If /vloop:operate is not available, the vloop plugin is not loaded: say so, give the user the ways to load it (in Claude Code, claude plugin install vloop@vloop --scope project, after claude plugin marketplace add mvelosop/vloop@stable if Claude does not know the marketplace, or claude --plugin-dir "$(vloop plugin path)"; in Copilot CLI, trust this folder, since .claude/settings.json declares the plugin, or copilot plugin install vloop@vloop after copilot plugin marketplace add mvelosop/vloop#stable, or copilot --plugin-dir "$(vloop plugin path)"), and meanwhile work from vloop --help.
 
+When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.
+
 Written by vloop ` + version + `.
 ` + End + "\n"
 }

@@ -235,13 +235,10 @@ func TestRun44RefsMovedHalts(t *testing.T) {
 
 	t.Run("the work session plants a remote ref and repoints origin/HEAD", func(t *testing.T) {
 		r, res := moving(t, "work", `git update-ref refs/remotes/origin/trunk HEAD && git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/trunk`)
-		wantExit(t, res, 9)
-		wantIn(t, "output", r.outputs(res), "REFS MOVED T1", "refs/remotes/origin/trunk")
-		if n := loopCommits(r, "[vloop] T1"); n != 0 {
-			t.Errorf("the iteration was committed after refs moved (%d)", n)
-		}
-		if n := loopCommits(r, "[vloop] run "); n != 0 {
-			t.Errorf("the run's closing commit was made after refs moved (%d)", n)
+		wantExit(t, res, 0)
+		wantNotIn(t, "output", r.outputs(res), "REFS MOVED")
+		if n := loopCommits(r, "[vloop] T1"); n != 1 {
+			t.Errorf("%d iteration commits, want 1", n)
 		}
 	})
 

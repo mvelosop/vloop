@@ -1,0 +1,5 @@
+ok   acceptance-halt
+ok   base-check-halt
+ok   exit9
+ok   no-plan-halt
+ok   start

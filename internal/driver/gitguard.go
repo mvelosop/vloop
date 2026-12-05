@@ -38,10 +38,11 @@ type gitGuard struct {
 }
 
 // snapshotGit takes the guard, resolving the ignore patterns once: the built-in
-// ones and run.git-config-ignore. A pattern source that cannot be read leaves
-// the built-in ones alone; the run refuses such a source before it starts.
+// editor and upstream ones and run.git-config-ignore. A pattern source that
+// cannot be read leaves the built-in ones alone; the run refuses such a source
+// before it starts.
 func snapshotGit(root string) gitGuard {
-	ignore := append([]string{}, gitcfg.BuiltinIgnores...)
+	ignore := slices.Concat(gitcfg.BuiltinIgnores, gitcfg.UpstreamIgnores)
 	if v, err := config.Get(root, "run.git-config-ignore"); err == nil {
 		ignore = append(ignore, v.List...)
 	}

@@ -116,9 +116,10 @@ records what it found in `run.log`. It keeps its inputs — the plan, the brief'
 status — in memory and hands the plan's hash to sessions as `VLOOP_PLAN_SHA256`;
 what a session changed among them is restored (a review session that changes the
 work it judges has it reverted and fails). A plan or gate-review session's change outside
-`.vloop/state/` and `.vloop/tmp/` is reverted after the session, with a warning. A session or gate that moves any ref,
+`.vloop/state/` and `.vloop/tmp/` is reverted after the session, with a warning. A session or gate that moves a ref,
 `.git/config` or the git hooks halts the run with exit 9 and nothing is
-committed. For a Copilot session the driver also halts (exit 9) when a call that ran is one the fence denies, or when the binary the fence hook runs changed. A session writes nothing under `.git/` and nothing under `.vloop/`
+committed. Refs under `refs/remotes/` and the keys `branch.<name>.remote` and
+`branch.<name>.merge`, which a push or a fetch changes, are not watched (S-2). For a Copilot session the driver also halts (exit 9) when a call that ran is one the fence denies, or when the binary the fence hook runs changed. A session writes nothing under `.git/` and nothing under `.vloop/`
 but `.vloop/tmp/` (S-4).
 
 ## The record it leaves — `session/v3`

@@ -17,6 +17,10 @@ const BuiltinIgnorePR = "branch.*.github-pr-*"
 // BuiltinIgnores are the editor keys the guard never sees.
 var BuiltinIgnores = []string{BuiltinIgnore, BuiltinIgnorePR}
 
+// UpstreamIgnores are the keys a push writes when it sets a branch's upstream,
+// which the guard never sees either, for any branch name: they run nothing.
+var UpstreamIgnores = []string{"branch.*.remote", "branch.*.merge"}
+
 // protectedSections are the sections whose keys run code or pull in more
 // configuration, in the order a refusal names them.
 var protectedSections = []string{"core", "filter", "include", "includeif"}

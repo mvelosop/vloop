@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.35545550000000004,
+  "duration_ms": 492591,
+  "effort": null,
+  "ended": "2026-12-05T11:16:34Z",
+  "is_error": false,
+  "iteration": 4,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 55395,
+      "cache_read_input_tokens": 431655,
+      "cost_usd": 0.35545550000000004,
+      "input_tokens": 20,
+      "output_tokens": 9067
+    }
+  },
+  "permission_denials": [
+    {
+      "file_path": "~/.claude/projects/-Users-USER-source-personal-vloop/1ae4a519-3edc-4cb3-809d-67d3e7f585bd/tool-results/brg12yagd.txt",
+      "tool_name": "Read"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261205-0915-b51-i209-plan-start-and-merge",
+  "schema": "session/v3",
+  "started": "2026-12-05T11:08:21Z",
+  "task": "T3",
+  "turns": 16,
+  "wall_ms": 493331
+}

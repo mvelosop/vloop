@@ -48,6 +48,60 @@ func TestGitGuardCompareEntries(t *testing.T) {
 	}
 }
 
+func TestGitGuardIgnoresUpstreamKeys(t *testing.T) {
+	t.Parallel()
+	root := guardRepo(t)
+	g := snapshotGit(root)
+	appendConfig(t, root, "[branch \"feat/a.b\"]\n\tremote = origin\n\tmerge = refs/heads/feat/a.b\n")
+	if got := g.changed(); got != "" {
+		t.Errorf("the upstream keys halted: %q", got)
+	}
+	appendConfig(t, root, "[branch \"b\"]\n\tpushremote = x\n\trebase = true\n")
+	if got, want := g.changed(), ".git/config (branch.b.pushremote, branch.b.rebase)"; got != want {
+		t.Errorf("changed = %q, want %q", got, want)
+	}
+}
+
+func TestRefsStateIgnoresRemoteTrackingRefs(t *testing.T) {
+	t.Parallel()
+	root := guardRepo(t)
+	run := func(args ...string) {
+		t.Helper()
+		args = append([]string{"-C", root, "-c", "user.name=a", "-c", "user.email=a@x"}, args...)
+		if out, err := exec.Command("git", args...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	run("commit", "-q", "--allow-empty", "-m", "one")
+	before := refsState(root)
+
+	// With no tag, the last local ref is the last line until a remote one sorts
+	// after it.
+	run("update-ref", "refs/remotes/origin/trunk", "HEAD")
+	run("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/trunk")
+	created := refsState(root)
+	if got := refsDiff(before, created); len(got) != 0 {
+		t.Errorf("created remote refs: %q", got)
+	}
+	run("commit", "-q", "--allow-empty", "-m", "two")
+	two := refsState(root)
+	run("update-ref", "refs/remotes/origin/trunk", "HEAD")
+	if got := refsDiff(two, refsState(root)); len(got) != 0 {
+		t.Errorf("a moved remote ref: %q", got)
+	}
+	run("symbolic-ref", "--delete", "refs/remotes/origin/HEAD")
+	run("update-ref", "-d", "refs/remotes/origin/trunk")
+	if got := refsDiff(two, refsState(root)); len(got) != 0 {
+		t.Errorf("deleted remote refs: %q", got)
+	}
+
+	run("tag", "t1")
+	got := refsDiff(two, refsState(root))
+	if len(got) != 1 || !strings.Contains(got[0], "after:  refs/tags/t1 ") {
+		t.Errorf("a new tag: %q", got)
+	}
+}
+
 func TestGitGuardNamesThreeKeysThenCount(t *testing.T) {
 	t.Parallel()
 	root := guardRepo(t)

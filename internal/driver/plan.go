@@ -66,6 +66,11 @@ type Planner struct {
 	User   string
 
 	Judge CallJudge // the fence judge the CLI hands in, as Iterator's
+
+	// held is the plan loaded and stamped in acceptance, which a halt keeps; nil
+	// while there is none, or once it was discarded: a halt then keeps the empty
+	// plan.
+	held *state.Plan
 }
 
 // PlanResult says what the plan phase did.
@@ -125,7 +130,12 @@ func OnDefaultBranch(root string) bool {
 	return cur == "main" || cur == "master"
 }
 
-// refsState is every ref and where HEAD points, one per line.
+// remoteRefs is where the remote-tracking refs live. A push or a fetch moves
+// them, so the guard of S-2 does not watch them.
+const remoteRefs = "refs/remotes/"
+
+// refsState is where HEAD points and every ref outside refs/remotes/, one per
+// line.
 func refsState(root string) []string {
 	head, err := git(root, "symbolic-ref", "-q", "HEAD")
 	if err != nil || head == "" {
@@ -133,8 +143,14 @@ func refsState(root string) []string {
 	}
 	lines := []string{"HEAD -> " + head}
 	refs, _ := git(root, "for-each-ref", "--format=%(refname) %(objectname) %(symref)")
-	if refs != "" {
-		lines = append(lines, strings.Split(refs, "\n")...)
+	for _, l := range strings.Split(refs, "\n") {
+		// A ref that is no symref ends in a space, which git() trims from the
+		// last line only: trim them all, so a ref does not look moved when one
+		// after it comes or goes.
+		l = strings.TrimSpace(l)
+		if l != "" && !strings.HasPrefix(l, remoteRefs) {
+			lines = append(lines, l)
+		}
 	}
 	return lines
 }
@@ -246,7 +262,9 @@ func (t term) warn(format string, a ...any) {
 
 // Plan runs the plan phase. A refusal or a plan that is not fit is a *Halt; the
 // working tree is changed only after every refusal that can be made without a
-// session has been made.
+// session has been made. A fresh plan starts with the work branch and a
+// committed empty plan; a halt from then to acceptance, other than a moved ref,
+// is recorded in the plan and committed.
 func (p *Planner) Plan() (*PlanResult, error) {
 	root := p.Root
 	pre, err := p.preflight()
@@ -255,8 +273,9 @@ func (p *Planner) Plan() (*PlanResult, error) {
 	}
 	existing, hasPlan, briefPath, resuming, cur, checkDefs := pre.existing, pre.hasPlan, pre.briefPath, pre.resuming, pre.cur, pre.checkDefs
 
-	accepting := resuming && needsAcceptance(existing)
-	if resuming && !accepting {
+	started := resuming && existing.Started() // planned again from round 1
+	accepting := resuming && !started && needsAcceptance(existing)
+	if resuming && !started && !accepting {
 		return p.alreadyPlanned(existing)
 	}
 
@@ -287,50 +306,78 @@ func (p *Planner) Plan() (*PlanResult, error) {
 		return nil, halt(ExitPreflight, "%v", err)
 	}
 	gateMin, _ := strconv.Atoi(gt.Value)
-	if !accepting {
-		// Every check passes on the base before the branch is made or anything is
-		// planned: one that fails would be blamed on the first task.
-		if err := t.baseChecks(planChecks(checkDefs), shell.Value, time.Duration(gateMin)*time.Minute); err != nil {
-			return nil, err
-		}
+	model, effort, err := ModelEffort(root, nil, PhasePlan)
+	if err != nil {
+		return nil, halt(ExitPreflight, "%v", err)
+	}
+	if p.PlanOnly && p.AwakeWarn != "" {
+		r.Logf("%s", AwakeWarning(p.AwakeWarn))
+	}
 
+	// empty is the plan of this run while it has no tasks.
+	var empty *state.Plan
+	p.held = nil
+	if accepting {
+		empty = emptyPlan(root, runID, briefPath, cur, existing.Base, existing.Created, shell.Value, checkDefs)
+		p.held = existing
+	} else {
 		if c, err := p.workBranch(runID); err != nil {
 			return nil, err
 		} else if c != "" {
 			cur = c
 		}
-
-		if hasPlan { // another brief's plan: reset it
-			if err := resetPlan(root); err != nil {
-				return nil, err
+		var base, created string
+		if started {
+			base, created = existing.Base, existing.Created
+		} else {
+			if base, err = git(root, "rev-parse", "HEAD"); err != nil {
+				return nil, halt(ExitPreflight, "%v", err)
+			}
+			created = p.now().UTC().Format(time.RFC3339)
+		}
+		empty = emptyPlan(root, runID, briefPath, cur, base, created, shell.Value, checkDefs)
+		if err := resetPlan(root); err != nil { // the previous plan, or what a killed run left
+			return nil, err
+		}
+		if hasPlan && !started {
+			t.say("the plan %s was for %s — you asked for %s: resetting and planning fresh", existing.RunID, existing.Brief, briefPath)
+		}
+		if err := savePlanAs(root, empty, "planning"); err != nil {
+			return nil, err
+		}
+		if !started { // a started plan has its start commit
+			if err := commitState(root, "[vloop] start "+runID, state.FilePath, planMarkdown, state.GatesDir); err != nil {
+				return nil, halt(ExitPreflight, "cannot commit the start of the run: %v", err)
 			}
 		}
 	}
-
-	if p.PlanOnly && p.AwakeWarn != "" {
-		r.Logf("%s", AwakeWarning(p.AwakeWarn))
-	}
-	if hasPlan && !accepting {
-		t.say("the plan %s was for %s — you asked for %s: resetting and planning fresh", existing.RunID, existing.Brief, briefPath)
-	}
-
-	model, effort, err := ModelEffort(root, nil, PhasePlan)
+	head, err := git(root, "rev-parse", "HEAD")
 	if err != nil {
 		return nil, halt(ExitPreflight, "%v", err)
 	}
+	halted := func(err error) error {
+		p.recordHalt(t, logFile, err, empty, cur, head)
+		return err
+	}
+
 	session := func() error { return p.planSession(t, r, runDir, briefPath, model, effort) }
 	if accepting {
 		t.say("resuming acceptance of %s: round %d", runID, startRound)
 	} else {
+		// Every check passes on the base before anything is planned: one that
+		// fails would be blamed on the first task.
+		if err := t.baseChecks(planChecks(checkDefs), shell.Value, time.Duration(gateMin)*time.Minute); err != nil {
+			return nil, halted(err)
+		}
 		t.say("planning from %s using %s", briefPath, model)
 		if err := session(); err != nil {
-			return nil, err
+			return nil, halted(err)
 		}
 	}
 
 	plan, blocked, err := p.acceptPlan(t, runID, briefPath, cur, time.Duration(gateMin)*time.Minute, startRound, session)
 	if err != nil {
-		return nil, err
+		return nil, halted(err)
 	}
 
 	rendered, err := p.commitPlan(t, logFile, plan, runID)
@@ -344,6 +391,81 @@ func (p *Planner) Plan() (*PlanResult, error) {
 		t.planOnlyReport(runID, plan)
 	}
 	return &PlanResult{Plan: rendered, Planned: true, RunDir: runDir}, nil
+}
+
+// emptyPlan is a run's plan before it has tasks, with the shell, checks and gate
+// scratch an accepted plan would have.
+func emptyPlan(root, runID, briefPath, branch, base, created, shell string, defs []config.CheckDef) *state.Plan {
+	plan := &state.Plan{Schema: state.SchemaName, RunID: runID, Brief: briefPath, Base: base, Branch: branch,
+		Created: created, Shell: shell, Checks: planChecks(defs), GateScratch: []string{}, Tasks: []state.Task{}}
+	if v, err := config.Get(root, "run.gate-scratch"); err == nil {
+		plan.GateScratch = append([]string{}, v.List...)
+	}
+	return plan
+}
+
+// savePlanAs writes a plan, the empty one or the one a halt keeps, with the
+// status given.
+func savePlanAs(root string, plan *state.Plan, status string) error {
+	plan.Status = status
+	if err := os.MkdirAll(filepath.Dir(state.Path(root)), 0o755); err != nil {
+		return err
+	}
+	return state.Save(root, plan)
+}
+
+// commitState commits what the paths given hold or lost, and nothing else,
+// whatever a session or a check left in the index.
+func commitState(root, subject string, paths ...string) error {
+	if _, err := git(root, "reset", "-q", "--", "."); err != nil {
+		return err
+	}
+	var have []string
+	for _, path := range paths {
+		if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(path))); err == nil {
+			have = append(have, path)
+		} else if tracked, err := git(root, "ls-files", "--", path); err == nil && tracked != "" {
+			have = append(have, path)
+		}
+	}
+	if _, err := git(root, append([]string{"add", "-A", "--"}, have...)...); err != nil {
+		return err
+	}
+	_, err := git(root, "commit", "-q", "-m", subject)
+	return err
+}
+
+// recordHalt marks the run's plan halted and commits it with the run folder. A
+// moved ref commits nothing: the operator restores it first. The halt's own
+// code and message stand, so a failure to record it is only a warning.
+func (p *Planner) recordHalt(t term, logFile *os.File, cause error, empty *state.Plan, branch, head string) {
+	var h *Halt
+	if errors.As(cause, &h) && h.Code == ExitRefsMoved {
+		return
+	}
+	root := p.Root
+	record := func() error {
+		if now, _ := git(root, "rev-parse", "HEAD"); now != head || CurrentBranch(root) != branch {
+			return errors.New("HEAD moved while planning")
+		}
+		plan := p.held
+		if plan == nil { // none loaded, or discarded
+			plan = empty
+			if err := resetPlan(root); err != nil {
+				return err
+			}
+		}
+		if err := savePlanAs(root, plan, "halted"); err != nil {
+			return err
+		}
+		t.r.Logf("committing the halted plan")
+		logFile.Sync()
+		paths := []string{state.FilePath, planMarkdown, state.GatesDir, strings.TrimSuffix(relRunDir(root, t.r.RunDir), "/")}
+		return commitState(root, "[vloop] halted "+empty.RunID, paths...)
+	}
+	if err := record(); err != nil {
+		t.warn("warning: the halt was not committed: %v", err)
+	}
 }
 
 // alreadyPlanned is the result of a resume whose plan is accepted: its
@@ -432,7 +554,8 @@ func (p *Planner) preflight() (planPreflight, error) {
 	}
 
 	// Naming a brief the plan does not hold means a fresh plan; naming the one
-	// it holds is resuming it, whatever branch it was stamped on.
+	// it holds is resuming it, whatever branch it was stamped on. A started plan
+	// resumes by being planned again, so its brief is checked as a fresh one's.
 	resuming := hasPlan && (briefPath == "" || existing.Brief == briefPath)
 	if briefPath != "" && !p.Replan && !resuming {
 		journal := journalsDir + "/" + brief.RunID(briefPath) + ".md"
@@ -444,12 +567,18 @@ func (p *Planner) preflight() (planPreflight, error) {
 		return planPreflight{}, halt(ExitPreflight, "the plan %s was made on branch %s and you are on %s — name its brief to resume it, or another brief to plan afresh", existing.RunID, existing.Branch, cur)
 	}
 
-	if !resuming {
+	started := resuming && existing.Started()
+	if started {
+		briefPath = existing.Brief
+	}
+	if !resuming || started {
 		lang, err := config.Get(root, "language")
 		if err != nil {
 			return planPreflight{}, halt(ExitPreflight, "%v", err)
 		}
-		if err := brief.Plannable(root, briefPath, brief.SetFor(lang.Value), p.Replan); err != nil {
+		// A started plan is planned again with no --replan: a journal it has is
+		// that of the run --replan already let through.
+		if err := brief.Plannable(root, briefPath, brief.SetFor(lang.Value), p.Replan || started); err != nil {
 			return planPreflight{}, halt(ExitPreflight, "%v", err)
 		}
 	}
@@ -676,11 +805,39 @@ func needsAcceptance(p *state.Plan) bool {
 	return p.Status == "planning" || (p.Status != "blocked" && p.GateReview.Verdict != "PASS" && p.Iteration == 0)
 }
 
-// plannedSessions counts the plan sessions the run id's folders recorded: the
-// acceptance rounds already spent.
+// plannedSessions counts the plan sessions the run id's folders recorded since
+// planning last began at round 1: the acceptance rounds already spent.
 func plannedSessions(root, runID string) int {
-	m, _ := filepath.Glob(filepath.Join(root, filepath.FromSlash(runsDir), runID, "*", "sessions", "*-plan.json"))
-	return len(m)
+	dirs, _ := filepath.Glob(filepath.Join(root, filepath.FromSlash(runsDir), runID, "*"))
+	sort.Slice(dirs, func(i, j int) bool { return runFolderLess(filepath.Base(dirs[i]), filepath.Base(dirs[j])) })
+	n := 0
+	for i := len(dirs) - 1; i >= 0; i-- {
+		m, _ := filepath.Glob(filepath.Join(dirs[i], "sessions", "*-plan.json"))
+		n += len(m)
+		log, _ := os.ReadFile(filepath.Join(dirs[i], "run.log"))
+		if strings.HasPrefix(string(log), "planning from ") || strings.Contains(string(log), "\nplanning from ") {
+			break
+		}
+	}
+	return n
+}
+
+// runFolderLess orders run folder names by their stamp, then by the -2, -3…
+// suffix of a second taken more than once.
+func runFolderLess(a, b string) bool {
+	split := func(s string) (string, int) {
+		if len(s) <= len(runFolderStamp) {
+			return s, 1
+		}
+		n, _ := strconv.Atoi(s[len(runFolderStamp)+1:])
+		return s[:len(runFolderStamp)], n
+	}
+	sa, na := split(a)
+	sb, nb := split(b)
+	if sa != sb {
+		return sa < sb
+	}
+	return na < nb
 }
 
 // acceptPlan checks the plan the session wrote and, when it is fit, stamps it
@@ -704,6 +861,7 @@ func (p *Planner) acceptPlan(t term, runID, briefPath, branch string, gateTimeou
 		if plan, err = p.stampPlan(plan, runID, briefPath, branch, "planning"); err != nil {
 			return nil, nil, err
 		}
+		p.held = plan
 		problems, err := p.baseGates(t, plan, gateTimeout)
 		if err != nil {
 			return nil, nil, err
@@ -735,7 +893,8 @@ func (p *Planner) acceptPlan(t term, runID, briefPath, branch string, gateTimeou
 		}
 		if gaps > 0 {
 			// Only the operator can add a check: nothing goes back to the planner
-			// and nothing is kept, so the re-run plans afresh.
+			// and no task is kept, so the re-run plans afresh.
+			p.held = nil
 			_ = os.Remove(state.Path(root))
 			_ = os.RemoveAll(filepath.Join(root, filepath.FromSlash(state.GatesDir)))
 			_ = os.Remove(filepath.Join(root, filepath.FromSlash(planMarkdown)))
@@ -753,14 +912,16 @@ func (p *Planner) acceptPlan(t term, runID, briefPath, branch string, gateTimeou
 				t.r.Logf("%s", t.r.Mask(line)) // logged; the halt prints it, once
 				return plan, halt(ExitBlocked, "%s", line), nil
 			}
+			p.held = nil
 			_ = os.Remove(state.Path(root))
 			_ = os.RemoveAll(filepath.Join(root, filepath.FromSlash(state.GatesDir)))
-			return nil, nil, halt(ExitPreflight, "the plan is not fit (%d problem(s)) after %d rounds, nothing was committed — see above and %s", len(problems), planRounds, relRunDir(root, t.r.RunDir)+"run.log")
+			return nil, nil, halt(ExitPreflight, "the plan is not fit (%d problem(s)) after %d rounds, the plan was discarded and the halt committed — see above and %s", len(problems), planRounds, relRunDir(root, t.r.RunDir)+"run.log")
 		}
 		t.say("sending %d problem(s) back to the plan session", len(problems))
 		if err := writeProblems(root, problems); err != nil {
 			return nil, nil, err
 		}
+		p.held = nil // a revision session that fails leaves no plan to keep
 		err = revise()
 		_ = os.Remove(filepath.Join(root, filepath.FromSlash(planProblems)))
 		if err != nil {
@@ -773,20 +934,32 @@ func (p *Planner) acceptPlan(t term, runID, briefPath, branch string, gateTimeou
 // schema or the gate-shape checks is removed and halts, with no second round.
 func (p *Planner) loadPlan(t term) (*state.Plan, error) {
 	root := p.Root
+	noPlan := func() error {
+		p.held = nil
+		return halt(ExitPreflight, "planning produced no %s", state.FilePath)
+	}
 	data, err := os.ReadFile(state.Path(root))
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, halt(ExitPreflight, "planning produced no %s", state.FilePath)
+		return nil, noPlan()
 	}
 	if err != nil {
 		return nil, err
 	}
+	// A plan with no tasks is no plan, whatever else the session wrote.
+	var probe struct {
+		Tasks []json.RawMessage `json:"tasks"`
+	}
+	if json.Unmarshal(data, &probe) == nil && len(probe.Tasks) == 0 {
+		return nil, noPlan()
+	}
 	reject := func(problems []string) error {
+		p.held = nil
 		for _, l := range problems {
 			t.warn("  %s", l)
 		}
 		_ = os.Remove(state.Path(root))
 		_ = os.RemoveAll(filepath.Join(root, filepath.FromSlash(state.GatesDir)))
-		return halt(ExitPreflight, "the plan is not fit (%d problem(s)), nothing was committed — see above and %s", len(problems), relRunDir(root, t.r.RunDir)+"run.log")
+		return halt(ExitPreflight, "the plan is not fit (%d problem(s)), the plan was discarded and the halt committed — see above and %s", len(problems), relRunDir(root, t.r.RunDir)+"run.log")
 	}
 
 	if !json.Valid(data) {

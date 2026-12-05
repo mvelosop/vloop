@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "vloop's CLAUDE.md section now carries V5's merge-rule paragraph between the interactive paragraph and the Written by line, so vloop init writes it and vloop upgrade rewrites an older section with it.",
+  "files": ["internal/install/section.go", "cmd/vloop/b51_e2e_test.go"],
+  "verified": "vloop task gate T4 exited 0: ok section, gate T4: pass.",
+  "notes": "New test TestB51Section; no earlier test changed (the tests that check the section use substrings and still pass). This repository's CLAUDE.md is untouched: vloop upgrade writes it at release. go test ./... passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. The playbook's merge commands that the paragraph points to are T5's."
+}

@@ -54,7 +54,7 @@ func TestWorkedExampleB6(t *testing.T) {
 		"tasks 2 planned", "· 2 done · 0 blocked · first-pass 2/2")
 
 	folder := filepath.Base(r.runFolder())
-	want := []string{"[vloop] run " + runID + "/" + folder + ": complete", "[vloop] T2: done", "[vloop] T1: done", "[vloop] plan " + runID}
+	want := []string{"[vloop] run " + runID + "/" + folder + ": complete", "[vloop] T2: done", "[vloop] T1: done", "[vloop] plan " + runID, "[vloop] start " + runID}
 	if got := r.subjects("main..HEAD"); strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("commit subjects = %q, want %q", got, want)
 	}

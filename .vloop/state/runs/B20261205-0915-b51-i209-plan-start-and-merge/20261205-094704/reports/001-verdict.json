@@ -1,0 +1,59 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "FAIL",
+  "criteria": [
+    {
+      "criterion": "When `vloop run` plans a brief afresh (with or without --plan-only; not when it resumes an accepted plan or an acceptance), after every refusal that changes nothing (the preflight, unchanged) and before the base checks, it: makes and switches to the work branch `<run id>` on the default branch, with today's refusal when it exists and today's `created and switched to branch <run id>` line (on another branch it stays there); removes `.vloop/state/state.json`, `.vloop/state/plan.md` and `.vloop/state/gates/`, printing today's `the plan <old run id> was for <old brief> \u2014 you asked for <brief>: resetting and planning fresh` when there was one; writes the empty plan; and commits exactly those changes as `[vloop] start <run id>`, with no file outside `.vloop/state/` in the commit.",
+      "met": true,
+      "evidence": "internal/driver/plan.go Plan: workBranch, resetPlan, the reset line, savePlanAs and commitState('[vloop] start') run after preflight and before baseChecks, only when not accepting; commitState adds only state.json, plan.md and gates/. TestB51StartCommit asserts the paths, subjects and an unmoved main; go check log passes."
+    },
+    {
+      "criterion": "The empty plan is a valid state/v2 document: `run_id`, `brief` and `branch` of the new run, `status` `planning`, `iteration` 0, `created` and `updated` now, `shell`, `checks` and `gate_scratch` from the configuration as an accepted plan would have them, `gate_review` {rounds: 0, verdict: \"\"}, `tasks` [], and `base` the commit the run started from (the start commit's parent). No `plan.md` is written for it.",
+      "met": true,
+      "evidence": "plan.go emptyPlan + savePlanAs: schema, run id, brief, branch, status planning, iteration 0, shell, checks, gate scratch, empty tasks, base = HEAD before the start commit; state.Save sets updated; no plan.md written. Asserted in TestB51StartCommit."
+    },
+    {
+      "criterion": "A started plan (no tasks, `status` `planning` or `halted`) is, on `vloop run` naming its brief or on its branch with no brief named, planned again from round 1: the brief check a fresh plan gets (R-4: a draft brief is refused as a fresh plan of a draft brief is today), the base checks, the plan session and acceptance \u2014 with no --replan, no new start commit, and never resumed as an accepted plan or as an acceptance.",
+      "met": false,
+      "evidence": "The common path works (state.go Started, plan.go preflight/Plan, TestB51BaseCheckHalt), but preflight calls brief.Plannable(root, briefPath, set, p.Replan) for a started plan. For a brief with a journal that was started with --replan and then halted, `vloop run` without --replan counts the 'already run' problem (internal/brief/check.go:117, ready.go:40) and refuses."
+    },
+    {
+      "criterion": "A plan session that removes the plan or leaves one with no tasks produced no plan: the halt is today's `planning produced no .vloop/state/state.json` (exit 1).",
+      "met": true,
+      "evidence": "plan.go loadPlan: a missing state.json or a plan with no tasks returns the 'planning produced no .vloop/state/state.json' halt with exit 1; TestB51NoPlanHalt covers untouched and removed."
+    },
+    {
+      "criterion": "Every controlled halt after the start commit and before acceptance, other than exit 9, sets `status` `halted` and `updated` now and commits the plan with the run folder as `[vloop] halted <run id>`, its exit code and message unchanged. With no plan loaded or a plan discarded (a base check failing, a plan session failing or producing no plan, a plan not fit after its rounds, a check-gap halt) the committed plan is the empty one; with a plan loaded and stamped in acceptance (a base gate that errors, a gate review session that fails or times out) it is that plan with its tasks, `halted`, and `vloop run` resumes its acceptance with no plan session.",
+      "met": true,
+      "evidence": "plan.go recordHalt, p.held and the halted() wrapper around baseChecks, session and acceptPlan: status halted, state and run folder committed as '[vloop] halted', exit 9 skipped; held is nil for discarded plans and set after stampPlan. TestB51BaseCheckHalt, TestB51NoPlanHalt, TestB51AcceptanceHalt and wantHaltedEmpty."
+    },
+    {
+      "criterion": "Unchanged: a plan the gate review failed twice is saved `blocked` and committed as today; exit 9 while planning commits nothing (HEAD stays the start commit); a run killed while planning commits nothing; the plan commit `[vloop] plan <run id>` and everything after it.",
+      "met": true,
+      "evidence": "The blocked path still goes through commitPlan; recordHalt returns early on ExitRefsMoved (TestB51RefsMovedCommitsNothing); commitPlan is unchanged."
+    },
+    {
+      "criterion": "Violations the review must rule on: a commit on the default branch by the driver, in any path; a new commit whose subject is `[vloop] plan <run id>`, or a change to how metrics or `vloop intervention show` find a run; a started plan resumed as an acceptance or refused for want of --replan; exit 9 while planning committing anything; the driver pushing, fetching or calling gh.",
+      "met": false,
+      "evidence": "No commit on the default branch, no new '[vloop] plan' subject, no change to internal/runs, no push/fetch/gh, exit 9 commits nothing. But one listed violation occurs: a started plan whose brief has a journal (from --replan) is refused for want of --replan (plan.go preflight: Plannable with p.Replan false)."
+    },
+    {
+      "criterion": "Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51BaseCheckHalt, TestB51NoPlanHalt and TestB51AcceptanceHalt, with stub agents and a bare `origin` in a temporary directory, asserting their worked-example blocks' lines that this task owns (commit subjects, the plan's fields, exit codes, the branch). The worked example's acceptance halt (a gate review exiting non-zero) is not a halt today \u2014 a non-zero exit is a FAIL verdict sent back to the planner \u2014 so TestB51AcceptanceHalt halts in acceptance in a way that halts today, such as a gate review that times out (exit 7). A task that ships this behaviour and leaves no such test is a violation.",
+      "met": true,
+      "evidence": "cmd/vloop/b51_e2e_test.go holds the four named tests with stub agents and a bare origin; the acceptance halt uses a gate review timeout (exit 7); .../checks/go.log shows cmd/vloop passing."
+    },
+    {
+      "criterion": "Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: a halt while planning that committed nothing, a failing base check that created no branch, the commits a run makes before `[vloop] plan`, a plan session that sees no state.json. No test or check is weakened or skipped to pass.",
+      "met": true,
+      "evidence": "Changed earlier tests: b6_e2e, fencecheck, iterate, TestRunWorkBranch, TestRunPlanCommit add the start commit (V1); planRejected, TestRunRefusesStrayGateFolder, wantGapHalt (V2 halted empty plan); TestRunBaseCheckFailureRefuses (V1 branch, V2 halt). No test skipped or loosened."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "bug",
+      "summary": "A started plan of a brief that has a journal (planned with --replan, then halted or left planning) is refused by a plain `vloop run`: preflight in internal/driver/plan.go passes p.Replan=false to brief.Plannable, so 'already run' counts; the contract says it is planned again with no --replan. No test covers it."
+    }
+  ],
+  "notes": "Fix: for a started plan, tolerate the 'already run' problem as --replan does (the other brief checks still apply), and add a test: a brief with a journal, `vloop run --replan` halting while planning, then `vloop run` with no --replan. The rewritten plannedSessions (round count restarting at the last 'planning from') also has no committed test."
+}

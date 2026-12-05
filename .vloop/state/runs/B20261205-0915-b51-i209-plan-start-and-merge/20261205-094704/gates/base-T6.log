@@ -1,0 +1,30 @@
+FAIL acceptance-halt: the last commit's subject
+expected: <[vloop] halted B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL base-check-halt: stdout lacks the line "created and switched to branch B20990101-0000-b":
+checking the base: all
+FAIL docs: the playbook's opening rule does not say the go-ahead to run covers pushing the work branch and opening its draft pull request
+FAIL exit9: config core.hooksPath x: the last commit's subject
+expected: <[vloop] start B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL guard: branch other HEAD: the halt names a remote-tracking ref:
+REFS MOVED plan — the planning session changed git refs; nothing was committed:
+     after:  refs/heads/other 52738feed643b15659ac1593e5d36823b8a98d6c 
+     after:  refs/remotes/origin/elsewhere 52738feed643b15659ac1593e5d36823b8a98d6c 
+restore them (git branch -m, git switch, git update-ref -d, git remote set-head), then re-run
+vloop: REFS MOVED plan — the planning session changed git refs; nothing was committed
+FAIL no-plan-halt: keep: after a plan session that produced no plan: the last commit's subject
+expected: <[vloop] halted B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL push: vloop run exit code (stdout: checking the base: all stderr: vloop: check all fails on the base — fix it before planning: .vloop/state/runs/B20990101-0000-b/20261205-101519/checks/base-all.log)
+expected: <0>
+actual:   <1>
+FAIL section: vloop init: occurrences of V5's paragraph in CLAUDE.md
+expected: <1>
+actual:   <0>
+FAIL start: the plan session sees git log -1 --format=%s
+expected: <[vloop] start B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL status-doctor: planning: vloop status
+expected: <B20990101-0000-b — planning · no tasks yet>
+actual:   <B20990101-0000-b — planning · 0/0 done · 0 blocked · iteration 0>

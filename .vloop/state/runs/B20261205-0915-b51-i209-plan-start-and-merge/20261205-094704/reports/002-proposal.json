@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T1",
+  "outcome": "done",
+  "summary": "vloop run starts a fresh plan with the work branch and a committed empty plan, records a controlled halt before acceptance as a committed halted plan, and plans a started plan again from round 1. This attempt fixes the review finding: a started plan whose brief has a journal is now planned again with no --replan.",
+  "files": ["internal/driver/plan.go", "cmd/vloop/b51_e2e_test.go"],
+  "verified": "vloop task gate T1 exited 0: acceptance-halt, base-check-halt, exit9, no-plan-halt and start ok; gate T1: pass.",
+  "notes": "preflight passes p.Replan || started to brief.Plannable, so only the 'already run' problem is tolerated for a started plan. New tests: TestB51ReplannedStartedPlanNeedsNoReplan and TestB51PlanningAgainStartsAtRoundOne (the latter covers plannedSessions counting only back to the last 'planning from' run folder). Most of T1 is in the previous attempt's commit; state.Plan.Started() is the test for an empty plan, usable by T2. Earlier tests changed in that commit, only to the new behaviour: V1 (the start commit before the plan commit) in TestRunWorkBranch, TestRunPlanCommit, TestRunFenceBackstopBypassed, TestRun01HappyPath, TestWorkedExampleB6; V2 (a committed halted empty plan instead of nothing) in planRejected (TestRun08, 25, 27, 36), TestRunRefusesStrayGateFolder and wantGapHalt; V1 and V2 (a failing base check leaves the work branch with a halted plan) in TestRunBaseCheckFailureRefuses. This attempt changed no earlier test. go test of cmd/vloop, internal/driver and internal/state passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. Domain and guide documents are T5's."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "FAIL",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []},
+    {
+      "task": "T5",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "summary": "scenarioDocs in .vloop/state/gates/T1/b51.go matches multi-word phrases against raw markdown, so a correct hard-wrapped document fails: 'Pull request linked to issue', 'git push -u origin <run id>', 'gh pr create --draft --head <run id>', 'gh pr ready <run id>', 'Closes #<n>' and '— planning' in the playbook, 'base check' in R-2, 'start commit' in plan.md and 'empty plan' in concepts.md. The brief itself wraps 'Pull request linked to / issue' across lines 320-321, and the playbook and R-2 are hard-wrapped. Match these on the flat() text (including the index comparisons in section 1), as needText already does.",
+          "kind": "not-contract"
+        }
+      ]
+    },
+    {
+      "task": "T6",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "summary": "the close gate runs the same 'docs' scenario of .vloop/state/gates/T1/b51.go, so it has T5's line-wrap sensitivity: a correct document that wraps inside one of those phrases fails it. Fixing the shared harness fixes both.",
+          "kind": "not-contract"
+        }
+      ]
+    }
+  ],
+  "notes": "All six gates were run on the base and fail on missing behaviour. T3's push line fails there first because the work branch does not exist yet (T1's V1); with the branch made by hand, the same check halts exit 9 on branch.<run id>.merge and .remote, the behaviour T3 changes. Fixture paths the base run does not reach (acceptance halt and resume, failing plan session, draft refusal, empty plan in status/doctor/validate, vloop upgrade of an older section, the other guard halts) were exercised with a temporary copy of the harness in .vloop/tmp/gr/ and behaved as the gates assume. That scratch folder was left in place (its removal was denied); it can be deleted."
+}
+

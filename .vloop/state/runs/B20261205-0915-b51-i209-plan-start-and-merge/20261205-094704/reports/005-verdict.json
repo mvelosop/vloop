@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "vloop's section of CLAUDE.md holds this paragraph exactly, once, after the paragraph that starts `In an interactive session you are the operator's hands` and before the `Written by vloop` line, separated from each by one blank line: `When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.`",
+      "met": true,
+      "evidence": "internal/install/section.go: the paragraph is added once, between the interactive paragraph and `Written by vloop`, one blank line each side; a script compared it with the criterion text and found an exact match"
+    },
+    {
+      "criterion": "`vloop init` writes it, and `vloop upgrade` writes it into a repository whose section is an older version's, keeping the text outside the markers unchanged.",
+      "met": true,
+      "evidence": "Section is what MergeClaudeMD writes (unchanged, keeps text outside the markers); TestB51Section runs init at 0.1.0, then upgrade --yes at 0.2.0 on a section without the paragraph, and checks it is added and the text above the begin marker is unchanged; the go check passed"
+    },
+    {
+      "criterion": "Violation the review must rule on: vloop's section of this repository's own CLAUDE.md edited by hand (`vloop upgrade` writes it, at release); the diff does not touch CLAUDE.md.",
+      "met": true,
+      "evidence": "git diff HEAD --stat -- CLAUDE.md is empty and git status does not list CLAUDE.md"
+    },
+    {
+      "criterion": "Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51Section (vloop init in a temporary repository, then vloop upgrade in one whose section is an older version's: CLAUDE.md holds the paragraph, once, between the interactive paragraph and `Written by vloop`). Tests that pin the exact section (such as internal/cli/init_test.go and cmd/vloop/b5_e2e_test.go, if they do) change only to the new text.",
+      "met": true,
+      "evidence": "cmd/vloop/b51_e2e_test.go adds TestB51Section with init and upgrade in a temporary repository, asserting a count of one and the neighbouring paragraphs; checks/go.log shows cmd/vloop ok (run, not cached); no earlier test changed, and internal/cli and internal/install pass"
+    }
+  ],
+  "findings": [],
+  "notes": "The playbook's merge commands that the paragraph points to are left to T5. This repository's CLAUDE.md gets the paragraph with `vloop upgrade` at release."
+}

@@ -220,6 +220,12 @@ func Save(root string, p *Plan) error {
 	return nil
 }
 
+// Started reports a plan a run has started and not yet planned: it has no
+// tasks, and is planning or halted while planning.
+func (p *Plan) Started() bool {
+	return len(p.Tasks) == 0 && (p.Status == "planning" || p.Status == "halted")
+}
+
 // Counts returns how many tasks are done and blocked.
 func (p *Plan) Counts() (done, blocked int) {
 	for _, t := range p.Tasks {

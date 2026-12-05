@@ -140,7 +140,7 @@ fi
 `, attempt, strings.Join(findings, ","))
 }
 
-// wantGapHalt checks the run ended with the check-gap halt of the round and kept nothing.
+// wantGapHalt checks the run ended with the check-gap halt of the round and kept no plan.
 func wantGapHalt(t *testing.T, r *runRepo, res result, round, plans int) {
 	t.Helper()
 	wantExit(t, res, 2)
@@ -154,11 +154,7 @@ func wantGapHalt(t *testing.T, r *runRepo, res result, round, plans int) {
 	if r.planSessions() != plans || r.gateReviews() != round || strings.Contains(strings.Join(r.argv(), "\n"), "/vloop:work") {
 		t.Errorf("%d plan, %d gate review sessions or a work session ran, want %d, %d and none", r.planSessions(), r.gateReviews(), plans, round)
 	}
-	for _, f := range []string{".vloop/state/state.json", ".vloop/state/plan.md", ".vloop/state/gates"} {
-		if r.has(f) {
-			t.Errorf("%s was kept by the halt", f)
-		}
-	}
+	r.wantHaltedEmpty()
 	if n := r.planCommits(); n != 0 {
 		t.Errorf("%d plan commit(s), want none", n)
 	}

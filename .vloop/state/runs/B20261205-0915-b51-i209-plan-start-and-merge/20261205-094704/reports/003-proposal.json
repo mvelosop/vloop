@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "vloop status prints one line, and no task lines, for a plan with no tasks that is planning or halted, and vloop doctor's plan row passes for the planning one and warns for the halted one, naming the brief. The --json shape and every other plan are unchanged.",
+  "files": ["internal/cli/status.go", "internal/cli/doctor.go", "internal/cli/b51_status_test.go", "cmd/vloop/b51_e2e_test.go"],
+  "verified": "vloop task gate T2 exited 0 and printed ok status-doctor.",
+  "notes": "Both texts are keyed on state.Plan.Started(), so a plan with no tasks in any other status prints as before. internal/cli/b51_status_test.go covers the four texts, the running line after the status line, the --json shape and task validate; TestB51StatusDoctor covers a started plan left by vloop run. No earlier test changed. go test of internal/cli and cmd/vloop passes with VLOOP_PLAN_SHA256 unset; go vet, gofmt, tidy and both cross builds pass. Documents are T5's."
+}

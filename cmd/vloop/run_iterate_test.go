@@ -171,7 +171,7 @@ func TestRun01HappyPath(t *testing.T) {
 	}
 
 	subs := r.subjects("main..HEAD")
-	if len(subs) != 4 || subs[3] != "[vloop] plan "+runID || subs[2] != "[vloop] T1: done" || subs[1] != "[vloop] T2: done" ||
+	if len(subs) != 5 || subs[4] != "[vloop] start "+runID || subs[3] != "[vloop] plan "+runID || subs[2] != "[vloop] T1: done" || subs[1] != "[vloop] T2: done" ||
 		!strings.HasPrefix(subs[0], "[vloop] run "+runID+"/") || !strings.HasSuffix(subs[0], ": complete") {
 		t.Errorf("commit subjects: %q", subs)
 	}

@@ -141,17 +141,45 @@ func wantNotIn(t *testing.T, what, text string, subs ...string) {
 	}
 }
 
-// planRejected asserts a run whose plan is refused: exit 1, nothing committed,
-// no plan left behind, and the session that wrote it the only one started.
+// wantHaltedEmpty asserts what a halt while planning that discards the plan
+// leaves: the empty plan, halted and committed, and no rendering or gates.
+func (r *runRepo) wantHaltedEmpty() {
+	r.t.Helper()
+	var p struct {
+		Status string
+		Tasks  []any
+	}
+	if err := json.Unmarshal([]byte(r.git("show", "HEAD:.vloop/state/state.json")), &p); err != nil {
+		r.t.Fatal(err)
+	}
+	if p.Status != "halted" || len(p.Tasks) != 0 {
+		r.t.Errorf("the committed plan is %s with %d task(s), want halted and none", p.Status, len(p.Tasks))
+	}
+	if got := r.subjects("-1")[0]; got != "[vloop] halted "+runID {
+		r.t.Errorf("the last commit is %q, want the halt", got)
+	}
+	for _, f := range []string{".vloop/state/plan.md", ".vloop/state/gates"} {
+		if r.has(f) {
+			r.t.Errorf("%s was kept by the halt", f)
+		}
+	}
+	if s := r.git("status", "--porcelain", "--", ".vloop/state"); s != "" {
+		r.t.Errorf(".vloop/state is not committed: %q", s)
+	}
+}
+
+// planRejected asserts a run whose plan is refused: exit 1, no plan commit,
+// the plan discarded, and the session that wrote it the only one started.
 func planRejected(t *testing.T, r *runRepo, res result) {
 	t.Helper()
 	wantExit(t, res, 1)
 	if n := r.planCommits(); n != 0 {
 		t.Errorf("a plan that was refused was committed (%d plan commits)", n)
 	}
-	if r.has(".vloop/state/state.json") {
-		t.Error("a refused plan was left in .vloop/state/state.json")
-	}
+	// The halt is committed (B51), so the message must not say nothing was.
+	wantNotIn(t, "stderr", res.err, "nothing was committed")
+	wantIn(t, "stderr", res.err, "the plan was discarded and the halt committed")
+	r.wantHaltedEmpty()
 	if n := r.sessions(); n != 1 {
 		t.Errorf("%d sessions were started, want only the plan session", n)
 	}
@@ -447,7 +475,7 @@ func TestRunWorkBranch(t *testing.T) {
 	if strings.TrimSpace(r.git("rev-parse", "main")) != main {
 		t.Error("main moved")
 	}
-	if got := r.subjects("main..HEAD"); len(got) != 1 || got[0] != "[vloop] plan "+runID {
+	if got := r.subjects("main..HEAD"); len(got) != 2 || got[0] != "[vloop] plan "+runID || got[1] != "[vloop] start "+runID {
 		t.Errorf("commits on the run branch: %q", got)
 	}
 
@@ -540,7 +568,7 @@ func TestRunPlanCommit(t *testing.T) {
 		t.Errorf("the record does not validate: %s%s", v.out, v.err)
 	}
 
-	if got := r.subjects("main..HEAD"); len(got) != 1 || got[0] != "[vloop] plan "+runID {
+	if got := r.subjects("main..HEAD"); len(got) != 2 || got[0] != "[vloop] plan "+runID || got[1] != "[vloop] start "+runID {
 		t.Fatalf("commits: %q", got)
 	}
 	for _, f := range []string{".vloop/state/state.json", ".vloop/state/plan.md", ".vloop/state/journals/" + runID + ".md",

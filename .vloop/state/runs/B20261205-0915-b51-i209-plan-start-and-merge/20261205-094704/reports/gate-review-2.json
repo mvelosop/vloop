@@ -1,0 +1,14 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []},
+    {"task": "T5", "verdict": "PASS", "findings": []},
+    {"task": "T6", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All six gates were run on the base on macOS and each fails on missing behaviour; T1 and T6 take about a minute because of the acceptance-halt session timeout. T3's push line fails on the base at the base check, since the work branch is T1's; with the branch present the same check halts with exit 9 on branch.<run id>.merge and .remote, which is T3's change. A probe built from the current harness in .vloop/tmp/gr3/ read back the fixtures: acceptance halt and resume, failing plan session, draft refusal, empty plan in status, doctor and task validate, upgrade of an older section, and the other guard halts. The round 1 finding is fixed: the docs scenario matches phrases on unwrapped text, and V5's paragraph in the harness equals the brief's line. The docs matchers on a finished document were judged by reading them; building a stand-in implementation to run the gates green was denied and not done. Windows was judged by reading the gates only. Scratch folders under .vloop/tmp/ (gr3 and earlier ones) can be deleted."
+}
+

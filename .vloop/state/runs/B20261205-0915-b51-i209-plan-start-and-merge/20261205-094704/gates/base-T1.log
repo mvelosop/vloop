@@ -1,0 +1,14 @@
+FAIL acceptance-halt: the last commit's subject
+expected: <[vloop] halted B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL base-check-halt: stdout lacks the line "created and switched to branch B20990101-0000-b":
+checking the base: all
+FAIL exit9: config core.hooksPath x: the last commit's subject
+expected: <[vloop] start B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL no-plan-halt: keep: after a plan session that produced no plan: the last commit's subject
+expected: <[vloop] halted B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>
+FAIL start: the plan session sees git log -1 --format=%s
+expected: <[vloop] start B20990101-0000-b>
+actual:   <base: brief A's plan and brief B>

@@ -1,0 +1,78 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261205-0915-b51-i209-plan-start-and-merge.loop-brief",
+  "verdict": "ASK",
+  "findings": [
+    {
+      "kind": "decision",
+      "section": "Behaviour contract / V2",
+      "summary": "V2 throws away a fit plan whenever a controlled halt happens during acceptance, and calls that 'as today'. Today such a plan is kept and resumed. The 'That covers' list leaves out every halt that can happen in acceptance: a gate-review session that fails (exit 1) or times out (exit 7), a fence or cost backstop, a base gate that errors. Under V2 each of these would discard a plan session that cost up to 13.7 minutes (B48). The line 'a run killed while planning ... a re-run plans again' is also wrong once acceptance has begun: the working tree then holds the stamped plan with its tasks, and the re-run resumes acceptance.",
+      "evidence": "internal/driver/plan.go:702-706 stamps the plan 'planning' before any gate runs, 'so a halt in acceptance keeps a plan the re-run can resume'. plan.go:367-370 and 675-677 (needsAcceptance): any non-blocked plan with no PASS and iteration 0 resumes acceptance with no plan session. gatereview.go:54 and :70 halt with exit 1 and exit 7 after stamping. docs/domain/execution/plan.md:58-60.",
+      "fix": "The operator decides. (A, recommended) A halt after the session's plan was loaded and stamped commits that stamped plan, status halted, under [vloop] halted <run id>, and vloop run resumes acceptance as today; needsAcceptance already matches it. The empty halted plan covers only halts before a plan was loaded (base check, plan session failed or wrote nothing, a plan rejected on load or not fit, check gap). (B) Keep V2 as written, drop 'as today', list the acceptance halts explicitly, and say that resuming acceptance survives only exit 9 and a killed run. Either way, fix the 'killed while planning' sentence."
+    },
+    {
+      "kind": "runnability",
+      "section": "Behaviour contract / V4 and V6",
+      "summary": "V4 relaxes the guard 'during every session and gate', but checks run the same guard. The base checks run right after the start commit, and that is exactly when V6 tells the operator to push. In this repository the check takes about 9 minutes, so the playbook's push will usually land during it and halt the run with exit 9. The worked example pushes only from the plan session stub, so no gate would catch this.",
+      "evidence": "internal/driver/checks.go:61-71: runCheck takes refsState and snapshotGit and halts with ExitRefsMoved 'the check %s moved git refs'. .vloop/config.toml comments: the check is about 9 minutes long. Other guard sites: acceptance.go:63-78, gatereview.go:49-64, briefreview.go:100-125, iterate.go (5 sites).",
+      "fix": "Make V4 say 'wherever the guard runs: every session, gate and check'. In practice that means refsState/refsDiff leave out refs/remotes/ and the built-in ignores gain branch.*.remote and branch.*.merge. Add a worked-example line where the push happens while the base check runs (a check that waits for a marker file, for instance), and gate task 3 on it."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example (exit 9 line)",
+      "summary": "The exit-9 line promises 'status line: B20990101-0000-b — planning · no tasks yet' after the stub changes core.hooksPath. Under the contract that line cannot happen. 'The same' stub also writes a plan (in the main line that plan is accepted). Exit 9 restores nothing under .vloop/state/, and vloop status reads the working tree, so status shows the stub's plan, not the empty one.",
+      "evidence": "plan.go:553-563 returns the exit-9 halt with state.json untouched. revertTree (plan.go:578) reverts only outside .vloop/state/ and .vloop/tmp/. status.go:20-41 loads the working-tree plan.",
+      "fix": "In the exit-9 lines, say the stub writes no plan, or check what is committed instead (git log -1 --format=%s and git show HEAD:.vloop/state/state.json). Do not add a driver restore of the empty plan: that would change today's resume-acceptance after exit 9."
+    },
+    {
+      "kind": "rule",
+      "section": "Behaviour contract / V2",
+      "summary": "When vloop run plans a started plan again, it skips the brief check, which goes against R-4 ('A run plans only a ready brief that passes the check'). The preflight treats a plan whose brief matches as resuming, and only a non-resuming run calls brief.Plannable. V2 keeps 'the preflight, unchanged'. Yet after a 'plan is not fit' halt, editing the brief is the usual fix.",
+      "evidence": "internal/driver/plan.go:436 (resuming := hasPlan && (briefPath == \"\" || existing.Brief == briefPath)) and :447-455 (Plannable only when !resuming). docs/domain/domain-model.md R-4.",
+      "fix": "V2: a started plan passes the preflight's brief check (ready, passes the check, dependencies consumed) as a fresh plan does, and its refusal is the same. Add a worked-example line: brief edited to fail the check after a halt, then vloop run refuses with exit 1."
+    },
+    {
+      "kind": "consistency",
+      "section": "Binding references / V7",
+      "summary": "docs/domain/execution/run.md states several things V1, V2 and V4 change, but it is neither cited nor listed in V7, so no session will update it: the Commits table ('One per iteration'; subjects plan, task, run and close only), the run folder that 'a refusal before planning leaves ... the plan commit records it', the exit 9 guard text, and 'A resume of a plan still planning resumes acceptance'.",
+      "evidence": "docs/domain/execution/run.md: the '## Commits' table; lines 36 and 41-43; lines 82-83; exit 9 row near line 127.",
+      "fix": "Add docs/domain/execution/run.md to the binding references and to V7. It gains the start and halted subjects in the Commits table, a halt before planning recorded by [vloop] halted, and the guard's exclusions."
+    },
+    {
+      "kind": "runnability",
+      "section": "Worked example",
+      "summary": "Almost every line runs vloop run, and the last block runs vloop init. The verify session cannot run either. The guidelines require an end-to-end test with stub agents named beside each such line, or moving the line to the acceptance section. The example names 'the driver's end-to-end harness' but no test.",
+      "evidence": ".vloop/tmp/plugin/0.15.0-rc.9/skills/create-brief/guidelines.md:60-65.",
+      "fix": "Name the test beside each block, for example cmd/vloop/b51_e2e_test.go TestB51StartCommit, TestB51BaseCheckHalt, TestB51PushDuringRun, TestB51Section. Have the Shape say that task 1 (or task 6) writes them."
+    },
+    {
+      "kind": "consistency",
+      "section": "Behaviour contract / V2",
+      "summary": "V2 says a session that 'leaves the empty plan as it found it' produced no plan, but 'as it found it' is not defined: byte-equal, or no tasks? A session that writes a plan with zero tasks and some other field changed passes the schema (tasks has no minItems). That plan would be stamped, reviewed, and could be accepted as an empty running plan, or count as 'started'.",
+      "evidence": "schemas/state.v2.json:38 ('tasks': array, no minItems). No len(Tasks)==0 check in internal/ outside tests.",
+      "fix": "Define it by content: 'a state.json with no tasks after the plan session is no plan: planning produced no .vloop/state/state.json'."
+    },
+    {
+      "kind": "fact",
+      "section": "Header (Starting point) and V1 step 3",
+      "summary": "The header says the planner pins the ready commit as base. With V1 the planner pins HEAD, which is now the start commit. V1 step 3 gives the empty plan a different base (the commit before the start commit). It is harmless, since the start commit only touches .vloop/state/, but the two bases are not stated.",
+      "evidence": "plugin/skills/plan/SKILL.md:255 ('base is ... the output of git rev-parse HEAD'). V1 step 3 and the worked example's 'base = HEAD^'.",
+      "fix": "Say once that the accepted plan's base is the start commit, and the empty plan's is its parent. Or have the driver stamp the empty plan's base as HEAD after the commit, so both agree. Adjust the Starting point line."
+    }
+  ],
+  "decisions": [
+    "The work branch is made before the base checks, so a failing base check leaves a halted branch. This reverses 'nothing is created when the base fails'. Reasonable, and the constraints let tests pinning the old behaviour change.",
+    "New subjects [vloop] start <run id> and [vloop] halted <run id>. A run-end form [vloop] run <id>/<folder>: <status> already exists (docs/domain/execution/run.md). The new ones are fine because metrics only look at run commits after the plan commit.",
+    "No plan.md for an empty plan. Agree.",
+    "Upstream keys are ignored for every branch, not only the run's. Agree: they run nothing.",
+    "The merge restores the whole .vloop/state with git checkout HEAD. On main's history, only state.json, plan.md and gates/ are ever modified (git log --name-status), so it is safe in practice. Any change main made to an older record would be silently reverted.",
+    "The go-ahead to run a brief also covers pushing its branch and opening its draft PR. This widens the outward-facing rule. The header says the operator asked for it.",
+    "Exit 9 while planning still commits nothing. Agree.",
+    "doctor's row for a halted empty plan is a warning, not a problem. Agree: vloop run does not refuse on warnings.",
+    "The playbook's step 2 (make the branch and commit the brief) stays. Agree.",
+    "The CLAUDE.md paragraph is in English and goes between the interactive paragraph and 'Written by vloop'. Agree."
+  ],
+  "checked": "facts (plan.go functions and order, gitguard and gitcfg ignores, the state/v2 schema accepts status halted and empty tasks, status and doctor formats, section.go structure, OwnedCommits and intervention show matching on '[vloop] plan <id>', the task-subject regex, lastOtherCommit, concepts.md row 9 and the paragraph near line 46, the B48 planning time of 819946 ms), consistency, the repository's rules (P-1, P-2, R-1, R-2, R-4, S-2, S-4, C-4, P-8), runnability against the single go check",
+  "header": "Reviewed 2026-12-05: ASK, 8 findings (1 for the operator)"
+}
+

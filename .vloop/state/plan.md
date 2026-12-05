@@ -1,40 +1,39 @@
-# Plan — B20261204-2208-b50-i203-doctor-versions
+# Plan — B20261205-0915-b51-i209-plan-start-and-merge
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** complete · **4/4 done** · iteration 4
+**Status:** complete · **6/6 done** · iteration 8
 
-**Brief:** `docs/briefs/B20261204-2208-b50-i203-doctor-versions.loop-brief.md` · **Updated:** 2026-12-04T23:47:04Z
+**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T12:10:26Z
 
 ## Progress
 
-- [x] **T1** — Show the versions in doctor and judge the plugin each agent really loads
-- [x] **T2** — Make doctor's and init's marketplace commands match the binary
-- [x] **T3** — Describe the versions and the candidate's plugin commands in the guides
-- [x] **T4** — Close: prove every contract together on the worked example
+- [x] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
+- [x] **T2** — Show an empty plan in vloop status and vloop doctor
+- [x] **T3** — Let the guard ignore what a push or a fetch changes
+- [x] **T4** — Write the merge rule into vloop's section of CLAUDE.md
+- [x] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents · 1 attempt(s)
+- [x] **T6** — Close: prove the whole worked example and every earlier gate together
 
 ## Tasks
 
-### T1 — Show the versions in doctor and judge the plugin each agent really loads
+### T1 — Start every fresh plan with a committed empty plan, and record a halt while planning
 
-`done` · depends on: none
+`done` · 1 attempt(s) · depends on: none
 
-A pasted vloop doctor output does not say which vloop or which plugins produced it, and one plugin at the right version hides an old one that Claude loads instead. This task adds the vloop row, puts the version in the plugin rows (also for an installed agent that no session in use runs on) and makes only the plugin in effect decide. T2 changes the advice in the same rows, so their texts outside V1 and V2 stay as they are here.
+Today the previous brief's finished plan stays visible, in the tree and on the remote, for the first minutes of a run, and a halt while planning leaves nothing committed. This task makes `vloop run` make the work branch, replace the previous plan with an empty `planning` plan of the new brief and commit it as `[vloop] start <run id>` before the base checks (V1), and record every controlled halt before acceptance as a committed `halted` plan that `vloop run` plans again from round 1 (V2). It is the foundation the guard change (T3) and the close (T6) build on; the status and doctor texts for the empty plan are T2's, not this task's.
 
 **Acceptance**
 
-- vloop doctor's first row, in text and in --json, is named vloop and always a pass. Its text is `<version>` for a release or a candidate (also when it has a commit); else `<version> (commit <commit>)`; else, with the commit empty or unknown, `<version> (module <module>)`; else `<version> (commit unknown)`. It is also first with a config that cannot be read.
-- The plugin in effect is the first entry of claude plugin list --json that counts for this repository (as claudePluginMatches says today), is enabled, and that the repository does not opt out of; Copilot's is the first enabled entry named vloop. Only that one decides: an old one listed first gives today's mismatch warning naming its version, although a later one matches.
-- When they pass, the plugin row's text is `<plugin version> (<scope>)`, or the version alone for an entry without a scope, and the copilot plugin row's is `<plugin version>`.
-- For an agent that no session in use runs on, whose CLI is on PATH and whose plugin is in effect, at any version, the row is n/a: `<plugin version> (<scope>) · no session in use runs on claude` (the version alone without a scope), or `<plugin version> · no session in use runs on copilot`, the latter right after the plugin row. With no CLI, no plugin in effect, a list that cannot be read, or a config that cannot be read, the output is today's, with no copilot plugin row.
-- Every other text and result of both rows is unchanged (the mismatch, `installed but not enabled…` and `cannot read…` warnings, and the n/a with no text when an agent in use cannot run), and so are the exit codes, the problem and warning counts and the shape of the --json document.
-- vloop run's preflight prints and refuses what it does today, has no vloop row and runs no plugin list of an agent that no session in use runs on.
-- Violations the review must rule on: a warning or a problem about an agent that no session in use runs on; a second place that tells a release from a candidate; vloop run's preflight listing plugins it does not list today; doctor reading another file of Claude's to find the plugin in effect.
-- Committed Go tests in internal/cli, on the doctor tests' stub environment, cover each form of the vloop row, the two Claude entries in both orders, the project entry of another folder, the passing texts, both agents not in use (listed, not listed, list failing), the config that cannot be read, and the preflight running no new list. Leaving any of this behaviour with no test for the go check to run is a violation.
-- An earlier test changes only where it pins what this contract changes, and only to the new behaviour: the exact doctor output (the vloop row, the passing rows' texts), the test that no copilot runs without a copilot key (it becomes: its failing list adds no row), the plugin n/a text where every session is on copilot and the stub claude lists vloop, and tests that pass a plugin row because any entry matches. The tests that pin the "not available" texts stay as they are.
-- No test that runs doctor can start a real agent: each uses a PATH that holds only stubs and the tools it needs. In cmd/vloop that changes the PATH of the tests that run doctor with the machine's own: b5_e2e_test.go, b20261005_e2e_test.go, b40_mixed_os_test.go, b39_worked_example_test.go and any other found (run_harness_test.go also appends the machine's PATH). b5Binary builds with -buildvcs=false. The tests there that skip on Windows get the same changes.
-- The gate builds vloop from cli.Execute and cli.Build with its fields Version, Commit and Module, which exist today in internal/cli/root.go: they keep their names and meaning.
-- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
+- When `vloop run` plans a brief afresh (with or without --plan-only; not when it resumes an accepted plan or an acceptance), after every refusal that changes nothing (the preflight, unchanged) and before the base checks, it: makes and switches to the work branch `<run id>` on the default branch, with today's refusal when it exists and today's `created and switched to branch <run id>` line (on another branch it stays there); removes `.vloop/state/state.json`, `.vloop/state/plan.md` and `.vloop/state/gates/`, printing today's `the plan <old run id> was for <old brief> — you asked for <brief>: resetting and planning fresh` when there was one; writes the empty plan; and commits exactly those changes as `[vloop] start <run id>`, with no file outside `.vloop/state/` in the commit.
+- The empty plan is a valid state/v2 document: `run_id`, `brief` and `branch` of the new run, `status` `planning`, `iteration` 0, `created` and `updated` now, `shell`, `checks` and `gate_scratch` from the configuration as an accepted plan would have them, `gate_review` {rounds: 0, verdict: ""}, `tasks` [], and `base` the commit the run started from (the start commit's parent). No `plan.md` is written for it.
+- A started plan (no tasks, `status` `planning` or `halted`) is, on `vloop run` naming its brief or on its branch with no brief named, planned again from round 1: the brief check a fresh plan gets (R-4: a draft brief is refused as a fresh plan of a draft brief is today), the base checks, the plan session and acceptance — with no --replan, no new start commit, and never resumed as an accepted plan or as an acceptance.
+- A plan session that removes the plan or leaves one with no tasks produced no plan: the halt is today's `planning produced no .vloop/state/state.json` (exit 1).
+- Every controlled halt after the start commit and before acceptance, other than exit 9, sets `status` `halted` and `updated` now and commits the plan with the run folder as `[vloop] halted <run id>`, its exit code and message unchanged. With no plan loaded or a plan discarded (a base check failing, a plan session failing or producing no plan, a plan not fit after its rounds, a check-gap halt) the committed plan is the empty one; with a plan loaded and stamped in acceptance (a base gate that errors, a gate review session that fails or times out) it is that plan with its tasks, `halted`, and `vloop run` resumes its acceptance with no plan session.
+- Unchanged: a plan the gate review failed twice is saved `blocked` and committed as today; exit 9 while planning commits nothing (HEAD stays the start commit); a run killed while planning commits nothing; the plan commit `[vloop] plan <run id>` and everything after it.
+- Violations the review must rule on: a commit on the default branch by the driver, in any path; a new commit whose subject is `[vloop] plan <run id>`, or a change to how metrics or `vloop intervention show` find a run; a started plan resumed as an acceptance or refused for want of --replan; exit 9 while planning committing anything; the driver pushing, fetching or calling gh.
+- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51BaseCheckHalt, TestB51NoPlanHalt and TestB51AcceptanceHalt, with stub agents and a bare `origin` in a temporary directory, asserting their worked-example blocks' lines that this task owns (commit subjects, the plan's fields, exit codes, the branch). The worked example's acceptance halt (a gate review exiting non-zero) is not a halt today — a non-zero exit is a FAIL verdict sent back to the planner — so TestB51AcceptanceHalt halts in acceptance in a way that halts today, such as a gate review that times out (exit 7). A task that ships this behaviour and leaves no such test is a violation.
+- Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: a halt while planning that committed nothing, a failing base check that created no branch, the commits a run makes before `[vloop] plan`, a plan session that sees no state.json. No test or check is weakened or skipped to pass.
 
 <details><summary>verify command</summary>
 
@@ -44,22 +43,20 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 </details>
 
-### T2 — Make doctor's and init's marketplace commands match the binary
+### T2 — Show an empty plan in vloop status and vloop doctor
 
-`done` · depends on: T1
+`done` · depends on: none
 
-On a candidate, doctor and vloop init suggest the marketplace at stable, so whoever follows them gets the latest release's plugin with the candidate's binary. This task makes the suggested commands name the candidate's own tag, and adds what to do when they install another version, because an agent that already knows the marketplace keeps its old ref. What a repository commits and shares stays at stable, since people on different versions share it.
+Once a run starts with an empty plan (T1), `vloop status` and `vloop doctor` would show it as `0/0 done`, which says nothing useful. This task gives an empty plan (a plan with no tasks) its own exact texts, planning or halted, in status and in doctor's plan row (V3), and keeps the --json shape. It does not depend on T1's code: an empty plan written by hand is enough to exercise it.
 
 **Acceptance**
 
-- In doctor's two "not available" warnings and in init's next steps, the commands are `claude plugin marketplace add mvelosop/vloop@<ref>` and `copilot plugin marketplace add mvelosop/vloop#<ref>`, unquoted, where &lt;ref&gt; is the binary's module version on a candidate (v0.15.0-rc.8) and `stable` on a release and on a build that is neither.
-- On a release or a candidate each of those two warnings ends with `; if that installs another version than <version>, run vloop self-update here`, and init's next steps have the line `  if either installs another version than <version>: vloop self-update, here` right after the Copilot `or, for one session` line.
-- A build that is neither (no module version, a pseudo-version, a + suffix) prints exactly today's texts, whatever its own version says.
-- Nothing else in those texts changes, and the mismatch, not-enabled and cannot-read warnings gain neither a tag nor the new clause.
-- The declaration init and upgrade write in .claude/settings.json still has "ref": "stable", and vloop's section of CLAUDE.md still names stable in both commands, on a candidate too.
-- Violations the review must rule on: stable replaced in the declaration or in the CLAUDE.md section; a pseudo-version or a checkout build's version suggested as a tag; a second place that tells a release from a candidate; any change to self-update.
-- Committed Go tests in internal/cli cover both doctor warnings, whole, for a candidate, a release and neither, and a test of the vloop init command covers its whole next steps for the same three and the declaration still at stable on a candidate. Leaving any of these with no test for the go check to run is a violation.
-- The tests that pin the "not available" texts and init's next steps of a build with no module version stay as they are. The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
+- For a plan with no tasks, `vloop status` prints exactly one line and no task lines: `<run id> — planning · no tasks yet` when it is planning, `<run id> — halted · no tasks yet · vloop run plans it again` when it is halted. While a run holds the lock, the running line (`running: plan for …`) follows that first line, as today.
+- `vloop status --json` keeps its shape for an empty plan: `total` 0, `done` 0, `tasks` [] (an empty array, not null), `run_id` and `status` the plan's.
+- `vloop doctor`'s `plan` row for an empty plan is `✓ plan planning <brief> — no tasks yet` (a pass) when planning, and `! plan halted while planning <brief> — vloop run plans it again` (a warning) when halted, in the text form and in --json alike. The `branch` row does not change.
+- An empty plan is a valid plan for `vloop task validate` (exit 0). Any other plan prints in status and doctor exactly as today.
+- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StatusDoctor (vloop status and vloop doctor on a started plan in planning), and the four texts and the --json shape are covered by committed tests (there or in internal/cli). A task that ships these texts and leaves no such test is a violation.
+- Earlier tests change only where they pin the status of a plan with no tasks, and only to the new text.
 
 <details><summary>verify command</summary>
 
@@ -69,20 +66,19 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 </details>
 
-### T3 — Describe the versions and the candidate's plugin commands in the guides
+### T3 — Let the guard ignore what a push or a fetch changes
 
-`done` · depends on: T2
+`done` · depends on: T1
 
-The guides still describe doctor without its vloop row, and do not tell a candidate user how to install the matching plugin. This task brings the named passages of the concepts guide and the README in line with what T1 and T2 built. It changes documentation only.
+With the start commit in place (T1), the operator can push the work branch and open a draft pull request while the run plans — but a push moves a remote-tracking ref and writes `branch.<name>.remote` and `branch.<name>.merge`, and the guard halts the run with exit 9. This task narrows the guard of S-2 so refs under refs/remotes/ and those two keys, for any branch, no longer halt a run, in every session, gate and check, the base checks included (V4). Everything else the guard watches still halts, with today's messages.
 
 **Acceptance**
 
-- docs/guide/concepts.md, the passage of "Setting up a repository" that lists doctor's rows, names the `vloop` row first, and says that the plugin rows show the version and Claude's also the scope; that the `plugin` row judges the plugin Claude loads, the first enabled one that `claude plugin list` shows for the repository; and that an installed agent that no session in use runs on shows its plugin's version too.
-- That passage no longer says anything T1 made false: that the copilot plugin row appears only where the copilot row does, or that the plugin row is only `no session in use runs on claude` when no session runs on Claude.
-- docs/guide/concepts.md, "Trying a release candidate", "The plugin" bullet says that to install the plugin on a candidate one uses the commands vloop doctor prints, which name the candidate's tag, and that when the marketplace is already added one installs the plugin and runs `vloop self-update`.
-- README.md, "Trying a release candidate", says the same in one sentence and keeps the link to docs/guide/concepts.md#trying-a-release-candidate.
-- The documented install commands stay at stable in both files: none is changed to a candidate's tag.
-- Only these passages change, and no code. The go check (go run ./tools/check), which runs the repository's tests of the guide and the README, passes with no test changed to fit the wording.
+- During every session, gate and check (the base checks included, which run right after the start commit), the guard ignores every ref under refs/remotes/ (created, moved or deleted) and the `.git/config` keys `branch.<name>.remote` and `branch.<name>.merge`, for any branch name. A REFS MOVED listing names no ref under refs/remotes/.
+- Everything else it watches still halts with exit 9 and the same messages: a local branch, a tag, HEAD, any other `.git/config` key (`branch.<name>.rebase`, `remote.<name>.url`, `core.hooksPath` …) and the git hooks. `run.git-config-ignore` and the built-in editor keys stay ignored.
+- Violations the review must rule on: the guard ignoring any ref outside refs/remotes/, or any `.git/config` key but the two named; the driver pushing, fetching or calling gh.
+- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51PushDuringRun (a check pushing with `git push -u origin <run id>` on the base and a plan session running `git fetch origin`: not halted, the plan committed, refs/remotes/origin/&lt;run id&gt; exists, branch.&lt;run id&gt;.remote is origin) and TestB51GuardStillHalts (core.hooksPath, a local branch and branch.&lt;run id&gt;.rebase each halting with exit 9, the last commit `[vloop] start <run id>`). A task that ships this and leaves no such test is a violation.
+- Earlier tests change only where they pin the guard halting on a remote-tracking ref or an upstream key, and only to the new behaviour.
 
 <details><summary>verify command</summary>
 
@@ -92,24 +88,67 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 </details>
 
-### T4 — Close: prove every contract together on the worked example
+### T4 — Write the merge rule into vloop's section of CLAUDE.md
 
-`done` · depends on: T3
+`done` · depends on: none
 
-Each earlier task was judged on its own piece. This one proves that they hold at once, with the brief's worked example line by line and one candidate user going from init to the matching plugin. It fixes what that shows, and leaves the worked example as a committed test.
+Nothing tells a repository that uses vloop how the current plan survives a merge of the default branch; an earlier project resolved it the wrong way and lost task records. This task adds V5's paragraph to vloop's section of CLAUDE.md, which `vloop init` writes and `vloop upgrade` rewrites, so every repository gets the rule. The playbook's commands it points to are T5's.
 
 **Acceptance**
 
-- The T1, T2 and T3 gates pass together, and with them every case of the brief's worked example, its rows compared whole and the vloop row first in each.
-- On a candidate, after vloop init, a 0.14.0 plugin listed for the project before the candidate's own for the user gives the mismatch warning; with the project's at the candidate's version, the rows are `✓ vloop 0.15.0-rc.8` and `✓ plugin 0.15.0-rc.8 (project)`.
-- internal/cli has committed tests that cover every case of the worked example, doctor's and init's; a case that T1 or T2 already left a test for is not duplicated. Leaving a case with no test for the go check to run is a violation.
-- Any fix made here stays within the brief's contract and changes no message the brief does not name; none edits this repository's own CLAUDE.md or .claude/settings.json.
-- The go check (go run ./tools/check) passes, with no new dependency and no earlier test weakened.
+- vloop's section of CLAUDE.md holds this paragraph exactly, once, after the paragraph that starts `In an interactive session you are the operator's hands` and before the `Written by vloop` line, separated from each by one blank line: `When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.`
+- `vloop init` writes it, and `vloop upgrade` writes it into a repository whose section is an older version's, keeping the text outside the markers unchanged.
+- Violation the review must rule on: vloop's section of this repository's own CLAUDE.md edited by hand (`vloop upgrade` writes it, at release); the diff does not touch CLAUDE.md.
+- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51Section (vloop init in a temporary repository, then vloop upgrade in one whose section is an older version's: CLAUDE.md holds the paragraph, once, between the interactive paragraph and `Written by vloop`). Tests that pin the exact section (such as internal/cli/init_test.go and cmd/vloop/b5_e2e_test.go, if they do) change only to the new text.
 
 <details><summary>verify command</summary>
 
 ```sh
 pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
+```
+
+</details>
+
+### T5 — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
+
+`done` · 1 attempt(s) · depends on: T1, T2, T3, T4
+
+The behaviour of T1 to T4 must be what the operator's playbook and the domain documents say. This task adds V5's merge step and V6's draft pull request to `/vloop:operate`, and updates the domain model, the plan and run documents and the guide's concepts for the start commit, the halt while planning and the narrowed guard (V7). It is documentation only; if it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
+
+**Acceptance**
+
+- The playbook's opening rule keeps that merging, pushing, opening pull requests … wait for the operator's explicit go-ahead, every time, and adds that the go-ahead to run a brief also covers pushing its work branch and opening its draft pull request at the start of the run, and nothing else.
+- Section 1 gains a step after `vloop run`: as soon as `vloop status` shows `<run id> — planning`, push the work branch (`git push -u origin <run id>`) and open the pull request as a draft (`gh pr create --draft --head <run id>`), titled with the brief's title, its body linking the brief's ticket from `seeds:` — `Closes #<n>` for a GitHub issue, the issue key for Linear — so the tracker moves the ticket to In progress (in GitHub Projects, the "Pull request linked to issue" workflow enabled in the project). It says pushing during the run is safe because the guard ignores what a push changes, and that with no remote or no gh the step is skipped and the operator told.
+- Section 5 gains, before the squash-merge, V5's step verbatim: the sentence `When the default branch has moved, or the pull request conflicts, bring it in first — a merge, never a rebase — and keep the work branch's current plan whole:`, the four commands `git merge --no-ff --no-commit <default branch>`, `git rm -rqf --ignore-unmatch -- .vloop/state/state.json .vloop/state/plan.md .vloop/state/gates`, `git checkout HEAD -- .vloop/state`, `git commit --no-edit`, one per line in that order, then `Resolve any other conflict before the commit. Then check the outcome, not the flags: the first line of `vloop status` names the work branch's run id.` Its merge step, with the operator's go-ahead, pushes the work branch, marks the pull request ready (`gh pr ready <run id>`; opens it if there is none), and squash-merges as today, with the trailer. Step 2 of section 1 (make the branch, commit the brief there) stays.
+- docs/domain/domain-model.md: S-2 says refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge` are not watched; R-2's note says `vloop run` makes the work branch before the base checks.
+- docs/domain/execution/plan.md: the lifecycle starts at `planning` with the start commit, an empty plan; it has `planning → halted` for a controlled halt while planning and `halted → planning` when `vloop run` plans a started plan again; the text says what V1 and V2 say. docs/domain/execution/run.md: the commits table gains `[vloop] start <run id>` and `[vloop] halted <run id>`; the run folder of a halt while planning is committed with the halt; the guard text matches S-2 (refs/remotes/, `branch.<name>.remote`, `branch.<name>.merge`); a started plan is planned again, and a halted or planning plan with tasks resumes acceptance.
+- docs/guide/concepts.md: the exit-code table's row 9 and the exit 9 paragraph near line 46 name the refs and keys the guard ignores; the plan section says a run starts with an empty plan committed. docs/guide/commands.md is regenerated only if a help text changed.
+- Every statement matches what T1–T4 built; no document promises a status, an exit code or a commit the code does not make. Nothing outside these documents and the playbook changes.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
+```
+
+</details>
+
+### T6 — Close: prove the whole worked example and every earlier gate together
+
+`done` · depends on: T1, T2, T3, T4, T5
+
+Each earlier task was judged on its own part; this task proves they hold together on the brief's worked example, block by block, with stub agents. It reconciles cmd/vloop/b51_e2e_test.go with the worked example line by line, filling any assertion an earlier task left out, and fixes what a block shows broken. Its gate runs every scenario at once, the status and doctor texts during a real run included.
+
+**Acceptance**
+
+- `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51PushDuringRun, TestB51GuardStillHalts, TestB51BaseCheckHalt, TestB51NoPlanHalt, TestB51AcceptanceHalt, TestB51StatusDoctor and TestB51Section, each asserting every line of its worked-example block (TestB51AcceptanceHalt with a halt that halts, as T1 states), and the `go` check runs them and passes.
+- During a run, the plan session sees `vloop status` print `<run id> — planning · no tasks yet` followed by the running line, and doctor's plan row `✓ plan planning <brief> — no tasks yet`; after a halt while planning, status prints `<run id> — halted · no tasks yet · vloop run plans it again` and doctor `! plan halted while planning <brief> — vloop run plans it again`.
+- Every earlier task's acceptance still holds; any fix this task makes stays within the brief's contract and changes no earlier test except to the new behaviour.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T6/gate.ps1
 ```
 
 </details>

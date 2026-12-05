@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 2.2859122,
+  "duration_ms": 358270,
+  "effort": null,
+  "ended": "2026-12-05T09:24:18Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "opus",
+  "models_used": {
+    "claude-opus-5-5": {
+      "cache_creation_input_tokens": 111957,
+      "cache_read_input_tokens": 3319821,
+      "cost_usd": 2.2859122,
+      "input_tokens": 78,
+      "output_tokens": 36299
+    }
+  },
+  "permission_denials": [
+    {
+      "file_path": "~/.claude/projects/-Users-USER-source-personal-vloop/0e18c51a-b887-4be0-ab2b-fdcc45f11b1c/tool-results/bfqbkyyyx.txt",
+      "tool_name": "Read"
+    }
+  ],
+  "phase": "review-brief",
+  "run_id": "B20261205-0915-b51-i209-plan-start-and-merge",
+  "schema": "session/v5",
+  "started": "2026-12-05T09:18:19Z",
+  "turns": 40,
+  "wall_ms": 359034
+}
