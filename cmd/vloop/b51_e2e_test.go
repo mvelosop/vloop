@@ -214,6 +214,44 @@ func TestB51AcceptanceHalt(t *testing.T) {
 	}
 }
 
+// A brief with a journal, planned with --replan and halted while planning, is
+// planned again with no --replan, named or not.
+func TestB51ReplannedStartedPlanNeedsNoReplan(t *testing.T) {
+	t.Parallel()
+	for name, args := range map[string][]string{"no brief": nil, "named": {runBrief}} {
+		t.Run(name, func(t *testing.T) {
+			r := b51Repo(t, "false")
+			r.write(".vloop/state/journals/"+runID+".md", "# Journal\n")
+			r.commitAll("an earlier run of the brief")
+			r.scripted(planJSON(t, planTask("T1", nil)), defaultScript)
+			wantExit(t, r.vloop("run", "--plan-only", "--replan", runBrief), 1)
+			r.wantHaltedEmpty()
+
+			r.write(".vloop/config.toml", runCheckConfig)
+			r.commitAll("the check fixed")
+			wantExit(t, r.vloop(append([]string{"run", "--plan-only"}, args...)...), 0)
+			r.wantSubject(b51Plan)
+		})
+	}
+}
+
+// A started plan is planned again from round 1: the plan sessions of the run
+// that halted do not count when acceptance is resumed later.
+func TestB51PlanningAgainStartsAtRoundOne(t *testing.T) {
+	t.Parallel()
+	r := b51Repo(t, "true")
+	r.scripted(planJSON(t, planTask("T1", nil)),
+		strings.Replace(defaultScript, `cp "$dir/plan.json" .vloop/state/state.json`,
+			`if [ -f "$dir/planned" ]; then cp "$dir/plan.json" .vloop/state/state.json; fi; touch "$dir/planned"`, 1)+
+			`if [ "$PHASE" = gate-review ] && [ "$ATTEMPT" = 1 ]; then exec sleep 120; fi
+`)
+	wantExit(t, r.vloop("run", "--plan-only", runBrief), 1)
+	wantExit(t, r.runWith([]string{"VLOOP_RUN_SESSION_TIMEOUT=1"}, "--plan-only"), 7)
+	res := r.vloop("run", "--plan-only")
+	wantExit(t, res, 0)
+	wantIn(t, "stdout", res.out, "resuming acceptance of "+runID+": round 1")
+}
+
 // Exit 9 while planning commits nothing.
 func TestB51RefsMovedCommitsNothing(t *testing.T) {
 	t.Parallel()

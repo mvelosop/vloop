@@ -565,7 +565,9 @@ func (p *Planner) preflight() (planPreflight, error) {
 		if err != nil {
 			return planPreflight{}, halt(ExitPreflight, "%v", err)
 		}
-		if err := brief.Plannable(root, briefPath, brief.SetFor(lang.Value), p.Replan); err != nil {
+		// A started plan is planned again with no --replan: a journal it has is
+		// that of the run --replan already let through.
+		if err := brief.Plannable(root, briefPath, brief.SetFor(lang.Value), p.Replan || started); err != nil {
 			return planPreflight{}, halt(ExitPreflight, "%v", err)
 		}
 	}

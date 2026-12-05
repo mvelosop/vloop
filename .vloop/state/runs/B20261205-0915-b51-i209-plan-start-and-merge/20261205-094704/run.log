@@ -31,3 +31,10 @@ committing the plan
    check go
    review T1 · 1m28s · $0.52 · run $7.71 / $40.00
    review: FAIL
+── iteration 2 (2 this run) · T1 · 0/6 done ──
+   Start every fresh plan with a committed empty plan, and record a halt while planning
+   work T1 · 6m19s · $0.40 · run $8.10 / $40.00
+   check go
+   review T1 · 1m19s · $0.45 · run $8.55 / $40.00
+   review: PASS
+   T1 done

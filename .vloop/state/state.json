@@ -5,9 +5,9 @@
   "base": "91cc405e54cb7199964613b4919e05a289e53b7f",
   "branch": "B20261205-0915-b51-i209-plan-start-and-merge",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-05T10:03:23Z",
-  "updated": "2026-12-05T10:45:58Z",
+  "updated": "2026-12-05T10:58:19Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -65,9 +65,9 @@
         "Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: a halt while planning that committed nothing, a failing base check that created no branch, the commits a run makes before `[vloop] plan`, a plan session that sees no state.json. No test or check is weakened or skipped to pass."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 1,
-      "notes": "A started plan of a brief that has a journal (planned with --replan, then halted or left planning) is refused by a plain `vloop run`: preflight in internal/driver/plan.go passes p.Replan=false to brief.Plannable, so 'already run' counts; the contract says it is planned again with no --replan. No test covers it."
+      "notes": ""
     },
     {
       "id": "T2",

@@ -1,0 +1,449 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261205-0915-b51-i209-plan-start-and-merge.loop-brief",
+  "run_id": "B20261205-0915-b51-i209-plan-start-and-merge",
+  "status": "ready",
+  "merged": null,
+  "tasks": {
+    "planned": 6,
+    "done": 0,
+    "blocked": 0,
+    "first_pass": 0,
+    "estimate": {
+      "min": 5,
+      "max": 6
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 190,
+      "test": 247,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 29,
+        "test": 21,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 190,
+      "test": 247,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 29,
+        "test": 21,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 1.3,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 1145072,
+    "work_ms": 1057016,
+    "review_ms": 88056,
+    "plan_ms": 898300,
+    "gates_ms": 65750,
+    "checks_ms": 218445,
+    "gate_review_ms": 678190,
+    "wall_ms": null
+  },
+  "rate": {
+    "code_per_min": 9.955705842078054,
+    "code_test_per_min": 22.89812343677952
+  },
+  "cost": {
+    "total_usd": 7.705332799999999,
+    "plan_usd": 4.5967682,
+    "work_usd": 1.2120881000000001,
+    "review_usd": 0.5247223,
+    "gate_review_usd": 1.3717542,
+    "per_1000_code_lines_usd": 40.55438315789473
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 228,
+    "output": 161834,
+    "cache_read": 11225967,
+    "cache_creation": 666389,
+    "cache_hit_ratio": 0.9439468327488795
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null
+  },
+  "defects": {
+    "in_loop": 1,
+    "operator": 0,
+    "escaped": 0,
+    "total": 1,
+    "removal_efficiency": 1
+  },
+  "interventions": {
+    "total": 0,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 0
+    }
+  },
+  "instructions": {
+    "plan": 4999,
+    "gate_review": 2416,
+    "work": 2483,
+    "review": 2504,
+    "verify": 2157,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 7,
+  "iterations": 1,
+  "iterations_per_closed": null,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 190,
+        "test": 247,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 29,
+          "test": 21,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 1145072,
+      "cost_usd": 1.7368104,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.3,
+      "per_1000_code_lines_usd": 9.141107368421054
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T5",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T6",
+      "area": null,
+      "kind": "test",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 765310,
+      "cost_usd": 4.1528038,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 50,
+      "permission_denials": 3,
+      "denials": [
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/4bb253be-9a91-47c2-abc7-b57ad2399d58/tool-results/brf31shaw.txt"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop \u0026\u0026 mkdir -p .vloop/state/gates/T5 \u0026\u0026 cat \u003e .vloop/state/gates/T5/gate.ps1 \u003c\u003c'EOF'\n# T5 - V5's playbook step, V6 and V7: the playbook and the documents.\n. (Join-Path $PSScrip…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop \u0026\u0026 python3 - \u003c\u003c'EOF'\np='.vloop/state/gates/T1/b51.go'\ns=open(p).read()\na='''\t\tc := h.newCase(\"exit 0\")\n\t\tr := c.vloop([]string{\"FAKE_PLAN_GIT=fetch -q origin;\" + k.git}'''\na…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 332304,
+      "cost_usd": 0.589591,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 18,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; sed -n 217,240p docs/domain/domain-model.md; sed -n 21,36p plugin/skills/operate/SKILL.md; sed -n 156,180p plugin/skills/operate/SKILL.md; sed -n 40,50p docs/guide/concepts…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 132990,
+      "cost_usd": 0.44396440000000004,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 13,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop; f=.vloop/state/gates/T1/b51.go; sed -i '' -e 's|^// at is the offset|// offset is the offset|' -e 's|^func at(text|func offset(text|' -e 's|:= at(s1,|:= offset(s1,|' -e 's|…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 345886,
+      "cost_usd": 0.7821632000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 25,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "mkdir -p .vloop/tmp/gr2/repo \u0026\u0026 git archive HEAD | tar -x -C .vloop/tmp/gr2/repo \u0026\u0026 rm -rf .vloop/tmp/gr2/repo/.vloop/state/gates \u0026\u0026 cp -R .vloop/state/gates .vloop/tmp/gr2/repo/.vloop/state/gates \u0026\u0026 …"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 1057016,
+      "cost_usd": 1.2120881000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 34,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop \u0026\u0026 go test ./internal/cli -run TestTaskGate 2\u003e\u00261 | head -40; env -u VLOOP_PLAN_SHA256 go test ./internal/cli -run TestTaskGate -count=1 2\u003e\u00261 | tail -5; git stash list"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261205-0915-b51-i209-plan-start-and-merge/20261205-094704",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 88056,
+      "cost_usd": 0.5247223,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 17,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}
