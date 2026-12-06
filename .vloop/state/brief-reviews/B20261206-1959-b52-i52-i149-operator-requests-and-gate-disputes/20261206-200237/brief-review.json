@@ -1,0 +1,122 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief",
+  "verdict": "ASK",
+  "findings": [
+    {
+      "kind": "decision",
+      "section": "E5 — a replacement the driver can check (condition 3)",
+      "summary": "ASK. The check 'fails on the plan's base' is empty for any task that builds on earlier tasks. On the base, the earlier tasks' code is missing, so almost any replacement fails there. Example: T5's new gate is 'go build ./... && vloop <command T2 added> --help'. It fails on the base, passes on the work and asserts nothing about T5. A fresh checkout of the base also lacks ignored dependencies (node_modules, venvs), so in other repositories it can fail for the wrong reason. The rejected option 'trusting the ruling alone' is what this check was supposed to prevent.",
+      "evidence": "internal/driver/acceptance.go:42-113 (baseGates runs in the working tree at planning, where the base is what every gate should fail on; mid-run, the plan's base lacks every done task's work). Only the gate review (P-8 judgement) and verify stand between a weakened gate and done.",
+      "fix": "Operator chooses: (a) keep the plan's base and say in E5 and in the verify skill that condition 3 only proves the gate is not trivially true, so the gate review and verify judge intent (recommended: smallest change, and verify already judges every by: loop entry); or (b) also require the gate to fail on the work with this task's changed paths restored to their base content, which catches gates that only test earlier tasks."
+    },
+    {
+      "kind": "runnability",
+      "section": "Shape — tasks 1, 2, 3 against the go check",
+      "summary": "Task 1 adds run.gate-dispute, but its configuration.md row is task 8's (E8). Two existing tests require every config key and its valid values to be in configuration.md, so the go check goes red after task 1 and stays red until task 8. Tasks 2 and 3 also change the generated docs/guide/commands.md (vloop run's help, the new 'vloop task resume' and its flags), which tests pin. And three tests pin the schema list, not one.",
+      "evidence": "internal/cli/guide_test.go:135-142 (TestGuideConfigurationNamesEveryKey); internal/cli/commands_doc_test.go:41-50 (CoversKeysAndPresets, names values) and :14-20 (commands.md must equal the generated page); guide_test.go:147-163 (every command and flag in commands.md). Schema list pinned in embed_test.go:16-20 (count 28), internal/cli/schema_test.go:13-19, internal/schema/schema_test.go:70.",
+      "fix": "Move the run.gate-dispute row of configuration.md into task 1. Say that tasks 2 and 3 regenerate docs/guide/commands.md with go generate ./... . In E1, say 'the three tests that pin the schema list (and the embedded count) change only to add them'."
+    },
+    {
+      "kind": "consistency",
+      "section": "E6 / E4 / E5 — iteration outcome and schema",
+      "summary": "Only a concurred request gets the outcome needs_operator. The brief never gives the iteration outcome of a dispute that goes to the operator (halt, escalate, second dispute, failed replacement); today it is 'blocked'. If it stays 'blocked', repeatBlocked and the outcome-based paths treat it as a blocked claim. Also, 'the schema version stays iteration/v3' is wrong: records without a second review are written as iteration/v2. So needs_operator must go into the outcome enum of both v2 and v3.",
+      "evidence": "internal/driver/iterate.go:583-590 (rec schema iteration/v2, v3 only when second != nil); :1055-1059 (repeatBlocked keys on OutBlocked); schemas/iteration.v2.json:13 and iteration.v3.json:13 (outcome enums).",
+      "fix": "Pin: every iteration that leaves its task awaiting-operator has outcome needs_operator. Pin: the new fields and the needs_operator value extend both iteration/v2 and iteration/v3, with no new version."
+    },
+    {
+      "kind": "consistency",
+      "section": "E2 — how resume reads the request and the dispute",
+      "summary": "resume rebuilds its intervention by parsing the task's free-text notes. Nothing makes that reliable. The dispute line is 'gate disputed: <reason> — <evidence>', so splitting fails when the reason contains ' — '. Session text with newlines breaks 'one per line'. 'vloop task note' replaces notes freely in between. No behaviour is given for notes it cannot parse.",
+      "evidence": "internal/driver/iterate.go:724 (dispute text joined with ' — ', masked, not single-lined); internal/cli/task_amend.go:61-62 ('vloop task note' replaces a task's notes).",
+      "fix": "Recommended: the driver stores the request or dispute in an optional structured task field (e.g. awaiting: {source, fields, reason}) in state/v2, which E1 already extends, and resume reads that. Otherwise pin single-lining, a split on the first ' — ', and an error message with exit 1 when the notes cannot be parsed."
+    },
+    {
+      "kind": "consistency",
+      "section": "E2 — the intervention for a declined dispute",
+      "summary": "With --decline on a dispute, the operator says the gate stands. The intervention is still kind verification-finding, origin plan. IsFinding counts that as a plan defect caught by the operator, so every declined dispute adds a defect that does not exist.",
+      "evidence": "internal/metrics/defects.go:180-182 (IsFinding: kind verification-finding with an origin), :187-193 (counted as operator-caught).",
+      "fix": "For --decline on a dispute: kind halt, no origin (or origin work). Keep verification-finding with origin plan for --note only."
+    },
+    {
+      "kind": "decision",
+      "section": "E3 reject / E4 uphold — how they count as defects",
+      "summary": "An upheld dispute and a rejected request both get the outcome 'rejected' with no verdict.json. Derive counts each as 'review rejected', origin work, found by review. For an upheld dispute the gate held and the gate review ruled, not the review. The brief does not say whether this is what the operator wants in the defect matrix.",
+      "evidence": "internal/metrics/defects.go:81-84 (a rejected outcome with no verdict findings becomes a work bug found by review).",
+      "fix": "List under 'Decided here' how each one counts. Recommended: upheld dispute = work bug found by the gate; rejected request = work bug found by the review."
+    },
+    {
+      "kind": "runnability",
+      "section": "Worked example — the real-data line",
+      "summary": "'every existing brief's text report is byte-identical to main's' is said to be covered by a unit test, but no unit test can produce main's output. There are no metrics golden files, and a golden written by the same task proves nothing.",
+      "evidence": "internal/metrics/*_test.go have no golden or base comparison; the line sits under 'Covered by unit tests the plan names'.",
+      "fix": "Make it the gate of task 6. The gate builds the binary of the pinned base in a temp worktree and diffs 'vloop metrics' text output for every consumed brief against the work's binary. Or restate it as something a test can assert: no record has gate_dispute or operator_request, every escalations count is 0, and no escalations line appears."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example — TestB52RequestConcurred",
+      "summary": "Each block is its own end-to-end test. In this one, T1 and T2 done and then T3's concurred request reach iteration 3, not 6, unless the stubs add iterations the block does not describe. A literal 'iteration 6' would make the test either wrong or forced.",
+      "evidence": "The worked example's status line '… 2/4 done · 0 blocked · 1 awaiting the operator · iteration 6' under TestB52RequestConcurred.",
+      "fix": "Use 'iteration 3', or describe the earlier iterations that lead to 6."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example / Constraints ('each ruling and each E5 condition is seen to fail in a test, as the worked example lists')",
+      "summary": "The worked example covers only two of E5's five failure lines ('passes on the base', 'runs the check'). It has no shape problem, 'changes the tree on the base' or 'fails on the work'. It also has no escalate ruling, no missing or invalid ruling (counts as escalate), no 'resume --decline', and no resume of a dispute (the verification-finding intervention). The constraint points at the example, so these cases are never pinned.",
+      "evidence": "Worked example blocks TestB52DisputeReplaced … TestB52Resume; E5 'One fails' list.",
+      "fix": "Add the blocks, or name the unit tests that cover each case, with their printed lines."
+    },
+    {
+      "kind": "consistency",
+      "section": "E4 — the ruling session's inputs",
+      "summary": "The driver leaves 'the dispute and that output in .vloop/tmp/', but the file names are not given. The driver (task 5) and the gate-review skill (task 7) are written by different sessions and must agree on them.",
+      "evidence": "E4 'auto' bullet; guidelines.md 'Literal values stay literal'.",
+      "fix": "Name the files, e.g. .vloop/tmp/gate-dispute.json ({task, reason, evidence}) and .vloop/tmp/gate-dispute.log (the gate's output on the work)."
+    },
+    {
+      "kind": "consistency",
+      "section": "E1 / 'What does not change'",
+      "summary": "'Only the driver and vloop task resume set it or clear it' contradicts 'task reset does not change'. Today reset sets any task to pending with zero attempts, awaiting-operator included, and records no intervention.",
+      "evidence": "internal/state/amend.go:63-71 (Reset: Status pending, Attempts 0, any status).",
+      "fix": "Say that reset also clears awaiting-operator, with no intervention, as today (recommended), or that reset refuses it."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example — the config line",
+      "summary": "'refused as an invalid value, exit 2, listing auto, halt' describes the message instead of giving it.",
+      "evidence": "internal/config/config.go:176-179 builds: invalid value \"sometimes\" for run.gate-dispute: want one of auto, halt",
+      "fix": "Write the line literally: vloop: invalid value \"sometimes\" for run.gate-dispute: want one of auto, halt (exit 2; check the 'vloop:' prefix by running the command)."
+    },
+    {
+      "kind": "rule",
+      "section": "E3 / E8",
+      "summary": "S-3 says the review judges 'from the diff and the acceptance, not from the proposal's summary'. Ruling on a request means reading the proposal's operator_request, yet E8 does not touch S-3.",
+      "evidence": "docs/domain/domain-model.md S-3.",
+      "fix": "E8: add to S-3 (or session.md) that the review rules on an operator_request against the diff and the rules, not on the request's say-so."
+    },
+    {
+      "kind": "fact",
+      "section": "Executive summary / 'Why this shape'",
+      "summary": "The run logs show 16 dispute halts on 15 tasks: B46's T6 disputed in two runs. Also, '15 of 15 disputes the dispute was right' conflicts with 'in one nothing needed changing'. The 12/2/1 split by folder or command was not verified.",
+      "evidence": "grep 'GATE DISPUTE' .vloop/state/runs/*/*/run.log: 16 lines; B20261126-1818-b46-i153-copilot-model-ids has T6 in runs 20261126-184309 and 20261126-200133.",
+      "fix": "Say '16 halts on 15 tasks' and reconcile the 'right' count (14 of 15, or explain the one case)."
+    }
+  ],
+  "decisions": [
+    "Exit 10 leaves the plan status 'blocked', with no new plan status. Sound.",
+    "A loop replacement goes straight on to the checks and review in the same iteration. Sound.",
+    "An upheld dispute and a rejected request charge an attempt; escalation, a concurred request and halt charge none. Sound. See the finding on how they count as defects.",
+    "Declining a request charges no attempt, and a new request after a decline is ruled again. Fine. Note it can loop until the convergence or max-iterations budget ends the run.",
+    "The base checkout is the driver's, outside the tree. Fine, but see the ASK on what 'fails on the base' proves.",
+    "No new schema versions; an older vloop cannot read a plan that holds the new values. Acceptable, since the binary and plugin move together (B48). The iteration claim needs the v2 fix.",
+    "Ruling sessions' time and cost count under the 'gate review' and 'review' phases. Fine. The metrics text's gate-review figure will then mix plan-time and run-time gate reviews.",
+    "resume commits nothing. Consistent with 'task verify'.",
+    "The intervention for a dispute is kind verification-finding, origin plan, automatable partly. This is in the contract but was not listed as decided. Fix the decline case (finding).",
+    "A loop replacement records no intervention and is counted only through gate_history (by: loop) and E6. The plan defect it fixes appears only as reclassified gate failures (M-4). Acceptable, but say so.",
+    "A second dispute goes to the operator only after an uphold or a replace, not after an escalation. Reasonable.",
+    "run.gate-dispute defaults to auto, changing behaviour for every repository that upgrades. This is the operator's decision. No task writes the release note; it is the operator's at release."
+  ],
+  "checked": "facts: iterate.go (dispute branches, stall rule, repeatBlocked, iteration schema versions), acceptance.go baseGates, gateshape.go, fixtures.go RecordGate (by hard-coded operator), intervention Add/Kinds/Origins, defects.go Derive and IsFinding, status line and JSON, exit codes 2-9 and 10 free, run --help text, fence/*.json deny 'vloop task verify', state/proposal/iteration/metrics schemas (no additionalProperties limits; enums to extend), budget ceilings, config error text, domain IDs cited, dispute counts from run logs. consistency: sections against each other and the worked example. rules: CLAUDE.md, guidelines.md, vloop-architect additions, P-2/P-4/P-8/S-3/S-4/R-1/R-3/M-4. runnability: task order against the go check (config, commands and schema-list tests). Preflight not redone.",
+  "header": "Reviewed 2026-12-06: ASK, 14 findings (1 ask)"
+}
+
