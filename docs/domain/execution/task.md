@@ -34,14 +34,12 @@ stateDiagram-v2
   pending --> done : gates pass and review PASS
   pending --> pending : gate_fail, review_fail or blocked — attempts+1, notes = why
   pending --> blocked : attempts reach the maximum (3)
-  pending --> awaiting_operator : a concurred operator request, or a dispute that reaches the operator
-  awaiting_operator --> pending : task resume or task reset (operator)
   blocked --> pending : task reset (operator)
   done --> pending : task reset (operator)
   done --> [*]
 ```
 
-A task is `awaiting-operator` (written `awaiting_operator` in the diagram) when
+A task is `awaiting-operator` when
 the loop cannot go on without a person: it carries an `escalation` (source,
 summary, trigger, notes) that says what is needed. It leaves that state to
 `pending` by `vloop task resume`, which records the operator's answer as an

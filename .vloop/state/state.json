@@ -5,9 +5,9 @@
   "base": "c15dc059eb874934770d36d1ada77184f7208f10",
   "branch": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
   "status": "running",
-  "iteration": 10,
+  "iteration": 11,
   "created": "2026-12-06T20:54:00Z",
-  "updated": "2026-12-06T23:18:38Z",
+  "updated": "2026-12-06T23:26:28Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -381,9 +381,9 @@
         "No mermaid block is removed or redrawn here (that is T9); any test pinning these documents' text (e.g. internal/cli/readme_test.go, guide_test.go) is updated only to the new text, and the go check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T8/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 2,
-      "notes": "task.md's stateDiagram-v2 block was redrawn with two new transitions, though the diagrams belong to T9 and the task says text only"
+      "notes": ""
     },
     {
       "id": "T9",

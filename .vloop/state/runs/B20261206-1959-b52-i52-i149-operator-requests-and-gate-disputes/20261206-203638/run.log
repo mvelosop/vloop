@@ -81,3 +81,10 @@ committing the plan
    check go
    review T8 · 0m20s · $0.13 · run $11.72 / $40.00
    review: FAIL
+── iteration 11 (11 this run) · T8 · 7/10 done ──
+   Update the documents' text: the domain, the guide and the README
+   work T8 · 2m28s · $0.15 · run $11.88 / $40.00
+   check go
+   review T8 · 0m20s · $0.10 · run $11.98 / $40.00
+   review: PASS
+   T8 done

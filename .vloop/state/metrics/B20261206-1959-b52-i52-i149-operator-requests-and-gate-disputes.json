@@ -17,52 +17,52 @@
   "size": {
     "delivered": {
       "code": 908,
-      "test": 1405,
+      "test": 1406,
       "docs": 136,
       "other": 6,
       "deleted": {
         "code": 49,
-        "test": 18,
+        "test": 19,
         "docs": 17,
         "other": 0
       }
     },
     "churn": {
       "code": 918,
-      "test": 1405,
+      "test": 1406,
       "docs": 136,
       "other": 6,
       "deleted": {
         "code": 59,
-        "test": 18,
+        "test": 19,
         "docs": 17,
         "other": 0
       }
     },
-    "test_code_ratio": 1.5473568281938326,
+    "test_code_ratio": 1.5484581497797356,
     "rework": 1.0110132158590308
   },
   "time": {
-    "agent_ms": 5125765,
-    "work_ms": 4813619,
-    "review_ms": 312146,
+    "agent_ms": 5170873,
+    "work_ms": 4838329,
+    "review_ms": 332544,
     "plan_ms": 1143783,
-    "gates_ms": 90634,
-    "checks_ms": 2008281,
+    "gates_ms": 91280,
+    "checks_ms": 2234227,
     "gate_review_ms": 198024,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 10.628657380898266,
-    "code_test_per_min": 27.074982953763975
+    "code_per_min": 10.535938515604618,
+    "code_test_per_min": 26.8503983756708
   },
   "cost": {
-    "total_usd": 11.484394199999999,
+    "total_usd": 11.723690399999999,
     "plan_usd": 5.565890799999998,
-    "work_usd": 4.3461654,
-    "review_usd": 1.0886201999999998,
+    "work_usd": 4.4542361,
+    "review_usd": 1.2198456999999998,
     "gate_review_usd": 0.4837178000000001,
-    "per_1000_code_lines_usd": 12.648011233480174
+    "per_1000_code_lines_usd": 12.911553303964755
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 650,
-    "output": 238472,
-    "cache_read": 22707328,
-    "cache_creation": 1011174,
-    "cache_hit_ratio": 0.9573414766261458
+    "input": 672,
+    "output": 242079,
+    "cache_read": 23001790,
+    "cache_creation": 1054608,
+    "cache_hit_ratio": 0.956134308957824
   },
   "models": {
     "plan": [
@@ -122,10 +122,10 @@
     "gate-review": null
   },
   "defects": {
-    "in_loop": 2,
+    "in_loop": 3,
     "operator": 0,
     "escaped": 0,
-    "total": 2,
+    "total": 3,
     "removal_efficiency": 1
   },
   "interventions": {
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 7,
-  "iterations": 9,
-  "iterations_per_closed": 1.2857142857142858,
+  "iterations": 10,
+  "iterations_per_closed": 1.4285714285714286,
   "by_task": [
     {
       "id": "T1",
@@ -335,21 +335,21 @@
       "id": "T8",
       "area": null,
       "kind": "docs",
-      "attempts": 1,
+      "attempts": 2,
       "churn": {
         "code": 0,
-        "test": 0,
+        "test": 1,
         "docs": 49,
         "other": 0,
         "deleted": {
           "code": 0,
-          "test": 0,
+          "test": 1,
           "docs": 13,
           "other": 0
         }
       },
-      "agent_ms": 486835,
-      "cost_usd": 0.22704930000000004,
+      "agent_ms": 531943,
+      "cost_usd": 0.4663455,
       "models": [
         "claude-sonnet-5-5"
       ],
@@ -773,6 +773,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 13,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638",
+      "seq": 19,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 10,
+      "task": "T8",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 24710,
+      "cost_usd": 0.10807069999999999,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638",
+      "seq": 20,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 10,
+      "task": "T8",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 20398,
+      "cost_usd": 0.1312255,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

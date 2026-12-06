@@ -76,3 +76,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Domain model, task/run/session docs, guide concepts and README describe awaiting-operator, exit 10, operator_request, the gate review's rulings and by: loop replacement. The guide exit-code test now expects 10.
 - **Files:** docs/domain/domain-model.md, docs/domain/execution/task.md, docs/domain/execution/run.md, docs/domain/execution/session.md, docs/guide/concepts.md, README.md, internal/cli/readme_test.go
 - **Notes for next iteration:** Previous attempt failed the go check only because TestGuideExitCodesMatchDriver's can-return list lacked driver.ExitNeedsOperator; added it (contract: exit 10 needs the operator). No mermaid redrawn (T9).
+
+## T8 — Update the documents' text: the domain, the guide and the README
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Reverted the two awaiting_operator transitions the previous attempt added to task.md's mermaid block (diagrams are T9's) and dropped the prose that referred to them; the text changes stay.
+- **Files:** docs/domain/execution/task.md
+- **Notes for next iteration:** Only the mermaid hunk in task.md was undone; the awaiting-operator text, other documents and readme_test.go change from the previous attempt are kept. The lifecycle diagram still lacks awaiting-operator until T9 redraws it.
