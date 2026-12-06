@@ -17,25 +17,7 @@ until the plan is complete or the driver halts.
 
 ## One iteration
 
-```mermaid
-sequenceDiagram
-  participant D as Driver
-  participant W as Work session
-  participant G as Gates
-  participant R as Review session
-  D->>D: pick the next pending task whose dependencies are done
-  D->>W: /work T<n> (fresh session)
-  W-->>D: proposal (done | blocked)
-  D->>G: run every done task's gate, and T<n>'s
-  alt a gate fails
-    D->>D: gate_fail — attempts+1, notes = the gate log
-  else gates pass
-    D->>R: /review T<n> (fresh session)
-    R-->>D: verdict (PASS | FAIL, findings)
-  end
-  D->>D: apply the outcome to the plan, append the journal
-  D->>D: one commit: code + plan + journal + telemetry
-```
+![One iteration: a work session proposes; a done claim goes through the gates and a review, a gate dispute is ruled by the gate review (uphold, replace or to the operator), an operator request by the review (concur or reject).](../images/iteration-light.svg)
 
 ## Who writes what
 

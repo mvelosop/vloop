@@ -30,7 +30,7 @@ A loop starts from a **brief** and runs on its own until it is done or halts:
 Before any of this, `vloop brief review <brief>` can run one more session, which
 reviews the brief itself.
 
-![The seven session types the driver starts, in order. Before the run: review-brief, optional. Once per run: plan, then gate-review. For each task: work, review and, optionally, second-review. When every task is done: verify. Between them the driver runs the gates and checks and makes the commits.](images/session-types-light.svg)
+![The seven session types the driver starts, in order. Before the run: review-brief, optional. Once per run: plan, then gate-review. For each task: work, then the gates, checks, review and, optionally, second-review; the gate review rules on a dispute and the review on an operator request, with the path to awaiting-operator. When every task is done: verify.](images/session-types-light.svg)
 
 Every session is a fresh agent session (Claude Code or Copilot CLI, according to
 `agent.<kind>`) with no memory; the sessions share only files in the

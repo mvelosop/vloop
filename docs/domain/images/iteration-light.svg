@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 910" width="1100" height="910" role="img"
+     aria-label="One iteration of the vloop driver. The driver picks the next pending task whose dependencies are done and starts a fresh work session for it. The work session writes a proposal: done, blocked, a gate dispute or an operator request. The proposal goes one of three ways. A done claim: the driver runs every done task's gate and the task's own, and if a gate fails the iteration ends as gate_fail with one more attempt and no review; if the gates pass a review session returns a verdict, PASS makes the task done and FAIL is a review_fail with one more attempt and the findings as notes. A gate dispute: the driver runs the gate, then a gate-review session rules. It can uphold the gate, which means the work was wrong and an attempt is charged; replace the gate, which the driver checks as E5 and then runs the gates and the review as for a done claim; or send the dispute to the operator, who finds the task awaiting-operator with no attempt charged. An operator request: a review session rules on it. It can concur, which leaves the task awaiting-operator with no attempt charged, or reject, which charges an attempt because the worker was wrong. Last, the driver applies the outcome to the plan, appends the journal and makes one commit with the code, the plan, the journal and the telemetry. Sessions are amber and the driver's steps and files are green.">
+  <style>
+    text    { fill: #16191f; font-family: "Public Sans Variable", "Public Sans", system-ui, "Segoe UI", sans-serif; font-size: 15px; }
+    .mono   { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .label  { font-size: 13.5px; letter-spacing: 2.5px; fill: #46505e; }
+    .note   { font-size: 14px; fill: #46505e; }
+    .wire   { fill: none; stroke: #6b7482; stroke-width: 1.5; }
+    .head   { fill: #6b7482; }
+    .proc   { fill: #ffffff; stroke: #b9c0ca; stroke-width: 1.5; }
+    .plate  { fill: #f3f7f5; stroke: #8fb5a8; stroke-width: 1.5; }
+    .sess   { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; }
+    .opt    { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .warm   { fill: #7a5a0c; }
+    .accent { fill: #1f5f4e; }
+  </style>
+  <rect width="1100" height="910" fill="#fafbfc"/>
+  <rect class="plate" x="40" y="50" width="300" height="42" rx="4"/>
+  <text class="mono accent" x="54" y="77">pick the next task</text>
+  <text class="note" x="360" y="76" text-anchor="start">the first pending task whose dependencies are all done</text>
+  <path class="wire" d="M190 92 V114"/><path class="head" d="M184 114 L190 125 L196 114 Z"/>
+  <rect class="sess" x="40" y="126" width="300" height="42" rx="4"/>
+  <text class="mono warm" x="54" y="153">work</text>
+  <text class="note" x="360" y="152" text-anchor="start">/work T&lt;n&gt;, a fresh session: does one task</text>
+  <path class="wire" d="M190 168 V190"/><path class="head" d="M184 190 L190 201 L196 190 Z"/>
+  <rect class="plate" x="40" y="202" width="300" height="42" rx="4"/>
+  <text class="mono accent" x="54" y="229">proposal</text>
+  <text class="note" x="360" y="228" text-anchor="start">done | blocked | gate_dispute | operator_request</text>
+  <path class="wire" d="M190 244 V270 H910"/>
+  <text class="note" x="204" y="296" text-anchor="start">a done claim</text>
+  <path class="wire" d="M545 270 V298"/><path class="head" d="M539 298 L545 309 L551 298 Z"/>
+  <text class="note" x="559" y="296" text-anchor="start">a gate dispute</text>
+  <path class="wire" d="M910 270 V298"/><path class="head" d="M904 298 L910 309 L916 298 Z"/>
+  <text class="note" x="924" y="296" text-anchor="start">an operator request</text>
+  <path class="wire" d="M190 270 V298"/><path class="head" d="M184 298 L190 309 L196 298 Z"/>
+  <rect class="plate" x="40" y="310" width="300" height="66" rx="4"/>
+  <text class="mono accent" x="54" y="337">gates</text>
+  <text class="mono note" x="54" y="361">a failing gate: gate_fail, no review</text>
+  <path class="wire" d="M190 376 V398"/><path class="head" d="M184 398 L190 409 L196 398 Z"/>
+  <rect class="sess" x="40" y="410" width="300" height="66" rx="4"/>
+  <text class="mono warm" x="54" y="437">review</text>
+  <text class="mono note" x="54" y="461">a fresh session: PASS or FAIL</text>
+  <path class="wire" d="M52 476 V633"/>
+  <path class="wire" d="M52 553 H60"/><path class="head" d="M59 547 L70 553 L59 559 Z"/>
+  <rect class="plate" x="70" y="520" width="260" height="66" rx="4"/>
+  <text class="mono accent" x="84" y="547">PASS: done</text>
+  <text class="mono note" x="84" y="571">task done</text>
+  <path class="wire" d="M52 633 H60"/><path class="head" d="M59 627 L70 633 L59 639 Z"/>
+  <rect class="plate" x="70" y="600" width="260" height="66" rx="4"/>
+  <text class="mono accent" x="84" y="627">FAIL: review_fail</text>
+  <text class="mono note" x="84" y="651">attempts+1, notes = findings</text>
+  <rect class="plate" x="400" y="310" width="290" height="66" rx="4"/>
+  <text class="mono accent" x="414" y="337">run the gate</text>
+  <text class="mono note" x="414" y="361">the driver runs the disputed gate</text>
+  <path class="wire" d="M545 376 V398"/><path class="head" d="M539 398 L545 409 L551 398 Z"/>
+  <rect class="sess" x="400" y="410" width="290" height="66" rx="4"/>
+  <text class="mono warm" x="414" y="437">gate-review</text>
+  <text class="mono note" x="414" y="461">a fresh session: rules on it</text>
+  <path class="wire" d="M412 476 V713"/>
+  <path class="wire" d="M412 553 H420"/><path class="head" d="M419 547 L430 553 L419 559 Z"/>
+  <rect class="plate" x="430" y="520" width="260" height="66" rx="4"/>
+  <text class="mono accent" x="444" y="547">uphold</text>
+  <text class="mono note" x="444" y="571">attempts+1: the work was wrong</text>
+  <path class="wire" d="M412 633 H420"/><path class="head" d="M419 627 L430 633 L419 639 Z"/>
+  <rect class="plate" x="430" y="600" width="260" height="66" rx="4"/>
+  <text class="mono accent" x="444" y="627">replace</text>
+  <text class="mono note" x="444" y="651">E5 check, then gates and review</text>
+  <path class="wire" d="M412 713 H420"/><path class="head" d="M419 707 L430 713 L419 719 Z"/>
+  <rect class="plate" x="430" y="680" width="260" height="66" rx="4"/>
+  <text class="mono accent" x="444" y="707">to the operator</text>
+  <text class="mono note" x="444" y="731">task awaits the operator</text>
+  <rect class="sess" x="760" y="310" width="300" height="66" rx="4"/>
+  <text class="mono warm" x="774" y="337">review</text>
+  <text class="mono note" x="774" y="361">a fresh session: rules on it</text>
+  <path class="wire" d="M772 376 V523"/>
+  <path class="wire" d="M772 443 H780"/><path class="head" d="M779 437 L790 443 L779 449 Z"/>
+  <rect class="plate" x="790" y="410" width="270" height="66" rx="4"/>
+  <text class="mono accent" x="804" y="437">concur</text>
+  <text class="mono note" x="804" y="461">task awaits the operator</text>
+  <path class="wire" d="M772 523 H780"/><path class="head" d="M779 517 L790 523 L779 529 Z"/>
+  <rect class="plate" x="790" y="490" width="270" height="66" rx="4"/>
+  <text class="mono accent" x="804" y="517">reject</text>
+  <text class="mono note" x="804" y="541">attempts+1: the work was wrong</text>
+  <rect class="plate" x="40" y="790" width="1020" height="42" rx="4"/>
+  <text class="mono accent" x="54" y="817">apply the outcome, append the journal, one commit: code + plan + journal + telemetry</text>
+  <path class="wire" d="M200 666 V779"/><path class="head" d="M194 778 L200 789 L206 778 Z"/>
+  <path class="wire" d="M560 746 V779"/><path class="head" d="M554 778 L560 789 L566 778 Z"/>
+  <path class="wire" d="M925 556 V779"/><path class="head" d="M919 778 L925 789 L931 778 Z"/>
+  <line x1="40" y1="866" x2="1060" y2="866" stroke="#dde1e7"/>
+  <rect class="sess" x="40" y="881" width="24" height="14" rx="3"/><text class="note" x="74" y="893">session, its own process</text>
+  <rect class="opt" x="270" y="881" width="24" height="14" rx="3"/><text class="note" x="304" y="893">optional session</text>
+  <rect class="plate" x="450" y="881" width="24" height="14" rx="3"/><text class="note" x="484" y="893">driver step, or a file it keeps</text>
+  <rect class="proc" x="740" y="881" width="24" height="14" rx="3"/><text class="note" x="774" y="893">an entity, a state</text>
+</svg>

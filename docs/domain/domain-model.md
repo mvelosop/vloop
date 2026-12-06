@@ -9,60 +9,7 @@ As built through B6. Planned parts are marked *(planned, Bn)* and listed under
 
 ## The aggregates
 
-```mermaid
-classDiagram
-  direction LR
-  class Brief {
-    name
-    status: draft|ready|consumed|abandoned
-    depends-on[]
-    language sections
-  }
-  class Plan {
-    run_id
-    base, branch, shell
-    status
-  }
-  class Task {
-    id T<n>
-    acceptance[], verify
-    status, attempts
-    gate_history[]
-    area, kind, model, effort
-  }
-  class Run {
-    folder
-    ended: status
-  }
-  class Iteration {
-    n, task, attempt
-    outcome
-  }
-  class Session {
-    phase: plan|work|review
-    model, effort, cost, duration
-  }
-  class Proposal
-  class Verdict { PASS|FAIL, findings[] }
-  class Defect {
-    origin, found-by, kind
-    derived | recorded
-  }
-  class Metrics { per brief, per task }
-
-  Brief "1" --> "0..*" Brief : depends-on
-  Brief "1" --> "0..1" Plan : planned into
-  Plan "1" *-- "1..*" Task
-  Brief "1" --> "0..*" Run : run as
-  Run "1" *-- "0..*" Iteration
-  Iteration --> "1" Task
-  Iteration *-- "1..2" Session : work, review
-  Session --> "0..1" Proposal : work writes
-  Session --> "0..1" Verdict : review writes
-  Iteration --> "0..*" Defect : gate or review failure derives
-  Brief --> "0..*" Defect : recorded against
-  Brief --> "1" Metrics : measured as
-```
+![The domain's classes: a brief is planned into a plan of tasks and run as runs of iterations; an iteration has one to four sessions and its outcome, a task's status includes awaiting-operator, and failures derive defects.](images/domain-model-light.svg)
 
 - A **Brief** is the only input vloop takes about a project. Everything upstream
   of it (the design act, other kinds of brief) belongs to the consumer; the plugin

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1200" width="1100" height="1200" role="img"
-     aria-label="The seven session types the vloop driver starts. Before the run, an optional review-brief session checks the brief and leaves a verdict for the operator. Once per run, a plan session turns the brief into state.json, with the tasks and a gate for each. Before any work, the driver runs every gate on the base and a gate-review session judges them; a plan that is not fit goes back to the plan session once, and the accepted plan is committed. For each task, the driver runs a work session, the gates, the repository's checks, a review session and an optional second-review session, then makes one commit and goes on to the next task or the same one again. When every task is done, the driver runs every check once more, a verify session reports what it finds, and the driver makes the last commit. Sessions are amber, the driver's own steps and files are green, and optional sessions have a dashed outline.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1390" width="1100" height="1390" role="img"
+     aria-label="The seven session types the vloop driver starts. Before the run, an optional review-brief session checks the brief and leaves a verdict for the operator. Once per run, a plan session turns the brief into state.json, with the tasks and a gate for each. Before any work, the driver runs every gate on the base and a gate-review session judges them; a plan that is not fit goes back to the plan session once, and the accepted plan is committed. For each task, the driver runs a work session. If the work session reports a gate dispute, a gate-review session rules on it: it upholds the gate, replaces it, or sends it to the operator. If it asks the operator for one action, a review session rules on that operator request: concur or reject. A concurred request, or a dispute for the operator, leaves the task awaiting-operator, with no attempt charged, until the operator runs task resume or task reset. Otherwise the driver runs the gates, the repository's checks, a review session and an optional second-review session, then makes one commit and goes on to the next task or the same one again. When every task is done, the driver runs every check once more, a verify session reports what it finds, and the driver makes the last commit. Sessions are amber, the driver's own steps and files are green, and optional sessions have a dashed outline.">
   <style>
     text    { fill: #16191f; font-family: "Public Sans Variable", "Public Sans", system-ui, "Segoe UI", sans-serif; font-size: 15px; }
     .mono   { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace; }
@@ -14,7 +14,7 @@
     .warm   { fill: #7a5a0c; }
     .accent { fill: #1f5f4e; }
   </style>
-  <rect width="1100" height="1200" fill="#fafbfc"/>
+  <rect width="1100" height="1390" fill="#fafbfc"/>
 
   <text class="mono label" x="80" y="26">BEFORE THE RUN</text>
   <rect class="proc" x="80" y="44" width="150" height="46" rx="4"/><text class="mono" x="155" y="73" text-anchor="middle">brief</text>
@@ -50,37 +50,49 @@
   <text class="mono label" x="80" y="500">FOR EACH TASK, THE DRIVER</text>
   <rect class="sess" x="80" y="532" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="559">work</text>
   <text class="note" x="304" y="558">does one task, proposes an outcome</text>
-  <path class="wire" d="M180 574 V589"/><path class="head" d="M174 584 L180 595 L186 584 Z"/>
-  <rect class="plate" x="80" y="596" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="623">gates</text>
-  <text class="note" x="304" y="622">the task&#8217;s own verification command, and every done task&#8217;s</text>
-  <path class="wire" d="M180 638 V653"/><path class="head" d="M174 648 L180 659 L186 648 Z"/>
-  <rect class="plate" x="80" y="660" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="687">checks</text>
-  <text class="note" x="304" y="686">the repository&#8217;s own, for what changed; if the task&#8217;s gate or a check fails, no review</text>
-  <path class="wire" d="M180 702 V717"/><path class="head" d="M174 712 L180 723 L186 712 Z"/>
-  <rect class="sess" x="80" y="724" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="751">review</text>
-  <text class="note" x="304" y="750">a separate session, independent verdict</text>
-  <path class="wire" d="M180 766 V781"/><path class="head" d="M174 776 L180 787 L186 776 Z"/>
-  <rect class="opt" x="80" y="788" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="815">second-review</text>
-  <text class="note" x="304" y="814">optional: another reviewer, who never sees the first verdict</text>
-  <path class="wire" d="M180 830 V845"/><path class="head" d="M174 840 L180 851 L186 840 Z"/>
-  <rect class="plate" x="80" y="852" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="879">commit</text>
-  <text class="note" x="304" y="872">one per iteration, passed or not</text>
-  <path class="wire" d="M280 886 H1040 V512 H230 V522"/><path class="head" d="M224 520 L230 531 L236 520 Z"/>
-  <text class="note" x="1024" y="877" text-anchor="end">next task, or the same one again with the findings</text>
-  <path class="wire" d="M180 894 V914 H44 V985 H70"/><path class="head" d="M68 979 L79 985 L68 991 Z"/>
+  <path class="wire" d="M180 574 V780"/><path class="head" d="M174 774 L180 785 L186 774 Z"/>
+  <path class="wire" d="M180 600 H320"/><path class="head" d="M318 594 L329 600 L318 606 Z"/>
+  <path class="wire" d="M180 668 H320"/><path class="head" d="M318 662 L329 668 L318 674 Z"/>
+  <path class="wire" d="M180 736 H320"/><path class="head" d="M318 730 L329 736 L318 742 Z"/>
+  <rect class="sess" x="330" y="580" width="200" height="42" rx="4"/><text class="mono warm" x="346" y="607">gate-review</text>
+  <text class="note" x="554" y="600">a gate dispute: uphold, replace, or to the operator;</text>
+  <text class="note" x="554" y="618">a replacement goes on to the gates, then the review</text>
+  <rect class="sess" x="330" y="648" width="200" height="42" rx="4"/><text class="mono warm" x="346" y="675">review</text>
+  <text class="note" x="554" y="668">an operator request: concur or reject</text>
+  <text class="note" x="554" y="686">(judged against the diff and the rules it cites)</text>
+  <rect class="plate" x="330" y="716" width="200" height="42" rx="4"/><text class="mono accent" x="346" y="743">awaiting-operator</text>
+  <text class="note" x="554" y="736">a concurred request, or a dispute for the operator;</text>
+  <text class="note" x="554" y="754">run goes on; task resume or reset returns it to pending</text>
+  <rect class="plate" x="80" y="786" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="813">gates</text>
+  <text class="note" x="304" y="812">the task&#8217;s own verification command, and every done task&#8217;s</text>
+  <path class="wire" d="M180 828 V843"/><path class="head" d="M174 838 L180 849 L186 838 Z"/>
+  <rect class="plate" x="80" y="850" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="877">checks</text>
+  <text class="note" x="304" y="876">the repository&#8217;s own, for what changed; if the task&#8217;s gate or a check fails, no review</text>
+  <path class="wire" d="M180 892 V907"/><path class="head" d="M174 902 L180 913 L186 902 Z"/>
+  <rect class="sess" x="80" y="914" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="941">review</text>
+  <text class="note" x="304" y="940">a separate session, independent verdict</text>
+  <path class="wire" d="M180 956 V971"/><path class="head" d="M174 966 L180 977 L186 966 Z"/>
+  <rect class="opt" x="80" y="978" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="1005">second-review</text>
+  <text class="note" x="304" y="1004">optional: another reviewer, who never sees the first verdict</text>
+  <path class="wire" d="M180 1020 V1035"/><path class="head" d="M174 1030 L180 1041 L186 1030 Z"/>
+  <rect class="plate" x="80" y="1042" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="1069">commit</text>
+  <text class="note" x="304" y="1062">one per iteration, passed or not</text>
+  <path class="wire" d="M280 1076 H1040 V512 H230 V522"/><path class="head" d="M224 520 L230 531 L236 520 Z"/>
+  <text class="note" x="1024" y="1067" text-anchor="end">next task, or the same one again with the findings</text>
+  <path class="wire" d="M180 1084 V1104 H44 V1175 H70"/><path class="head" d="M68 1169 L79 1175 L68 1181 Z"/>
 
-  <text class="mono label" x="80" y="946">WHEN EVERY TASK IS DONE, THE DRIVER</text>
-  <rect class="plate" x="80" y="964" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="991">final pass</text>
-  <text class="note" x="304" y="990">every check once more, whatever the paths</text>
-  <path class="wire" d="M180 1006 V1021"/><path class="head" d="M174 1016 L180 1027 L186 1016 Z"/>
-  <rect class="sess" x="80" y="1028" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="1055">verify</text>
-  <text class="note" x="304" y="1054">tries the result against the brief; reports findings, decides nothing</text>
-  <path class="wire" d="M180 1070 V1085"/><path class="head" d="M174 1080 L180 1091 L186 1080 Z"/>
-  <rect class="plate" x="80" y="1092" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="1119">commit</text>
-  <text class="note" x="304" y="1118">the run&#8217;s record; then the operator verifies, closes and merges</text>
+  <text class="mono label" x="80" y="1136">WHEN EVERY TASK IS DONE, THE DRIVER</text>
+  <rect class="plate" x="80" y="1154" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="1181">final pass</text>
+  <text class="note" x="304" y="1180">every check once more, whatever the paths</text>
+  <path class="wire" d="M180 1196 V1211"/><path class="head" d="M174 1206 L180 1217 L186 1206 Z"/>
+  <rect class="sess" x="80" y="1218" width="200" height="42" rx="4"/><text class="mono warm" x="96" y="1245">verify</text>
+  <text class="note" x="304" y="1244">tries the result against the brief; reports findings, decides nothing</text>
+  <path class="wire" d="M180 1260 V1275"/><path class="head" d="M174 1270 L180 1281 L186 1270 Z"/>
+  <rect class="plate" x="80" y="1282" width="200" height="42" rx="4"/><text class="mono accent" x="96" y="1309">commit</text>
+  <text class="note" x="304" y="1308">the run&#8217;s record; then the operator verifies, closes and merges</text>
 
-  <line x1="80" y1="1156" x2="1040" y2="1156" stroke="#dde1e7"/>
-  <rect class="sess" x="80" y="1171" width="24" height="14" rx="3"/><text class="note" x="114" y="1183">session, its own process</text>
-  <rect class="opt" x="310" y="1171" width="24" height="14" rx="3"/><text class="note" x="344" y="1183">optional session</text>
-  <rect class="plate" x="490" y="1171" width="24" height="14" rx="3"/><text class="note" x="524" y="1183">driver step, or a file it keeps</text>
+  <line x1="80" y1="1346" x2="1040" y2="1346" stroke="#dde1e7"/>
+  <rect class="sess" x="80" y="1361" width="24" height="14" rx="3"/><text class="note" x="114" y="1373">session, its own process</text>
+  <rect class="opt" x="310" y="1361" width="24" height="14" rx="3"/><text class="note" x="344" y="1373">optional session</text>
+  <rect class="plate" x="490" y="1361" width="24" height="14" rx="3"/><text class="note" x="524" y="1373">driver step, or a file it keeps</text>
 </svg>

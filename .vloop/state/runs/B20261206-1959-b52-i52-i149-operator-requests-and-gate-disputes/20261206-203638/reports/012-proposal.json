@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T9",
+  "outcome": "done",
+  "summary": "Three new SVGs in docs/domain/images/ (iteration, task lifecycle, domain model) replace the mermaid blocks, and the session-types SVG is redrawn with the gate-review ruling, the review's ruling on an operator request and the awaiting-operator path.",
+  "files": ["docs/domain/images/iteration-light.svg","docs/domain/images/task-lifecycle-light.svg","docs/domain/images/domain-model-light.svg","docs/guide/images/session-types-light.svg","docs/domain/domain-model.md","docs/domain/execution/execution-context.md","docs/domain/execution/task.md","docs/guide/concepts.md"],
+  "verified": "vloop task gate T9 exited 0 and printed ok the diagrams; go test ./internal/cli (guide tests) passed; each SVG rendered with rsvg-convert and looked at.",
+  "notes": "The session-types SVG grew from 1200 to 1390 high: the new rows sit as a side branch under work, everything below shifted by 190. Its aria-label and the embed alt in docs/guide/concepts.md were extended. The new SVGs were generated, then checked by eye as PNGs; the appearance is the review's and the operator's to judge."
+}

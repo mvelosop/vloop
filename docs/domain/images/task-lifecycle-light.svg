@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img"
+     aria-label="The lifecycle of a task. A task starts pending. From pending it becomes done when its gates pass and the review passes it; a done task goes back to pending only by task reset, run by the operator, and a done task is the end. A pending task that fails stays pending with one more attempt and the reason in its notes, whether the gate failed, the review failed or the work was blocked; when the attempts reach the maximum of three it becomes blocked, and only task reset by the operator returns it to pending. A pending task becomes awaiting-operator when the loop cannot go on without a person: a concurred operator request, or a gate dispute that reaches the operator. It leaves awaiting-operator for pending by task resume, which records the operator's answer as an intervention, or by task reset. The run goes on with the other tasks and ends with exit 10 when no task is ready and one awaits the operator.">
+  <style>
+    text    { fill: #16191f; font-family: "Public Sans Variable", "Public Sans", system-ui, "Segoe UI", sans-serif; font-size: 15px; }
+    .mono   { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .label  { font-size: 13.5px; letter-spacing: 2.5px; fill: #46505e; }
+    .note   { font-size: 14px; fill: #46505e; }
+    .wire   { fill: none; stroke: #6b7482; stroke-width: 1.5; }
+    .head   { fill: #6b7482; }
+    .proc   { fill: #ffffff; stroke: #b9c0ca; stroke-width: 1.5; }
+    .plate  { fill: #f3f7f5; stroke: #8fb5a8; stroke-width: 1.5; }
+    .sess   { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; }
+    .opt    { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .warm   { fill: #7a5a0c; }
+    .accent { fill: #1f5f4e; }
+  </style>
+  <rect width="1100" height="640" fill="#fafbfc"/>
+  <circle cx="450" cy="62" r="9" fill="#6b7482"/>
+  <path class="wire" d="M450 71 V150"/><path class="head" d="M444 150 L450 161 L456 150 Z"/>
+  <rect class="proc" x="350" y="162" width="200" height="100" rx="4"/>
+  <text class="mono " x="364" y="189">pending</text>
+  <text class="mono note" x="364" y="213">attempts, notes</text>
+  <path class="wire" d="M505 162 V132 H545 V151"/><path class="head" d="M539 151 L545 162 L551 151 Z"/>
+  <text class="note" x="560" y="128" text-anchor="start">gate_fail, review_fail or blocked:</text>
+  <text class="note" x="560" y="146" text-anchor="start">attempts+1, notes = why</text>
+  <rect class="proc" x="40" y="162" width="130" height="100" rx="4"/>
+  <text class="mono " x="54" y="189">done</text>
+  <path class="wire" d="M350 196 H182"/><path class="head" d="M182 190 L171 196 L182 202 Z"/>
+  <text class="note" x="266" y="168" text-anchor="middle">gates pass,</text>
+  <text class="note" x="266" y="184" text-anchor="middle">review PASS</text>
+  <path class="wire" d="M170 232 H338"/><path class="head" d="M338 226 L349 232 L338 238 Z"/>
+  <text class="note" x="266" y="252" text-anchor="middle">task reset (operator)</text>
+  <rect class="proc" x="860" y="162" width="200" height="100" rx="4"/>
+  <text class="mono " x="874" y="189">blocked</text>
+  <path class="wire" d="M550 196 H848"/><path class="head" d="M848 190 L859 196 L848 202 Z"/>
+  <text class="note" x="704" y="186" text-anchor="middle">attempts reach 3</text>
+  <path class="wire" d="M860 232 H562"/><path class="head" d="M562 226 L551 232 L562 238 Z"/>
+  <text class="note" x="704" y="252" text-anchor="middle">task reset (operator)</text>
+  <rect class="proc" x="350" y="400" width="200" height="80" rx="4"/>
+  <text class="mono " x="364" y="427">awaiting-operator</text>
+  <path class="wire" d="M420 262 V388"/><path class="head" d="M414 388 L420 399 L426 388 Z"/>
+  <text class="note" x="406" y="330" text-anchor="end">a concurred request, or a</text>
+  <text class="note" x="406" y="348" text-anchor="end">dispute that reaches the operator</text>
+  <path class="wire" d="M480 400 V274"/><path class="head" d="M474 274 L480 263 L486 274 Z"/>
+  <text class="note" x="494" y="330" text-anchor="start">task resume (records the answer),</text>
+  <text class="note" x="494" y="348" text-anchor="start">or task reset</text>
+  <path class="wire" d="M105 262 V380"/><path class="head" d="M99 369 L105 380 L111 369 Z"/><circle cx="105" cy="400" r="9" fill="none" stroke="#6b7482" stroke-width="2"/><circle cx="105" cy="400" r="4" fill="#6b7482"/>
+  <text class="note" x="350" y="520" text-anchor="start">the run goes on with the other tasks; it ends with exit 10 when no task is ready and one awaits the operator</text>
+  <line x1="40" y1="596" x2="1060" y2="596" stroke="#dde1e7"/>
+  <rect class="sess" x="40" y="611" width="24" height="14" rx="3"/><text class="note" x="74" y="623">session, its own process</text>
+  <rect class="opt" x="270" y="611" width="24" height="14" rx="3"/><text class="note" x="304" y="623">optional session</text>
+  <rect class="plate" x="450" y="611" width="24" height="14" rx="3"/><text class="note" x="484" y="623">driver step, or a file it keeps</text>
+  <rect class="proc" x="740" y="611" width="24" height="14" rx="3"/><text class="note" x="774" y="623">an entity, a state</text>
+</svg>

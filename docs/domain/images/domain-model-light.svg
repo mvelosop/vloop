@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="1100" height="850" role="img"
+     aria-label="The domain's classes. A Brief has a name, a status of draft, ready, consumed or abandoned, depends-on briefs and language sections. A brief is planned into zero or one Plan, which has a run_id, base, branch, shell and status and holds one or more Tasks. A Task has an id, acceptance criteria, a verify command, a status of pending, done, blocked or awaiting-operator, attempts, an escalation, a gate_history, and area, kind, model and effort. A brief is run as zero or more Runs, each with a folder and an ended status, and a run holds zero or more Iterations. An Iteration is for one task and has a number, an attempt and an outcome: done, gate_fail, review_fail, blocked or needs_operator. An iteration has one to four Sessions: work, a ruling, review and second review. A Session has a phase of plan, work, gate-review, review, second-review or verify, a model, an effort, a cost and a duration. A work session writes a Proposal, a review session writes a Verdict, and a gate-review or review session writes a Ruling. A gate or review failure derives a Defect from the iteration, defects are also recorded against a brief, and a brief is measured as Metrics, per brief and per task.">
+  <style>
+    text    { fill: #16191f; font-family: "Public Sans Variable", "Public Sans", system-ui, "Segoe UI", sans-serif; font-size: 15px; }
+    .mono   { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .label  { font-size: 13.5px; letter-spacing: 2.5px; fill: #46505e; }
+    .note   { font-size: 14px; fill: #46505e; }
+    .wire   { fill: none; stroke: #6b7482; stroke-width: 1.5; }
+    .head   { fill: #6b7482; }
+    .proc   { fill: #ffffff; stroke: #b9c0ca; stroke-width: 1.5; }
+    .plate  { fill: #f3f7f5; stroke: #8fb5a8; stroke-width: 1.5; }
+    .sess   { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; }
+    .opt    { fill: #fdf8ec; stroke: #d8b14f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .warm   { fill: #7a5a0c; }
+    .accent { fill: #1f5f4e; }
+  </style>
+  <rect width="1100" height="850" fill="#fafbfc"/>
+  <rect class="proc" x="40" y="40" width="230" height="150" rx="4"/>
+  <text class="mono " x="54" y="67">Brief</text>
+  <text class="mono note" x="54" y="91">name</text>
+  <text class="mono note" x="54" y="110">status: draft|ready|</text>
+  <text class="mono note" x="54" y="129">  consumed|abandoned</text>
+  <text class="mono note" x="54" y="148">depends-on[]</text>
+  <text class="mono note" x="54" y="167">language sections</text>
+  <rect class="proc" x="380" y="40" width="300" height="126" rx="4"/>
+  <text class="mono " x="394" y="67">Plan</text>
+  <text class="mono note" x="394" y="91">run_id</text>
+  <text class="mono note" x="394" y="110">base, branch, shell</text>
+  <text class="mono note" x="394" y="129">status</text>
+  <rect class="proc" x="770" y="40" width="300" height="226" rx="4"/>
+  <text class="mono " x="784" y="67">Task</text>
+  <text class="mono note" x="784" y="91">id T&lt;n&gt;, acceptance[]</text>
+  <text class="mono note" x="784" y="110">verify</text>
+  <text class="mono note" x="784" y="129">status: pending|done|</text>
+  <text class="mono note" x="784" y="148">  blocked|awaiting-operator</text>
+  <text class="mono note" x="784" y="167">attempts, escalation</text>
+  <text class="mono note" x="784" y="186">gate_history[]</text>
+  <text class="mono note" x="784" y="205">area, kind, model, effort</text>
+  <rect class="proc" x="40" y="330" width="170" height="70" rx="4"/>
+  <text class="mono " x="54" y="357">Run</text>
+  <text class="mono note" x="54" y="381">folder, ended</text>
+  <rect class="proc" x="380" y="330" width="300" height="164" rx="4"/>
+  <text class="mono " x="394" y="357">Iteration</text>
+  <text class="mono note" x="394" y="381">n, task, attempt</text>
+  <text class="mono note" x="394" y="400">outcome: done, gate_fail,</text>
+  <text class="mono note" x="394" y="419">  review_fail, blocked,</text>
+  <text class="mono note" x="394" y="438">  needs_operator</text>
+  <rect class="sess" x="770" y="330" width="300" height="164" rx="4"/>
+  <text class="mono warm" x="784" y="357">Session</text>
+  <text class="mono note" x="784" y="381">phase: plan|work|</text>
+  <text class="mono note" x="784" y="400">  gate-review|review|</text>
+  <text class="mono note" x="784" y="419">  second-review|verify</text>
+  <text class="mono note" x="784" y="438">model, effort, cost, duration</text>
+  <rect class="proc" x="380" y="610" width="300" height="90" rx="4"/>
+  <text class="mono " x="394" y="637">Defect</text>
+  <text class="mono note" x="394" y="661">origin, found-by, kind</text>
+  <text class="mono note" x="394" y="680">derived | recorded</text>
+  <rect class="proc" x="40" y="610" width="170" height="70" rx="4"/>
+  <text class="mono " x="54" y="637">Metrics</text>
+  <text class="mono note" x="54" y="661">per brief, per task</text>
+  <rect class="proc" x="860" y="560" width="210" height="60" rx="4"/>
+  <text class="mono " x="874" y="587">Proposal</text>
+  <text class="mono note" x="874" y="611">work writes it</text>
+  <rect class="proc" x="860" y="636" width="210" height="60" rx="4"/>
+  <text class="mono " x="874" y="663">Verdict</text>
+  <text class="mono note" x="874" y="687">review writes it</text>
+  <rect class="proc" x="860" y="712" width="210" height="60" rx="4"/>
+  <text class="mono " x="874" y="739">Ruling</text>
+  <text class="mono note" x="874" y="763">a ruling session writes it</text>
+  <path class="wire" d="M270 85 H368"/><path class="head" d="M368 79 L379 85 L368 91 Z"/>
+  <text class="note" x="325" y="75" text-anchor="middle">planned into</text>
+  <text class="note" x="325" y="106" text-anchor="middle">0..1</text>
+  <path class="wire" d="M680 85 H758"/><path class="head" d="M758 79 L769 85 L758 91 Z"/>
+  <text class="note" x="725" y="75" text-anchor="middle">1..*</text>
+  <path class="wire" d="M100 190 V318"/><path class="head" d="M94 318 L100 329 L106 318 Z"/>
+  <text class="note" x="114" y="262" text-anchor="start">run as 0..*</text>
+  <path class="wire" d="M210 365 H368"/><path class="head" d="M368 359 L379 365 L368 371 Z"/>
+  <text class="note" x="295" y="355" text-anchor="middle">0..*</text>
+  <path class="wire" d="M640 330 V292 H920 V277"/><path class="head" d="M914 277 L920 266 L926 277 Z"/>
+  <text class="note" x="930" y="300" text-anchor="start">1 task</text>
+  <path class="wire" d="M680 412 H758"/><path class="head" d="M758 406 L769 412 L758 418 Z"/>
+  <text class="note" x="725" y="402" text-anchor="middle">1..4</text>
+  <path class="wire" d="M530 494 V599"/><path class="head" d="M524 599 L530 610 L536 599 Z"/>
+  <text class="note" x="544" y="555" text-anchor="start">a gate or review failure derives 0..*</text>
+  <path class="wire" d="M235 190 V645 H222"/>
+  <path class="head" d="M222 639 L211 645 L222 651 Z"/>
+  <text class="note" x="60" y="600" text-anchor="start">measured as 1</text>
+  <path class="wire" d="M255 190 V705 H368"/>
+  <path class="head" d="M368 699 L379 705 L368 711 Z"/>
+  <text class="note" x="262" y="725" text-anchor="start">recorded against 0..*</text>
+  <path class="wire" d="M830 494 V742"/>
+  <path class="wire" d="M830 590 H850"/><path class="head" d="M849 584 L860 590 L849 596 Z"/>
+  <path class="wire" d="M830 666 H850"/><path class="head" d="M849 660 L860 666 L849 672 Z"/>
+  <path class="wire" d="M830 742 H850"/><path class="head" d="M849 736 L860 742 L849 748 Z"/>
+  <line x1="40" y1="806" x2="1060" y2="806" stroke="#dde1e7"/>
+  <rect class="sess" x="40" y="821" width="24" height="14" rx="3"/><text class="note" x="74" y="833">session, its own process</text>
+  <rect class="opt" x="270" y="821" width="24" height="14" rx="3"/><text class="note" x="304" y="833">optional session</text>
+  <rect class="plate" x="450" y="821" width="24" height="14" rx="3"/><text class="note" x="484" y="833">driver step, or a file it keeps</text>
+  <rect class="proc" x="740" y="821" width="24" height="14" rx="3"/><text class="note" x="774" y="833">an entity, a state</text>
+</svg>

@@ -28,16 +28,7 @@ One independently verifiable unit of a [plan](plan.md). *Part of
 
 ## Lifecycle
 
-```mermaid
-stateDiagram-v2
-  [*] --> pending
-  pending --> done : gates pass and review PASS
-  pending --> pending : gate_fail, review_fail or blocked — attempts+1, notes = why
-  pending --> blocked : attempts reach the maximum (3)
-  blocked --> pending : task reset (operator)
-  done --> pending : task reset (operator)
-  done --> [*]
-```
+![The task lifecycle: pending, done, blocked and awaiting-operator, with task reset and task resume as the ways back to pending.](../images/task-lifecycle-light.svg)
 
 A task is `awaiting-operator` when
 the loop cannot go on without a person: it carries an `escalation` (source,

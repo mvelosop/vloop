@@ -83,3 +83,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Reverted the two awaiting_operator transitions the previous attempt added to task.md's mermaid block (diagrams are T9's) and dropped the prose that referred to them; the text changes stay.
 - **Files:** docs/domain/execution/task.md
 - **Notes for next iteration:** Only the mermaid hunk in task.md was undone; the awaiting-operator text, other documents and readme_test.go change from the previous attempt are kept. The lifecycle diagram still lacks awaiting-operator until T9 redraws it.
+
+## T9 — Redraw the changed diagrams as SVG in the style of the session-types diagram
+
+- **Outcome:** check_failed (review: skipped)
+- **Summary:** Three new SVGs in docs/domain/images/ (iteration, task lifecycle, domain model) replace the mermaid blocks, and the session-types SVG is redrawn with the gate-review ruling, the review's ruling on an operator request and the awaiting-operator path.
+- **Files:** docs/domain/images/iteration-light.svg, docs/domain/images/task-lifecycle-light.svg, docs/domain/images/domain-model-light.svg, docs/guide/images/session-types-light.svg, docs/domain/domain-model.md, docs/domain/execution/execution-context.md, docs/domain/execution/task.md, docs/guide/concepts.md
+- **Notes for next iteration:** The session-types SVG grew from 1200 to 1390 high: the new rows sit as a side branch under work, everything below shifted by 190. Its aria-label and the embed alt in docs/guide/concepts.md were extended. The new SVGs were generated, then checked by eye as PNGs; the appearance is the review's and the operator's to judge.
