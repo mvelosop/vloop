@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **8/10 done** · iteration 12
+**Status:** running · **9/10 done** · iteration 13
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:38:44Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:45:08Z
 
 ## Progress
 
@@ -16,7 +16,7 @@
 - [x] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 - [x] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook · 1 attempt(s)
 - [x] **T8** — Update the documents' text: the domain, the guide and the README · 2 attempt(s)
-- [ ] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram · 1 attempt(s)
+- [x] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram · 1 attempt(s)
 - [ ] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
 
 ## Tasks
@@ -221,7 +221,7 @@ pwsh -NoProfile -File .vloop/state/gates/T8/gate.ps1
 
 ### T9 — Redraw the changed diagrams as SVG in the style of the session-types diagram
 
-`pending` · 1 attempt(s) · depends on: T8
+`done` · 1 attempt(s) · depends on: T8
 
 The operator asked that each diagram this brief changes become an SVG in the guide's session-types style, so the domain reads with one look. Three mermaid diagrams (the iteration's sequence, the task lifecycle, the domain's classes) become files under docs/domain/images/, and the session-types diagram gains the two rulings and the path to awaiting-operator. This is drawing; if its review fails twice on the drawing, it blocks and the operator finishes it.
 
@@ -232,8 +232,6 @@ The operator asked that each diagram this brief changes become an SVG in the gui
 - Content: the iteration diagram shows after the proposal a dispute branch (the driver runs the gate, the gate review rules: uphold, replace — checked as E5, then the gates and the review as for a done claim — or to the operator) and an operator-request branch (the review rules: concur or reject); the lifecycle shows awaiting-operator with its transitions in from pending and out to pending by `task resume` and `task reset`; the class diagram shows up to four sessions per iteration, the gate-review phase, needs_operator among Iteration's outcomes and awaiting-operator among Task's statuses; the session-types diagram gains under 'for each task' the gate review's ruling on a dispute, the review's ruling on an operator request and the path to awaiting-operator, and nothing else in it changes.
 - Appearance (the same look as session-types, nothing cut off, every arrow to its box, sessions amber, driver steps and files green, optional sessions dashed) is the review's to judge from the files, and the operator's at close; the gate does not judge it.
 - Any test pinning these pages or the session-types embed (e.g. internal/cli/guide_test.go) still passes or is updated only to the new embed, and the go check passes.
-
-**From the last attempt:** check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/012-go.fail.log
 
 <details><summary>verify command</summary>
 

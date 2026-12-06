@@ -5,9 +5,9 @@
   "base": "c15dc059eb874934770d36d1ada77184f7208f10",
   "branch": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
   "status": "running",
-  "iteration": 12,
+  "iteration": 13,
   "created": "2026-12-06T20:54:00Z",
-  "updated": "2026-12-06T23:38:44Z",
+  "updated": "2026-12-06T23:45:08Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -424,9 +424,9 @@
         "Any test pinning these pages or the session-types embed (e.g. internal/cli/guide_test.go) still passes or is updated only to the new embed, and the go check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T9/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 1,
-      "notes": "check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/012-go.fail.log"
+      "notes": ""
     },
     {
       "id": "T10",

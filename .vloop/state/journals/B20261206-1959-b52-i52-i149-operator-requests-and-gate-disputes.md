@@ -90,3 +90,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Three new SVGs in docs/domain/images/ (iteration, task lifecycle, domain model) replace the mermaid blocks, and the session-types SVG is redrawn with the gate-review ruling, the review's ruling on an operator request and the awaiting-operator path.
 - **Files:** docs/domain/images/iteration-light.svg, docs/domain/images/task-lifecycle-light.svg, docs/domain/images/domain-model-light.svg, docs/guide/images/session-types-light.svg, docs/domain/domain-model.md, docs/domain/execution/execution-context.md, docs/domain/execution/task.md, docs/guide/concepts.md
 - **Notes for next iteration:** The session-types SVG grew from 1200 to 1390 high: the new rows sit as a side branch under work, everything below shifted by 190. Its aria-label and the embed alt in docs/guide/concepts.md were extended. The new SVGs were generated, then checked by eye as PNGs; the appearance is the review's and the operator's to judge.
+
+## T9 — Redraw the changed diagrams as SVG in the style of the session-types diagram
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The three domain SVGs and the redrawn session-types SVG exist and the three pages embed them. No change was needed this attempt; the previous attempt's work was already in place.
+- **Files:** docs/domain/images/iteration-light.svg, docs/domain/images/task-lifecycle-light.svg, docs/domain/images/domain-model-light.svg, docs/guide/images/session-types-light.svg, docs/domain/execution/execution-context.md, docs/domain/execution/task.md, docs/domain/domain-model.md
+- **Notes for next iteration:** The previous check failure was TestCloseDryRunListsFindingsAsInterventions failing on a git temp-file error ('unable to create temporary file: Invalid argument'). It is environmental and unrelated to the docs. The test passes when run alone.
