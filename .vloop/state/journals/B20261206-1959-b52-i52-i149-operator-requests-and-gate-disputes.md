@@ -69,3 +69,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The domain model (R-3, P-4, S-3), task.md, run.md, session.md, the guide's concepts and the README now describe awaiting-operator, exit 10, operator_request, the gate review's rulings and the by: loop replacement.
 - **Files:** docs/domain/domain-model.md, docs/domain/execution/task.md, docs/domain/execution/run.md, docs/domain/execution/session.md, docs/guide/concepts.md, README.md
 - **Notes for next iteration:** task.md's lifecycle mermaid gained two transitions (awaiting_operator) only so the lifecycle text is consistent; no block was redrawn or removed (T9). go test ./internal/cli/ in the work session failed only TestTaskGateUnknownTask, because VLOOP_PLAN_SHA256 is set in the session; no text-pinning test failed.
+
+## T8 — Update the documents' text: the domain, the guide and the README
+
+- **Outcome:** rejected (review: FAIL)
+- **Summary:** Domain model, task/run/session docs, guide concepts and README describe awaiting-operator, exit 10, operator_request, the gate review's rulings and by: loop replacement. The guide exit-code test now expects 10.
+- **Files:** docs/domain/domain-model.md, docs/domain/execution/task.md, docs/domain/execution/run.md, docs/domain/execution/session.md, docs/guide/concepts.md, README.md, internal/cli/readme_test.go
+- **Notes for next iteration:** Previous attempt failed the go check only because TestGuideExitCodesMatchDriver's can-return list lacked driver.ExitNeedsOperator; added it (contract: exit 10 needs the operator). No mermaid redrawn (T9).

@@ -75,3 +75,9 @@ committing the plan
    work T8 · 8m07s · $0.23 · run $11.48 / $40.00
    check go
    CHECK FAIL T8 — check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/009-go.fail.log; review skipped
+── iteration 10 (10 this run) · T8 · 7/10 done ──
+   Update the documents' text: the domain, the guide and the README
+   work T8 · 0m25s · $0.11 · run $11.59 / $40.00
+   check go
+   review T8 · 0m20s · $0.13 · run $11.72 / $40.00
+   review: FAIL
