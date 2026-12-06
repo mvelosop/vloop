@@ -66,7 +66,7 @@ func Reset(p *Plan, id string) error {
 	if t == nil {
 		return &NoTaskError{id}
 	}
-	t.Status, t.Attempts = "pending", 0
+	t.Status, t.Attempts, t.Escalation = "pending", 0, nil
 	return nil
 }
 
@@ -140,4 +140,26 @@ func setSession(s *Sessions, kind, value string) *Sessions {
 		return nil
 	}
 	return s
+}
+
+// Resume returns a task that awaits the operator to pending, attempts
+// unchanged: its notes become the operator's answer, a blank line, then the
+// notes it had, and its escalation is cleared. It returns the escalation the
+// intervention is recorded from.
+func Resume(p *Plan, id, text string, decline bool) (*Escalation, error) {
+	t := p.Find(id)
+	if t == nil {
+		return nil, &NoTaskError{id}
+	}
+	if t.Status != "awaiting-operator" || t.Escalation == nil {
+		return nil, fmt.Errorf("%s is %s, not awaiting the operator", id, t.Status)
+	}
+	esc := t.Escalation
+	prefix := "operator: "
+	if decline {
+		prefix = "operator declined: "
+	}
+	t.Notes = prefix + text + "\n\n" + t.Notes
+	t.Status, t.Escalation = "pending", nil
+	return esc, nil
 }

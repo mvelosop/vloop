@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/10 done** · iteration 2
+**Status:** running · **3/10 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:45:12Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:55:25Z
 
 ## Progress
 
 - [x] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
 - [x] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
-- [ ] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
+- [x] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 - [ ] **T4** — Let a work session ask the operator for one action, ruled by the review
 - [ ] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 - [ ] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
@@ -74,7 +74,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 
-`pending` · depends on: T2
+`done` · depends on: T2
 
 The operator answers an awaiting task with one command that returns it to pending, puts the answer in its notes for the next session, and records the intervention from the stored escalation, so the operator digs nothing out of notes. It is gated on a halt dispute (T2's path); requests reach the same command in T4. It commits nothing and is denied to every session, as vloop task verify is.
 

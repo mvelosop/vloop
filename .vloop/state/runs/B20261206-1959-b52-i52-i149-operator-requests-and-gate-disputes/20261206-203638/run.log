@@ -30,3 +30,10 @@ committing the plan
    review T2 · 2m35s · $0.18 · run $7.34 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/10 done ──
+   Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
+   work T3 · 5m27s · $0.55 · run $7.89 / $40.00
+   check go
+   review T3 · 0m35s · $0.16 · run $8.05 / $40.00
+   review: PASS
+   T3 done

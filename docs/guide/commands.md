@@ -469,6 +469,17 @@ Set a task back to pending with no attempts
 vloop task reset <id>
 ```
 
+## vloop task resume
+
+Answer a task awaiting the operator: back to pending, the answer in its notes, an intervention recorded
+
+```
+vloop task resume <id> (--note <text> | --decline <text>) [flags]
+```
+
+- `--decline string`: why the operator did not
+- `--note string`: what the operator did
+
 ## vloop task set
 
 Set or clear one field of a task: area, kind, model.work, model.review, effort.work, effort.review

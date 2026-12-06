@@ -65,6 +65,7 @@ func newTaskAmend(g *Globals) []*cobra.Command {
 			return amend(g, cmd, func(p *state.Plan) error { return state.SetNote(p, args[0], args[1]) })
 		},
 	}
+	resume := newTaskResume(g)
 	drop := &cobra.Command{
 		Use:   "drop <id>",
 		Short: "Remove a task nothing depends on",
@@ -97,7 +98,7 @@ func newTaskAmend(g *Globals) []*cobra.Command {
 			})
 		},
 	}
-	return []*cobra.Command{reset, note, drop, set}
+	return []*cobra.Command{reset, note, drop, set, resume}
 }
 
 // checkFieldValue validates a non-empty value for a settable field.

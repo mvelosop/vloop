@@ -63,6 +63,7 @@
       "Bash(vloop upgrade:*)",
       "Bash(vloop brief close:*)",
       "Bash(vloop task verify:*)",
+      "Bash(vloop task resume:*)",
       "Bash(vloop task reset:*)",
       "Bash(vloop task note:*)",
       "Bash(vloop task drop:*)",

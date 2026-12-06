@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** A task can await the operator: state.Task.Escalation, Plan.Awaiting, run.gate-dispute = halt makes a disputed task awaiting-operator with its escalation, needs_operator iteration record, no stall, exit 10 with a line per task, vloop status text and awaiting_operator, exit 10 in run --help.
 - **Files:** internal/state/state.go, internal/driver/iterate.go, internal/cli/status.go, internal/cli/run.go, internal/cli/status_test.go, internal/cli/b51_status_test.go, cmd/vloop/run_awaiting_test.go
 - **Notes for next iteration:** Under auto a dispute still blocks as before (T5 replaces it). status --json pins in internal/cli/status_test.go and b51_status_test.go changed only to add awaiting_operator (E1). The exit-10 lines print from finish(); cmd/vloop/run_awaiting_test.go covers halt, escalation, record, no stall (stall-limit 2), status text and --json.
+
+## T3 — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
+
+- **Outcome:** done (review: PASS)
+- **Summary:** vloop task resume <id> --note|--decline returns an awaiting task to pending, prefixes its notes with the answer, clears its escalation and records the intervention; task reset clears the escalation; every fence denies resume.
+- **Files:** internal/state/amend.go, internal/cli/task_resume.go, internal/cli/task_amend.go, internal/cli/task_resume_test.go, internal/fence/judge_test.go, fence/plan.json, fence/work.json, fence/review.json, fence/verify.json, fence/gate-review.json, fence/review-brief.json, docs/guide/commands.md
+- **Notes for next iteration:** state.Resume does the status change; the intervention is added inside the amend callback so a refusal leaves no record. The deny is Bash(vloop task resume:*) in each fence/*.json (the second-review phase shares review.json). TestTaskGate* in internal/cli fail only inside a loop session (VLOOP_PLAN_SHA256 set), as T1 noted.
