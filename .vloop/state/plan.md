@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **9/10 done** · iteration 13
+**Status:** running · **10/10 done** · iteration 14
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:45:08Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:54:03Z
 
 ## Progress
 
@@ -17,7 +17,7 @@
 - [x] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook · 1 attempt(s)
 - [x] **T8** — Update the documents' text: the domain, the guide and the README · 2 attempt(s)
 - [x] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram · 1 attempt(s)
-- [ ] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
+- [x] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
 
 ## Tasks
 
@@ -243,7 +243,7 @@ pwsh -NoProfile -File .vloop/state/gates/T9/gate.ps1
 
 ### T10 — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
 
-`pending` · depends on: T1, T2, T3, T4, T5, T6, T7, T8, T9
+`done` · depends on: T1, T2, T3, T4, T5, T6, T7, T8, T9
 
 Each earlier task was judged on its own part; this task proves they hold together on the brief's worked example, block by block, as committed end-to-end tests the go check keeps running after the run. It reconciles each block with the code, fills any assertion an earlier task left out, and fixes within the brief's contract what a block shows broken. Its gate runs every scenario of every earlier gate at once.
 

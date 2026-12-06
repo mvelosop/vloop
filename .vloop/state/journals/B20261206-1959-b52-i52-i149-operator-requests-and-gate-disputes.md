@@ -97,3 +97,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The three domain SVGs and the redrawn session-types SVG exist and the three pages embed them. No change was needed this attempt; the previous attempt's work was already in place.
 - **Files:** docs/domain/images/iteration-light.svg, docs/domain/images/task-lifecycle-light.svg, docs/domain/images/domain-model-light.svg, docs/guide/images/session-types-light.svg, docs/domain/execution/execution-context.md, docs/domain/execution/task.md, docs/domain/domain-model.md
 - **Notes for next iteration:** The previous check failure was TestCloseDryRunListsFindingsAsInterventions failing on a git temp-file error ('unable to create temporary file: Invalid argument'). It is environmental and unrelated to the docs. The test passes when run alone.
+
+## T10 — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Added cmd/vloop/b52_e2e_test.go: one end-to-end test per block of the brief's worked example, each with its own repository and stub agents, asserting the example's lines whole.
+- **Files:** cmd/vloop/b52_e2e_test.go
+- **Notes for next iteration:** No product code needed fixing. Tests reuse rulingScript/rulingJSON/rulingWhy from gate_ruling_test.go for the stub ruling. The 'plan's check run text' sub-test rewrites the repo config so check go has run text 'true # go run ./tools/check' (a no-op carrying the command) and commits it. No earlier test was changed.

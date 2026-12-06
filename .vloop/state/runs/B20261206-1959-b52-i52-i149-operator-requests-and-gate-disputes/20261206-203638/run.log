@@ -100,3 +100,10 @@ committing the plan
    review T9 · 0m43s · $0.21 · run $12.97 / $40.00
    review: PASS
    T9 done
+── iteration 14 (14 this run) · T10 · 9/10 done ──
+   Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
+   work T10 · 2m45s · $0.40 · run $13.37 / $40.00
+   check go
+   review T10 · 0m21s · $0.14 · run $13.51 / $40.00
+   review: PASS
+   T10 done

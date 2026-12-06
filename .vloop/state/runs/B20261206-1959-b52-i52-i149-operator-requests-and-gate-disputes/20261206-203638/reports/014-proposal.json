@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T10",
+  "outcome": "done",
+  "summary": "Added cmd/vloop/b52_e2e_test.go: one end-to-end test per block of the brief's worked example, each with its own repository and stub agents, asserting the example's lines whole.",
+  "files": ["cmd/vloop/b52_e2e_test.go"],
+  "verified": "vloop task gate T10 exited 0 (gate T10: pass); go test ./cmd/vloop -run TestB52 passes; gofmt and go vet clean.",
+  "notes": "No product code needed fixing. Tests reuse rulingScript/rulingJSON/rulingWhy from gate_ruling_test.go for the stub ruling. The 'plan's check run text' sub-test rewrites the repo config so check go has run text 'true # go run ./tools/check' (a no-op carrying the command) and commits it. No earlier test was changed."
+}
