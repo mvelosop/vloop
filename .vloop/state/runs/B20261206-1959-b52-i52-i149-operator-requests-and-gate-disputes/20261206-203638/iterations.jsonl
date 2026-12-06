@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":227431,"exit":0,"name":"go"}],"ended":"2026-12-06T21:28:01Z","gate":{"duration_ms":1825,"exit":0},"iteration":1,"outcome":"done","run_id":"B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes","schema":"iteration/v2","started":"2026-12-06T21:05:10Z","task":"T1"}

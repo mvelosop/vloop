@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "request-ruling/v1",
+  "description": "The review's ruling on a work session's operator request",
+  "type": "object",
+  "required": ["schema", "task", "ruling", "reason"],
+  "properties": {
+    "schema": { "const": "request-ruling/v1" },
+    "task": { "type": "string" },
+    "ruling": { "enum": ["concur", "reject"] },
+    "reason": { "type": "string" }
+  }
+}

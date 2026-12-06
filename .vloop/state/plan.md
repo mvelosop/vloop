@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/10 done** · iteration 0
+**Status:** running · **1/10 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:05:10Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:28:01Z
 
 ## Progress
 
-- [ ] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
+- [x] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
 - [ ] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 - [ ] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 - [ ] **T4** — Let a work session ask the operator for one action, ruled by the review
@@ -23,7 +23,7 @@
 
 ### T1 — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Every later task writes or reads these records, so they come first and change nothing else's behaviour. The state, proposal and iteration schemas gain only optional fields and new enum values (no new versions), two new schemas gate-ruling/v1 and request-ruling/v1 appear in vloop schema list, and the config key run.gate-dispute (auto by default, or halt) exists with its configuration row. No driver behaviour changes here; the go check must stay green.
 

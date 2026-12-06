@@ -16,3 +16,10 @@ planned: B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes — 10 
 reviewing the gates using sonnet (round 1)
    gate review · 3m18s · $0.48 · run $6.05 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/10 done ──
+   Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
+   work T1 · 18m37s · $0.41 · run $6.46 / $40.00
+   check go
+   review T1 · 0m23s · $0.15 · run $6.61 / $40.00
+   review: PASS
+   T1 done

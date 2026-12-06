@@ -19,6 +19,19 @@
         "reason": { "type": "string" },
         "evidence": { "type": "string" }
       }
+    },
+    "operator_request": {
+      "type": "object",
+      "required": ["needed", "why", "done", "check", "kind", "automatable"],
+      "properties": {
+        "needed": { "type": "string" },
+        "why": { "type": "string" },
+        "done": { "type": "string" },
+        "check": { "type": "string" },
+        "kind": { "enum": ["repair", "context-supply"] },
+        "automatable": { "enum": ["yes", "partly", "no"] }
+      }
     }
-  }
+  },
+  "not": { "required": ["operator_request", "gate_dispute"] }
 }

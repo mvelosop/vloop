@@ -10,7 +10,7 @@
     "iteration": { "type": "integer" },
     "task": { "type": "string" },
     "attempt": { "type": "integer" },
-    "outcome": { "enum": ["done", "gate_failed", "rejected", "blocked", "session_error", "check_failed"] },
+    "outcome": { "enum": ["done", "gate_failed", "rejected", "blocked", "session_error", "check_failed", "needs_operator"] },
     "gate": {
       "type": ["object", "null"],
       "required": ["exit", "duration_ms"],
@@ -38,6 +38,20 @@
       "properties": {
         "verdict": { "enum": ["PASS", "FAIL"] },
         "dissent": { "type": "boolean" }
+      }
+    },
+    "gate_dispute": {
+      "type": "object",
+      "required": ["ruling"],
+      "properties": {
+        "ruling": { "enum": ["uphold", "replace", "escalate", "operator"] }
+      }
+    },
+    "operator_request": {
+      "type": "object",
+      "required": ["ruling"],
+      "properties": {
+        "ruling": { "enum": ["concur", "reject"] }
       }
     },
     "started": { "type": "string", "format": "date-time" },
