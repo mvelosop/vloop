@@ -23,3 +23,10 @@ committing the plan
    review T1 · 0m23s · $0.15 · run $6.61 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/10 done ──
+   Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
+   work T2 · 10m36s · $0.54 · run $7.16 / $40.00
+   check go
+   review T2 · 2m35s · $0.18 · run $7.34 / $40.00
+   review: PASS
+   T2 done

@@ -23,13 +23,14 @@ import (
 
 // Exit codes of the iterating phase (R-3).
 const (
-	ExitBlocked       = 2 // tasks remain but none can run
-	ExitStalled       = 3 // iterations in a row closed nothing and charged no attempt
-	ExitMaxIter       = 4 // the iteration budget is spent
-	ExitNotConverging = 5 // too many iterations per closed task
-	ExitCostCeiling   = 6 // the run's sessions cost the ceiling
-	ExitSessionError  = 7 // a session failed to run
-	ExitRepeatBlocked = 8 // a task blocked twice with nothing changed
+	ExitBlocked       = 2  // tasks remain but none can run
+	ExitStalled       = 3  // iterations in a row closed nothing and charged no attempt
+	ExitMaxIter       = 4  // the iteration budget is spent
+	ExitNotConverging = 5  // too many iterations per closed task
+	ExitCostCeiling   = 6  // the run's sessions cost the ceiling
+	ExitSessionError  = 7  // a session failed to run
+	ExitRepeatBlocked = 8  // a task blocked twice with nothing changed
+	ExitNeedsOperator = 10 // no task is ready and at least one awaits the operator
 )
 
 // errSessionError is a session that failed to run; the run halts, resumable.
@@ -43,6 +44,8 @@ const (
 	OutGateFailed = "gate_failed"
 	OutRejected   = "rejected"
 	OutBlocked    = "blocked"
+
+	OutNeedsOperator = "needs_operator"
 
 	OutCheckFailed = "check_failed"
 )
@@ -221,9 +224,12 @@ func (it *Iterator) Run() (Ending, error) {
 	end := Ending{Status: "halted", Code: ExitMaxIter}
 	for {
 		done, blocked := plan.Counts()
-		pending := len(plan.Tasks) - done - blocked
+		awaiting := plan.Awaiting()
+		pending := len(plan.Tasks) - done - blocked - awaiting
 		if pending == 0 {
-			if blocked > 0 {
+			if awaiting > 0 {
+				end = Ending{Status: "blocked", Code: ExitNeedsOperator}
+			} else if blocked > 0 {
 				end = Ending{Status: "blocked", Code: ExitBlocked}
 			} else {
 				it.clearTmp()
@@ -265,6 +271,9 @@ func (it *Iterator) Run() (Ending, error) {
 		if task == nil {
 			it.warn("%d task(s) pending but none are ready — dependencies cannot be satisfied", pending)
 			end = Ending{Status: "blocked", Code: ExitBlocked}
+			if awaiting > 0 {
+				end.Code = ExitNeedsOperator
+			}
 			break
 		}
 		runIters++
@@ -284,7 +293,7 @@ func (it *Iterator) Run() (Ending, error) {
 		}
 		// An iteration that closed nothing and charged no attempt made no
 		// recorded progress at all.
-		if nd, _ := plan.Counts(); nd <= done && res.outcome != OutGateFailed && res.outcome != OutRejected && res.outcome != OutCheckFailed {
+		if nd, _ := plan.Counts(); nd <= done && res.outcome != OutGateFailed && res.outcome != OutRejected && res.outcome != OutCheckFailed && res.outcome != OutNeedsOperator {
 			stalls++
 			it.warn("   no recorded progress (%d/%d)", stalls, it.Budgets.StallLimit)
 			if stalls >= it.Budgets.StallLimit {
@@ -475,6 +484,16 @@ type workReport struct {
 	outcome, summary, notes string
 	files                   []string
 	dispute, tampered       string
+	disputeReason           string
+	disputeEvidence         string
+}
+
+// gateDisputeMode is run.gate-dispute: auto or halt.
+func (it *Iterator) gateDisputeMode() string {
+	if v, err := config.Get(it.Root, "run.gate-dispute"); err == nil {
+		return v.Value
+	}
+	return "auto"
 }
 
 func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterResult, error) {
@@ -562,6 +581,14 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	// 5. apply: the driver makes every status transition
 	attempt := task.Attempts + 1
 	switch {
+	case w.dispute != "" && it.gateDisputeMode() == "halt":
+		outcome = OutNeedsOperator
+		const why = "run.gate-dispute = halt"
+		task.Status, task.Notes = "awaiting-operator", w.dispute+"\n"+why
+		task.Escalation = &state.Escalation{Source: "dispute", Summary: id + "'s gate was disputed: " + w.disputeReason,
+			Trigger: w.disputeEvidence, Context: fmt.Sprintf("run %s, iteration %d; %s", plan.RunID, iter, why),
+			Run: plan.RunID, Iteration: iter}
+		it.warn("   GATE DISPUTE %s — awaits the operator (%s)", id, why)
 	case w.dispute != "":
 		outcome = OutBlocked
 		task.Status, task.Notes = "blocked", w.dispute
@@ -581,6 +608,9 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 		"schema": "iteration/v2", "run_id": plan.RunID, "iteration": iter, "task": id, "attempt": attempt,
 		"outcome": outcome, "gate": gateRecord(own), "checks": checksRecord(checkRuns),
 		"started": started.Format(time.RFC3339), "ended": it.now().UTC().Format(time.RFC3339),
+	}
+	if outcome == OutNeedsOperator {
+		rec["gate_dispute"] = map[string]any{"ruling": "operator"}
 	}
 	if second != nil {
 		rec["schema"] = "iteration/v3"
@@ -722,6 +752,7 @@ func (it *Iterator) workSession(task *state.Task, iter int) (workReport, error) 
 		w.outcome, w.summary, w.notes, w.files = p.Outcome, it.r.Mask(p.Summary), it.r.Mask(p.Notes), p.Files
 		if p.Dispute != nil {
 			w.dispute = it.r.Mask(fmt.Sprintf("gate disputed: %s — %s", p.Dispute.Reason, p.Dispute.Evidence))
+			w.disputeReason, w.disputeEvidence = it.r.Mask(p.Dispute.Reason), it.r.Mask(p.Dispute.Evidence)
 		}
 	}
 
@@ -1355,6 +1386,14 @@ func (it *Iterator) finish(end Ending, runIters int) error {
 	case "complete":
 		it.say("plan complete. journal: %s/%s.md", journalsDir, plan.RunID)
 	case "blocked":
+		if end.Code == ExitNeedsOperator {
+			for _, t := range plan.Tasks {
+				if t.Status == "awaiting-operator" {
+					it.say("%s awaits the operator — vloop task show %s; act, then vloop task resume %s --note '<what you did>' or --decline '<why not>'", t.ID, t.ID, t.ID)
+				}
+			}
+			break
+		}
 		it.say("a human is needed. read the blocked task's notes: vloop status")
 	case "stalled":
 		it.say("no recorded progress %d times running — read %s", it.Budgets.StallLimit, relRunDir(it.Root, it.RunDir))

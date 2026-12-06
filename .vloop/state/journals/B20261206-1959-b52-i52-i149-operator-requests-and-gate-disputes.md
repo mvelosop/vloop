@@ -13,3 +13,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Records added: state/proposal/iteration fields and enums, gate-ruling/v1 and request-ruling/v1, run.gate-dispute with its docs row and tests.
 - **Files:** schemas/state.v2.json, schemas/proposal.v1.json, schemas/iteration.v2.json, schemas/iteration.v3.json, schemas/gate-ruling.v1.json, schemas/request-ruling.v1.json, internal/config/config.go, docs/guide/configuration.md, internal/schema/b52_test.go
 - **Notes for next iteration:** internal/schema/testdata/b52 holds copies of the gate samples, judged by name in b52_test.go. Pins of the schema list, config list and embedded count (embed_test.go, cli/schema_test.go, cmd/vloop/b2_e2e_test.go, e2e_test.go, config tests) changed only to add the new entries. The TestTaskGate* tests fail inside a loop session only because VLOOP_PLAN_SHA256 is set; unset it to run them.
+
+## T2 — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
+
+- **Outcome:** done (review: PASS)
+- **Summary:** A task can await the operator: state.Task.Escalation, Plan.Awaiting, run.gate-dispute = halt makes a disputed task awaiting-operator with its escalation, needs_operator iteration record, no stall, exit 10 with a line per task, vloop status text and awaiting_operator, exit 10 in run --help.
+- **Files:** internal/state/state.go, internal/driver/iterate.go, internal/cli/status.go, internal/cli/run.go, internal/cli/status_test.go, internal/cli/b51_status_test.go, cmd/vloop/run_awaiting_test.go
+- **Notes for next iteration:** Under auto a dispute still blocks as before (T5 replaces it). status --json pins in internal/cli/status_test.go and b51_status_test.go changed only to add awaiting_operator (E1). The exit-10 lines print from finish(); cmd/vloop/run_awaiting_test.go covers halt, escalation, record, no stall (stall-limit 2), status text and --json.

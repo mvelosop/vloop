@@ -5,9 +5,9 @@
   "base": "c15dc059eb874934770d36d1ada77184f7208f10",
   "branch": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-06T20:54:00Z",
-  "updated": "2026-12-06T21:28:01Z",
+  "updated": "2026-12-06T21:45:12Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -107,7 +107,7 @@
         "The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = \"false\"` and one check named `go` whose `run` is `Write-Output check-ok`."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

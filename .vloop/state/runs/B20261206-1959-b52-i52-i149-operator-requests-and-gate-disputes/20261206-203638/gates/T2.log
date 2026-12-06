@@ -1,0 +1,5 @@
+ok   halt
+ok   halt-env
+ok   halt-nostall
+ok   help
+ok   status-zero

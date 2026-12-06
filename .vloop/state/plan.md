@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/10 done** · iteration 1
+**Status:** running · **2/10 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:28:01Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:45:12Z
 
 ## Progress
 
 - [x] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
-- [ ] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
+- [x] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 - [ ] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 - [ ] **T4** — Let a work session ask the operator for one action, ruled by the review
 - [ ] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
@@ -48,7 +48,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 This builds E1, the state every path to the operator ends in, and exercises it through the one path that needs no ruling: a gate dispute under run.gate-dispute = halt. Later tasks (requests in T4, rulings in T5) reach the same state and ending, so the escalation, the exit-10 ending, vloop status and the stall rule must be right here. Under `auto` a dispute keeps today's behaviour until T5 replaces it.
 
