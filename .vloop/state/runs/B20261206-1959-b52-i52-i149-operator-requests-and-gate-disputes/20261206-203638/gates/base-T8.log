@@ -1,0 +1,13 @@
+FAIL docs/domain/domain-model.md R-3 does not say `10 needs the operator`
+FAIL docs/domain/domain-model.md P-4 (the loop may replace a gate) does not match /\bloop\b/
+FAIL docs/domain/domain-model.md S-3 does not match /(?i)operator request/
+FAIL docs/domain/execution/task.md does not say `awaiting-operator`
+FAIL docs/domain/execution/task.md does not say `vloop task resume`
+FAIL docs/domain/execution/run.md does not say `awaiting-operator`
+FAIL docs/domain/execution/run.md still says a dispute blocks its task at once
+FAIL docs/domain/execution/session.md does not say `operator_request`
+FAIL docs/guide/concepts.md's exit-code table has no row for 10
+FAIL docs/guide/concepts.md does not say `operator_request`
+FAIL docs/guide/concepts.md does not say `vloop task resume`
+FAIL README.md does not say `adds 3–10`
+FAIL README.md still says adds 3–9

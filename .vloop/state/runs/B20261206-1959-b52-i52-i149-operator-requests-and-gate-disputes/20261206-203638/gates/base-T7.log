@@ -1,0 +1,28 @@
+FAIL plugin/skills/work/SKILL.md does not say `operator_request`
+FAIL plugin/skills/work/SKILL.md does not say `needed`
+FAIL plugin/skills/work/SKILL.md does not say `automatable`
+FAIL plugin/skills/work/SKILL.md does not say `context-supply`
+FAIL plugin/skills/work/SKILL.md does not say `repair`
+FAIL plugin/skills/work/SKILL.md (the request's field needed, quoted or in code) does not match /["`]needed["`]/
+FAIL plugin/skills/work/SKILL.md (the request's field check, quoted or in code) does not match /["`]check["`]/
+FAIL plugin/skills/work/SKILL.md (the request's field kind, quoted or in code) does not match /["`]kind["`]/
+FAIL plugin/skills/work/SKILL.md (the request's field automatable, quoted or in code) does not match /["`]automatable["`]/
+FAIL the work skill's Disputing a gate section (the gate review rules first) does not match /(?i)gate review/
+FAIL plugin/skills/review/SKILL.md does not say `operator_request`
+FAIL plugin/skills/review/SKILL.md does not say `request-ruling.json`
+FAIL plugin/skills/review/SKILL.md does not say `request-ruling/v1`
+FAIL plugin/skills/review/SKILL.md does not say `concur`
+FAIL plugin/skills/review/SKILL.md does not say `reject`
+FAIL plugin/skills/gate-review/SKILL.md does not say `gate-dispute.json`
+FAIL plugin/skills/gate-review/SKILL.md does not say `gate-dispute.log`
+FAIL plugin/skills/gate-review/SKILL.md does not say `gate-ruling.json`
+FAIL plugin/skills/gate-review/SKILL.md does not say `gate-ruling/v1`
+FAIL plugin/skills/gate-review/SKILL.md does not say `.vloop/tmp/gate-ruling/`
+FAIL plugin/skills/gate-review/SKILL.md does not say `uphold`
+FAIL plugin/skills/gate-review/SKILL.md does not say `escalate`
+FAIL plugin/skills/verify/SKILL.md does not say `gate_history`
+FAIL plugin/skills/verify/SKILL.md (the entries by: loop) does not match /(?i)by[`"]?:?\s*[`"]?loop/
+FAIL plugin/skills/operate/SKILL.md does not say `vloop task resume`
+FAIL plugin/skills/operate/SKILL.md does not say `awaiting-operator`
+FAIL plugin/skills/operate/SKILL.md (exit 10) does not match /(?i)(exit[^0-9]{0,12}`?10\b|\|\s*`?10`?\s*\|)/
+FAIL plugin/skills/operate/SKILL.md (the entries by: loop) does not match /(?i)by[`"]?:?\s*[`"]?loop/

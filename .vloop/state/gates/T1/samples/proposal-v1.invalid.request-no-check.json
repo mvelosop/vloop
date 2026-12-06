@@ -1,0 +1,16 @@
+{
+ "schema": "proposal/v1",
+ "task": "T3",
+ "outcome": "blocked",
+ "summary": "s",
+ "files": [],
+ "verified": "v",
+ "notes": "none",
+ "operator_request": {
+  "needed": "add the token",
+  "why": "S-2",
+  "done": "the rest",
+  "kind": "repair",
+  "automatable": "yes"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "schema": "gate-ruling/v1",
+ "task": "T1",
+ "ruling": "maybe",
+ "reason": "r"
+}
