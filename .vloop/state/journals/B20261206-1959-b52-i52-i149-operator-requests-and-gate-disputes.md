@@ -62,3 +62,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The work, review, gate-review, verify and operate skills teach operator requests, the two rulings, by: loop gate_history entries and exit 10; three word ceilings raised. The domain model's On disk block now lists the five new .vloop/tmp paths the skills name.
 - **Files:** plugin/skills/work/SKILL.md, plugin/skills/review/SKILL.md, plugin/skills/gate-review/SKILL.md, plugin/skills/verify/SKILL.md, plugin/skills/operate/SKILL.md, internal/budget/budget.go, docs/domain/domain-model.md
 - **Notes for next iteration:** Previous attempt failed the go check because TestPluginSkills requires every .vloop/ path a skill names to be in the domain model's On disk block; this attempt added gate-dispute.json, gate-dispute.log, gate-ruling.json, gate-ruling/<id>/ and request-ruling.json there (T8 still owns the rest of the domain text). Ceilings: gate-review 1800, work 1900, operate 1900; review and verify did not outgrow theirs.
+
+## T8 — Update the documents' text: the domain, the guide and the README
+
+- **Outcome:** check_failed (review: skipped)
+- **Summary:** The domain model (R-3, P-4, S-3), task.md, run.md, session.md, the guide's concepts and the README now describe awaiting-operator, exit 10, operator_request, the gate review's rulings and the by: loop replacement.
+- **Files:** docs/domain/domain-model.md, docs/domain/execution/task.md, docs/domain/execution/run.md, docs/domain/execution/session.md, docs/guide/concepts.md, README.md
+- **Notes for next iteration:** task.md's lifecycle mermaid gained two transitions (awaiting_operator) only so the lifecycle text is consistent; no block was redrawn or removed (T9). go test ./internal/cli/ in the work session failed only TestTaskGateUnknownTask, because VLOOP_PLAN_SHA256 is set in the session; no text-pinning test failed.

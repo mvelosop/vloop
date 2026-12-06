@@ -205,7 +205,10 @@ marked.
   planner's — its verify and its gate folder — and no task writes it; it is
   checked on the base and by the gate review before any work. Replacing a gate
   or its fixtures records the old ones, a reason and who replaced them in
-  `gate_history`.
+  `gate_history`. The operator may replace a gate; so may the loop, when the gate
+  review rules on a work session's dispute that the gate is wrong and the driver
+  checks the replacement (it passes the gate's shape rules, runs no check, fails
+  without the task's work and passes with it), recorded with `by: loop`.
 - **P-5** A plan's gates are written for the plan's `shell`, which governs them
   from then on — not the config.
 - **P-6** Model and effort for a task's session of kind `k`: the task's
@@ -227,7 +230,8 @@ marked.
 - **S-4** A session writes nothing under `.git/` and nothing under `.vloop/` but `.vloop/tmp/` — the plan session also writes the plan and its gate folders.
 - **S-3** A work session does exactly one task. A review session judges it
   independently, from the diff and the acceptance, not from the proposal's
-  summary.
+  summary. A review of an operator request judges the request against the diff
+  and the rules it cites, not the session's word for it.
 
 ### Runs — R
 
@@ -238,7 +242,8 @@ marked.
   the base checks and commits the run's empty plan there.)*
 - **R-3** A run ends with one of the driver's exit codes: 0 complete, 1
   preflight, 2 blocked, 3 stalled, 4 max iterations, 5 not converging, 6 cost
-  ceiling, 7 session error, 8 repeat blocked, 9 refs or repository configuration moved, or a Copilot session got past its fence.
+  ceiling, 7 session error, 8 repeat blocked, 9 refs or repository configuration moved, or a Copilot session got past its fence, 10 needs the operator (no task is
+  ready and one awaits the operator).
   Exit 2 also covers a plan the gate review failed twice and a final check pass
   that failed.
 - **R-4** A run plans only a `ready` brief that passes the check, with its dependencies consumed, from a clean tree; every gate and session runs under a timeout and leaves no process behind.

@@ -5,9 +5,9 @@
   "base": "c15dc059eb874934770d36d1ada77184f7208f10",
   "branch": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
   "status": "running",
-  "iteration": 8,
+  "iteration": 9,
   "created": "2026-12-06T20:54:00Z",
-  "updated": "2026-12-06T22:59:07Z",
+  "updated": "2026-12-06T23:12:32Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -382,8 +382,8 @@
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T8/gate.ps1",
       "status": "pending",
-      "attempts": 0,
-      "notes": ""
+      "attempts": 1,
+      "notes": "check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/009-go.fail.log"
     },
     {
       "id": "T9",

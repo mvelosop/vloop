@@ -74,7 +74,12 @@ The plugin ships eight skills. Five are the sessions of the loop;
   and `kind` (and `area`, when `areas` is set).
 - `/vloop:work` takes one task: reads the plan, the journal and the task's
   references, does the task, runs its gate, and writes `proposal/v1`
-  (`done`, or `blocked`, with a `gate_dispute` when the gate is wrong). It never
+  (`done`, or `blocked`, with a `gate_dispute` when the gate is wrong or an
+  `operator_request` when only the operator can act). The gate review rules on a
+  dispute: it upholds the gate, replaces it (`by: loop`, only when the driver
+  can check the replacement) or sends it to the operator; the review concurs
+  with or rejects a request. What the operator must answer leaves its task
+  `awaiting-operator`, and `vloop task resume` answers it. It never
   commits or sets a status.
 - `/vloop:gate-review` judges every gate of a fresh plan before any work starts
   and writes a `PASS` or `FAIL` verdict with findings (see [Gates and the gate
@@ -342,6 +347,7 @@ adds its own, one per way a run can end:
 | `7` | session error: a session failed to run | no |
 | `8` | repeat blocked: a task blocked twice with nothing changed | no |
 | `9` | refs or repository configuration moved, or a Copilot session got past its fence: a session or a gate changed a ref, a key of `.git/config` (other than those `run.git-config-ignore` and the built-in editor keys ignore) or the git hooks (refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge` are ignored), or a Copilot session ran a call its fence denies (FENCE BYPASSED, the calls named) or the binary its fence hook runs changed (HOOK CHANGED); the halt committed nothing. The message names the key | no — restore the refs first; during acceptance, once restored, `vloop run` resumes acceptance, and the halted run's folder is kept and committed with the plan; after FENCE BYPASSED or HOOK CHANGED, inspect the work tree and the named calls first |
+| `10` | needs the operator: no task is ready and a task is `awaiting-operator` (a concurred `operator_request` or a dispute that reached the operator) | yes, after `vloop task resume` |
 
 While it runs, `vloop run` prints one line per finished session: its phase and
 task, how long it took, what it cost and the run's spend against the ceiling,

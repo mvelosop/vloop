@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **7/10 done** · iteration 8
+**Status:** running · **7/10 done** · iteration 9
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:59:07Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:12:32Z
 
 ## Progress
 
@@ -15,7 +15,7 @@
 - [x] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 - [x] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 - [x] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook · 1 attempt(s)
-- [ ] **T8** — Update the documents' text: the domain, the guide and the README
+- [ ] **T8** — Update the documents' text: the domain, the guide and the README · 1 attempt(s)
 - [ ] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram
 - [ ] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
 
@@ -197,7 +197,7 @@ pwsh -NoProfile -File .vloop/state/gates/T7/gate.ps1
 
 ### T8 — Update the documents' text: the domain, the guide and the README
 
-`pending` · depends on: T3, T4, T5
+`pending` · 1 attempt(s) · depends on: T3, T4, T5
 
 The domain and the guide are where people and later briefs learn the rules; after this run they must describe the new state, exit code, command, rulings and replacement conditions, not the old 'dispute blocks the task' behaviour. The diagrams are T9's; this task changes text only.
 
@@ -210,6 +210,8 @@ The domain and the guide are where people and later briefs learn the rules; afte
 - docs/guide/concepts.md's exit-code table has a row for `10` (needs the operator: a task awaits the operator; resumable after `vloop task resume`), and where it explains a dispute it explains the gate review's ruling, `operator_request` and `vloop task resume`.
 - README.md says `vloop run` adds 3–10, not 3–9.
 - No mermaid block is removed or redrawn here (that is T9); any test pinning these documents' text (e.g. internal/cli/readme_test.go, guide_test.go) is updated only to the new text, and the go check passes.
+
+**From the last attempt:** check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/009-go.fail.log
 
 <details><summary>verify command</summary>
 
