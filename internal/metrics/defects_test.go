@@ -1,6 +1,9 @@
 package metrics
 
 import (
+	"bytes"
+	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -215,5 +218,99 @@ func TestOperatorCountTwoSourcesWithoutOverlap(t *testing.T) {
 	})
 	if c.InLoop != 1 || c.Operator != 3 || c.Escaped != 1 || c.All() != 5 {
 		t.Fatalf("counts = %+v, want in-loop 1, operator 3 (1 defect + 2 findings), escaped 1", c)
+	}
+}
+
+// M-4: an entry by: loop reclassifies the task's earlier gate failures exactly
+// as by: operator does.
+func TestDerivedGateHistoryByLoop(t *testing.T) {
+	m := &runs.Model{
+		Folders: []runs.Folder{{Iterations: []runs.Iteration{
+			{Iteration: 1, Task: "T2", Outcome: "gate_failed"},
+			{Iteration: 2, Task: "T2", Outcome: "gate_failed"},
+		}}},
+		Owned: &runs.Owned{Tasks: []runs.Commit{
+			{Task: "T2", Outcome: "gate_failed", Time: at(9, 4)},
+			{Task: "T2", Outcome: "gate_failed", Time: at(9, 8)},
+		}},
+	}
+	plan := &runs.PlanDoc{Tasks: []runs.PlanTask{{ID: "T2", GateHistory: []runs.GateEntry{{ReplacedAt: "2026-01-01T09:05:00Z", By: "loop"}}}}}
+	got := Derive(m, plan)
+	if got[0].Origin != "plan" || got[0].Kind != "gate" || got[0].FoundBy != "gate" {
+		t.Errorf("failure before a loop replacement = %+v, want plan/gate", got[0])
+	}
+	if got[1].Origin != "work" {
+		t.Errorf("failure after it = %+v, want work", got[1])
+	}
+}
+
+// An upheld dispute and a rejected request are rejected iterations, so they
+// count as a review rejection.
+func TestDerivedUpheldAndRejectedCountAsReviewRejection(t *testing.T) {
+	m := &runs.Model{Folders: []runs.Folder{{Iterations: []runs.Iteration{
+		{Iteration: 1, Task: "T1", Outcome: "rejected", DisputeRuling: "uphold"},
+		{Iteration: 2, Task: "T2", Outcome: "rejected", RequestRuling: "reject"},
+	}}}}
+	got := Derive(m, nil)
+	if len(got) != 2 {
+		t.Fatalf("derived %d defects, want 2: %+v", len(got), got)
+	}
+	for _, d := range got {
+		if d.Origin != "work" || d.FoundBy != "review" {
+			t.Errorf("defect = %+v, want work/review", d)
+		}
+	}
+}
+
+func escalationFixture() *runs.Model {
+	return &runs.Model{Folders: []runs.Folder{{Iterations: []runs.Iteration{
+		{Iteration: 1, Task: "T1", Outcome: "done", DisputeRuling: "replace"},
+		{Iteration: 2, Task: "T2", Outcome: "rejected", DisputeRuling: "uphold"},
+		{Iteration: 3, Task: "T3", Outcome: "needs_operator", RequestRuling: "concur"},
+	}}}}
+}
+
+func TestEscalationsCounts(t *testing.T) {
+	e := escalations(escalationFixture())
+	if g := e.GateDisputes; g.Raised != 2 || g.Replaced != 1 || g.Upheld != 1 || g.ToOperator != 0 {
+		t.Errorf("gate disputes = %+v, want 2 1 1 0", g)
+	}
+	if o := e.OperatorRequests; o.Raised != 1 || o.Concurred != 1 || o.Rejected != 0 {
+		t.Errorf("operator requests = %+v, want 1 1 0", o)
+	}
+	m := &runs.Model{Folders: []runs.Folder{{Iterations: []runs.Iteration{
+		{Iteration: 1, DisputeRuling: "escalate"}, {Iteration: 2, DisputeRuling: "operator"}, {Iteration: 3, RequestRuling: "reject"},
+	}}}}
+	e = escalations(m)
+	if e.GateDisputes.ToOperator != 2 || e.OperatorRequests.Rejected != 1 {
+		t.Errorf("escalate and operator = %+v, want to_operator 2, rejected 1", e)
+	}
+}
+
+func TestEscalationsJSONAndText(t *testing.T) {
+	r := &Report{Escalations: escalations(escalationFixture())}
+	b, err := json.Marshal(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `"escalations":{"gate_disputes":{"raised":2,"replaced":1,"upheld":1,"to_operator":0},"operator_requests":{"raised":1,"concurred":1,"rejected":0}}`
+	if !strings.Contains(string(b), want) {
+		t.Errorf("json lacks %s:\n%s", want, b)
+	}
+	var out bytes.Buffer
+	PrintSummary(&out, r)
+	line := " escalations  gate disputes 2 (replaced 1 · upheld 1 · to the operator 0) · operator requests 1 (concurred 1 · rejected 0)\n"
+	if !strings.Contains(out.String(), line) {
+		t.Errorf("summary lacks %q:\n%s", line, out.String())
+	}
+	none := &Report{Escalations: escalations(&runs.Model{})}
+	b, _ = json.Marshal(none)
+	if !strings.Contains(string(b), `"escalations":{"gate_disputes":{"raised":0,"replaced":0,"upheld":0,"to_operator":0},"operator_requests":{"raised":0,"concurred":0,"rejected":0}}`) {
+		t.Errorf("json of none lacks zeros:\n%s", b)
+	}
+	out.Reset()
+	PrintSummary(&out, none)
+	if strings.Contains(out.String(), "escalations") {
+		t.Errorf("a brief with nothing raised prints an escalations line:\n%s", out.String())
 	}
 }

@@ -51,3 +51,10 @@ committing the plan
    review T5 · 0m32s · $0.20 · run $10.14 / $40.00
    review: PASS
    T5 done
+── iteration 6 (6 this run) · T6 · 5/10 done ──
+   Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
+   work T6 · 7m00s · $0.39 · run $10.53 / $40.00
+   check go
+   review T6 · 0m17s · $0.12 · run $10.65 / $40.00
+   review: PASS
+   T6 done

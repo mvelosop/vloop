@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/10 done** · iteration 5
+**Status:** running · **6/10 done** · iteration 6
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:34:30Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:46:55Z
 
 ## Progress
 
@@ -13,7 +13,7 @@
 - [x] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 - [x] **T4** — Let a work session ask the operator for one action, ruled by the review
 - [x] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
-- [ ] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
+- [x] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 - [ ] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
 - [ ] **T8** — Update the documents' text: the domain, the guide and the README
 - [ ] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram
@@ -150,7 +150,7 @@ pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
 
 ### T6 — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 
-`pending` · depends on: T4, T5
+`done` · depends on: T4, T5
 
 The operator needs to see, per brief, how often the loop raised disputes and requests and how they were ruled, counted from the iteration records T2, T4 and T5 write. A gate failure before a loop replacement is the plan's defect, exactly as before an operator's, so the defect matrix stays honest.
 

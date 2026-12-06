@@ -96,6 +96,10 @@
     "total": 1,
     "removal_efficiency": 1
   },
+  "escalations": {
+    "gate_disputes": { "raised": 2, "replaced": 1, "upheld": 1, "to_operator": 0 },
+    "operator_requests": { "raised": 1, "concurred": 1, "rejected": 0 }
+  },
   "records": {
     "missing": []
   },

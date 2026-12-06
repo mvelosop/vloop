@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T6",
+  "outcome": "done",
+  "summary": "vloop metrics now reports per brief an always-present escalations object (--json) and an escalations text line after defects when something was raised; Derive applies M-4 to gate_history entries by: loop.",
+  "files": ["internal/runs/runs.go", "internal/metrics/metrics.go", "internal/metrics/print.go", "internal/metrics/defects.go", "internal/metrics/defects_test.go", "schemas/metrics.v4.json", "internal/schema/testdata/metrics4.valid.json"],
+  "verified": "vloop task gate T6 exited 0: m4, metrics, metrics-none ok; go test ./internal/metrics ./internal/runs ./internal/schema ok.",
+  "notes": "Counts come from runs.Iteration.DisputeRuling/RequestRuling (iteration records' gate_dispute.ruling / operator_request.ruling); to_operator = escalate + operator. Upheld disputes and rejected requests are outcome rejected, so Derive already counts them as work/review defects; a test pins that. metrics.v4.json gains escalations as optional (old snapshots lack it). go test ./internal/cli run inside the live session fails task_gate tests with 'plan was changed during this session' (driver-held plan check), unrelated to this change; the driver's checks run them outside the session."
+}

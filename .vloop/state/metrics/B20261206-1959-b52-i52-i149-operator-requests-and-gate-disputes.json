@@ -6,9 +6,9 @@
   "merged": null,
   "tasks": {
     "planned": 10,
-    "done": 4,
+    "done": 5,
     "blocked": 0,
-    "first_pass": 4,
+    "first_pass": 5,
     "estimate": {
       "min": 9,
       "max": 11
@@ -16,53 +16,53 @@
   },
   "size": {
     "delivered": {
-      "code": 347,
-      "test": 1087,
+      "code": 803,
+      "test": 1309,
       "docs": 8,
       "other": 6,
       "deleted": {
-        "code": 25,
-        "test": 11,
+        "code": 42,
+        "test": 18,
         "docs": 0,
         "other": 0
       }
     },
     "churn": {
-      "code": 348,
-      "test": 1087,
+      "code": 813,
+      "test": 1309,
       "docs": 8,
       "other": 6,
       "deleted": {
-        "code": 26,
-        "test": 11,
+        "code": 52,
+        "test": 18,
         "docs": 0,
         "other": 0
       }
     },
-    "test_code_ratio": 3.132564841498559,
-    "rework": 1.0028818443804035
+    "test_code_ratio": 1.63013698630137,
+    "rework": 1.012453300124533
   },
   "time": {
-    "agent_ms": 2864538,
-    "work_ms": 2628585,
-    "review_ms": 235953,
+    "agent_ms": 4092992,
+    "work_ms": 3824718,
+    "review_ms": 268274,
     "plan_ms": 1143783,
-    "gates_ms": 39210,
-    "checks_ms": 905640,
+    "gates_ms": 68385,
+    "checks_ms": 1122086,
     "gate_review_ms": 198024,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 7.268187749647587,
-    "code_test_per_min": 30.03625715560415
+    "code_per_min": 11.77133989023189,
+    "code_test_per_min": 30.9602364236236
   },
   "cost": {
-    "total_usd": 8.579949,
+    "total_usd": 10.136898299999999,
     "plan_usd": 5.565890799999998,
-    "work_usd": 1.8998114000000002,
-    "review_usd": 0.6305289999999999,
+    "work_usd": 3.2591726000000003,
+    "review_usd": 0.8281170999999998,
     "gate_review_usd": 0.4837178000000001,
-    "per_1000_code_lines_usd": 24.72607780979827
+    "per_1000_code_lines_usd": 12.623783686176834
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 424,
-    "output": 166776,
-    "cache_read": 15718956,
-    "cache_creation": 639125,
-    "cache_hit_ratio": 0.9609041902056453
+    "input": 524,
+    "output": 210238,
+    "cache_read": 20165849,
+    "cache_creation": 808485,
+    "cache_hit_ratio": 0.9614295839332977
   },
   "models": {
     "plan": [
@@ -152,8 +152,8 @@
   "lead_time": {
     "plan_to_merge_ms": null
   },
-  "permission_denials": 6,
-  "iterations": 4,
+  "permission_denials": 7,
+  "iterations": 5,
   "iterations_per_closed": 1,
   "by_task": [
     {
@@ -260,24 +260,26 @@
       "id": "T5",
       "area": null,
       "kind": "feature",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
-        "code": 0,
-        "test": 0,
+        "code": 465,
+        "test": 222,
         "docs": 0,
         "other": 0,
         "deleted": {
-          "code": 0,
-          "test": 0,
+          "code": 26,
+          "test": 7,
           "docs": 0,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
-      "test_code_ratio": null,
-      "per_1000_code_lines_usd": null
+      "agent_ms": 1228454,
+      "cost_usd": 1.5569492999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 0.4774193548387097,
+      "per_1000_code_lines_usd": 3.3482780645161285
     },
     {
       "id": "T6",
@@ -608,6 +610,49 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 5,
+      "task": "T5",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 1196133,
+      "cost_usd": 1.3593612,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 46,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd .vloop/state; tail -c 3500 journals/B20261206-1959*; ls gates/T5 gates/T1; cat gates/T5/gate.ps1; wc -l gates/T1/b52.go ../../internal/driver/*.go; git -C ../.. diff --stat HEAD"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638",
+      "seq": 12,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 5,
+      "task": "T5",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 32321,
+      "cost_usd": 0.1975881,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

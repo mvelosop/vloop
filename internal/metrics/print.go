@@ -136,6 +136,10 @@ func PrintSummary(out io.Writer, r *Report) {
 		joinModels(r.Models.Plan), joinModels(r.Models.Work), joinModels(r.Models.Review), grModels)
 	fmt.Fprintf(out, " defects   in-loop %d · operator %d · escaped %d · removal efficiency %s\n",
 		r.Defects.InLoop, r.Defects.Operator, r.Defects.Escaped, efficiency(r.Defects))
+	if g, o := r.Escalations.GateDisputes, r.Escalations.OperatorRequests; g.Raised >= 1 || o.Raised >= 1 {
+		fmt.Fprintf(out, " escalations  gate disputes %d (replaced %d · upheld %d · to the operator %d) · operator requests %d (concurred %d · rejected %d)\n",
+			g.Raised, g.Replaced, g.Upheld, g.ToOperator, o.Raised, o.Concurred, o.Rejected)
+	}
 	ia := r.Interventions.ByAgreement
 	fmt.Fprintf(out, " interventions  %d · recommended %d · other-option %d · adjusted %d · different %d · no-options %d\n",
 		r.Interventions.Total, ia.Recommended, ia.OtherOption, ia.Adjusted, ia.Different, ia.NoOptions)
