@@ -55,3 +55,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The work, review, gate-review, verify and operate skills now teach operator requests, the two rulings, by: loop gate_history entries and exit 10; three word ceilings raised.
 - **Files:** plugin/skills/work/SKILL.md, plugin/skills/review/SKILL.md, plugin/skills/gate-review/SKILL.md, plugin/skills/verify/SKILL.md, plugin/skills/operate/SKILL.md, internal/budget/budget.go
 - **Notes for next iteration:** Ceilings raised to the next 50 over the new count: gate-review 1800 (1776), work 1900 (1883), operate 1900 (1899). review (1812 <= 1820) and verify (1369) did not outgrow theirs. The gate-review dispute rules are section 4b, before 'What you do not do'.
+
+## T7 — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The work, review, gate-review, verify and operate skills teach operator requests, the two rulings, by: loop gate_history entries and exit 10; three word ceilings raised. The domain model's On disk block now lists the five new .vloop/tmp paths the skills name.
+- **Files:** plugin/skills/work/SKILL.md, plugin/skills/review/SKILL.md, plugin/skills/gate-review/SKILL.md, plugin/skills/verify/SKILL.md, plugin/skills/operate/SKILL.md, internal/budget/budget.go, docs/domain/domain-model.md
+- **Notes for next iteration:** Previous attempt failed the go check because TestPluginSkills requires every .vloop/ path a skill names to be in the domain model's On disk block; this attempt added gate-dispute.json, gate-dispute.log, gate-ruling.json, gate-ruling/<id>/ and request-ruling.json there (T8 still owns the rest of the domain text). Ceilings: gate-review 1800, work 1900, operate 1900; review and verify did not outgrow theirs.

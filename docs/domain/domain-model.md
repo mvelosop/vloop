@@ -154,6 +154,11 @@ docs/briefs/context-files/<brief id>/     external context a brief cites, copied
 .vloop/tmp/brief-review.json            the review-brief session's report, kept by vloop brief review
 .vloop/tmp/checks.json                    the checks that ran this iteration, handed to the review session
 .vloop/tmp/gate-verdict.json               the gate review session's verdict, read back by the driver
+.vloop/tmp/gate-dispute.json               a work session's gate dispute, read by the gate review ruling it
+.vloop/tmp/gate-dispute.log                where the gate failed for the disputing session, read by the gate review
+.vloop/tmp/gate-ruling.json                the gate review's ruling on a dispute (gate-ruling/v1), read back by the driver
+.vloop/tmp/gate-ruling/<id>/               a replacement gate's folder, proposed by the gate review
+.vloop/tmp/request-ruling.json             the review's ruling on an operator request (request-ruling/v1), read back by the driver
 .vloop/tmp/plan-problems.md                what the plan session must revise, written by the driver
 .vloop/tmp/plugin/<version>/              the plugin extracted for sessions
 .vloop/tmp/fence/<version>/settings.json  the fence extracted for sessions

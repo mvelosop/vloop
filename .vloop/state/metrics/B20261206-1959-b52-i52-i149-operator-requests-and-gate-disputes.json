@@ -16,53 +16,53 @@
   },
   "size": {
     "delivered": {
-      "code": 905,
+      "code": 908,
       "test": 1405,
-      "docs": 8,
+      "docs": 82,
       "other": 6,
       "deleted": {
-        "code": 46,
+        "code": 49,
         "test": 18,
-        "docs": 0,
+        "docs": 4,
         "other": 0
       }
     },
     "churn": {
-      "code": 915,
+      "code": 918,
       "test": 1405,
-      "docs": 8,
+      "docs": 82,
       "other": 6,
       "deleted": {
-        "code": 56,
+        "code": 59,
         "test": 18,
-        "docs": 0,
+        "docs": 4,
         "other": 0
       }
     },
-    "test_code_ratio": 1.5524861878453038,
-    "rework": 1.011049723756906
+    "test_code_ratio": 1.5473568281938326,
+    "rework": 1.0110132158590308
   },
   "time": {
-    "agent_ms": 4529882,
-    "work_ms": 4244822,
+    "agent_ms": 4585625,
+    "work_ms": 4300565,
     "review_ms": 285060,
     "plan_ms": 1143783,
-    "gates_ms": 88738,
-    "checks_ms": 1342313,
+    "gates_ms": 89349,
+    "checks_ms": 1562868,
     "gate_review_ms": 198024,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 11.987067212788324,
-    "code_test_per_min": 30.5968234934155
+    "code_per_min": 11.88060515196947,
+    "code_test_per_min": 30.264140656944257
   },
   "cost": {
-    "total_usd": 10.651065899999999,
+    "total_usd": 10.965382599999998,
     "plan_usd": 5.565890799999998,
-    "work_usd": 3.6515599,
+    "work_usd": 3.9658766,
     "review_usd": 0.9498973999999998,
     "gate_review_usd": 0.4837178000000001,
-    "per_1000_code_lines_usd": 11.76913359116022
+    "per_1000_code_lines_usd": 12.076412555066076
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 572,
-    "output": 221119,
-    "cache_read": 21269225,
-    "cache_creation": 882216,
-    "cache_hit_ratio": 0.9601486329933085
+    "input": 596,
+    "output": 227678,
+    "cache_read": 21823812,
+    "cache_creation": 930521,
+    "cache_hit_ratio": 0.9590806457800857
   },
   "models": {
     "plan": [
@@ -122,11 +122,11 @@
     "gate-review": null
   },
   "defects": {
-    "in_loop": 0,
+    "in_loop": 1,
     "operator": 0,
     "escaped": 0,
-    "total": 0,
-    "removal_efficiency": null
+    "total": 1,
+    "removal_efficiency": 1
   },
   "interventions": {
     "total": 0,
@@ -140,10 +140,10 @@
   },
   "instructions": {
     "plan": 5097,
-    "gate_review": 2514,
-    "work": 2581,
-    "review": 2602,
-    "verify": 2255,
+    "gate_review": 2698,
+    "work": 2805,
+    "review": 2734,
+    "verify": 2291,
     "guidelines_rules": 2
   },
   "records": {
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 7,
-  "iterations": 6,
-  "iterations_per_closed": 1,
+  "iterations": 7,
+  "iterations_per_closed": 1.1666666666666667,
   "by_task": [
     {
       "id": "T1",
@@ -310,24 +310,26 @@
       "id": "T7",
       "area": null,
       "kind": "docs",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
-        "code": 0,
+        "code": 3,
         "test": 0,
-        "docs": 0,
+        "docs": 74,
         "other": 0,
         "deleted": {
-          "code": 0,
+          "code": 3,
           "test": 0,
-          "docs": 0,
+          "docs": 4,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
-      "test_code_ratio": null,
-      "per_1000_code_lines_usd": null
+      "agent_ms": 55743,
+      "cost_usd": 0.31431669999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 0,
+      "per_1000_code_lines_usd": 104.77223333333332
     },
     {
       "id": "T8",
@@ -693,6 +695,25 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 5,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638",
+      "seq": 15,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 7,
+      "task": "T7",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 55743,
+      "cost_usd": 0.31431669999999995,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 20,
       "permission_denials": 0,
       "denials": [],
       "is_error": false
