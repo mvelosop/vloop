@@ -486,6 +486,18 @@ type workReport struct {
 	dispute, tampered       string
 	disputeReason           string
 	disputeEvidence         string
+	request                 *opRequest
+}
+
+// opRequest is the proposal's operator_request: an action only the operator
+// can take, which the review rules on.
+type opRequest struct {
+	Needed      string `json:"needed"`
+	Why         string `json:"why"`
+	Done        string `json:"done"`
+	Check       string `json:"check"`
+	Kind        string `json:"kind"`
+	Automatable string `json:"automatable"`
 }
 
 // gateDisputeMode is run.gate-dispute: auto or halt.
@@ -534,13 +546,28 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	verdict := "skipped"
 	var findings []string
 	var second *secondReview
-	gatePassed := outcome == OutBlocked && w.dispute == "" && own != nil && own.exit == 0
+	ruling, rulingReason := "", ""
+	gatePassed := outcome == OutBlocked && w.dispute == "" && w.request == nil && own != nil && own.exit == 0
 	switch {
 	case w.dispute != "":
 		it.warn("   GATE DISPUTE %s — blocked for the operator; no review, no attempt charged", id)
 	case w.tampered != "":
 		outcome = OutGateFailed
 		it.warn("   %s failed on a rewritten gate — the work is reverted whatever the gate said", id)
+	case outcome == OutBlocked && w.request != nil:
+		it.say("   work session reported blocked with an operator request")
+		ruling, rulingReason, err = it.requestRuling(task, iter)
+		if err != nil {
+			return iterResult{}, err
+		}
+		verdict = ruling
+		if ruling == "concur" {
+			outcome = OutNeedsOperator
+			it.warn("   OPERATOR REQUEST %s — the review concurred; %s awaits the operator", id, id)
+		} else {
+			outcome = OutRejected
+			it.warn("   OPERATOR REQUEST %s — the review rejected it; back to work", id)
+		}
 	case outcome == OutBlocked:
 		it.say("   work session reported blocked")
 		if gatePassed {
@@ -593,6 +620,18 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 		outcome = OutBlocked
 		task.Status, task.Notes = "blocked", w.dispute
 		it.say("   %s blocked — the operator resolves the disputed gate with vloop task verify", id)
+	case ruling == "concur":
+		q := w.request
+		task.Status = "awaiting-operator"
+		task.Notes = strings.Join([]string{"operator request: " + q.Needed, "why: " + q.Why, "check: " + q.Check,
+			"kind: " + q.Kind + " · automatable: " + q.Automatable, "the review concurred: " + rulingReason}, "\n")
+		task.Escalation = &state.Escalation{Source: "request", Summary: id + " needed the operator: " + q.Needed,
+			Trigger: q.Why, Kind: q.Kind, Automatable: q.Automatable,
+			Context: fmt.Sprintf("run %s, iteration %d; the review concurred: %s", plan.RunID, iter, rulingReason),
+			Run:     plan.RunID, Iteration: iter}
+	case ruling == "reject":
+		task.Status, task.Attempts = "pending", task.Attempts+1
+		task.Notes = "operator request rejected: " + rulingReason
 	default:
 		it.applyOutcome(task, outcome, summary, findings, w.tampered, gatePassed, failedCheck)
 	}
@@ -610,7 +649,12 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 		"started": started.Format(time.RFC3339), "ended": it.now().UTC().Format(time.RFC3339),
 	}
 	if outcome == OutNeedsOperator {
-		rec["gate_dispute"] = map[string]any{"ruling": "operator"}
+		if ruling == "" {
+			rec["gate_dispute"] = map[string]any{"ruling": "operator"}
+		}
+	}
+	if ruling != "" {
+		rec["operator_request"] = map[string]any{"ruling": ruling}
 	}
 	if second != nil {
 		rec["schema"] = "iteration/v3"
@@ -747,9 +791,15 @@ func (it *Iterator) workSession(task *state.Task, iter int) (workReport, error) 
 				Reason   string `json:"reason"`
 				Evidence string `json:"evidence"`
 			} `json:"gate_dispute"`
+			Request *opRequest `json:"operator_request"`
 		}
 		_ = json.Unmarshal(data, &p)
 		w.outcome, w.summary, w.notes, w.files = p.Outcome, it.r.Mask(p.Summary), it.r.Mask(p.Notes), p.Files
+		if p.Request != nil && p.Dispute == nil && p.Outcome == OutBlocked {
+			r := *p.Request
+			r.Needed, r.Why, r.Done, r.Check = it.r.Mask(r.Needed), it.r.Mask(r.Why), it.r.Mask(r.Done), it.r.Mask(r.Check)
+			w.request = &r
+		}
 		if p.Dispute != nil {
 			w.dispute = it.r.Mask(fmt.Sprintf("gate disputed: %s — %s", p.Dispute.Reason, p.Dispute.Evidence))
 			w.disputeReason, w.disputeEvidence = it.r.Mask(p.Dispute.Reason), it.r.Mask(p.Dispute.Evidence)
@@ -811,6 +861,38 @@ type reviewResult struct {
 	verdict  string
 	findings []string
 	timedOut bool
+	guarded  bool // a guard failed the session whatever it wrote
+}
+
+// requestRuling runs the review once on a task whose work asked for the
+// operator and returns concur or reject with the reason. A missing or invalid
+// ruling, or a session that broke a guard, is a reject.
+func (it *Iterator) requestRuling(task *state.Task, iter int) (string, string, error) {
+	res, err := it.reviewRun(task, iter, PhaseReview)
+	if err != nil {
+		return "", "", err
+	}
+	if res.timedOut {
+		it.warn("   the review session for %s timed out after %s", task.ID, it.sessionTimeout())
+		return "", "", errSessionError
+	}
+	if res.guarded {
+		return "reject", it.r.Mask(strings.Join(res.findings, "; ")), nil
+	}
+	data, ok := it.readReport("request-ruling.json", "request-ruling/v1")
+	if !ok {
+		return "reject", "the review left no valid request ruling", nil
+	}
+	var r struct {
+		Task   string `json:"task"`
+		Ruling string `json:"ruling"`
+		Reason string `json:"reason"`
+	}
+	_ = json.Unmarshal(data, &r)
+	if r.Task != task.ID {
+		return "reject", "the request ruling names " + r.Task + ", not " + task.ID, nil
+	}
+	return r.Ruling, it.r.Mask(r.Reason), nil
 }
 
 // reviewRun runs one review session of the phase (review or second-review) and
@@ -881,15 +963,15 @@ func (it *Iterator) reviewRun(task *state.Task, iter int, phase string) (reviewR
 		}
 	}
 	if len(touched) > 0 {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, it.r.Mask(tamperNote(phase)))
 	}
 	if inputsChanged {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, phase+" session changed the driver's inputs — restored by the driver; a review judges the work and changes nothing else")
 	}
 	if len(treeChanged) > 0 {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, "the "+phase+" session changed files")
 	}
 	return res, nil

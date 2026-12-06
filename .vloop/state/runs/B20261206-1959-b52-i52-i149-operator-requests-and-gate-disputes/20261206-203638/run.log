@@ -37,3 +37,10 @@ committing the plan
    review T3 · 0m35s · $0.16 · run $8.05 / $40.00
    review: PASS
    T3 done
+── iteration 4 (4 this run) · T4 · 3/10 done ──
+   Let a work session ask the operator for one action, ruled by the review
+   work T4 · 9m08s · $0.40 · run $8.45 / $40.00
+   check go
+   review T4 · 0m23s · $0.13 · run $8.58 / $40.00
+   review: PASS
+   T4 done

@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** vloop task resume <id> --note|--decline returns an awaiting task to pending, prefixes its notes with the answer, clears its escalation and records the intervention; task reset clears the escalation; every fence denies resume.
 - **Files:** internal/state/amend.go, internal/cli/task_resume.go, internal/cli/task_amend.go, internal/cli/task_resume_test.go, internal/fence/judge_test.go, fence/plan.json, fence/work.json, fence/review.json, fence/verify.json, fence/gate-review.json, fence/review-brief.json, docs/guide/commands.md
 - **Notes for next iteration:** state.Resume does the status change; the intervention is added inside the amend callback so a refusal leaves no record. The deny is Bash(vloop task resume:*) in each fence/*.json (the second-review phase shares review.json). TestTaskGate* in internal/cli fail only inside a loop session (VLOOP_PLAN_SHA256 set), as T1 noted.
+
+## T4 — Let a work session ask the operator for one action, ruled by the review
+
+- **Outcome:** done (review: PASS)
+- **Summary:** A blocked proposal with an operator_request now runs the gates as a blocked claim, no check, and one review session that writes request-ruling.json; concur makes the task awaiting-operator with its escalation and notes, reject is a review FAIL with one attempt charged.
+- **Files:** internal/driver/iterate.go, cmd/vloop/run_request_test.go
+- **Notes for next iteration:** Driver: workReport.request, Iterator.requestRuling (reviewRun with PhaseReview, so cost counts under review), reviewResult.guarded (a tripped guard makes the ruling a reject). Request is honoured only with outcome blocked and no gate_dispute. Missing/invalid ruling or a ruling naming another task is a reject. Under `go test ./...` inside a loop session, TestTaskGate* fail only because VLOOP_PLAN_SHA256 is set; unset it.

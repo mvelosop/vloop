@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/10 done** · iteration 3
+**Status:** running · **4/10 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T21:55:25Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:09:18Z
 
 ## Progress
 
 - [x] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
 - [x] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 - [x] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
-- [ ] **T4** — Let a work session ask the operator for one action, ruled by the review
+- [x] **T4** — Let a work session ask the operator for one action, ruled by the review
 - [ ] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 - [ ] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 - [ ] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
@@ -99,7 +99,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Let a work session ask the operator for one action, ruled by the review
 
-`pending` · depends on: T2, T3
+`done` · depends on: T2, T3
 
 A work session that needs an action only the operator can take ends with an operator_request instead of looping through blocks; the review session, which already reads the diff and the acceptance, concurs or rejects. Only a concurred request stops the task, in the state T2 built; a rejected one is a review FAIL and costs an attempt.
 

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "A blocked proposal with an operator_request now runs the gates as a blocked claim, no check, and one review session that writes request-ruling.json; concur makes the task awaiting-operator with its escalation and notes, reject is a review FAIL with one attempt charged.",
+  "files": ["internal/driver/iterate.go", "cmd/vloop/run_request_test.go"],
+  "verified": "vloop task gate T4 exited 0 (request-concur, request-nostall, request-reject, resume-request ok); go test ./... passes with VLOOP_PLAN_SHA256 unset.",
+  "notes": "Driver: workReport.request, Iterator.requestRuling (reviewRun with PhaseReview, so cost counts under review), reviewResult.guarded (a tripped guard makes the ruling a reject). Request is honoured only with outcome blocked and no gate_dispute. Missing/invalid ruling or a ruling naming another task is a reject. Under `go test ./...` inside a loop session, TestTaskGate* fail only because VLOOP_PLAN_SHA256 is set; unset it."
+}
