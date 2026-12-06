@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **6/10 done** · iteration 6
+**Status:** running · **6/10 done** · iteration 7
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:46:55Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:53:01Z
 
 ## Progress
 
@@ -14,7 +14,7 @@
 - [x] **T4** — Let a work session ask the operator for one action, ruled by the review
 - [x] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 - [x] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
-- [ ] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
+- [ ] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook · 1 attempt(s)
 - [ ] **T8** — Update the documents' text: the domain, the guide and the README
 - [ ] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram
 - [ ] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
@@ -173,7 +173,7 @@ pwsh -NoProfile -File .vloop/state/gates/T6/gate.ps1
 
 ### T7 — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
 
-`pending` · depends on: T4, T5
+`pending` · 1 attempt(s) · depends on: T4, T5
 
 The sessions only do what their skills tell them: the work session must know when and how to raise an operator request, the review how to rule on one, the gate review how to rule on a dispute, verify to judge every replacement the loop made, and the operator how to answer exit 10. This is prose; if its review fails twice on wording, it blocks and the operator finishes it.
 
@@ -186,6 +186,8 @@ The sessions only do what their skills tell them: the work session must know whe
 - operate: exit 10 in the halt table; step 2a covers a dispute and a request awaiting the operator, answered with `vloop task resume` (--note or --decline), and a replacement the gate review made; at verify, the `by: loop` entries are checked.
 - Each skill that outgrows its ceiling in internal/budget/budget.go has the ceiling raised to its new word count rounded up to the next 50, with a comment dated 2026-12-06 naming B52 and what was added; the go check (its budget tests) passes, and no ceiling is raised for a skill that did not outgrow it.
 - The gate matches phrases on flat text; whether the prose is clear and correct is the review's.
+
+**From the last attempt:** check go failed — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/checks/007-go.fail.log
 
 <details><summary>verify command</summary>
 

@@ -48,3 +48,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** vloop metrics now reports per brief an always-present escalations object (--json) and an escalations text line after defects when something was raised; Derive applies M-4 to gate_history entries by: loop.
 - **Files:** internal/runs/runs.go, internal/metrics/metrics.go, internal/metrics/print.go, internal/metrics/defects.go, internal/metrics/defects_test.go, schemas/metrics.v4.json, internal/schema/testdata/metrics4.valid.json
 - **Notes for next iteration:** Counts come from runs.Iteration.DisputeRuling/RequestRuling (iteration records' gate_dispute.ruling / operator_request.ruling); to_operator = escalate + operator. Upheld disputes and rejected requests are outcome rejected, so Derive already counts them as work/review defects; a test pins that. metrics.v4.json gains escalations as optional (old snapshots lack it). go test ./internal/cli run inside the live session fails task_gate tests with 'plan was changed during this session' (driver-held plan check), unrelated to this change; the driver's checks run them outside the session.
+
+## T7 — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
+
+- **Outcome:** check_failed (review: skipped)
+- **Summary:** The work, review, gate-review, verify and operate skills now teach operator requests, the two rulings, by: loop gate_history entries and exit 10; three word ceilings raised.
+- **Files:** plugin/skills/work/SKILL.md, plugin/skills/review/SKILL.md, plugin/skills/gate-review/SKILL.md, plugin/skills/verify/SKILL.md, plugin/skills/operate/SKILL.md, internal/budget/budget.go
+- **Notes for next iteration:** Ceilings raised to the next 50 over the new count: gate-review 1800 (1776), work 1900 (1883), operate 1900 (1899). review (1812 <= 1820) and verify (1369) did not outgrow theirs. The gate-review dispute rules are section 4b, before 'What you do not do'.

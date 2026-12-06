@@ -175,8 +175,10 @@ with a `gate_dispute`:
 - `reason` — what the gate gets wrong.
 - `evidence` — the clause of the gate and the output or fact that shows it.
 
-The driver blocks the task at once, with no attempt charged and no review; the
-operator replaces the gate. Say it in `notes` too, so the next session can see
+The driver blocks the task at once, with no attempt charged and no work review.
+The gate review rules first: it upholds the gate (the task goes back to work and
+an attempt is charged), replaces it, or escalates; the operator is reached only
+when it escalates. Say it in `notes` too, so the next session can see
 what you worked out. Do not hand-write the workaround, however sure you are: the
 review catches it, and `blocked` says the same thing without shipping the
 defect.
@@ -196,6 +198,35 @@ defect.
   }
 }
 ```
+
+### Asking the operator
+
+When the task needs an action the rules forbid you (a commit, a ref, a push), an
+action outside the repository, or a credential or manual step, write
+`outcome: "blocked"` with an `operator_request` instead of a `gate_dispute`. A
+proposal never carries both. All six fields are strings:
+
+- `"needed"` — the exact command or change, and the files.
+- `"why"` — why the loop cannot do it, citing the rule or constraint.
+- `"done"` — what you already did.
+- `"check"` — how to verify once the operator has acted.
+- `"kind"` — `repair` or `context-supply`.
+- `"automatable"` — `yes`, `partly` or `no`.
+
+```json
+"operator_request": {
+  "needed": "Run `vloop config set run.gate-dispute halt` and commit .vloop/config.toml",
+  "why": "Sessions never commit (rule 3), and the config is the operator's",
+  "done": "Wrote the code and its tests; the gate passes except for the config clause",
+  "check": "vloop config get run.gate-dispute prints halt",
+  "kind": "repair",
+  "automatable": "partly"
+}
+```
+
+The review rules on the request against your diff and the rules you cite. A
+request the work could avoid is rejected and costs an attempt: ask only when you
+could not finish within the rules.
 
 Then stop. Halting cleanly, with a clear account of what blocked you, is a
 success. Faking progress is the only real failure.

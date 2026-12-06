@@ -61,8 +61,17 @@ task's `notes` (`vloop task show <id>`).
 | 7 | session error | report; do not retry blindly |
 | 8 | repeat blocked | report; the same block twice with nothing changed needs a human |
 | 9 | a session moved git refs, or got past its fence | **do not re-run.** Compare `git branch -vv`, `git reflog` and `git show-ref` with the log; the halt committed nothing; restore the refs and tell the operator. An editor's key alone in `.git/config` means no session moved anything. A halt during plan acceptance drops that session's cost from `vloop metrics`: note it from the log. For FENCE BYPASSED or HOOK CHANGED, first inspect the work tree and the named calls; the operator decides on resuming. |
+| 10 | a task is `awaiting-operator`: a dispute the gate review escalated, or a request the review concurred with | step 2a; answer with `vloop task resume <id>` |
 
-### 2a. A disputed gate
+### 2a. A disputed gate, or a request
+
+Exit 10: read each awaiting task's `escalation` and notes. Answer with
+`vloop task resume <id> --note '<what you did or decided>'`, or `--decline` when
+the answer is no; it returns the task to pending and records an intervention.
+Do the requested action first.
+
+The gate review also replaces gates without you: such an entry in `gate_history`
+has `by: loop`. Read it at verify (step 3); a weakened gate is a finding.
 
 A task whose work session found its gate impassable for a correct
 implementation is blocked with no attempt charged: a plan defect. Propose a new
