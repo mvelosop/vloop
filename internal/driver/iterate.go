@@ -80,18 +80,19 @@ type Iterator struct {
 	GateTimeout    time.Duration // test seam: replaces Budgets.GateTimeout when not zero
 	SessionTimeout time.Duration // test seam: replaces Budgets.SessionTimeout when not zero
 
-	plan       *state.Plan
-	resolved   *Resolved              // model and effort defaults, read once at the start
-	spent      float64                // what this run's sessions cost, summed as they finish
-	noProposal []string               // tasks whose session died after changing files, with the account
-	gatePasses []string               // tasks reported blocked whose own gate passes
-	dissents   []dissentRecord        // second reviews that differed from the primary, this run
-	blockedAt  map[string]blockedMark // per task, the last iteration it ended blocked in
-	r          *Runner
-	log        *lazyLog
-	branch     string
-	snap       []byte // the metrics snapshot waiting for the next commit
-	snapPath   string
+	plan         *state.Plan
+	resolved     *Resolved              // model and effort defaults, read once at the start
+	spent        float64                // what this run's sessions cost, summed as they finish
+	noProposal   []string               // tasks whose session died after changing files, with the account
+	gatePasses   []string               // tasks reported blocked whose own gate passes
+	gateReplaced []string               // gates the loop replaced after a ruling, as the end of the run lists them
+	dissents     []dissentRecord        // second reviews that differed from the primary, this run
+	blockedAt    map[string]blockedMark // per task, the last iteration it ended blocked in
+	r            *Runner
+	log          *lazyLog
+	branch       string
+	snap         []byte // the metrics snapshot waiting for the next commit
+	snapPath     string
 }
 
 // blockedMark is where a task last ended blocked: HEAD before that iteration's
@@ -524,6 +525,26 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	if err != nil {
 		return iterResult{}, err
 	}
+
+	// A disputed gate: under halt it goes to the operator; under auto the gate
+	// review rules on it first.
+	var disp *disputeOutcome
+	dispRuling := ""
+	if w.dispute != "" {
+		if it.gateDisputeMode() == "halt" {
+			dispRuling = "operator"
+		} else {
+			d, err := it.settleDispute(task, iter, w)
+			if err != nil {
+				return iterResult{}, err
+			}
+			disp, dispRuling = &d, d.kind
+			if d.kind == "replace" {
+				// The replacement stands: the iteration goes on as a done claim.
+				w.dispute, w.outcome, disp = "", OutDone, nil
+			}
+		}
+	}
 	outcome, summary := w.outcome, w.summary
 
 	// 2. gates: every done task, plus this one if it claims done or blocked
@@ -550,7 +571,9 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	gatePassed := outcome == OutBlocked && w.dispute == "" && w.request == nil && own != nil && own.exit == 0
 	switch {
 	case w.dispute != "":
-		it.warn("   GATE DISPUTE %s — blocked for the operator; no review, no attempt charged", id)
+		if disp == nil {
+			it.warn("   GATE DISPUTE %s — blocked for the operator; no review, no attempt charged", id)
+		}
 	case w.tampered != "":
 		outcome = OutGateFailed
 		it.warn("   %s failed on a rewritten gate — the work is reverted whatever the gate said", id)
@@ -608,18 +631,18 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	// 5. apply: the driver makes every status transition
 	attempt := task.Attempts + 1
 	switch {
-	case w.dispute != "" && it.gateDisputeMode() == "halt":
+	case w.dispute != "" && disp == nil:
 		outcome = OutNeedsOperator
 		const why = "run.gate-dispute = halt"
-		task.Status, task.Notes = "awaiting-operator", w.dispute+"\n"+why
-		task.Escalation = &state.Escalation{Source: "dispute", Summary: id + "'s gate was disputed: " + w.disputeReason,
-			Trigger: w.disputeEvidence, Context: fmt.Sprintf("run %s, iteration %d; %s", plan.RunID, iter, why),
-			Run: plan.RunID, Iteration: iter}
+		it.awaitDispute(task, iter, w, why)
 		it.warn("   GATE DISPUTE %s — awaits the operator (%s)", id, why)
+	case w.dispute != "" && disp.kind == "uphold":
+		outcome = OutRejected
+		task.Status, task.Attempts = "pending", task.Attempts+1
+		task.Notes = "gate dispute upheld: " + disp.why
 	case w.dispute != "":
-		outcome = OutBlocked
-		task.Status, task.Notes = "blocked", w.dispute
-		it.say("   %s blocked — the operator resolves the disputed gate with vloop task verify", id)
+		outcome = OutNeedsOperator
+		it.awaitDispute(task, iter, w, disp.why)
 	case ruling == "concur":
 		q := w.request
 		task.Status = "awaiting-operator"
@@ -648,10 +671,8 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 		"outcome": outcome, "gate": gateRecord(own), "checks": checksRecord(checkRuns),
 		"started": started.Format(time.RFC3339), "ended": it.now().UTC().Format(time.RFC3339),
 	}
-	if outcome == OutNeedsOperator {
-		if ruling == "" {
-			rec["gate_dispute"] = map[string]any{"ruling": "operator"}
-		}
+	if dispRuling != "" {
+		rec["gate_dispute"] = map[string]any{"ruling": dispRuling}
 	}
 	if ruling != "" {
 		rec["operator_request"] = map[string]any{"ruling": ruling}
@@ -1506,6 +1527,9 @@ func (it *Iterator) finish(end Ending, runIters int) error {
 		for _, id := range it.gatePasses {
 			it.say("%s", gatePassesLine(id))
 		}
+	}
+	for _, l := range it.gateReplaced {
+		it.say("%s", l)
 	}
 	for _, l := range it.noProposal {
 		it.say("")

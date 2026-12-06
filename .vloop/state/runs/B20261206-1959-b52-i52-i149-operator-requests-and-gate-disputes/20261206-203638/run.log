@@ -44,3 +44,10 @@ committing the plan
    review T4 · 0m23s · $0.13 · run $8.58 / $40.00
    review: PASS
    T4 done
+── iteration 5 (5 this run) · T5 · 4/10 done ──
+   Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
+   work T5 · 19m56s · $1.36 · run $9.94 / $40.00
+   check go
+   review T5 · 0m32s · $0.20 · run $10.14 / $40.00
+   review: PASS
+   T5 done

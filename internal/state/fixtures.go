@@ -211,6 +211,12 @@ func pruneEmpty(dir string) {
 // fixtures go to gate_history with the reason and who. With neither a new
 // command nor a changed folder there is nothing to record.
 func RecordGate(root string, p *Plan, id, verify, reason string, at time.Time) error {
+	return RecordGateBy(root, p, id, verify, reason, "operator", at)
+}
+
+// RecordGateBy is RecordGate for a change made by who: "operator", or "loop"
+// for a replacement the driver kept after the gate review's ruling.
+func RecordGateBy(root string, p *Plan, id, verify, reason, by string, at time.Time) error {
 	t := p.Find(id)
 	if t == nil {
 		return &NoTaskError{id}
@@ -227,7 +233,7 @@ func RecordGate(root string, p *Plan, id, verify, reason string, at time.Time) e
 		Verify:     t.Verify,
 		ReplacedAt: at.UTC().Format(time.RFC3339),
 		Reason:     reason,
-		By:         "operator",
+		By:         by,
 		Fixtures:   t.Fixtures,
 	})
 	if newCmd {

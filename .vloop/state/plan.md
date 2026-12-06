@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/10 done** · iteration 4
+**Status:** running · **5/10 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:09:18Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T22:34:30Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 - [x] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 - [x] **T4** — Let a work session ask the operator for one action, ruled by the review
-- [ ] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
+- [x] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 - [ ] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 - [ ] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
 - [ ] **T8** — Update the documents' text: the domain, the guide and the README
@@ -124,7 +124,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 
-`pending` · depends on: T2
+`done` · depends on: T2
 
 With run.gate-dispute = auto (the default), a dispute goes first to a gate-review session that upholds the gate, replaces it, or escalates; only an escalation, a second dispute or a replacement that fails E5's checks reaches the operator. The driver keeps a replacement only if it passes the gate-shape rules, runs no check, fails on a checkout from before the task's first iteration and passes on the work; this is what stops one session from loosening a gate until anything passes.
 

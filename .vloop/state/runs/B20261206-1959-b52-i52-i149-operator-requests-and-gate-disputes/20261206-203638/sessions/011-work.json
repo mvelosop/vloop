@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 1.3593612,
+  "duration_ms": 1195386,
+  "effort": null,
+  "ended": "2026-12-06T22:29:14Z",
+  "is_error": false,
+  "iteration": 5,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 135087,
+      "cache_read_input_tokens": 4251772,
+      "cost_usd": 1.3593612,
+      "input_tokens": 88,
+      "output_tokens": 39366
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "cd .vloop/state; tail -c 3500 journals/B20261206-1959*; ls gates/T5 gates/T1; cat gates/T5/gate.ps1; wc -l gates/T1/b52.go ../../internal/driver/*.go; git -C ../.. diff --stat HEAD",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
+  "schema": "session/v3",
+  "started": "2026-12-06T22:09:18Z",
+  "task": "T5",
+  "turns": 46,
+  "wall_ms": 1196133
+}
