@@ -107,3 +107,11 @@ committing the plan
    review T10 · 0m21s · $0.14 · run $13.51 / $40.00
    review: PASS
    T10 done
+   check go
+   verify · 1m39s · $0.24 · run $13.74 / $40.00
+verify: no findings; 4 example line(s) not run — see .vloop/state/runs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638/reports/verify.json
+
+═══ complete ═══
+run:    B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes/20261206-203638  (14 iteration(s) this run)
+plan:   10/10 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.md

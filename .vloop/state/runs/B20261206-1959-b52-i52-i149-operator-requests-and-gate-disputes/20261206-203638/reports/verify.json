@@ -1,0 +1,10 @@
+{"schema":"verify/v2","complete":true,"findings":[],
+"not_run":[
+{"line":"vloop run (every block of the worked example)","reason":"verify fence denies vloop run; covered by the TestB52* tests in cmd/vloop/b52_e2e_test.go, which I ran and all passed (including every ReplacementRefused, DisputeEscalated and ResumeDispute sub-test)"},
+{"line":"vloop config set run.gate-dispute sometimes","reason":"denied in the scratch repository; covered by internal/config/config_test.go; run.gate-dispute is declared with Valid auto, halt at internal/config/config.go:128"},
+{"line":"vloop run --help (lists 10 needs the operator)","reason":"denied; read internal/cli/run.go:49, which lists 10 needs the operator"},
+{"line":"vloop metrics <fixture> --json and the real-data check","reason":"the real-data check is the operator's at close; the metrics counts are covered by unit tests; the text line is in internal/metrics/print.go:140"}
+],
+"checked":{"example_lines":13,"sentences":12,"surfaces":9},
+"notes":"The 11 TestB52* end-to-end tests (23 sub-tests included) pass, and the lines of the worked example ran through them, not through vloop run. I also ran vloop schema list, which shows gate-ruling/v1 and request-ruling/v1, and the four SVGs, each of which parses as XML with role=img and a non-empty aria-label. No mermaid block remains in the three domain pages, and the markdown embeds each SVG. The surfaces I read were README.md:169 (3-10), docs/guide/concepts.md:350 (exit 10) and the SVG embeds on :33, docs/guide/configuration.md:63, internal/cli/run.go:49, the status.go awaiting count, the three domain pages and domain-model.md. I did not compare the diagrams' look with the session-types diagram; that is the operator's acceptance. I did not run the per-sentence checks that need vloop run directly: the E1 to E6 sentences were checked through the e2e tests and by reading the code."}
+

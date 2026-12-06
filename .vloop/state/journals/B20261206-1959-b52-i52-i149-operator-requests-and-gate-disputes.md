@@ -104,3 +104,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Added cmd/vloop/b52_e2e_test.go: one end-to-end test per block of the brief's worked example, each with its own repository and stub agents, asserting the example's lines whole.
 - **Files:** cmd/vloop/b52_e2e_test.go
 - **Notes for next iteration:** No product code needed fixing. Tests reuse rulingScript/rulingJSON/rulingWhy from gate_ruling_test.go for the stub ruling. The 'plan's check run text' sub-test rewrites the repo config so check go has run text 'true # go run ./tools/check' (a no-op carrying the command) and commits it. No earlier test was changed.
+
+## Run ended — complete
+
+- **Run:** `B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes` · 14 iteration(s) this run
+- **Plan:** 10/10 done, 0 blocked
