@@ -762,3 +762,15 @@ func TestIndirectCommands(t *testing.T) {
 		}
 	}
 }
+
+// vloop task resume is the operator's: every phase's fence denies it, as it
+// denies vloop task verify.
+func TestTaskResumeDenied(t *testing.T) {
+	for _, phase := range []string{PhasePlan, PhaseWork, PhaseReview, PhaseSecondReview, PhaseGateReview, PhaseVerify, PhaseReviewBrief} {
+		j, _, _ := newJudge(t, phase)
+		d := j.Decide("bash", "", "vloop task resume T1 --note x")
+		if d.Allow || !strings.Contains(d.Reason, "Bash(vloop task resume:*)") {
+			t.Errorf("[%s] vloop task resume: %+v", phase, d)
+		}
+	}
+}

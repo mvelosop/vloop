@@ -9,60 +9,7 @@ As built through B6. Planned parts are marked *(planned, Bn)* and listed under
 
 ## The aggregates
 
-```mermaid
-classDiagram
-  direction LR
-  class Brief {
-    name
-    status: draft|ready|consumed|abandoned
-    depends-on[]
-    language sections
-  }
-  class Plan {
-    run_id
-    base, branch, shell
-    status
-  }
-  class Task {
-    id T<n>
-    acceptance[], verify
-    status, attempts
-    gate_history[]
-    area, kind, model, effort
-  }
-  class Run {
-    folder
-    ended: status
-  }
-  class Iteration {
-    n, task, attempt
-    outcome
-  }
-  class Session {
-    phase: plan|work|review
-    model, effort, cost, duration
-  }
-  class Proposal
-  class Verdict { PASS|FAIL, findings[] }
-  class Defect {
-    origin, found-by, kind
-    derived | recorded
-  }
-  class Metrics { per brief, per task }
-
-  Brief "1" --> "0..*" Brief : depends-on
-  Brief "1" --> "0..1" Plan : planned into
-  Plan "1" *-- "1..*" Task
-  Brief "1" --> "0..*" Run : run as
-  Run "1" *-- "0..*" Iteration
-  Iteration --> "1" Task
-  Iteration *-- "1..2" Session : work, review
-  Session --> "0..1" Proposal : work writes
-  Session --> "0..1" Verdict : review writes
-  Iteration --> "0..*" Defect : gate or review failure derives
-  Brief --> "0..*" Defect : recorded against
-  Brief --> "1" Metrics : measured as
-```
+![The domain's classes: a brief is planned into a plan of tasks and run as runs of iterations; an iteration has one to four sessions and its outcome, a task's status includes awaiting-operator, and failures derive defects.](images/domain-model-light.svg)
 
 - A **Brief** is the only input vloop takes about a project. Everything upstream
   of it (the design act, other kinds of brief) belongs to the consumer; the plugin
@@ -154,6 +101,11 @@ docs/briefs/context-files/<brief id>/     external context a brief cites, copied
 .vloop/tmp/brief-review.json            the review-brief session's report, kept by vloop brief review
 .vloop/tmp/checks.json                    the checks that ran this iteration, handed to the review session
 .vloop/tmp/gate-verdict.json               the gate review session's verdict, read back by the driver
+.vloop/tmp/gate-dispute.json               a work session's gate dispute, read by the gate review ruling it
+.vloop/tmp/gate-dispute.log                where the gate failed for the disputing session, read by the gate review
+.vloop/tmp/gate-ruling.json                the gate review's ruling on a dispute (gate-ruling/v1), read back by the driver
+.vloop/tmp/gate-ruling/<id>/               a replacement gate's folder, proposed by the gate review
+.vloop/tmp/request-ruling.json             the review's ruling on an operator request (request-ruling/v1), read back by the driver
 .vloop/tmp/plan-problems.md                what the plan session must revise, written by the driver
 .vloop/tmp/plugin/<version>/              the plugin extracted for sessions
 .vloop/tmp/fence/<version>/settings.json  the fence extracted for sessions
@@ -200,7 +152,10 @@ marked.
   planner's — its verify and its gate folder — and no task writes it; it is
   checked on the base and by the gate review before any work. Replacing a gate
   or its fixtures records the old ones, a reason and who replaced them in
-  `gate_history`.
+  `gate_history`. The operator may replace a gate; so may the loop, when the gate
+  review rules on a work session's dispute that the gate is wrong and the driver
+  checks the replacement (it passes the gate's shape rules, runs no check, fails
+  without the task's work and passes with it), recorded with `by: loop`.
 - **P-5** A plan's gates are written for the plan's `shell`, which governs them
   from then on — not the config.
 - **P-6** Model and effort for a task's session of kind `k`: the task's
@@ -222,7 +177,8 @@ marked.
 - **S-4** A session writes nothing under `.git/` and nothing under `.vloop/` but `.vloop/tmp/` — the plan session also writes the plan and its gate folders.
 - **S-3** A work session does exactly one task. A review session judges it
   independently, from the diff and the acceptance, not from the proposal's
-  summary.
+  summary. A review of an operator request judges the request against the diff
+  and the rules it cites, not the session's word for it.
 
 ### Runs — R
 
@@ -233,7 +189,8 @@ marked.
   the base checks and commits the run's empty plan there.)*
 - **R-3** A run ends with one of the driver's exit codes: 0 complete, 1
   preflight, 2 blocked, 3 stalled, 4 max iterations, 5 not converging, 6 cost
-  ceiling, 7 session error, 8 repeat blocked, 9 refs or repository configuration moved, or a Copilot session got past its fence.
+  ceiling, 7 session error, 8 repeat blocked, 9 refs or repository configuration moved, or a Copilot session got past its fence, 10 needs the operator (no task is
+  ready and one awaits the operator).
   Exit 2 also covers a plan the gate review failed twice and a final check pass
   that failed.
 - **R-4** A run plans only a `ready` brief that passes the check, with its dependencies consumed, from a clean tree; every gate and session runs under a timeout and leaves no process behind.

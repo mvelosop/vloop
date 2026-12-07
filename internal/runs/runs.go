@@ -100,8 +100,12 @@ type Iteration struct {
 	ChecksMS  *int64 // sum of the checks' durations; nil when the record lists none
 	Flaky     bool   // the gate failed, then passed on an immediate re-run
 	Dissent   bool   // a second review ran and its verdict differed from the primary's
-	Started   time.Time
-	Ended     time.Time
+	// DisputeRuling and RequestRuling are the record's gate_dispute.ruling and
+	// operator_request.ruling; empty when the iteration had none.
+	DisputeRuling string
+	RequestRuling string
+	Started       time.Time
+	Ended         time.Time
 }
 
 // Canonical maps the shell loop's outcome names to iteration/v1's.
@@ -519,6 +523,12 @@ func readIterations(p string) ([]Iteration, error) {
 			SecondReview *struct {
 				Dissent bool `json:"dissent"`
 			} `json:"second_review"`
+			Dispute *struct {
+				Ruling string `json:"ruling"`
+			} `json:"gate_dispute"`
+			Request *struct {
+				Ruling string `json:"ruling"`
+			} `json:"operator_request"`
 			Started string `json:"started"`
 			Ended   string `json:"ended"`
 		}
@@ -527,6 +537,12 @@ func readIterations(p string) ([]Iteration, error) {
 		}
 		it := Iteration{Iteration: r.Iteration, Task: r.Task, Attempt: r.Attempt, Outcome: r.Outcome,
 			Started: parseTime(r.Started), Ended: parseTime(r.Ended)}
+		if r.Dispute != nil {
+			it.DisputeRuling = r.Dispute.Ruling
+		}
+		if r.Request != nil {
+			it.RequestRuling = r.Request.Ruling
+		}
 		if r.SecondReview != nil {
 			it.Dissent = r.SecondReview.Dissent
 		}

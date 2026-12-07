@@ -32,7 +32,7 @@ func TestStatusEmptyPlan(t *testing.T) {
 			}
 			code, out, _ = run(t, "-C", root, "status", "--json")
 			wantJSON := `{"run_id":"B20260101-0900-a","status":"` + status +
-				`","iteration":0,"done":0,"total":0,"blocked":0,"tasks":[]}` + "\n"
+				`","iteration":0,"done":0,"total":0,"blocked":0,"awaiting_operator":0,"tasks":[]}` + "\n"
 			if code != 0 || out != wantJSON {
 				t.Errorf("code %d json %q, want %q", code, out, wantJSON)
 			}

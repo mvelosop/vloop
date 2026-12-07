@@ -23,13 +23,14 @@ import (
 
 // Exit codes of the iterating phase (R-3).
 const (
-	ExitBlocked       = 2 // tasks remain but none can run
-	ExitStalled       = 3 // iterations in a row closed nothing and charged no attempt
-	ExitMaxIter       = 4 // the iteration budget is spent
-	ExitNotConverging = 5 // too many iterations per closed task
-	ExitCostCeiling   = 6 // the run's sessions cost the ceiling
-	ExitSessionError  = 7 // a session failed to run
-	ExitRepeatBlocked = 8 // a task blocked twice with nothing changed
+	ExitBlocked       = 2  // tasks remain but none can run
+	ExitStalled       = 3  // iterations in a row closed nothing and charged no attempt
+	ExitMaxIter       = 4  // the iteration budget is spent
+	ExitNotConverging = 5  // too many iterations per closed task
+	ExitCostCeiling   = 6  // the run's sessions cost the ceiling
+	ExitSessionError  = 7  // a session failed to run
+	ExitRepeatBlocked = 8  // a task blocked twice with nothing changed
+	ExitNeedsOperator = 10 // no task is ready and at least one awaits the operator
 )
 
 // errSessionError is a session that failed to run; the run halts, resumable.
@@ -43,6 +44,8 @@ const (
 	OutGateFailed = "gate_failed"
 	OutRejected   = "rejected"
 	OutBlocked    = "blocked"
+
+	OutNeedsOperator = "needs_operator"
 
 	OutCheckFailed = "check_failed"
 )
@@ -77,18 +80,19 @@ type Iterator struct {
 	GateTimeout    time.Duration // test seam: replaces Budgets.GateTimeout when not zero
 	SessionTimeout time.Duration // test seam: replaces Budgets.SessionTimeout when not zero
 
-	plan       *state.Plan
-	resolved   *Resolved              // model and effort defaults, read once at the start
-	spent      float64                // what this run's sessions cost, summed as they finish
-	noProposal []string               // tasks whose session died after changing files, with the account
-	gatePasses []string               // tasks reported blocked whose own gate passes
-	dissents   []dissentRecord        // second reviews that differed from the primary, this run
-	blockedAt  map[string]blockedMark // per task, the last iteration it ended blocked in
-	r          *Runner
-	log        *lazyLog
-	branch     string
-	snap       []byte // the metrics snapshot waiting for the next commit
-	snapPath   string
+	plan         *state.Plan
+	resolved     *Resolved              // model and effort defaults, read once at the start
+	spent        float64                // what this run's sessions cost, summed as they finish
+	noProposal   []string               // tasks whose session died after changing files, with the account
+	gatePasses   []string               // tasks reported blocked whose own gate passes
+	gateReplaced []string               // gates the loop replaced after a ruling, as the end of the run lists them
+	dissents     []dissentRecord        // second reviews that differed from the primary, this run
+	blockedAt    map[string]blockedMark // per task, the last iteration it ended blocked in
+	r            *Runner
+	log          *lazyLog
+	branch       string
+	snap         []byte // the metrics snapshot waiting for the next commit
+	snapPath     string
 }
 
 // blockedMark is where a task last ended blocked: HEAD before that iteration's
@@ -221,9 +225,12 @@ func (it *Iterator) Run() (Ending, error) {
 	end := Ending{Status: "halted", Code: ExitMaxIter}
 	for {
 		done, blocked := plan.Counts()
-		pending := len(plan.Tasks) - done - blocked
+		awaiting := plan.Awaiting()
+		pending := len(plan.Tasks) - done - blocked - awaiting
 		if pending == 0 {
-			if blocked > 0 {
+			if awaiting > 0 {
+				end = Ending{Status: "blocked", Code: ExitNeedsOperator}
+			} else if blocked > 0 {
 				end = Ending{Status: "blocked", Code: ExitBlocked}
 			} else {
 				it.clearTmp()
@@ -265,6 +272,9 @@ func (it *Iterator) Run() (Ending, error) {
 		if task == nil {
 			it.warn("%d task(s) pending but none are ready — dependencies cannot be satisfied", pending)
 			end = Ending{Status: "blocked", Code: ExitBlocked}
+			if awaiting > 0 {
+				end.Code = ExitNeedsOperator
+			}
 			break
 		}
 		runIters++
@@ -284,7 +294,7 @@ func (it *Iterator) Run() (Ending, error) {
 		}
 		// An iteration that closed nothing and charged no attempt made no
 		// recorded progress at all.
-		if nd, _ := plan.Counts(); nd <= done && res.outcome != OutGateFailed && res.outcome != OutRejected && res.outcome != OutCheckFailed {
+		if nd, _ := plan.Counts(); nd <= done && res.outcome != OutGateFailed && res.outcome != OutRejected && res.outcome != OutCheckFailed && res.outcome != OutNeedsOperator {
 			stalls++
 			it.warn("   no recorded progress (%d/%d)", stalls, it.Budgets.StallLimit)
 			if stalls >= it.Budgets.StallLimit {
@@ -475,6 +485,28 @@ type workReport struct {
 	outcome, summary, notes string
 	files                   []string
 	dispute, tampered       string
+	disputeReason           string
+	disputeEvidence         string
+	request                 *opRequest
+}
+
+// opRequest is the proposal's operator_request: an action only the operator
+// can take, which the review rules on.
+type opRequest struct {
+	Needed      string `json:"needed"`
+	Why         string `json:"why"`
+	Done        string `json:"done"`
+	Check       string `json:"check"`
+	Kind        string `json:"kind"`
+	Automatable string `json:"automatable"`
+}
+
+// gateDisputeMode is run.gate-dispute: auto or halt.
+func (it *Iterator) gateDisputeMode() string {
+	if v, err := config.Get(it.Root, "run.gate-dispute"); err == nil {
+		return v.Value
+	}
+	return "auto"
 }
 
 func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterResult, error) {
@@ -492,6 +524,26 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	w, err := it.workSession(task, iter)
 	if err != nil {
 		return iterResult{}, err
+	}
+
+	// A disputed gate: under halt it goes to the operator; under auto the gate
+	// review rules on it first.
+	var disp *disputeOutcome
+	dispRuling := ""
+	if w.dispute != "" {
+		if it.gateDisputeMode() == "halt" {
+			dispRuling = "operator"
+		} else {
+			d, err := it.settleDispute(task, iter, w)
+			if err != nil {
+				return iterResult{}, err
+			}
+			disp, dispRuling = &d, d.kind
+			if d.kind == "replace" {
+				// The replacement stands: the iteration goes on as a done claim.
+				w.dispute, w.outcome, disp = "", OutDone, nil
+			}
+		}
 	}
 	outcome, summary := w.outcome, w.summary
 
@@ -515,13 +567,30 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	verdict := "skipped"
 	var findings []string
 	var second *secondReview
-	gatePassed := outcome == OutBlocked && w.dispute == "" && own != nil && own.exit == 0
+	ruling, rulingReason := "", ""
+	gatePassed := outcome == OutBlocked && w.dispute == "" && w.request == nil && own != nil && own.exit == 0
 	switch {
 	case w.dispute != "":
-		it.warn("   GATE DISPUTE %s — blocked for the operator; no review, no attempt charged", id)
+		if disp == nil {
+			it.warn("   GATE DISPUTE %s — blocked for the operator; no review, no attempt charged", id)
+		}
 	case w.tampered != "":
 		outcome = OutGateFailed
 		it.warn("   %s failed on a rewritten gate — the work is reverted whatever the gate said", id)
+	case outcome == OutBlocked && w.request != nil:
+		it.say("   work session reported blocked with an operator request")
+		ruling, rulingReason, err = it.requestRuling(task, iter)
+		if err != nil {
+			return iterResult{}, err
+		}
+		verdict = ruling
+		if ruling == "concur" {
+			outcome = OutNeedsOperator
+			it.warn("   OPERATOR REQUEST %s — the review concurred; %s awaits the operator", id, id)
+		} else {
+			outcome = OutRejected
+			it.warn("   OPERATOR REQUEST %s — the review rejected it; back to work", id)
+		}
 	case outcome == OutBlocked:
 		it.say("   work session reported blocked")
 		if gatePassed {
@@ -562,10 +631,30 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 	// 5. apply: the driver makes every status transition
 	attempt := task.Attempts + 1
 	switch {
+	case w.dispute != "" && disp == nil:
+		outcome = OutNeedsOperator
+		const why = "run.gate-dispute = halt"
+		it.awaitDispute(task, iter, w, why)
+		it.warn("   GATE DISPUTE %s — awaits the operator (%s)", id, why)
+	case w.dispute != "" && disp.kind == "uphold":
+		outcome = OutRejected
+		task.Status, task.Attempts = "pending", task.Attempts+1
+		task.Notes = "gate dispute upheld: " + disp.why
 	case w.dispute != "":
-		outcome = OutBlocked
-		task.Status, task.Notes = "blocked", w.dispute
-		it.say("   %s blocked — the operator resolves the disputed gate with vloop task verify", id)
+		outcome = OutNeedsOperator
+		it.awaitDispute(task, iter, w, disp.why)
+	case ruling == "concur":
+		q := w.request
+		task.Status = "awaiting-operator"
+		task.Notes = strings.Join([]string{"operator request: " + q.Needed, "why: " + q.Why, "check: " + q.Check,
+			"kind: " + q.Kind + " · automatable: " + q.Automatable, "the review concurred: " + rulingReason}, "\n")
+		task.Escalation = &state.Escalation{Source: "request", Summary: id + " needed the operator: " + q.Needed,
+			Trigger: q.Why, Kind: q.Kind, Automatable: q.Automatable,
+			Context: fmt.Sprintf("run %s, iteration %d; the review concurred: %s", plan.RunID, iter, rulingReason),
+			Run:     plan.RunID, Iteration: iter}
+	case ruling == "reject":
+		task.Status, task.Attempts = "pending", task.Attempts+1
+		task.Notes = "operator request rejected: " + rulingReason
 	default:
 		it.applyOutcome(task, outcome, summary, findings, w.tampered, gatePassed, failedCheck)
 	}
@@ -581,6 +670,12 @@ func (it *Iterator) iterate(task *state.Task, runIters, done, total int) (iterRe
 		"schema": "iteration/v2", "run_id": plan.RunID, "iteration": iter, "task": id, "attempt": attempt,
 		"outcome": outcome, "gate": gateRecord(own), "checks": checksRecord(checkRuns),
 		"started": started.Format(time.RFC3339), "ended": it.now().UTC().Format(time.RFC3339),
+	}
+	if dispRuling != "" {
+		rec["gate_dispute"] = map[string]any{"ruling": dispRuling}
+	}
+	if ruling != "" {
+		rec["operator_request"] = map[string]any{"ruling": ruling}
 	}
 	if second != nil {
 		rec["schema"] = "iteration/v3"
@@ -717,11 +812,18 @@ func (it *Iterator) workSession(task *state.Task, iter int) (workReport, error) 
 				Reason   string `json:"reason"`
 				Evidence string `json:"evidence"`
 			} `json:"gate_dispute"`
+			Request *opRequest `json:"operator_request"`
 		}
 		_ = json.Unmarshal(data, &p)
 		w.outcome, w.summary, w.notes, w.files = p.Outcome, it.r.Mask(p.Summary), it.r.Mask(p.Notes), p.Files
+		if p.Request != nil && p.Dispute == nil && p.Outcome == OutBlocked {
+			r := *p.Request
+			r.Needed, r.Why, r.Done, r.Check = it.r.Mask(r.Needed), it.r.Mask(r.Why), it.r.Mask(r.Done), it.r.Mask(r.Check)
+			w.request = &r
+		}
 		if p.Dispute != nil {
 			w.dispute = it.r.Mask(fmt.Sprintf("gate disputed: %s — %s", p.Dispute.Reason, p.Dispute.Evidence))
+			w.disputeReason, w.disputeEvidence = it.r.Mask(p.Dispute.Reason), it.r.Mask(p.Dispute.Evidence)
 		}
 	}
 
@@ -780,6 +882,38 @@ type reviewResult struct {
 	verdict  string
 	findings []string
 	timedOut bool
+	guarded  bool // a guard failed the session whatever it wrote
+}
+
+// requestRuling runs the review once on a task whose work asked for the
+// operator and returns concur or reject with the reason. A missing or invalid
+// ruling, or a session that broke a guard, is a reject.
+func (it *Iterator) requestRuling(task *state.Task, iter int) (string, string, error) {
+	res, err := it.reviewRun(task, iter, PhaseReview)
+	if err != nil {
+		return "", "", err
+	}
+	if res.timedOut {
+		it.warn("   the review session for %s timed out after %s", task.ID, it.sessionTimeout())
+		return "", "", errSessionError
+	}
+	if res.guarded {
+		return "reject", it.r.Mask(strings.Join(res.findings, "; ")), nil
+	}
+	data, ok := it.readReport("request-ruling.json", "request-ruling/v1")
+	if !ok {
+		return "reject", "the review left no valid request ruling", nil
+	}
+	var r struct {
+		Task   string `json:"task"`
+		Ruling string `json:"ruling"`
+		Reason string `json:"reason"`
+	}
+	_ = json.Unmarshal(data, &r)
+	if r.Task != task.ID {
+		return "reject", "the request ruling names " + r.Task + ", not " + task.ID, nil
+	}
+	return r.Ruling, it.r.Mask(r.Reason), nil
 }
 
 // reviewRun runs one review session of the phase (review or second-review) and
@@ -850,15 +984,15 @@ func (it *Iterator) reviewRun(task *state.Task, iter int, phase string) (reviewR
 		}
 	}
 	if len(touched) > 0 {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, it.r.Mask(tamperNote(phase)))
 	}
 	if inputsChanged {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, phase+" session changed the driver's inputs — restored by the driver; a review judges the work and changes nothing else")
 	}
 	if len(treeChanged) > 0 {
-		res.verdict = "FAIL"
+		res.verdict, res.guarded = "FAIL", true
 		res.findings = append(res.findings, "the "+phase+" session changed files")
 	}
 	return res, nil
@@ -1355,6 +1489,14 @@ func (it *Iterator) finish(end Ending, runIters int) error {
 	case "complete":
 		it.say("plan complete. journal: %s/%s.md", journalsDir, plan.RunID)
 	case "blocked":
+		if end.Code == ExitNeedsOperator {
+			for _, t := range plan.Tasks {
+				if t.Status == "awaiting-operator" {
+					it.say("%s awaits the operator — vloop task show %s; act, then vloop task resume %s --note '<what you did>' or --decline '<why not>'", t.ID, t.ID, t.ID)
+				}
+			}
+			break
+		}
 		it.say("a human is needed. read the blocked task's notes: vloop status")
 	case "stalled":
 		it.say("no recorded progress %d times running — read %s", it.Budgets.StallLimit, relRunDir(it.Root, it.RunDir))
@@ -1385,6 +1527,9 @@ func (it *Iterator) finish(end Ending, runIters int) error {
 		for _, id := range it.gatePasses {
 			it.say("%s", gatePassesLine(id))
 		}
+	}
+	for _, l := range it.gateReplaced {
+		it.say("%s", l)
 	}
 	for _, l := range it.noProposal {
 		it.say("")

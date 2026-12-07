@@ -49,7 +49,9 @@ judges the work rather than the claim (S-3).
 gate as the session ran it, and what it printed), `notes` (what the next
 session cannot see from the code), and optionally `gate_dispute`
 (`{reason, evidence}`) when the session believes the gate, not the work, is
-wrong.
+wrong, or `operator_request` when it needs one action only the operator can take
+(never both): `{needed, why, done, check, kind, automatable}`, all strings, with
+`kind` `repair` or `context-supply` and `automatable` `yes`, `partly` or `no`.
 
 ## Verdict — `verdict/v1`
 

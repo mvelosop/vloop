@@ -85,6 +85,19 @@ type Task struct {
 	Model       *Sessions     `json:"model,omitempty"`
 	Effort      *Sessions     `json:"effort,omitempty"`
 	GateHistory []GateReplace `json:"gate_history,omitempty"`
+	Escalation  *Escalation   `json:"escalation,omitempty"`
+}
+
+// Escalation is why a task awaits the operator; only the driver writes it.
+type Escalation struct {
+	Source      string `json:"source"`
+	Summary     string `json:"summary"`
+	Trigger     string `json:"trigger"`
+	Context     string `json:"context"`
+	Kind        string `json:"kind,omitempty"`
+	Automatable string `json:"automatable,omitempty"`
+	Run         string `json:"run"`
+	Iteration   int    `json:"iteration"`
 }
 
 // Reference is a file a task is bound by, and why.
@@ -239,8 +252,21 @@ func (p *Plan) Counts() (done, blocked int) {
 	return
 }
 
+// Awaiting returns how many tasks await the operator.
+func (p *Plan) Awaiting() int {
+	n := 0
+	for _, t := range p.Tasks {
+		if t.Status == "awaiting-operator" {
+			n++
+		}
+	}
+	return n
+}
+
 func note(t Task) string {
 	switch {
+	case t.Status == "awaiting-operator":
+		return " · **awaiting the operator**"
 	case t.Status == "blocked":
 		return " · **blocked**"
 	case t.Attempts > 0:

@@ -85,6 +85,10 @@ Check the sentence as stated: "exit 9" is exit 9, not "a non-zero exit"; "names
 the phase" is the text appearing. A sentence that holds only for the path the
 brief's example takes, while it claims more, is a finding.
 
+Also read the plan's `gate_history` in `.vloop/state/state.json`. Judge each
+entry with `by: loop`, a gate the loop replaced without the operator: did the
+replacement keep the old gate's intent? A weakened gate is a `contract` finding.
+
 ### Pass 3 — surface
 
 A **surface** is any place that tells a reader what the product does: help

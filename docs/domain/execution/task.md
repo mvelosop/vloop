@@ -20,7 +20,7 @@ One independently verifiable unit of a [plan](plan.md). *Part of
 | `acceptance` | the criteria the review judges; non-empty |
 | `verify` | the gate's command: one command in the plan's shell; non-empty. With the task's gate folder it is the **gate**, the planner's judge |
 | `fixtures` | the stamp (a sha) of the task's gate folder, `.vloop/state/gates/<id>/`; the driver fills it, empty when the task has no folder |
-| `status` | `pending`, `done`, `blocked` |
+| `status` | `pending`, `done`, `blocked`, `awaiting-operator` |
 | `attempts` | failed tries so far |
 | `notes` | what the next session must know; the reason for the last failure |
 | `model`, `effort` | optional overrides per session kind: `{work, review}` (P-6) |
@@ -28,16 +28,14 @@ One independently verifiable unit of a [plan](plan.md). *Part of
 
 ## Lifecycle
 
-```mermaid
-stateDiagram-v2
-  [*] --> pending
-  pending --> done : gates pass and review PASS
-  pending --> pending : gate_fail, review_fail or blocked — attempts+1, notes = why
-  pending --> blocked : attempts reach the maximum (3)
-  blocked --> pending : task reset (operator)
-  done --> pending : task reset (operator)
-  done --> [*]
-```
+![The task lifecycle: pending, done, blocked and awaiting-operator, with task reset and task resume as the ways back to pending.](../images/task-lifecycle-light.svg)
+
+A task is `awaiting-operator` when
+the loop cannot go on without a person: it carries an `escalation` (source,
+summary, trigger, notes) that says what is needed. It leaves that state to
+`pending` by `vloop task resume`, which records the operator's answer as an
+intervention, or by `vloop task reset`. The run goes on with the other tasks; it
+ends with exit 10 when no task is ready and one awaits the operator.
 
 ## The gate
 
@@ -58,11 +56,20 @@ stateDiagram-v2
   memory, checked against `VLOOP_PLAN_SHA256`. Every done
   task's gate re-runs every iteration, so a later task that breaks an earlier
   one fails.
-- A gate can be the defect: a work session reports `gate_dispute`, the task
-  blocks, and the operator replaces the gate with `task verify <id> '<cmd>'
-  --reason '<why>'`. The old command goes to `gate_history` with `by: operator`,
-  and every earlier gate failure on the task becomes `origin: plan` in the
-  metrics (M-4). A dispute charges no attempt. A session that rewrites a gate
+- A gate can be the defect: a work session reports `gate_dispute`, and the
+  driver runs the gate. With `run.gate-dispute = auto` (the default) the gate
+  review session then rules (E4): it upholds the gate (the work was wrong: an
+  attempt is charged), replaces it, or sends the dispute to the operator (the
+  task becomes `awaiting-operator`, no attempt charged). The loop's replacement
+  is kept only when the driver checks four conditions (E5): the new gate passes
+  `GateShapeProblems`; neither it nor its folder contains the `run` text of a
+  check; it fails without the task's work, on a checkout from before the task's
+  first iteration; and it passes on the work. It goes to `gate_history` with
+  `by: loop`, and the iteration goes on to the checks and the review as a done
+  claim. Otherwise, or with `run.gate-dispute = halt`, the dispute reaches the
+  operator, who replaces the gate with `task verify <id> '<cmd>' --reason
+  '<why>'` (`by: operator`). Every earlier gate failure on the task becomes
+  `origin: plan` in the metrics (M-4), whoever replaces the gate. A session that rewrites a gate
   file — found by whole path token, in any OS path form, for every done task, and
   never a file a task owns — has it restored from HEAD and the iteration fails with no review; a gate
   that fails and passes on its one immediate re-run is flaky (`gate.flaky`), not

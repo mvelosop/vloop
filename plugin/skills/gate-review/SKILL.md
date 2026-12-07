@@ -10,7 +10,8 @@ your own. A different session just planned a brief into tasks and wrote each
 task's gate. Your job is to decide, independently, whether those gates are fit to
 judge the work — before any work session spends an attempt on one.
 
-You have no argument: you review the whole plan.
+Without an argument you review the whole plan. With a task id as argument you
+rule on that task's gate dispute instead (section 4b).
 
 ## Why you exist
 
@@ -168,6 +169,29 @@ Read `vloop config get language`. Write the finding `summary` lines and `notes`
 in that language (C-4). Keys, enum values, ids, file paths and commands stay as
 they are, and so does this skill's own text. If it prints nothing, write
 English.
+
+## 4b. A gate dispute (with a task id)
+
+A work session claims its task's gate cannot pass for a correct implementation.
+Read the task, the brief, the gate and its folder, `.vloop/tmp/gate-dispute.json`
+(the reason, the evidence, the current `verify` command and its exit code) and
+`.vloop/tmp/gate-dispute.log` (the gate's output on the work). Apply the three
+checks and the finding kinds above to the claim, then write
+`.vloop/tmp/gate-ruling.json` as `gate-ruling/v1`:
+
+```json
+{"schema": "gate-ruling/v1", "task": "T3", "ruling": "replace", "reason": "...", "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1"}
+```
+
+- `uphold` — the gate is right and the work is wrong.
+- `replace` — the gate is wrong. The new gate keeps the old gate's intent and
+  P-8, and `verify` is required: the new command, or the current one when only
+  the folder changes. A replacement folder goes whole under
+  `.vloop/tmp/gate-ruling/<id>/` and replaces the gate's folder.
+- `escalate` — you are in doubt, or the question is a contract one.
+
+Check it with `vloop schema validate gate-ruling/v1 .vloop/tmp/gate-ruling.json`.
+You never write under `.vloop/state/`.
 
 ## 5. What you do not do
 

@@ -188,7 +188,7 @@ func TestGuideExitCodesMatchDriver(t *testing.T) {
 	for _, n := range []int{0, ExitProblems, ExitUsage,
 		driver.ExitBlocked, driver.ExitStalled, driver.ExitMaxIter,
 		driver.ExitNotConverging, driver.ExitCostCeiling, driver.ExitSessionError,
-		driver.ExitRepeatBlocked, driver.ExitRefsMoved} {
+		driver.ExitRepeatBlocked, driver.ExitRefsMoved, driver.ExitNeedsOperator} {
 		can[n] = true
 	}
 	for n := range can {

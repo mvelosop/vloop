@@ -23,7 +23,8 @@ type Derived struct {
 // Derive computes the defects of a brief's runs. plan is the plan at the last
 // run commit and supplies gate_history; it may be nil. A gate failure that
 // happened before an operator's gate_history entry on its task is the plan's
-// fault (origin plan, kind gate), not the work's. Blocked iterations are not
+// fault (origin plan, kind gate), not the work's; so is one before a
+// replacement by the loop (by: loop). Blocked iterations are not
 // defects.
 func Derive(m *runs.Model, plan *runs.PlanDoc) []Derived {
 	replaced := map[string]time.Time{} // task -> latest operator replacement
@@ -31,7 +32,7 @@ func Derive(m *runs.Model, plan *runs.PlanDoc) []Derived {
 		for _, pt := range plan.Tasks {
 			for _, e := range pt.GateHistory {
 				t, err := time.Parse(time.RFC3339, e.ReplacedAt)
-				if e.By == "operator" && err == nil && t.After(replaced[pt.ID]) {
+				if (e.By == "operator" || e.By == "loop") && err == nil && t.After(replaced[pt.ID]) {
 					replaced[pt.ID] = t
 				}
 			}
@@ -78,6 +79,8 @@ func Derive(m *runs.Model, plan *runs.PlanDoc) []Derived {
 			case "check_failed":
 				out = append(out, Derived{Task: it.Task, Iteration: it.Iteration, Origin: "work", Kind: "regression", FoundBy: "gate", Summary: "check failed"})
 			case "rejected":
+				// An upheld dispute and a rejected request count as a review
+				// rejection: the work was wrong and an independent session said so.
 				fs := verdicts[it.Iteration].Findings
 				if len(fs) == 0 {
 					out = append(out, Derived{Task: it.Task, Iteration: it.Iteration, Origin: "work", Kind: "bug", FoundBy: "review", Summary: "review rejected"})

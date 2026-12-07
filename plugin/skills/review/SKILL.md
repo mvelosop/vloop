@@ -77,6 +77,26 @@ A gate that leaves the suite to the checks keeps P-8 and is not a `gate-gap`. A
 criterion a check judges is judged from that check's log. A criterion nothing
 could judge is a `spec-gap`, with a line in `notes` naming the gap in the plan.
 
+## 1b. An operator request, or a replaced gate
+
+If the proposal carries an `operator_request`, you rule on the request, not on
+the acceptance, and you write `.vloop/tmp/request-ruling.json`, not
+`verdict.json`:
+
+```json
+{"schema": "request-ruling/v1", "task": "T3", "ruling": "concur", "reason": "..."}
+```
+
+Check it with `vloop schema validate request-ruling/v1 .vloop/tmp/request-ruling.json`.
+`concur` when the request is necessary, minimal and correct, and the work could
+not be done within the rules, judged against the diff and the rules it cites;
+`reject` otherwise, and a reject costs the work an attempt. A missing or invalid
+ruling counts as a reject.
+
+If the proposal says `blocked` with a `gate_dispute`, the gate review replaced
+the gate in this iteration: judge the work against the acceptance as for a done
+claim, under the new gate, and write `verdict.json` as below.
+
 ## 2. Rule on each acceptance criterion
 
 Go through them one at a time. For each, decide **met** or **not met**, and be

@@ -1,3 +1,4 @@
-# T6 - Close: every scenario of the worked example and every earlier gate, at once.
+# T6 - E6: the escalations in vloop metrics, --json and text, and M-4 for a
+# replacement by the loop.
 . (Join-Path $PSScriptRoot "../T1/harness.ps1")
-Invoke-B51Gate @("--v3", "start", "base-check-halt", "no-plan-halt", "acceptance-halt", "exit9", "status-doctor", "push", "guard", "section", "docs")
+Invoke-B52Gate @("metrics", "metrics-none", "m4")

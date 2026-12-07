@@ -221,17 +221,17 @@ fi
 		return planJSON(t, planTask("T1", nil), planTask("T2", nil))
 	}
 
-	t.Run("a disputed gate blocks its task at once", func(t *testing.T) {
+	t.Run("a disputed gate goes to the operator at once", func(t *testing.T) {
 		r := newRunRepo(t)
 		r.scripted(two(t), defaultScript+dispute)
-		wantExit(t, r.vloop("run", runBrief), 2)
+		wantExit(t, r.vloop("run", runBrief), 10)
 		p := r.plan()
 		if p["status"] != "blocked" {
 			t.Errorf("plan status %v, want blocked", p["status"])
 		}
-		r.wantTask("T1", "blocked", 0)
+		r.wantTask("T1", "awaiting-operator", 0)
 		r.wantTask("T2", "done", 0)
-		if got, want := r.task("T1")["notes"], "gate disputed: the gate reads the wrong file — a.txt is written to out/a.txt"; got != want {
+		if got, want := r.task("T1")["notes"], "gate disputed: the gate reads the wrong file — a.txt is written to out/a.txt\nthe gate review escalated: the gate review left no valid ruling"; got != want {
 			t.Errorf("notes = %q, want %q", got, want)
 		}
 		if v := r.task("T1")["verify"]; v != "test -f T1.out" {

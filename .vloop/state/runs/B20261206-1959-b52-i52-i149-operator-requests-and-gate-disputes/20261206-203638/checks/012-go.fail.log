@@ -1,0 +1,35 @@
+ok  	github.com/mvelosop/vloop	(cached)
+ok  	github.com/mvelosop/vloop/cmd/gendocs	(cached)
+ok  	github.com/mvelosop/vloop/cmd/vloop	198.709s
+ok  	github.com/mvelosop/vloop/internal/brief	(cached)
+ok  	github.com/mvelosop/vloop/internal/budget	(cached)
+ok  	github.com/mvelosop/vloop/internal/classify	(cached)
+--- FAIL: TestCloseDryRunListsFindingsAsInterventions (0.28s)
+    close_test.go:22: git [commit -q --allow-empty -m [loop] T2: done]: exit status 128: error: unable to create temporary file: Invalid argument
+        fatal: failed to write commit object
+    testing.go:1617: TempDir RemoveAll cleanup: unlinkat $TMPDIR/TestCloseDryRunListsFindingsAsInterventions39039773/001/.git/objects: directory not empty
+FAIL
+FAIL	github.com/mvelosop/vloop/internal/cli	217.630s
+ok  	github.com/mvelosop/vloop/internal/closing	(cached)
+ok  	github.com/mvelosop/vloop/internal/config	(cached)
+?   	github.com/mvelosop/vloop/internal/copilot	[no test files]
+ok  	github.com/mvelosop/vloop/internal/defect	(cached)
+ok  	github.com/mvelosop/vloop/internal/detect	(cached)
+ok  	github.com/mvelosop/vloop/internal/driver	(cached)
+ok  	github.com/mvelosop/vloop/internal/fence	(cached)
+ok  	github.com/mvelosop/vloop/internal/frontmatter	(cached)
+ok  	github.com/mvelosop/vloop/internal/gitcfg	(cached)
+ok  	github.com/mvelosop/vloop/internal/gitrun	(cached)
+ok  	github.com/mvelosop/vloop/internal/install	(cached)
+ok  	github.com/mvelosop/vloop/internal/intervention	(cached)
+ok  	github.com/mvelosop/vloop/internal/metrics	(cached)
+ok  	github.com/mvelosop/vloop/internal/runs	(cached)
+ok  	github.com/mvelosop/vloop/internal/schema	(cached)
+ok  	github.com/mvelosop/vloop/internal/state	(cached)
+ok  	github.com/mvelosop/vloop/tools/agent-eval	(cached)
+?   	github.com/mvelosop/vloop/tools/check	[no test files]
+ok  	github.com/mvelosop/vloop/tools/copilot-acceptance/kit	(cached)
+ok  	github.com/mvelosop/vloop/tools/release	(cached)
+FAIL
+check: test failed: exit status 1
+exit status 1

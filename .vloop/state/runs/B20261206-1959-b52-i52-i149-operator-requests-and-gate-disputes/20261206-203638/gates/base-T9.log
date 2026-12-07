@@ -1,0 +1,11 @@
+FAIL docs/domain/images/iteration-light.svg does not exist
+FAIL docs/domain/images/task-lifecycle-light.svg does not exist
+FAIL docs/domain/images/domain-model-light.svg does not exist
+FAIL docs/guide/images/session-types-light.svg does not show /operator request/ (in its text or aria-label)
+FAIL docs/guide/images/session-types-light.svg does not show /awaiting-operator/ (in its text or aria-label)
+FAIL docs/domain/execution/execution-context.md still holds a mermaid block
+FAIL docs/domain/execution/execution-context.md does not embed docs/domain/images/iteration-light.svg with a description and a link that resolves
+FAIL docs/domain/execution/task.md still holds a mermaid block
+FAIL docs/domain/execution/task.md does not embed docs/domain/images/task-lifecycle-light.svg with a description and a link that resolves
+FAIL docs/domain/domain-model.md still holds a mermaid block
+FAIL docs/domain/domain-model.md does not embed docs/domain/images/domain-model-light.svg with a description and a link that resolves

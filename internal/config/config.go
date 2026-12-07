@@ -125,6 +125,7 @@ var Keys = []Key{
 	{Name: "run.git-config-ignore", List: true, Glob: true, GitKeys: true},
 	{Name: BudgetKeys.SessionTimeout, Default: "60", Int: true, Min: 1},
 	{Name: "run.second-review", Default: "off", Valid: SecondReviewModes},
+	{Name: "run.gate-dispute", Default: "auto", Valid: []string{"auto", "halt"}},
 	{Name: "run.verify", Default: "true", Valid: []string{"true", "false"}},
 	{Name: BudgetKeys.KeepAwake, Default: "on", Valid: []string{"on", "off"}},
 }

@@ -138,9 +138,9 @@ func TestWorkedExampleB6GateDispute(t *testing.T) {
   printf '{"schema":"proposal/v1","task":"T2","outcome":"blocked","summary":"s","files":[],"verified":"v","notes":"n","gate_dispute":{"reason":"r","evidence":"e"}}\n' > .vloop/tmp/proposal.json
 fi
 `)
-	wantExit(t, r.vloop("run", runBrief), 2)
-	r.wantTask("T2", "blocked", 0)
-	if n := r.task("T2")["notes"]; n != "gate disputed: r — e" {
+	wantExit(t, r.vloop("run", runBrief), 10)
+	r.wantTask("T2", "awaiting-operator", 0)
+	if n := r.task("T2")["notes"]; n != "gate disputed: r — e\nthe gate review escalated: the gate review left no valid ruling" {
 		t.Errorf("T2 notes = %q", n)
 	}
 	if n := len(b6Lines(r, "/vloop:review T2")); n != 0 {

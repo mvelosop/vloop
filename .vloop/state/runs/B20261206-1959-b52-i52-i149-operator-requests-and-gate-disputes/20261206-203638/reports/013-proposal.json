@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T9",
+  "outcome": "done",
+  "summary": "The three domain SVGs and the redrawn session-types SVG exist and the three pages embed them. No change was needed this attempt; the previous attempt's work was already in place.",
+  "files": ["docs/domain/images/iteration-light.svg", "docs/domain/images/task-lifecycle-light.svg", "docs/domain/images/domain-model-light.svg", "docs/guide/images/session-types-light.svg", "docs/domain/execution/execution-context.md", "docs/domain/execution/task.md", "docs/domain/domain-model.md"],
+  "verified": "vloop task gate T9 exited 0 and printed ok the diagrams.",
+  "notes": "The previous check failure was TestCloseDryRunListsFindingsAsInterventions failing on a git temp-file error ('unable to create temporary file: Invalid argument'). It is environmental and unrelated to the docs. The test passes when run alone."
+}

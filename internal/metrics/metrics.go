@@ -103,6 +103,54 @@ type ReportDefects struct {
 	RemovalEfficiency *float64 `json:"removal_efficiency"`
 }
 
+// ReportEscalations is the `escalations` object: the gate disputes and operator
+// requests the loop raised, and how they were ruled, counted from the iteration
+// records (M-1).
+type ReportEscalations struct {
+	GateDisputes struct {
+		Raised     int `json:"raised"`
+		Replaced   int `json:"replaced"`
+		Upheld     int `json:"upheld"`
+		ToOperator int `json:"to_operator"` // escalate and operator
+	} `json:"gate_disputes"`
+	OperatorRequests struct {
+		Raised    int `json:"raised"`
+		Concurred int `json:"concurred"`
+		Rejected  int `json:"rejected"`
+	} `json:"operator_requests"`
+}
+
+func escalations(m *runs.Model) ReportEscalations {
+	var e ReportEscalations
+	for _, f := range m.Folders {
+		for _, it := range f.Iterations {
+			if it.DisputeRuling != "" {
+				g := &e.GateDisputes
+				g.Raised++
+				switch it.DisputeRuling {
+				case "replace":
+					g.Replaced++
+				case "uphold":
+					g.Upheld++
+				case "escalate", "operator":
+					g.ToOperator++
+				}
+			}
+			if it.RequestRuling != "" {
+				o := &e.OperatorRequests
+				o.Raised++
+				switch it.RequestRuling {
+				case "concur":
+					o.Concurred++
+				case "reject":
+					o.Rejected++
+				}
+			}
+		}
+	}
+	return e
+}
+
 // ReportInterventions is the `interventions` object: the brief's records, and
 // how many fall under each agreement.
 type ReportInterventions struct {
@@ -217,6 +265,8 @@ type Report struct {
 	SecondReview ReportSecondReview `json:"second_review"`
 	Effort       PerPhase[*string]  `json:"effort"`
 	Defects      ReportDefects      `json:"defects"`
+	// Escalations counts the gate disputes and operator requests and their rulings.
+	Escalations ReportEscalations `json:"escalations"`
 	// Interventions counts the brief's intervention records by agreement.
 	Interventions ReportInterventions `json:"interventions"`
 	// Instructions is the words each session kind starts with, at the commit
@@ -362,6 +412,8 @@ func Build(root, brief string, c *classify.Classifier) (*Report, error) {
 	dc.AddFindings(ivs)
 	r.Defects = ReportDefects{InLoop: dc.InLoop, Operator: dc.Operator, Escaped: dc.Escaped, Total: dc.All()}
 	r.Defects.RemovalEfficiency = fratio(float64(dc.InLoop+dc.Operator), float64(dc.All()))
+
+	r.Escalations = escalations(m)
 
 	for _, v := range ivs {
 		r.Interventions.Total++

@@ -1,0 +1,44 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.23568490000000003,
+  "duration_ms": 97986,
+  "effort": null,
+  "ended": "2026-12-06T23:59:08Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 33979,
+      "cache_read_input_tokens": 544529,
+      "cost_usd": 0.23568490000000003,
+      "input_tokens": 28,
+      "output_tokens": 4526
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "go test ./cmd/vloop -run 'TestB52(ResumeDispute|DisputeEscalated|ReplacementRefused)' -v 2\u003e\u00261 | grep -E -- '--- ' ; cd .vloop/tmp/v; export PATH=$PWD:$PATH; vloop run --help | grep -n '10'; vloop sche…",
+      "tool_name": "Bash"
+    },
+    {
+      "command": ".vloop/tmp/v/vloop run --help 2\u003e\u00261 | grep -n -E '10|needs'; .vloop/tmp/v/vloop schema list 2\u003e\u00261 | grep ruling",
+      "tool_name": "Bash"
+    },
+    {
+      "command": "cd ~/source/personal/vloop/.vloop/tmp/v \u0026\u0026 git init -q ex1 \u0026\u0026 cd ex1 \u0026\u0026 ../vloop config set run.gate-dispute sometimes; echo \"exit $?\"; ../vloop task resume T1; echo \"exit $?\"; ../vloop schema list | …",
+      "tool_name": "Bash"
+    },
+    {
+      "command": "cd ~/source/personal/vloop/.vloop/tmp/v/ex1 \u0026\u0026 ../vloop config set run.gate-dispute sometimes 2\u003e\u00261 | head -3",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "verify",
+  "run_id": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
+  "schema": "session/v3",
+  "started": "2026-12-06T23:57:30Z",
+  "turns": 19,
+  "wall_ms": 98613
+}

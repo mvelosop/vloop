@@ -1,0 +1,111 @@
+FAIL fence: plan fence: vloop task resume exit code (allow)
+expected: <1>
+actual:   <0>
+FAIL reset: the halted run's exit code (stdout: created and switched to branch B20990101-0000-b
+checking the base: go
+planning from docs/briefs/B20990101-0000-b.loop-brief.md using opus
+   plan · 0m00s · $0.10 · run $0.10 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+planned: B20990101-0000-b — 2 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 0m00s · $0.10 · run $0.20 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/2 done ──
+   Do T1
+   work T1 · 0m00s · $0.10 · run $0.30 / $40.00
+   T1 blocked — the operator resolves the disputed gate with vloop task verify
+
+═══ blocked ═══
+run:    B20990101-0000-b/20261206-205955  (1 iteration(s) this run)
+plan:   0/2 done, 1 blocked
+a human is needed. read the blocked task's notes: vloop status
+B20990101-0000-b  ready · not merged
+ tasks     2 planned (brief said 2–4) · 0 done · 1 blocked · first-pass 0/2
+ size      delivered  code 0 · test 0 · docs 0 · test:code n/a
+           1 delivered lines match no stack in metrics.stacks
+           churn      code 0 · test 0 · docs 0 · rework n/a
+ time      agent 0.0 min (work 0.0 · review 0.0) · plan 0.0 min · gate review 0.0 min · gates n/a · wall 0.1 min
+ rate      0.0 code lines/min · 0.0 incl. tests
+ cost      $0.30 · plan 0.10 · work 0.10 · review 0.00 · gate review 0.10 · n/a/kloc
+ models    plan opus · work sonnet · review - · gate review sonnet
+ defects   in-loop 0 · operator 0 · escaped 0 · removal efficiency n/a
+ interventions  0 · recommended 0 · other-option 0 · adjusted 0 · different 0 · no-options 0
+ instructions  plan n/a · gate review n/a · work n/a · review n/a words · guidelines 0 rules
+stderr:    GATE DISPUTE T1 — blocked for the operator; no review, no attempt charged
+   no recorded progress (1/2)
+1 task(s) pending but none are ready — dependencies cannot be satisfied)
+expected: <10>
+actual:   <2>
+FAIL resume-dispute: the halted run's exit code (stdout: created and switched to branch B20990101-0000-b
+checking the base: go
+planning from docs/briefs/B20990101-0000-b.loop-brief.md using opus
+   plan · 0m00s · $0.10 · run $0.10 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+planned: B20990101-0000-b — 2 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 0m00s · $0.10 · run $0.20 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/2 done ──
+   Do T1
+   work T1 · 0m00s · $0.10 · run $0.30 / $40.00
+   T1 blocked — the operator resolves the disputed gate with vloop task verify
+
+═══ blocked ═══
+run:    B20990101-0000-b/20261206-205955  (1 iteration(s) this run)
+plan:   0/2 done, 1 blocked
+a human is needed. read the blocked task's notes: vloop status
+B20990101-0000-b  ready · not merged
+ tasks     2 planned (brief said 2–4) · 0 done · 1 blocked · first-pass 0/2
+ size      delivered  code 0 · test 0 · docs 0 · test:code n/a
+           1 delivered lines match no stack in metrics.stacks
+           churn      code 0 · test 0 · docs 0 · rework n/a
+ time      agent 0.0 min (work 0.0 · review 0.0) · plan 0.0 min · gate review 0.0 min · gates n/a · wall 0.1 min
+ rate      0.0 code lines/min · 0.0 incl. tests
+ cost      $0.30 · plan 0.10 · work 0.10 · review 0.00 · gate review 0.10 · n/a/kloc
+ models    plan opus · work sonnet · review - · gate review sonnet
+ defects   in-loop 0 · operator 0 · escaped 0 · removal efficiency n/a
+ interventions  0 · recommended 0 · other-option 0 · adjusted 0 · different 0 · no-options 0
+ instructions  plan n/a · gate review n/a · work n/a · review n/a words · guidelines 0 rules
+stderr:    GATE DISPUTE T1 — blocked for the operator; no review, no attempt charged
+   no recorded progress (1/2)
+1 task(s) pending but none are ready — dependencies cannot be satisfied)
+expected: <10>
+actual:   <2>
+FAIL resume-errors: the halted run's exit code (stdout: created and switched to branch B20990101-0000-b
+checking the base: go
+planning from docs/briefs/B20990101-0000-b.loop-brief.md using opus
+   plan · 0m00s · $0.10 · run $0.10 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+planned: B20990101-0000-b — 2 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 0m00s · $0.10 · run $0.20 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/2 done ──
+   Do T1
+   work T1 · 0m00s · $0.10 · run $0.30 / $40.00
+   T1 blocked — the operator resolves the disputed gate with vloop task verify
+
+═══ blocked ═══
+run:    B20990101-0000-b/20261206-205955  (1 iteration(s) this run)
+plan:   0/2 done, 1 blocked
+a human is needed. read the blocked task's notes: vloop status
+B20990101-0000-b  ready · not merged
+ tasks     2 planned (brief said 2–4) · 0 done · 1 blocked · first-pass 0/2
+ size      delivered  code 0 · test 0 · docs 0 · test:code n/a
+           1 delivered lines match no stack in metrics.stacks
+           churn      code 0 · test 0 · docs 0 · rework n/a
+ time      agent 0.0 min (work 0.0 · review 0.0) · plan 0.0 min · gate review 0.0 min · gates n/a · wall 0.1 min
+ rate      0.0 code lines/min · 0.0 incl. tests
+ cost      $0.30 · plan 0.10 · work 0.10 · review 0.00 · gate review 0.10 · n/a/kloc
+ models    plan opus · work sonnet · review - · gate review sonnet
+ defects   in-loop 0 · operator 0 · escaped 0 · removal efficiency n/a
+ interventions  0 · recommended 0 · other-option 0 · adjusted 0 · different 0 · no-options 0
+ instructions  plan n/a · gate review n/a · work n/a · review n/a words · guidelines 0 rules
+stderr:    GATE DISPUTE T1 — blocked for the operator; no review, no attempt charged
+   no recorded progress (1/2)
+1 task(s) pending but none are ready — dependencies cannot be satisfied)
+expected: <10>
+actual:   <2>

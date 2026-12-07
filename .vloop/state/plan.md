@@ -1,39 +1,42 @@
-# Plan — B20261205-0915-b51-i209-plan-start-and-merge
+# Plan — B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** complete · **6/6 done** · iteration 8
+**Status:** complete · **10/10 done** · iteration 14
 
-**Brief:** `docs/briefs/B20261205-0915-b51-i209-plan-start-and-merge.loop-brief.md` · **Updated:** 2026-12-05T12:10:26Z
+**Brief:** `docs/briefs/B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes.loop-brief.md` · **Updated:** 2026-12-06T23:59:08Z
 
 ## Progress
 
-- [x] **T1** — Start every fresh plan with a committed empty plan, and record a halt while planning · 1 attempt(s)
-- [x] **T2** — Show an empty plan in vloop status and vloop doctor
-- [x] **T3** — Let the guard ignore what a push or a fetch changes
-- [x] **T4** — Write the merge rule into vloop's section of CLAUDE.md
-- [x] **T5** — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents · 1 attempt(s)
-- [x] **T6** — Close: prove the whole worked example and every earlier gate together
+- [x] **T1** — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
+- [x] **T2** — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
+- [x] **T3** — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
+- [x] **T4** — Let a work session ask the operator for one action, ruled by the review
+- [x] **T5** — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
+- [x] **T6** — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
+- [x] **T7** — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook · 1 attempt(s)
+- [x] **T8** — Update the documents' text: the domain, the guide and the README · 2 attempt(s)
+- [x] **T9** — Redraw the changed diagrams as SVG in the style of the session-types diagram · 1 attempt(s)
+- [x] **T10** — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
 
 ## Tasks
 
-### T1 — Start every fresh plan with a committed empty plan, and record a halt while planning
+### T1 — Add the records: awaiting-operator and escalation in the plan, operator_request in the proposal, needs_operator in the iteration records, the two ruling schemas and run.gate-dispute
 
-`done` · 1 attempt(s) · depends on: none
+`done` · depends on: none
 
-Today the previous brief's finished plan stays visible, in the tree and on the remote, for the first minutes of a run, and a halt while planning leaves nothing committed. This task makes `vloop run` make the work branch, replace the previous plan with an empty `planning` plan of the new brief and commit it as `[vloop] start <run id>` before the base checks (V1), and record every controlled halt before acceptance as a committed `halted` plan that `vloop run` plans again from round 1 (V2). It is the foundation the guard change (T3) and the close (T6) build on; the status and doctor texts for the empty plan are T2's, not this task's.
+Every later task writes or reads these records, so they come first and change nothing else's behaviour. The state, proposal and iteration schemas gain only optional fields and new enum values (no new versions), two new schemas gate-ruling/v1 and request-ruling/v1 appear in vloop schema list, and the config key run.gate-dispute (auto by default, or halt) exists with its configuration row. No driver behaviour changes here; the go check must stay green.
 
 **Acceptance**
 
-- When `vloop run` plans a brief afresh (with or without --plan-only; not when it resumes an accepted plan or an acceptance), after every refusal that changes nothing (the preflight, unchanged) and before the base checks, it: makes and switches to the work branch `<run id>` on the default branch, with today's refusal when it exists and today's `created and switched to branch <run id>` line (on another branch it stays there); removes `.vloop/state/state.json`, `.vloop/state/plan.md` and `.vloop/state/gates/`, printing today's `the plan <old run id> was for <old brief> — you asked for <brief>: resetting and planning fresh` when there was one; writes the empty plan; and commits exactly those changes as `[vloop] start <run id>`, with no file outside `.vloop/state/` in the commit.
-- The empty plan is a valid state/v2 document: `run_id`, `brief` and `branch` of the new run, `status` `planning`, `iteration` 0, `created` and `updated` now, `shell`, `checks` and `gate_scratch` from the configuration as an accepted plan would have them, `gate_review` {rounds: 0, verdict: ""}, `tasks` [], and `base` the commit the run started from (the start commit's parent). No `plan.md` is written for it.
-- A started plan (no tasks, `status` `planning` or `halted`) is, on `vloop run` naming its brief or on its branch with no brief named, planned again from round 1: the brief check a fresh plan gets (R-4: a draft brief is refused as a fresh plan of a draft brief is today), the base checks, the plan session and acceptance — with no --replan, no new start commit, and never resumed as an accepted plan or as an acceptance.
-- A plan session that removes the plan or leaves one with no tasks produced no plan: the halt is today's `planning produced no .vloop/state/state.json` (exit 1).
-- Every controlled halt after the start commit and before acceptance, other than exit 9, sets `status` `halted` and `updated` now and commits the plan with the run folder as `[vloop] halted <run id>`, its exit code and message unchanged. With no plan loaded or a plan discarded (a base check failing, a plan session failing or producing no plan, a plan not fit after its rounds, a check-gap halt) the committed plan is the empty one; with a plan loaded and stamped in acceptance (a base gate that errors, a gate review session that fails or times out) it is that plan with its tasks, `halted`, and `vloop run` resumes its acceptance with no plan session.
-- Unchanged: a plan the gate review failed twice is saved `blocked` and committed as today; exit 9 while planning commits nothing (HEAD stays the start commit); a run killed while planning commits nothing; the plan commit `[vloop] plan <run id>` and everything after it.
-- Violations the review must rule on: a commit on the default branch by the driver, in any path; a new commit whose subject is `[vloop] plan <run id>`, or a change to how metrics or `vloop intervention show` find a run; a started plan resumed as an acceptance or refused for want of --replan; exit 9 while planning committing anything; the driver pushing, fetching or calling gh.
-- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51BaseCheckHalt, TestB51NoPlanHalt and TestB51AcceptanceHalt, with stub agents and a bare `origin` in a temporary directory, asserting their worked-example blocks' lines that this task owns (commit subjects, the plan's fields, exit codes, the branch). The worked example's acceptance halt (a gate review exiting non-zero) is not a halt today — a non-zero exit is a FAIL verdict sent back to the planner — so TestB51AcceptanceHalt halts in acceptance in a way that halts today, such as a gate review that times out (exit 7). A task that ships this behaviour and leaves no such test is a violation.
-- Earlier tests change only where they pin behaviour this contract changes, and only to the new behaviour: a halt while planning that committed nothing, a failing base check that created no branch, the commits a run makes before `[vloop] plan`, a plan session that sees no state.json. No test or check is weakened or skipped to pass.
+- state/v2's task status enum gains `awaiting-operator`; a task may carry an optional `escalation` object with `source` (`request` or `dispute`), `summary`, `trigger`, `context`, `run`, `iteration`, and optional `kind` (an intervention kind) and `automatable` (`yes`, `partly`, `no`); gate_history's `by` gains `loop`. The schema name stays state/v2.
+- proposal/v1 accepts an optional `operator_request` object whose six fields `needed`, `why`, `done`, `check`, `kind` (`repair` or `context-supply`) and `automatable` (`yes`, `partly`, `no`) are all required strings, and refuses a proposal carrying both `operator_request` and `gate_dispute`.
+- iteration/v2 and iteration/v3 gain the outcome `needs_operator` and the optional objects `gate_dispute` with `ruling` in `uphold`, `replace`, `escalate`, `operator` and `operator_request` with `ruling` in `concur`, `reject`; their versions do not change.
+- New schemas `gate-ruling/v1` (`schema`, `task`, `ruling` in `uphold`, `replace`, `escalate`, `reason`, and `verify`, required when the ruling is `replace`) and `request-ruling/v1` (`schema`, `task`, `ruling` in `concur`, `reject`, `reason`) exist and `vloop schema list` prints both; the tests that pin the list change only to add them. The gate's samples under `.vloop/state/gates/T1/samples/` are judged as their names say.
+- `run.gate-dispute` is a config key with default `auto` and the values `auto`, `halt`, settable in .vloop/config.toml and in .vloop/config.local.toml, env `VLOOP_RUN_GATE_DISPUTE`; `vloop config set run.gate-dispute sometimes` exits 2 with stderr exactly `vloop: invalid value "sometimes" for run.gate-dispute: want one of auto, halt`, and an invalid environment value is refused as one for run.second-review is.
+- docs/guide/configuration.md has a row for `run.gate-dispute` (default `auto`, values `auto` and `halt`, env `VLOOP_RUN_GATE_DISPUTE`), and every doc the tests pin to the config keys (and docs/guide/commands.md, regenerated with `go generate ./...` if a help text changes) is updated with it.
+- The schema changes ship with committed tests the go check runs: valid and invalid testdata for each changed and new schema (internal/schema/testdata or beside the existing ones), and a config test for run.gate-dispute's default, values and refusal. A schema change with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
@@ -43,20 +46,23 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 </details>
 
-### T2 — Show an empty plan in vloop status and vloop doctor
+### T2 — Let a task await the operator: awaiting-operator, exit 10, needs_operator, no stall, and the halt path of a dispute
 
-`done` · depends on: none
+`done` · depends on: T1
 
-Once a run starts with an empty plan (T1), `vloop status` and `vloop doctor` would show it as `0/0 done`, which says nothing useful. This task gives an empty plan (a plan with no tasks) its own exact texts, planning or halted, in status and in doctor's plan row (V3), and keeps the --json shape. It does not depend on T1's code: an empty plan written by hand is enough to exercise it.
+This builds E1, the state every path to the operator ends in, and exercises it through the one path that needs no ruling: a gate dispute under run.gate-dispute = halt. Later tasks (requests in T4, rulings in T5) reach the same state and ending, so the escalation, the exit-10 ending, vloop status and the stall rule must be right here. Under `auto` a dispute keeps today's behaviour until T5 replaces it.
 
 **Acceptance**
 
-- For a plan with no tasks, `vloop status` prints exactly one line and no task lines: `<run id> — planning · no tasks yet` when it is planning, `<run id> — halted · no tasks yet · vloop run plans it again` when it is halted. While a run holds the lock, the running line (`running: plan for …`) follows that first line, as today.
-- `vloop status --json` keeps its shape for an empty plan: `total` 0, `done` 0, `tasks` [] (an empty array, not null), `run_id` and `status` the plan's.
-- `vloop doctor`'s `plan` row for an empty plan is `✓ plan planning <brief> — no tasks yet` (a pass) when planning, and `! plan halted while planning <brief> — vloop run plans it again` (a warning) when halted, in the text form and in --json alike. The `branch` row does not change.
-- An empty plan is a valid plan for `vloop task validate` (exit 0). Any other plan prints in status and doctor exactly as today.
-- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51StatusDoctor (vloop status and vloop doctor on a started plan in planning), and the four texts and the --json shape are covered by committed tests (there or in internal/cli). A task that ships these texts and leaves no such test is a violation.
-- Earlier tests change only where they pin the status of a plan with no tasks, and only to the new text.
+- Under `run.gate-dispute = halt` (config file, local file or `VLOOP_RUN_GATE_DISPUTE`), a work session's gate_dispute makes its task `awaiting-operator` with no review, no ruling session and no attempt charged, prints `   GATE DISPUTE T3 — awaits the operator (run.gate-dispute = halt)` (its id in place of T3), and sets notes to the dispute (`gate disputed: <reason> — <evidence>`, as today) followed by `run.gate-dispute = halt`.
+- The task's `escalation` is written by the driver: source `dispute`, summary `<id>'s gate was disputed: <reason>`, trigger `<evidence>`, context `run <run id>, iteration <n>; run.gate-dispute = halt`, run and iteration; no kind or automatable.
+- A task awaiting the operator is not ready (a task depending on it waits, other ready tasks run); the iteration that left it so charges no attempt, has outcome `needs_operator` in its iteration record with `gate_dispute.ruling` `operator`, is not counted as a stall (no `no recorded progress` line) and never reaches exit 8.
+- When no task is ready and at least one awaits the operator, the run ends with exit 10 and plan status `blocked`, printing for each such task, in plan order, exactly `T3 awaits the operator — vloop task show T3; act, then vloop task resume T3 --note '<what you did>' or --decline '<why not>'`; with none awaiting, the endings are as today.
+- `vloop status` prints ` · N awaiting the operator` after the blocked count when N ≥ 1 and nothing new otherwise (e.g. `B20990101-0000-b — blocked · 0/2 done · 0 blocked · 1 awaiting the operator · iteration 1`), shows the task's status `awaiting-operator` on its line, and `vloop status --json` always has `awaiting_operator`.
+- `vloop run --help` lists `10 needs the operator` among its exit codes, and docs/guide/commands.md is regenerated with `go generate ./...`; any test pinning the help or the exit codes changes only to add 10.
+- Under `auto` (the default) a dispute behaves exactly as today until T5; the existing dispute tests (cmd/vloop/run_gates_test.go TestRunGateDispute, cmd/vloop/b6_e2e_test.go TestWorkedExampleB6GateDispute) are not changed by this task unless only to set `halt` where they test it.
+- The behaviour ships with committed tests the go check runs (driver and/or cmd/vloop end-to-end tests with stub agents, which skip on Windows as today): the halt dispute to exit 10, the escalation, the iteration record, no stall with two awaiting tasks and `run.stall-limit` 2, and vloop status's text and --json. Behaviour with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
@@ -66,19 +72,22 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 </details>
 
-### T3 — Let the guard ignore what a push or a fetch changes
+### T3 — Add vloop task resume: the operator's answer to a task awaiting them, recorded as an intervention
 
-`done` · depends on: T1
+`done` · depends on: T2
 
-With the start commit in place (T1), the operator can push the work branch and open a draft pull request while the run plans — but a push moves a remote-tracking ref and writes `branch.<name>.remote` and `branch.<name>.merge`, and the guard halts the run with exit 9. This task narrows the guard of S-2 so refs under refs/remotes/ and those two keys, for any branch, no longer halt a run, in every session, gate and check, the base checks included (V4). Everything else the guard watches still halts, with today's messages.
+The operator answers an awaiting task with one command that returns it to pending, puts the answer in its notes for the next session, and records the intervention from the stored escalation, so the operator digs nothing out of notes. It is gated on a halt dispute (T2's path); requests reach the same command in T4. It commits nothing and is denied to every session, as vloop task verify is.
 
 **Acceptance**
 
-- During every session, gate and check (the base checks included, which run right after the start commit), the guard ignores every ref under refs/remotes/ (created, moved or deleted) and the `.git/config` keys `branch.<name>.remote` and `branch.<name>.merge`, for any branch name. A REFS MOVED listing names no ref under refs/remotes/.
-- Everything else it watches still halts with exit 9 and the same messages: a local branch, a tag, HEAD, any other `.git/config` key (`branch.<name>.rebase`, `remote.<name>.url`, `core.hooksPath` …) and the git hooks. `run.git-config-ignore` and the built-in editor keys stay ignored.
-- Violations the review must rule on: the guard ignoring any ref outside refs/remotes/, or any `.git/config` key but the two named; the driver pushing, fetching or calling gh.
-- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51PushDuringRun (a check pushing with `git push -u origin <run id>` on the base and a plan session running `git fetch origin`: not halted, the plan committed, refs/remotes/origin/&lt;run id&gt; exists, branch.&lt;run id&gt;.remote is origin) and TestB51GuardStillHalts (core.hooksPath, a local branch and branch.&lt;run id&gt;.rebase each halting with exit 9, the last commit `[vloop] start <run id>`). A task that ships this and leaves no such test is a violation.
-- Earlier tests change only where they pin the guard halting on a remote-tracking ref or an upstream key, and only to the new behaviour.
+- `vloop task resume <id> --note '<text>'` or `--decline '<text>'`: anything but exactly one of them, non-empty, exits 2 with stderr `vloop: give exactly one of --note and --decline`; a task not awaiting the operator exits 1 with `vloop: T2 is pending, not awaiting the operator` (its own status in place of `pending`); an unknown id is refused as the other `vloop task` commands refuse it.
+- On success the task becomes `pending` with attempts unchanged and no `escalation`; its notes become `operator: <text>` (or `operator declined: <text>`), a blank line, then the notes it had; it prints `T3 resumed — pending; recorded .vloop/interventions/I<stamp>-<slug>.md` (the real path) and commits nothing.
+- It records one intervention with `Add`: phase `halt`, by `operator`, summary, trigger and context as stored in `escalation`, done the note or `declined: <text>`; for a request, kind and automatable as stored; for a dispute with --note, kind `verification-finding`, origin `plan`, automatable `partly`; for a dispute with --decline, kind `decision`, automatable `no`, no origin.
+- `vloop task reset` on a task awaiting the operator returns it to `pending` and removes `escalation`, recording no intervention.
+- Every session fence denies `vloop task resume` as it denies `vloop task verify` (`vloop fence check --phase <p> ... "vloop task resume T1 --note x"` prints `deny: ...` and exits 1 for plan, work, review, second-review, gate-review, verify and review-brief), and the Claude settings the fences install deny it too.
+- docs/guide/commands.md is regenerated with `go generate ./...` for the new command.
+- The command ships with committed tests the go check runs (internal/cli tests for the flags, messages, notes, reset and the intervention fields for a request and for both answers to a dispute; a fence test for the deny). Behaviour with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
@@ -88,18 +97,22 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 </details>
 
-### T4 — Write the merge rule into vloop's section of CLAUDE.md
+### T4 — Let a work session ask the operator for one action, ruled by the review
 
-`done` · depends on: none
+`done` · depends on: T2, T3
 
-Nothing tells a repository that uses vloop how the current plan survives a merge of the default branch; an earlier project resolved it the wrong way and lost task records. This task adds V5's paragraph to vloop's section of CLAUDE.md, which `vloop init` writes and `vloop upgrade` rewrites, so every repository gets the rule. The playbook's commands it points to are T5's.
+A work session that needs an action only the operator can take ends with an operator_request instead of looping through blocks; the review session, which already reads the diff and the acceptance, concurs or rejects. Only a concurred request stops the task, in the state T2 built; a rejected one is a review FAIL and costs an attempt.
 
 **Acceptance**
 
-- vloop's section of CLAUDE.md holds this paragraph exactly, once, after the paragraph that starts `In an interactive session you are the operator's hands` and before the `Written by vloop` line, separated from each by one blank line: `When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.`
-- `vloop init` writes it, and `vloop upgrade` writes it into a repository whose section is an older version's, keeping the text outside the markers unchanged.
-- Violation the review must rule on: vloop's section of this repository's own CLAUDE.md edited by hand (`vloop upgrade` writes it, at release); the diff does not touch CLAUDE.md.
-- Committed tests the `go` check runs: `cmd/vloop/b51_e2e_test.go` holds TestB51Section (vloop init in a temporary repository, then vloop upgrade in one whose section is an older version's: CLAUDE.md holds the paragraph, once, between the interactive paragraph and `Written by vloop`). Tests that pin the exact section (such as internal/cli/init_test.go and cmd/vloop/b5_e2e_test.go, if they do) change only to the new text.
+- A proposal with `outcome: "blocked"` and an `operator_request` runs the gates as a blocked claim, no check, and the review session once (`/vloop:review <id>`), no second review; the driver reads `.vloop/tmp/request-ruling.json` (request-ruling/v1); a missing or invalid ruling is a reject.
+- Concur: the task becomes `awaiting-operator` with `escalation` source `request`, summary `<id> needed the operator: <needed>`, trigger `<why>`, kind and automatable from the request, context `run <run id>, iteration <n>; the review concurred: <reason>`; notes are exactly the lines `operator request: <needed>`, `why: <why>`, `check: <check>`, `kind: <kind> · automatable: <automatable>`, `the review concurred: <reason>`; no attempt charged; the work is committed with the iteration; the run prints `   OPERATOR REQUEST T3 — the review concurred; T3 awaits the operator`.
+- Reject: as a review FAIL — outcome `rejected`, one attempt charged, notes `operator request rejected: <reason>`, no escalation; the run prints `   OPERATOR REQUEST T3 — the review rejected it; back to work`.
+- The iteration record carries `operator_request.ruling` (`concur` or `reject`); a concurred request's outcome is `needs_operator`. Two concurred requests with `--stall-limit 2` end in exit 10, not 3, with both awaiting lines in plan order.
+- `vloop task resume` on a concurred request records kind and automatable from the request, no origin, and the stored summary, trigger and context.
+- The review session's time and cost in a ruling count under its phase, `review`, in the metrics.
+- The behaviour ships with committed tests the go check runs (driver or cmd/vloop stub-agent tests for concur, reject, a missing ruling, no stall and resume). Behaviour with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
@@ -109,21 +122,23 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 </details>
 
-### T5 — Put the merge commands, the draft pull request and the new lifecycle in the playbook and the documents
+### T5 — Let the gate review rule on a gate dispute inside the run, and accept a replacement only when the driver can check it
 
-`done` · 1 attempt(s) · depends on: T1, T2, T3, T4
+`done` · depends on: T2
 
-The behaviour of T1 to T4 must be what the operator's playbook and the domain documents say. This task adds V5's merge step and V6's draft pull request to `/vloop:operate`, and updates the domain model, the plan and run documents and the guide's concepts for the start commit, the halt while planning and the narrowed guard (V7). It is documentation only; if it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
+With run.gate-dispute = auto (the default), a dispute goes first to a gate-review session that upholds the gate, replaces it, or escalates; only an escalation, a second dispute or a replacement that fails E5's checks reaches the operator. The driver keeps a replacement only if it passes the gate-shape rules, runs no check, fails on a checkout from before the task's first iteration and passes on the work; this is what stops one session from loosening a gate until anything passes.
 
 **Acceptance**
 
-- The playbook's opening rule keeps that merging, pushing, opening pull requests … wait for the operator's explicit go-ahead, every time, and adds that the go-ahead to run a brief also covers pushing its work branch and opening its draft pull request at the start of the run, and nothing else.
-- Section 1 gains a step after `vloop run`: as soon as `vloop status` shows `<run id> — planning`, push the work branch (`git push -u origin <run id>`) and open the pull request as a draft (`gh pr create --draft --head <run id>`), titled with the brief's title, its body linking the brief's ticket from `seeds:` — `Closes #<n>` for a GitHub issue, the issue key for Linear — so the tracker moves the ticket to In progress (in GitHub Projects, the "Pull request linked to issue" workflow enabled in the project). It says pushing during the run is safe because the guard ignores what a push changes, and that with no remote or no gh the step is skipped and the operator told.
-- Section 5 gains, before the squash-merge, V5's step verbatim: the sentence `When the default branch has moved, or the pull request conflicts, bring it in first — a merge, never a rebase — and keep the work branch's current plan whole:`, the four commands `git merge --no-ff --no-commit <default branch>`, `git rm -rqf --ignore-unmatch -- .vloop/state/state.json .vloop/state/plan.md .vloop/state/gates`, `git checkout HEAD -- .vloop/state`, `git commit --no-edit`, one per line in that order, then `Resolve any other conflict before the commit. Then check the outcome, not the flags: the first line of `vloop status` names the work branch's run id.` Its merge step, with the operator's go-ahead, pushes the work branch, marks the pull request ready (`gh pr ready <run id>`; opens it if there is none), and squash-merges as today, with the trailer. Step 2 of section 1 (make the branch, commit the brief there) stays.
-- docs/domain/domain-model.md: S-2 says refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge` are not watched; R-2's note says `vloop run` makes the work branch before the base checks.
-- docs/domain/execution/plan.md: the lifecycle starts at `planning` with the start commit, an empty plan; it has `planning → halted` for a controlled halt while planning and `halted → planning` when `vloop run` plans a started plan again; the text says what V1 and V2 say. docs/domain/execution/run.md: the commits table gains `[vloop] start <run id>` and `[vloop] halted <run id>`; the run folder of a halt while planning is committed with the halt; the guard text matches S-2 (refs/remotes/, `branch.<name>.remote`, `branch.<name>.merge`); a started plan is planned again, and a halted or planning plan with tasks resumes acceptance.
-- docs/guide/concepts.md: the exit-code table's row 9 and the exit 9 paragraph near line 46 name the refs and keys the guard ignores; the plan section says a run starts with an empty plan committed. docs/guide/commands.md is regenerated only if a help text changed.
-- Every statement matches what T1–T4 built; no document promises a status, an exit code or a commit the code does not make. Nothing outside these documents and the playbook changes.
+- Under `auto`, the driver runs the task's gate on the work, writes `.vloop/tmp/gate-dispute.json` (`task`, `reason`, `evidence`, `verify` the current command, `exit` the gate's exit code) and the gate's output as `.vloop/tmp/gate-dispute.log`, then starts a session of the gate review's kind (its agent, model and effort) with `/vloop:gate-review <id>`, and reads `.vloop/tmp/gate-ruling.json` (gate-ruling/v1) and an optional folder `.vloop/tmp/gate-ruling/<id>/`. A missing or invalid ruling, or a `replace` that changes neither the command nor the folder, counts as `escalate`. A ruling session that fails to run is handled as a review session that fails to run.
+- uphold: outcome `rejected`, one attempt charged, notes `gate dispute upheld: <reason>`, printed `   GATE DISPUTE T3 — the gate review upheld the gate; back to work`. escalate: `awaiting-operator`, no attempt, notes the dispute then `the gate review escalated: <reason>`, escalation context `run <run id>, iteration <n>; the gate review escalated: <reason>`, printed `   GATE DISPUTE T3 — the gate review escalated it; T3 awaits the operator`.
+- A second dispute on a task whose gate the loop already upheld or replaced in this plan (counted from the plan's iteration records, so across resumed runs) goes to the operator with no ruling: notes the dispute then `a second dispute on the same task`, printed `   GATE DISPUTE T3 — a second dispute on the same task; T3 awaits the operator`.
+- replace: the driver places the new command and folder itself (no session writes under .vloop/state/) and keeps them only if, in order: GateShapeProblems finds nothing; neither the command nor any folder file contains a plan check's `run` text; on a temporary checkout outside the working tree of the commit before the task's first iteration in this plan (HEAD when this is its first), made and removed by the driver, it exits non-zero and changes nothing there; and it passes as the task's gate on the work. A replacement judged on HEAD instead of the commit before the task's first iteration violates this.
+- Kept: recorded as RecordGate records one with `by: loop` and reason `gate review: <reason>`, printed `   GATE DISPUTE T3 — the gate review replaced the gate; it fails without the task's work and passes with it`; the iteration goes on as a done claim (checks, then the review, whose verdict decides the outcome); the end-of-run output lists `gate replaced by the loop: T3 — <reason>`. Refused: the old command and folder restored exactly, nothing in gate_history, `awaiting-operator`, no attempt, notes the dispute then `the replacement gate <problem>`, printed `   GATE DISPUTE T3 — the replacement gate <problem>; T3 awaits the operator`, with &lt;problem&gt; one of `has a shape problem: <the GateShapeProblems line>`, `runs the check <name>`, `passes without the task's work`, `changes the tree without the task's work`, `fails on the work`.
+- Each iteration record carries `gate_dispute.ruling` (`uphold`, `replace`, `escalate`, or `operator` for halt, a second dispute or a refused replacement); an iteration that leaves its task awaiting the operator has outcome `needs_operator`. A loop replacement records no intervention. The gate review's time and cost in a ruling count under `gate review`.
+- The existing dispute tests (cmd/vloop/run_gates_test.go TestRunGateDispute, cmd/vloop/b6_e2e_test.go TestWorkedExampleB6GateDispute) change only to the new outcome under `halt` or `auto`, and nothing else.
+- The behaviour ships with committed tests the go check runs (stub-agent tests for replace, each of the five refusals, uphold, a second dispute across a resumed run, escalate and a missing ruling). Behaviour with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
@@ -133,22 +148,116 @@ pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
 
 </details>
 
-### T6 — Close: prove the whole worked example and every earlier gate together
+### T6 — Count disputes and requests in vloop metrics, and apply M-4 to a replacement by the loop
 
-`done` · depends on: T1, T2, T3, T4, T5
+`done` · depends on: T4, T5
 
-Each earlier task was judged on its own part; this task proves they hold together on the brief's worked example, block by block, with stub agents. It reconciles cmd/vloop/b51_e2e_test.go with the worked example line by line, filling any assertion an earlier task left out, and fixes what a block shows broken. Its gate runs every scenario at once, the status and doctor texts during a real run included.
+The operator needs to see, per brief, how often the loop raised disputes and requests and how they were ruled, counted from the iteration records T2, T4 and T5 write. A gate failure before a loop replacement is the plan's defect, exactly as before an operator's, so the defect matrix stays honest.
 
 **Acceptance**
 
-- `cmd/vloop/b51_e2e_test.go` holds TestB51StartCommit, TestB51PushDuringRun, TestB51GuardStillHalts, TestB51BaseCheckHalt, TestB51NoPlanHalt, TestB51AcceptanceHalt, TestB51StatusDoctor and TestB51Section, each asserting every line of its worked-example block (TestB51AcceptanceHalt with a halt that halts, as T1 states), and the `go` check runs them and passes.
-- During a run, the plan session sees `vloop status` print `<run id> — planning · no tasks yet` followed by the running line, and doctor's plan row `✓ plan planning <brief> — no tasks yet`; after a halt while planning, status prints `<run id> — halted · no tasks yet · vloop run plans it again` and doctor `! plan halted while planning <brief> — vloop run plans it again`.
-- Every earlier task's acceptance still holds; any fix this task makes stays within the brief's contract and changes no earlier test except to the new behaviour.
+- `vloop metrics --json` has, per brief and always present, `"escalations": {"gate_disputes": {"raised": n, "replaced": n, "upheld": n, "to_operator": n}, "operator_requests": {"raised": n, "concurred": n, "rejected": n}}`, counted from the iteration records; `to_operator` counts `escalate` and `operator`.
+- The text report prints, right after the `defects` line and only when either `raised` is 1 or more, exactly ` escalations  gate disputes 2 (replaced 1 · upheld 1 · to the operator 0) · operator requests 1 (concurred 1 · rejected 0)` (with the brief's numbers); a brief with nothing raised prints no such line, so every report of a brief before B52 is unchanged.
+- A gate_history entry `by: loop` reclassifies the task's earlier gate failures as origin `plan`, kind `gate`, exactly as `by: operator` does (`vloop defect list --matrix` shows it). An upheld dispute and a rejected request count as a review rejection does today.
+- Any metrics schema or pinned report text changes only to add the escalations; if a metrics schema gains the field, its testdata is updated.
+- The behaviour ships with committed unit tests the go check runs: a fixture brief with one replace, one uphold and one concur (raised 2, replaced 1, upheld 1, to_operator 0; requests raised 1, concurred 1, rejected 0) checked in --json and text, a brief with none (zeros, no line), and M-4 for `by: loop`. Behaviour with no test left behind fails this criterion.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
 
 <details><summary>verify command</summary>
 
 ```sh
 pwsh -NoProfile -File .vloop/state/gates/T6/gate.ps1
+```
+
+</details>
+
+### T7 — Teach the skills the requests and the rulings: work, review, gate review, verify and the operator's playbook
+
+`done` · 1 attempt(s) · depends on: T4, T5
+
+The sessions only do what their skills tell them: the work session must know when and how to raise an operator request, the review how to rule on one, the gate review how to rule on a dispute, verify to judge every replacement the loop made, and the operator how to answer exit 10. This is prose; if its review fails twice on wording, it blocks and the operator finishes it.
+
+**Acceptance**
+
+- work: a section on operator requests beside 'Disputing a gate' says when to use one (an action the rules forbid the session, outside the repository, or a credential or manual step), lists the six fields `needed`, `why`, `done`, `check`, `kind` (`repair` or `context-supply`), `automatable` (`yes`, `partly`, `no`), gives an example `operator_request`, says a request the work could avoid is rejected and costs an attempt, and that a proposal never carries both a request and a gate_dispute; 'Disputing a gate' says the gate review rules first and the operator is reached only when it escalates.
+- review: with `operator_request` in the proposal, the review rules on the request (concur when necessary, minimal and correct and the work could not be done within the rules; reject otherwise) against the diff and the rules it cites, and writes `.vloop/tmp/request-ruling.json` (request-ruling/v1), not verdict.json; after a loop replacement the proposal still says blocked with a gate_dispute and the review judges the work against the acceptance as for a done claim, under the new gate.
+- gate-review: given a task id, it reads the task, the brief, the gate and its folder, `.vloop/tmp/gate-dispute.json` and `.vloop/tmp/gate-dispute.log`, and writes `.vloop/tmp/gate-ruling.json` (gate-ruling/v1): uphold, replace (a gate keeping the old gate's intent and P-8, its folder under `.vloop/tmp/gate-ruling/<id>/`, `verify` required) or escalate (doubtful, or a contract question); it never writes under .vloop/state/.
+- verify: each gate_history entry `by: loop` of the plan is judged — did the replacement keep the old gate's intent? — and a weakened gate is a finding.
+- operate: exit 10 in the halt table; step 2a covers a dispute and a request awaiting the operator, answered with `vloop task resume` (--note or --decline), and a replacement the gate review made; at verify, the `by: loop` entries are checked.
+- Each skill that outgrows its ceiling in internal/budget/budget.go has the ceiling raised to its new word count rounded up to the next 50, with a comment dated 2026-12-06 naming B52 and what was added; the go check (its budget tests) passes, and no ceiling is raised for a skill that did not outgrow it.
+- The gate matches phrases on flat text; whether the prose is clear and correct is the review's.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T7/gate.ps1
+```
+
+</details>
+
+### T8 — Update the documents' text: the domain, the guide and the README
+
+`done` · 2 attempt(s) · depends on: T3, T4, T5
+
+The domain and the guide are where people and later briefs learn the rules; after this run they must describe the new state, exit code, command, rulings and replacement conditions, not the old 'dispute blocks the task' behaviour. The diagrams are T9's; this task changes text only.
+
+**Acceptance**
+
+- docs/domain/domain-model.md: R-3 lists `10 needs the operator`; P-4 names the loop as one who may replace a gate, under E5's conditions, recorded `by: loop`; S-3 says a review of an operator request judges the request against the diff and the rules it cites, not the session's word for it.
+- docs/domain/execution/task.md describes `awaiting-operator` (in from pending by a concurred request or a dispute that reaches the operator; out to pending by `vloop task resume` or `vloop task reset`), and its dispute paragraph in 'The gate' describes E4 and E5 (the gate review's ruling, the replacement's four conditions, `by: loop`, the paths to the operator).
+- docs/domain/execution/run.md no longer says a dispute blocks its task at once; it states the dispute's rulings and that a run ends with exit 10 when no task is ready and one awaits the operator.
+- docs/domain/execution/session.md lists `operator_request` and its six fields beside `gate_dispute`.
+- docs/guide/concepts.md's exit-code table has a row for `10` (needs the operator: a task awaits the operator; resumable after `vloop task resume`), and where it explains a dispute it explains the gate review's ruling, `operator_request` and `vloop task resume`.
+- README.md says `vloop run` adds 3–10, not 3–9.
+- No mermaid block is removed or redrawn here (that is T9); any test pinning these documents' text (e.g. internal/cli/readme_test.go, guide_test.go) is updated only to the new text, and the go check passes.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T8/gate.ps1
+```
+
+</details>
+
+### T9 — Redraw the changed diagrams as SVG in the style of the session-types diagram
+
+`done` · 1 attempt(s) · depends on: T8
+
+The operator asked that each diagram this brief changes become an SVG in the guide's session-types style, so the domain reads with one look. Three mermaid diagrams (the iteration's sequence, the task lifecycle, the domain's classes) become files under docs/domain/images/, and the session-types diagram gains the two rulings and the path to awaiting-operator. This is drawing; if its review fails twice on the drawing, it blocks and the operator finishes it.
+
+**Acceptance**
+
+- docs/domain/images/iteration-light.svg, docs/domain/images/task-lifecycle-light.svg and docs/domain/images/domain-model-light.svg exist and docs/guide/images/session-types-light.svg is redrawn; each parses as XML, its root &lt;svg&gt; has role="img" and an aria-label that says in full sentences everything the diagram shows, and its &lt;style&gt; defines the session-types classes (proc, sess, opt, plate, wire, head, label, note, mono, warm, accent) with the same colours and fonts.
+- The mermaid blocks in docs/domain/execution/execution-context.md, docs/domain/execution/task.md and docs/domain/domain-model.md are removed, each replaced where it stood by `![<a shorter description>](<relative path>)` that resolves to its SVG from the page.
+- Content: the iteration diagram shows after the proposal a dispute branch (the driver runs the gate, the gate review rules: uphold, replace — checked as E5, then the gates and the review as for a done claim — or to the operator) and an operator-request branch (the review rules: concur or reject); the lifecycle shows awaiting-operator with its transitions in from pending and out to pending by `task resume` and `task reset`; the class diagram shows up to four sessions per iteration, the gate-review phase, needs_operator among Iteration's outcomes and awaiting-operator among Task's statuses; the session-types diagram gains under 'for each task' the gate review's ruling on a dispute, the review's ruling on an operator request and the path to awaiting-operator, and nothing else in it changes.
+- Appearance (the same look as session-types, nothing cut off, every arrow to its box, sessions amber, driver steps and files green, optional sessions dashed) is the review's to judge from the files, and the operator's at close; the gate does not judge it.
+- Any test pinning these pages or the session-types embed (e.g. internal/cli/guide_test.go) still passes or is updated only to the new embed, and the go check passes.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T9/gate.ps1
+```
+
+</details>
+
+### T10 — Close: the worked example as cmd/vloop/b52_e2e_test.go, and every gate at once
+
+`done` · depends on: T1, T2, T3, T4, T5, T6, T7, T8, T9
+
+Each earlier task was judged on its own part; this task proves they hold together on the brief's worked example, block by block, as committed end-to-end tests the go check keeps running after the run. It reconciles each block with the code, fills any assertion an earlier task left out, and fixes within the brief's contract what a block shows broken. Its gate runs every scenario of every earlier gate at once.
+
+**Acceptance**
+
+- cmd/vloop/b52_e2e_test.go holds TestB52DisputeReplaced, TestB52ReplacementRefused (one sub-test per condition: exit 0, a file written then exit 1, the plan's check run text, a gate failing on the base and the work, a fixed-ref diff), TestB52DisputeUpheld, TestB52SecondDispute, TestB52DisputeEscalated (with a no-ruling sub-test), TestB52DisputeHalt, TestB52RequestConcurred, TestB52RequestRejected, TestB52NoStall, TestB52Resume and TestB52ResumeDispute (two sub-tests), each with its own repository, stub agents and every line of its worked-example block asserted whole, `<reason>` threaded from the stub ruling; they skip on Windows as the other stub-agent tests do, and the go check runs them and passes on macOS.
+- Every earlier task's acceptance still holds; any fix made here stays within the brief's contract and changes no earlier test except to the new behaviour.
+- None of the brief's violations holds: no dispute or request reaches awaiting-operator without its ruling (other than halt and a second dispute); no replacement is kept when an E5 condition failed, nor recorded with `by` other than `loop`; no session writes under .vloop/state/ to place a replacement; no stall or exit 8 is triggered by an awaiting iteration.
+- The gate builds `.vloop/state/gates/T1/b52.go` (stub agents, this checkout's vloop, the oracle) into a temporary directory and runs its scenarios in temporary repositories; its stub plan names tasks T1–T4 with gates `pwsh -NoProfile -File .vloop/state/gates/<id>/gate.ps1`, and its fixture config has `run.verify = "false"` and one check named `go` whose `run` is `Write-Output check-ok`.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T10/gate.ps1
 ```
 
 </details>

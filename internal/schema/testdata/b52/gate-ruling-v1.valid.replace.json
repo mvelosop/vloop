@@ -1,0 +1,7 @@
+{
+ "schema": "gate-ruling/v1",
+ "task": "T1",
+ "ruling": "replace",
+ "reason": "r",
+ "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1"
+}

@@ -186,6 +186,7 @@ func newStatus(g *Globals) *cobra.Command {
 				return err
 			}
 			done, blocked := p.Counts()
+			awaiting := p.Awaiting()
 			switch {
 			case markdown:
 				_, err = io.WriteString(out, p.Markdown())
@@ -203,15 +204,20 @@ func newStatus(g *Globals) *cobra.Command {
 					Done      int          `json:"done"`
 					Total     int          `json:"total"`
 					Blocked   int          `json:"blocked"`
+					Awaiting  int          `json:"awaiting_operator"`
 					Tasks     []taskLine   `json:"tasks"`
 					Running   *runningJSON `json:"running,omitempty"`
-				}{p.RunID, p.Status, p.Iteration, done, len(p.Tasks), blocked, taskLines(p), rj})
+				}{p.RunID, p.Status, p.Iteration, done, len(p.Tasks), blocked, awaiting, taskLines(p), rj})
 			}
 			if p.Started() {
 				fmt.Fprintln(out, startedLine(p))
 			} else {
-				fmt.Fprintf(out, "%s — %s · %d/%d done · %d blocked · iteration %d\n",
-					p.RunID, p.Status, done, len(p.Tasks), blocked, p.Iteration)
+				waiting := ""
+				if awaiting > 0 {
+					waiting = fmt.Sprintf(" · %d awaiting the operator", awaiting)
+				}
+				fmt.Fprintf(out, "%s — %s · %d/%d done · %d blocked%s · iteration %d\n",
+					p.RunID, p.Status, done, len(p.Tasks), blocked, waiting, p.Iteration)
 			}
 			if running != nil {
 				root, _ := g.root()

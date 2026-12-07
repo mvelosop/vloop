@@ -1,0 +1,28 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.12178030000000001,
+  "duration_ms": 16063,
+  "effort": null,
+  "ended": "2026-12-06T22:46:55Z",
+  "is_error": false,
+  "iteration": 6,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 22484,
+      "cache_read_input_tokens": 108483,
+      "cost_usd": 0.12178030000000001,
+      "input_tokens": 8,
+      "output_tokens": 2098
+    }
+  },
+  "permission_denials": [],
+  "phase": "review",
+  "run_id": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
+  "schema": "session/v3",
+  "started": "2026-12-06T22:46:38Z",
+  "task": "T6",
+  "turns": 5,
+  "wall_ms": 16786
+}

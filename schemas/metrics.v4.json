@@ -142,6 +142,32 @@
         "removal_efficiency": { "type": ["number", "null"], "description": "(in_loop + operator) / total; null with no defects" }
       }
     },
+    "escalations": {
+      "type": "object",
+      "description": "the gate disputes and operator requests the loop raised, and how they were ruled; absent in snapshots written before B52",
+      "required": ["gate_disputes", "operator_requests"],
+      "properties": {
+        "gate_disputes": {
+          "type": "object",
+          "required": ["raised", "replaced", "upheld", "to_operator"],
+          "properties": {
+            "raised": { "type": "integer", "minimum": 0 },
+            "replaced": { "type": "integer", "minimum": 0 },
+            "upheld": { "type": "integer", "minimum": 0 },
+            "to_operator": { "type": "integer", "minimum": 0, "description": "escalate and operator" }
+          }
+        },
+        "operator_requests": {
+          "type": "object",
+          "required": ["raised", "concurred", "rejected"],
+          "properties": {
+            "raised": { "type": "integer", "minimum": 0 },
+            "concurred": { "type": "integer", "minimum": 0 },
+            "rejected": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
     "interventions": {
       "type": "object",
       "description": "the brief's intervention records, counted by derived agreement; absent in snapshots written before options existed",

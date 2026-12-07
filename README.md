@@ -166,7 +166,7 @@ Every command and flag is in [docs/guide/commands.md](docs/guide/commands.md).
 ## Exit codes
 
 `0` is success, `1` is problems or failure, and `2` is a usage error — for
-`vloop run`, also a blocked run. `vloop run` adds 3–9, one per way a run can end,
+`vloop run`, also a blocked run. `vloop run` adds 3–10, one per way a run can end,
 and says which can be resumed. They are in
 [docs/guide/concepts.md](docs/guide/concepts.md#exit-codes). Errors go to stderr
 as one line starting with `vloop: `, once the checks `vloop doctor` and a

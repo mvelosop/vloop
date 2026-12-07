@@ -182,7 +182,7 @@ func TestWorkedExampleEnglishSession(t *testing.T) {
 			"platforms= (default)\nshell="+defaultShell()+" (default)\nareas= (default)\n"+
 			"metrics.stacks= (default)\nmetrics.code= (default)\nmetrics.test= (default)\nmetrics.docs= (default)\nmetrics.excluded= (default)\n"+
 			"run.max-iterations=30 (default)\nrun.cost-ceiling=40 (default)\nrun.max-attempts=3 (default)\n"+
-			"run.stall-limit=2 (default)\nrun.convergence-max=3.0 (default)\nrun.convergence-min=6 (default)\nrun.gate-timeout=15 (default)\nrun.gate-scratch= (default)\nrun.git-config-ignore= (default)\nrun.session-timeout=60 (default)\nrun.second-review=off (default)\nrun.verify=true (default)\nrun.keep-awake=on (default)\n", "")
+			"run.stall-limit=2 (default)\nrun.convergence-max=3.0 (default)\nrun.convergence-min=6 (default)\nrun.gate-timeout=15 (default)\nrun.gate-scratch= (default)\nrun.git-config-ignore= (default)\nrun.session-timeout=60 (default)\nrun.second-review=off (default)\nrun.gate-dispute=auto (default)\nrun.verify=true (default)\nrun.keep-awake=on (default)\n", "")
 	expect(t, s.run(nil, "config", "set", "language", "es"), 0, "", "")
 	expect(t, s.run(nil, "config", "set", "effort.review", "high"), 0, "", "")
 	expect(t, s.run([]string{"VLOOP_MODEL_WORK=opus"}, "config", "get", "model.work", "--json"), 0,

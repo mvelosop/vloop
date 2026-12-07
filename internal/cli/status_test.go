@@ -73,7 +73,7 @@ func TestStatusFromSubdirectory(t *testing.T) {
 func TestStatusJSON(t *testing.T) {
 	root := statusRepo(t, statusPlan)
 	code, out, _ := run(t, "-C", root, "status", "--json")
-	want := `{"run_id":"B20260101-0900-a","status":"running","iteration":2,"done":1,"total":3,"blocked":1,"tasks":[` +
+	want := `{"run_id":"B20260101-0900-a","status":"running","iteration":2,"done":1,"total":3,"blocked":1,"awaiting_operator":0,"tasks":[` +
 		`{"id":"T1","status":"done","area":"cli","kind":"feature","title":"Skeleton","attempts":0},` +
 		`{"id":"T2","status":"pending","area":"config","kind":"feature","title":"Config","attempts":1},` +
 		`{"id":"T3","status":"blocked","area":null,"kind":"docs","title":"README","attempts":2}]}` + "\n"

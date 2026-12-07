@@ -50,7 +50,7 @@ func TestDefaultsEveryRow(t *testing.T) {
 		{"metrics.docs", "", false}, {"metrics.excluded", "", false},
 		{"run.max-iterations", "30", true}, {"run.cost-ceiling", "40", true}, {"run.max-attempts", "3", true},
 		{"run.stall-limit", "2", true}, {"run.convergence-max", "3.0", true}, {"run.convergence-min", "6", true},
-		{"run.gate-timeout", "15", true}, {"run.gate-scratch", "", false}, {"run.git-config-ignore", "", false}, {"run.session-timeout", "60", true}, {"run.second-review", "off", true}, {"run.verify", "true", true}, {"run.keep-awake", "on", true},
+		{"run.gate-timeout", "15", true}, {"run.gate-scratch", "", false}, {"run.git-config-ignore", "", false}, {"run.session-timeout", "60", true}, {"run.second-review", "off", true}, {"run.gate-dispute", "auto", true}, {"run.verify", "true", true}, {"run.keep-awake", "on", true},
 	}
 	vals, err := List(root)
 	if err != nil {
@@ -848,5 +848,22 @@ func TestSecondReviewKeys(t *testing.T) {
 	}
 	if err := Set(root, "agent.second-review", "codex"); err == nil {
 		t.Error("agent.second-review codex accepted")
+	}
+}
+
+func TestGateDisputeKey(t *testing.T) {
+	root := t.TempDir()
+	v, err := Get(root, "run.gate-dispute")
+	if err != nil || v.Value != "auto" {
+		t.Fatalf("default = %+v, %v", v, err)
+	}
+	for _, ok := range []string{"auto", "halt"} {
+		if err := Set(root, "run.gate-dispute", ok); err != nil {
+			t.Errorf("%s refused: %v", ok, err)
+		}
+	}
+	err = Set(root, "run.gate-dispute", "sometimes")
+	if err == nil || !strings.Contains(err.Error(), `invalid value "sometimes" for run.gate-dispute: want one of auto, halt`) {
+		t.Errorf("sometimes: %v", err)
 	}
 }

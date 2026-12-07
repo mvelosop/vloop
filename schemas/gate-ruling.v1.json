@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gate-ruling/v1",
+  "description": "The gate review's ruling on a disputed gate",
+  "type": "object",
+  "required": ["schema", "task", "ruling", "reason"],
+  "properties": {
+    "schema": { "const": "gate-ruling/v1" },
+    "task": { "type": "string" },
+    "ruling": { "enum": ["uphold", "replace", "escalate"] },
+    "reason": { "type": "string" },
+    "verify": { "type": "string", "minLength": 1 }
+  },
+  "if": { "properties": { "ruling": { "const": "replace" } }, "required": ["ruling"] },
+  "then": { "required": ["verify"] }
+}

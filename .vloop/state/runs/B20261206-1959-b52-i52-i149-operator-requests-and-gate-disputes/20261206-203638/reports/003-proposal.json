@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "vloop task resume <id> --note|--decline returns an awaiting task to pending, prefixes its notes with the answer, clears its escalation and records the intervention; task reset clears the escalation; every fence denies resume.",
+  "files": ["internal/state/amend.go", "internal/cli/task_resume.go", "internal/cli/task_amend.go", "internal/cli/task_resume_test.go", "internal/fence/judge_test.go", "fence/plan.json", "fence/work.json", "fence/review.json", "fence/verify.json", "fence/gate-review.json", "fence/review-brief.json", "docs/guide/commands.md"],
+  "verified": "vloop task gate T3 exited 0: fence, reset, resume-dispute, resume-errors ok.",
+  "notes": "state.Resume does the status change; the intervention is added inside the amend callback so a refusal leaves no record. The deny is Bash(vloop task resume:*) in each fence/*.json (the second-review phase shares review.json). TestTaskGate* in internal/cli fail only inside a loop session (VLOOP_PLAN_SHA256 set), as T1 noted."
+}

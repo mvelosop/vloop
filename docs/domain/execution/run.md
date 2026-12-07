@@ -36,7 +36,12 @@ The driver buffers `run.log` and writes it only just before each commit, and
 the metrics snapshot into the next commit, so no tracked file is dirty while a
 session or a gate runs. Before each commit it checks that HEAD is where it was
 (a session or gate that moved refs, a key of `.git/config` outside `run.git-config-ignore` and the built-in editor keys, or the git hooks halts the run, exit 9; refs under refs/remotes/ and the keys `branch.<name>.remote` and `branch.<name>.merge`, for any branch name, are not watched, so a push or a fetch does not halt it; so does a Copilot session that ran a call its fence denies, FENCE BYPASSED, or whose fence hook's binary changed, HOOK CHANGED). A gate that disputes itself
-(`gate_dispute` in a proposal) blocks its task at once and charges no attempt.
+(`gate_dispute` in a proposal) is ruled by the gate review session: upheld
+(an attempt is charged), replaced by the loop under the checks of the task
+document (`by: loop`), or sent to the operator, which makes the task
+`awaiting-operator` and charges no attempt. A work session may also end with an
+`operator_request`, which the review concurs with (the task awaits the operator)
+or rejects (an attempt is charged).
 
 Before planning, the preflight requires a `ready` brief that passes the check,
 with its dependencies consumed, and a clean tree (R-4), at least one check, and
@@ -132,6 +137,7 @@ with one exit code (R-3):
 | 7 | session error | no |
 | 8 | repeat blocked, nothing changed | no |
 | 9 | refs or repository configuration moved, or a Copilot session got past its fence; the halt commits nothing | no — restore the refs first; during acceptance, resumable once restored, by resuming acceptance (no second plan session) |
+| 10 | needs the operator: no task is ready and one is `awaiting-operator` | yes, after `vloop task resume` |
 
 ## Gaps
 

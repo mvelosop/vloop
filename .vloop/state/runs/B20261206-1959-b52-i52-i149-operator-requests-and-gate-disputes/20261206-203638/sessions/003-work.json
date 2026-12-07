@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.41152930000000004,
+  "duration_ms": 1116543,
+  "effort": null,
+  "ended": "2026-12-06T21:23:47Z",
+  "is_error": false,
+  "iteration": 1,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 50060,
+      "cache_read_input_tokens": 1197353,
+      "cost_usd": 0.41152930000000004,
+      "input_tokens": 52,
+      "output_tokens": 9145
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "sed -i 's/len(names) != 28/len(names) != 30/' internal/cli/schema_test.go\nsed -i 's/run.second-review=off (default)\\\\n/\u0026run.gate-dispute=auto (default)\\\\n/' cmd/vloop/e2e_test.go internal/cli/config_t…",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261206-1959-b52-i52-i149-operator-requests-and-gate-disputes",
+  "schema": "session/v3",
+  "started": "2026-12-06T21:05:10Z",
+  "task": "T1",
+  "turns": 26,
+  "wall_ms": 1117234
+}

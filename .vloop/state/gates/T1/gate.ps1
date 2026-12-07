@@ -1,3 +1,5 @@
-# T1 - V1 and V2: the start commit, the halt while planning recorded, a started plan planned again, exit 9 committing nothing.
+# T1 - the records: the schemas (state, proposal, iteration, gate-ruling/v1,
+# request-ruling/v1) on the samples beside this gate, run.gate-dispute in
+# vloop config, and its row in docs/guide/configuration.md.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B51Gate @("start", "base-check-halt", "no-plan-halt", "acceptance-halt", "exit9")
+Invoke-B52Gate @("schemas", "config")
