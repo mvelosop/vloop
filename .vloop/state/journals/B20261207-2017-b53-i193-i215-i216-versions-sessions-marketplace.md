@@ -41,3 +41,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** vloop self-update --list and the self-update-list/v1 schema exist (previous attempt's work); this attempt fixed the two tests that pin the embedded schema set.
 - **Files:** embed_test.go, internal/schema/schema_test.go, internal/cli/selfupdate_list.go, internal/cli/selfupdate_list_test.go, schemas/self-update-list.v1.json, docs/guide/commands.md
 - **Notes for next iteration:** Previous check failed only on TestSchemasAreEmbedded (30->31 entries) and schema TestNames (gains self-update-list/v1), both pinning the schema list the brief's L1 changes (contract L1).
+
+## T4 — Show each session kind's agent, model and effort in doctor (D1)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Bare vloop doctor now prints seven 'session <kind>' rows (agent, model, effort with sources, model id and seen date from session records, n/a rows) before the claude row, plus a 'session overrides' row.
+- **Files:** internal/cli/doctor_sessions.go, internal/cli/doctor_sessions_test.go, internal/cli/doctor.go, internal/cli/doctor_test.go, internal/cli/doctor_second_review_test.go, cmd/vloop/b5_e2e_test.go
+- **Notes for next iteration:** New logic is in internal/cli/doctor_sessions.go; runDoctor calls doctorSessions when config reads and runBrief is nil. Existing tests changed only for the new rows (contract D1): TestDoctorWorkedExampleText, TestWorkedExampleB5Session (expected output gains the rows), TestDoctorSecondReviewOffSaysNothing (ignores the 'session ' rows, which now name second-review as n/a). TestTaskGate* in internal/cli fail only inside a vloop session (plan-held guard), unrelated.

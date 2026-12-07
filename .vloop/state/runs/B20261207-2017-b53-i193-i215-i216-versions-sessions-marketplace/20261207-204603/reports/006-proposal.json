@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "Bare vloop doctor now prints seven 'session <kind>' rows (agent, model, effort with sources, model id and seen date from session records, n/a rows) before the claude row, plus a 'session overrides' row.",
+  "files": ["internal/cli/doctor_sessions.go", "internal/cli/doctor_sessions_test.go", "internal/cli/doctor.go", "internal/cli/doctor_test.go", "internal/cli/doctor_second_review_test.go", "cmd/vloop/b5_e2e_test.go"],
+  "verified": "vloop task gate T4 exited 0 (ok d1, ok d1-real); go test of the doctor tests in internal/cli and the B5/B13 tests in cmd/vloop pass.",
+  "notes": "New logic is in internal/cli/doctor_sessions.go; runDoctor calls doctorSessions when config reads and runBrief is nil. Existing tests changed only for the new rows (contract D1): TestDoctorWorkedExampleText, TestWorkedExampleB5Session (expected output gains the rows), TestDoctorSecondReviewOffSaysNothing (ignores the 'session ' rows, which now name second-review as n/a). TestTaskGate* in internal/cli fail only inside a vloop session (plan-held guard), unrelated."
+}

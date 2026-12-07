@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/6 done** · iteration 5
+**Status:** running · **4/6 done** · iteration 6
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:06:08Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:19:36Z
 
 ## Progress
 
 - [x] **T1** — Read Claude's vloop registration and add doctor's marketplace row (M1)
 - [x] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2) · 1 attempt(s)
 - [x] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1) · 1 attempt(s)
-- [ ] **T4** — Show each session kind's agent, model and effort in doctor (D1)
+- [x] **T4** — Show each session kind's agent, model and effort in doctor (D1)
 - [ ] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
 - [ ] **T6** — Close: the worked example as a committed end-to-end test, and every gate at once
 
@@ -96,7 +96,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Show each session kind's agent, model and effort in doctor (D1)
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 Nothing says in one place which agent, model and effort each kind of session will use: env variables, .vloop/config.local.toml and a task's own override change them unseen, and the real model id shows only in vloop metrics afterwards (#215). This task adds doctor's session rows, one per kind, with each value's source, the model id the alias last ran as (from this repository's session records) and the current plan's task overrides. They are read-only views: P-6's resolution is shown, never changed.
 

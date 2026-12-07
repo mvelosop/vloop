@@ -42,3 +42,10 @@ committing the plan
    review T3 · 0m34s · $0.17 · run $5.74 / $40.00
    review: PASS
    T3 done
+── iteration 6 (6 this run) · T4 · 3/6 done ──
+   Show each session kind's agent, model and effort in doctor (D1)
+   work T4 · 7m22s · $0.45 · run $6.20 / $40.00
+   check go
+   review T4 · 0m25s · $0.16 · run $6.36 / $40.00
+   review: PASS
+   T4 done

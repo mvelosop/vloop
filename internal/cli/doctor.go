@@ -123,6 +123,10 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 		doctorConfig(root, vals, isRepo, add)
 	}
 
+	if cerr == nil && runBrief == nil {
+		doctorSessions(root, add)
+	}
+
 	claudeUsed := cerr != nil || claudeInUse(root, runBrief == nil)
 	hasClaude := false
 	if claudeUsed {
