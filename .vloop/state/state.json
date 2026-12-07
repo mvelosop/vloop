@@ -5,9 +5,9 @@
   "base": "07bcf6fa346a1aecd3da3f7b81eaec78714d2998",
   "branch": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
   "status": "running",
-  "iteration": 6,
+  "iteration": 7,
   "created": "2026-12-07T20:59:57Z",
-  "updated": "2026-12-07T22:19:36Z",
+  "updated": "2026-12-07T22:26:22Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -233,7 +233,7 @@
         "Nothing outside the guides and commands.md changes; what the guides say matches what T1-T4 built."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/6 done** · iteration 6
+**Status:** running · **5/6 done** · iteration 7
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:19:36Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:26:22Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2) · 1 attempt(s)
 - [x] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1) · 1 attempt(s)
 - [x] **T4** — Show each session kind's agent, model and effort in doctor (D1)
-- [ ] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
+- [x] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
 - [ ] **T6** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
@@ -121,7 +121,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
 
-`pending` · depends on: T1, T2, T3, T4
+`done` · depends on: T1, T2, T3, T4
 
 The operator needs to know that three things name the vloop marketplace — the user settings pin self-update writes, the repository's stable declaration, and Claude's own registration — and what happens when Claude's registration differs. This task updates docs/guide/concepts.md for the new flag and rows, and makes sure docs/guide/commands.md is what the binary generates. If it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 

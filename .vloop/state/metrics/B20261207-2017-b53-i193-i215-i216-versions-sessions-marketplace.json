@@ -6,9 +6,9 @@
   "merged": null,
   "tasks": {
     "planned": 6,
-    "done": 3,
+    "done": 4,
     "blocked": 0,
-    "first_pass": 1,
+    "first_pass": 2,
     "estimate": {
       "min": 5,
       "max": 6
@@ -16,53 +16,53 @@
   },
   "size": {
     "delivered": {
-      "code": 411,
-      "test": 381,
+      "code": 554,
+      "test": 488,
       "docs": 2,
       "other": 0,
       "deleted": {
         "code": 3,
-        "test": 13,
+        "test": 14,
         "docs": 1,
         "other": 0
       }
     },
     "churn": {
-      "code": 411,
-      "test": 381,
+      "code": 554,
+      "test": 489,
       "docs": 2,
       "other": 0,
       "deleted": {
         "code": 3,
-        "test": 13,
+        "test": 15,
         "docs": 1,
         "other": 0
       }
     },
-    "test_code_ratio": 0.927007299270073,
+    "test_code_ratio": 0.8808664259927798,
     "rework": 1
   },
   "time": {
-    "agent_ms": 2225557,
-    "work_ms": 2141989,
-    "review_ms": 83568,
+    "agent_ms": 2692269,
+    "work_ms": 2583612,
+    "review_ms": 108657,
     "plan_ms": 673388,
-    "gates_ms": 34968,
-    "checks_ms": 1471510,
+    "gates_ms": 38693,
+    "checks_ms": 1784835,
     "gate_review_ms": 41729,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 11.080372239398947,
-    "code_test_per_min": 21.351958183951254
+    "code_per_min": 12.346463150598993,
+    "code_test_per_min": 23.222048019718684
   },
   "cost": {
-    "total_usd": 5.743214,
+    "total_usd": 6.3577344,
     "plan_usd": 3.3925000000000005,
-    "work_usd": 1.6481473999999998,
-    "review_usd": 0.5119096999999999,
+    "work_usd": 2.1030292999999998,
+    "review_usd": 0.6715481999999999,
     "gate_review_usd": 0.19065690000000002,
-    "per_1000_code_lines_usd": 13.973756690997568
+    "per_1000_code_lines_usd": 11.47605487364621
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 278,
-    "output": 121533,
-    "cache_read": 7873180,
-    "cache_creation": 510940,
-    "cache_hit_ratio": 0.9390274650606997
+    "input": 330,
+    "output": 134577,
+    "cache_read": 9176304,
+    "cache_creation": 599356,
+    "cache_hit_ratio": 0.9386572613106192
   },
   "models": {
     "plan": [
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 4,
-  "iterations": 5,
-  "iterations_per_closed": 1.6666666666666667,
+  "iterations": 6,
+  "iterations_per_closed": 1.5,
   "by_task": [
     {
       "id": "T1",
@@ -235,24 +235,26 @@
       "id": "T4",
       "area": null,
       "kind": "feature",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
-        "code": 0,
-        "test": 0,
+        "code": 143,
+        "test": 108,
         "docs": 0,
         "other": 0,
         "deleted": {
           "code": 0,
-          "test": 0,
+          "test": 2,
           "docs": 0,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
-      "test_code_ratio": null,
-      "per_1000_code_lines_usd": null
+      "agent_ms": 466712,
+      "cost_usd": 0.6145204,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 0.7552447552447552,
+      "per_1000_code_lines_usd": 4.297345454545455
     },
     {
       "id": "T5",
@@ -506,6 +508,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 6,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 441623,
+      "cost_usd": 0.45488189999999995,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 22,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 12,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 6,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 25089,
+      "cost_usd": 0.15963850000000002,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 5,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

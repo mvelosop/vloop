@@ -49,3 +49,10 @@ committing the plan
    review T4 · 0m25s · $0.16 · run $6.36 / $40.00
    review: PASS
    T4 done
+── iteration 7 (7 this run) · T5 · 4/6 done ──
+   Explain the pin, the stable declaration and Claude's registration in the guides (G1)
+   work T5 · 0m35s · $0.14 · run $6.50 / $40.00
+   check go
+   review T5 · 0m22s · $0.11 · run $6.61 / $40.00
+   review: PASS
+   T5 done

@@ -1,0 +1,13 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {"criterion": "The plugin bullet of 'Trying a release candidate' in docs/guide/concepts.md explains the user settings pin (written by self-update), the repository's stable declaration, and Claude's registration, which Claude makes once per user and ignores in every repository when it differs from the user settings entry, quoting the message /plugin shows (Marketplace \"vloop\" is added but ignored); says that doctor's marketplace row reports it and self-update repairs it; gives the command that fixes it by hand (claude plugin marketplace add mvelosop/vloop@<tag>); and mentions vloop self-update --list.", "met": true, "evidence": "The new bullet in docs/guide/concepts.md (about line 318) covers all of these: the pin, the stable declaration, Claude's registration, the quoted message, the doctor marketplace row, the self-update repair, the by-hand command and self-update --list."},
+    {"criterion": "The doctor paragraph lists the session rows (before claude), session overrides, and the marketplace row (after plugin), in their places in the row order it already describes.", "met": true, "evidence": "The diff puts the session rows and session overrides before claude, and the marketplace row right after plugin. internal/cli/doctor.go adds the marketplace row right after the plugin row and before copilot plugin. internal/cli/doctor_sessions.go:51 adds the session overrides row."},
+    {"criterion": "docs/guide/commands.md is what the binary generates (regenerated if anything since T3 made it stale).", "met": true, "evidence": "git status shows commands.md unchanged. The gate log T5.log reports 'ok commands'."},
+    {"criterion": "Nothing outside the guides and commands.md changes; what the guides say matches what T1-T4 built.", "met": true, "evidence": "The only product change is docs/guide/concepts.md. The text matches the doctor row order and the marketplace row code."}
+  ],
+  "findings": [],
+  "notes": "The doctor paragraph line with the marketplace row is a little long, which is only a wording matter. I read the doctor row order from the code and did not check the by-hand tag text against T3's self-update code."
+}

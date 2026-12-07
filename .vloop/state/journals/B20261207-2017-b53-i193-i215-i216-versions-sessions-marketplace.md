@@ -48,3 +48,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Bare vloop doctor now prints seven 'session <kind>' rows (agent, model, effort with sources, model id and seen date from session records, n/a rows) before the claude row, plus a 'session overrides' row.
 - **Files:** internal/cli/doctor_sessions.go, internal/cli/doctor_sessions_test.go, internal/cli/doctor.go, internal/cli/doctor_test.go, internal/cli/doctor_second_review_test.go, cmd/vloop/b5_e2e_test.go
 - **Notes for next iteration:** New logic is in internal/cli/doctor_sessions.go; runDoctor calls doctorSessions when config reads and runBrief is nil. Existing tests changed only for the new rows (contract D1): TestDoctorWorkedExampleText, TestWorkedExampleB5Session (expected output gains the rows), TestDoctorSecondReviewOffSaysNothing (ignores the 'session ' rows, which now name second-review as n/a). TestTaskGate* in internal/cli fail only inside a vloop session (plan-held guard), unrelated.
+
+## T5 — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** concepts.md now explains the pin, the stable declaration and Claude's registration (with the ignored-marketplace message, fix command and self-update --list), and the doctor paragraph lists the session rows and the marketplace row.
+- **Files:** docs/guide/concepts.md
+- **Notes for next iteration:** commands.md regenerated with go run ./cmd/gendocs and was already current (no diff). Only concepts.md changed.
