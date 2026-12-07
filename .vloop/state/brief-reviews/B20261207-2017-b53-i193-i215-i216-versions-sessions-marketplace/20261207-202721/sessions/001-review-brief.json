@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 1.8793456000000002,
+  "duration_ms": 271146,
+  "effort": null,
+  "ended": "2026-12-07T20:31:53Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "opus",
+  "models_used": {
+    "claude-opus-5-5": {
+      "cache_creation_input_tokens": 99216,
+      "cache_read_input_tokens": 2632188,
+      "cost_usd": 1.8793456000000002,
+      "input_tokens": 70,
+      "output_tokens": 27945
+    }
+  },
+  "permission_denials": [
+    {
+      "file_path": "~/.claude/projects/-Users-USER-source-personal-vloop/ce792400-5130-4da0-bee6-f472825e994e/tool-results/blr4s2b0k.txt",
+      "tool_name": "Read"
+    }
+  ],
+  "phase": "review-brief",
+  "run_id": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
+  "schema": "session/v5",
+  "started": "2026-12-07T20:27:21Z",
+  "turns": 37,
+  "wall_ms": 271822
+}
