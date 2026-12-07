@@ -85,9 +85,10 @@
   <path class="wire" d="M245 190 V645 H242"/>
   <path class="head" d="M242 639 L231 645 L242 651 Z"/>
   <text class="note" x="60" y="600" text-anchor="start">measured as 1</text>
-  <path class="wire" d="M260 190 V705 H368"/>
-  <path class="head" d="M368 699 L379 705 L368 711 Z"/>
-  <text class="note" x="268" y="725" text-anchor="start">recorded against 0..*</text>
+  <path class="wire" d="M260 190 V680 H368"/>
+  <path class="head" d="M368 674 L379 680 L368 686 Z"/>
+  <text class="note" x="272" y="650" text-anchor="start">recorded</text>
+  <text class="note" x="272" y="668" text-anchor="start">against 0..*</text>
   <path class="wire" d="M785 494 V742"/>
   <path class="wire" d="M785 590 H790"/><path class="head" d="M789 584 L800 590 L789 596 Z"/>
   <path class="wire" d="M785 666 H790"/><path class="head" d="M789 660 L800 666 L789 672 Z"/>
