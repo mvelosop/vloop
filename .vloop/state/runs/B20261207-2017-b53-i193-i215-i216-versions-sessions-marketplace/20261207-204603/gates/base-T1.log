@@ -1,0 +1,157 @@
+FAIL m1
+  - m1: doctor, pin v0.15.0-rc.10, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v0.15.0-rc.10, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, registration stable: 0 marketplace rows, want 1
+  - m1: doctor --json: no marketplace check
+  - m1: doctor, pin v0.15.0-rc.10, registration v0.15.0-rc.10: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, registration v0.15.0-rc.10: 0 marketplace rows, want 1
+  - m1: doctor, no user settings entry, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned undeclared · registered stable"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, no user settings entry, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, pin v0.15.0-rc.10, no registration: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered not registered"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, no registration: 0 marketplace rows, want 1
+  - m1: doctor, pin unpinned, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin unpinned, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, pin from another source, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say git https://example.com/vloop.git, it is registered as mvelosop/vloop@stable — make them agree: claude plugin marketplace remove vloop, then add it from the source the user settings name"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin from another source, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, the repository declares stable, pin and registration v0.15.0-rc.10: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, the repository declares stable, pin and registration v0.15.0-rc.10: 0 marketplace rows, want 1
+  - m1: doctor, every session on copilot, pin v0.15.0-rc.10, registration stable: the row after the plugin row is "- copilot plugin", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v0.15.0-rc.10, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+- claude no session in use runs on claude
+✗ copilot copilot is not on PATH
+✗ copilot models model.plan opus is a Claude alias; model.work sonnet is a Claude alias; model.gate-review sonnet is a Claude alias; model.review sonnet is a Claude alias; model.verify sonnet is a Claude alias; model.review-brief opus is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.plan is copilot: experimental (docs/guide/configuration.md)
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! agent.gate-review is copilot: experimental (docs/guide/configuration.md)
+! agent.review is copilot: experimental (docs/guide/configuration.md)
+! agent.verify is copilot: experimental (docs/guide/configuration.md)
+! agent.review-brief is copilot: experimental (docs/guide/configuration.md)
+- trust no session in use runs on claude
+✓ gate shell
+- plan
+- branch
+- plugin 0.15.0-rc.10 (user) · no session in use runs on claude
+- copilot plugin
+- gate edits no session in use runs on claude
+- guidelines
+- self-hosting
+doctor: 5 problem(s), 7 warning(s)
+
+  - m1: doctor, every session on copilot, pin v0.15.0-rc.10, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, known_marketplaces.json holding {: line "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "! marketplace cannot read ~/.claude/plugins/known_marketplaces.json: "<reason>""

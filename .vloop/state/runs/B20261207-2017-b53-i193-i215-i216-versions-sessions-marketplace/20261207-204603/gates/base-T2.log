@@ -1,0 +1,82 @@
+FAIL m2
+  - m2: P1.3 re-register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace registered again at v0.15.0-rc.10 (was stable)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+  - m2: P1.3 re-register: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  plugin update vloop@vloop --scope project
+  - m2: P1.3 re-register: the registration is at "stable" after the run
+  - m2: P1.3 add does not register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+! plugin claude: the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.3 add does not register: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: P1.3 add does not register --json: claude entry {Agent:claude Scope:project Result:updated Message: Ref:v0.15.0-rc.10}, want result failed, message "the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10", ref v0.15.0-rc.10
+  - m2: P1.3 add does not register --json: unexpected call "plugin marketplace update vloop"
+  - m2: P1.3 add does not register --json: unexpected call "plugin update vloop@vloop --scope project"
+  - m2: P1.3 add fails: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+! plugin claude: cannot register the marketplace at v0.15.0-rc.10: network down — Claude ignores it, plugin not updated; run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.3 add fails: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: P1.3 add fails --json: claude entry {Agent:claude Scope:project Result:updated Message: Ref:v0.15.0-rc.10}, want result failed, message "cannot register the marketplace at v0.15.0-rc.10: network down — Claude ignores it, plugin not updated; run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10", ref v0.15.0-rc.10
+  - m2: P1.3 add fails --json: unexpected call "plugin marketplace update vloop"
+  - m2: P1.3 add fails --json: unexpected call "plugin update vloop@vloop --scope project"
+  - m2: P1.4 add does not register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace pinned to v0.15.0-rc.10 (was stable)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace pinned to v0.15.0-rc.10 (was stable)
+! plugin claude: the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.4 add does not register: calls
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: unreadable registration: exit 0, stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+

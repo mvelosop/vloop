@@ -1,0 +1,94 @@
+FAIL d1
+FAIL d1-real
+  - d1: doctor, the worked example: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor --json: session checks
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, with records to skip: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, the plan complete: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+  - d1: doctor, no records: session rows
+
+want
+✓ session plan claude (default) · model opus (default) · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model opus (file) · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, a Copilot kind: no row "✓ session work copilot (file) · model mai-code-2 (file) · effort not set (default)" in
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✗ claude claude is not on PATH
+✗ copilot copilot is not on PATH
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+- plugin
+- copilot plugin
+- gate edits
+- guidelines
+- self-hosting
+doctor: 5 problem(s), 3 warning(s)
+
+  - d1-real: vloop -C <this repository> doctor: no row starting "✓ session work claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-06 · effort " in
+✓ vloop 0.0.0 (commit gate)
+✗ git user.name and user.email not set
+! install set up by vloop 0.15.0-rc.10, this binary is 0.0.0 — run vloop upgrade
+✓ config
+✓ platforms macos, windows
+✗ claude claude is not on PATH
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+✓ plan
+✓ branch
+- plugin
+- gate edits
+✓ guidelines 2 rule(s)
+✓ self-hosting
+doctor: 2 problem(s), 2 warning(s)
+
