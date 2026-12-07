@@ -136,6 +136,17 @@ func main() {
 		if _, r, ok := strings.Cut(args[3], "#"); ok {
 			ref = r
 		}
+		defer func() {
+			// Like claude: a successful add registers the marketplace at the ref.
+			if reg := os.Getenv("FAKE_" + key + "_REGISTRATION"); reg != "" && os.Getenv("FAKE_"+key+"_NO_REGISTER") == "" {
+				source := "{\"source\":\"github\",\"repo\":\"mvelosop/vloop\""
+				if ref != "" {
+					source += ",\"ref\":\"" + ref + "\""
+				}
+				_ = os.MkdirAll(filepath.Dir(reg), 0o755)
+				_ = os.WriteFile(reg, []byte("{\"vloop\":{\"source\":"+source+"}}}"), 0o644)
+			}
+		}()
 		for _, bad := range strings.Split(os.Getenv("FAKE_"+key+"_BAD_REFS"), ",") {
 			if ref != "" && strings.TrimSpace(bad) == ref {
 				fmt.Fprintln(os.Stderr, "add detail")
@@ -613,6 +624,7 @@ func TestSelfUpdatePluginMarketplaceFailureAndCheckIsolation(t *testing.T) {
 	t.Setenv("FAKE_CLAUDE_LIST", `[{"id":"vloop@vloop","version":"0.14.0","scope":"user"}]`)
 	// Already at the tag, so B44's marketplace update still runs (and fails).
 	h.writeClaudeSettings(t, selfUpdateClaudePinned("v0.14.0"))
+	h.writeClaudeRegistration(t, "v0.14.0")
 	t.Setenv("FAKE_CLAUDE_MARKETPLACE_FAIL", "market unavailable")
 	code, out, errOut = h.run("self-update")
 	assertSelfUpdateResult(t, code, out, errOut, 0,
@@ -1006,6 +1018,10 @@ func (h *selfUpdateHarness) addAgents(t *testing.T, agents ...string) {
 		t.Fatalf("build fake agent: %v: %s", err, raw)
 	}
 	for _, agent := range agents {
+		if agent == "claude" {
+			t.Setenv("FAKE_CLAUDE_REGISTRATION", h.claudeRegistrationFile())
+			t.Setenv("FAKE_CLAUDE_NO_REGISTER", "")
+		}
 		name := agent
 		if runtime.GOOS == "windows" {
 			name += ".exe"
@@ -1092,6 +1108,23 @@ func (h *selfUpdateHarness) claudeSettingsFile() string {
 	return filepath.Join(os.Getenv("CLAUDE_CONFIG_DIR"), "settings.json")
 }
 
+func (h *selfUpdateHarness) claudeRegistrationFile() string {
+	return filepath.Join(os.Getenv("CLAUDE_CONFIG_DIR"), "plugins", "known_marketplaces.json")
+}
+
+// writeClaudeRegistration leaves Claude's registration at ref (none: stable).
+func (h *selfUpdateHarness) writeClaudeRegistration(t *testing.T, ref string) {
+	t.Helper()
+	path := h.claudeRegistrationFile()
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	text := `{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"` + ref + `"}}}`
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func (h *selfUpdateHarness) writeClaudeSettings(t *testing.T, text string) {
 	t.Helper()
 	path := h.claudeSettingsFile()
@@ -1148,6 +1181,9 @@ func claudePinCase(t *testing.T, settings string) *selfUpdateHarness {
 	}
 	if settings != "" {
 		h.writeClaudeSettings(t, settings)
+	}
+	if strings.Contains(settings, `"ref": "v0.14.0"`) {
+		h.writeClaudeRegistration(t, "v0.14.0") // P1.3: the registration is in step
 	}
 	return h
 }
@@ -1357,6 +1393,7 @@ func TestSelfUpdateClaudeUsesClaudeConfigDir(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("CLAUDE_CONFIG_DIR", elsewhere)
+	t.Setenv("FAKE_CLAUDE_REGISTRATION", h.claudeRegistrationFile())
 	code, out, errOut := h.run("self-update")
 	assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
 		"plugin claude: marketplace pinned to v0.14.0 (was v0.12.0)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
@@ -1848,4 +1885,87 @@ func TestSelfUpdateUnwritableSettings(t *testing.T) {
 			assertSelfUpdateCalls(t, h.agentCalls(t), agent+" plugin list --json")
 		})
 	}
+}
+
+func TestSelfUpdateClaudeRegistrationM2(t *testing.T) {
+	const tag = "v0.14.0"
+	pinned := selfUpdateClaudePinned(tag)
+	still := "! plugin claude: the marketplace is still registered at stable, not " + tag +
+		" — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@" + tag + "\n"
+	add := "claude plugin marketplace add mvelosop/vloop@" + tag
+
+	t.Run("re-registered", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		h.writeClaudeRegistration(t, "stable")
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+			"plugin claude: marketplace registered again at "+tag+" (was stable)\nplugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json", add, "claude plugin update vloop@vloop --scope user")
+	})
+	t.Run("add exits 0 without registering, P1.3", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		h.writeClaudeRegistration(t, "stable")
+		t.Setenv("FAKE_CLAUDE_NO_REGISTER", "1")
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+still, "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json", add)
+	})
+	t.Run("add exits 0 without registering, P1.4", func(t *testing.T) {
+		h := claudePinCase(t, selfUpdateClaudePinned("stable"))
+		h.writeClaudeRegistration(t, "stable")
+		t.Setenv("FAKE_CLAUDE_NO_REGISTER", "1")
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+
+			"plugin claude: marketplace pinned to "+tag+" (was stable)\n"+still, "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json", add)
+	})
+	t.Run("add fails, text and json", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		h.writeClaudeRegistration(t, "stable")
+		t.Setenv("FAKE_CLAUDE_ADD_FAIL", "network down")
+		msg := "cannot register the marketplace at " + tag + ": network down — Claude ignores it, plugin not updated; run claude plugin marketplace add mvelosop/vloop@" + tag
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+"! plugin claude: "+msg+"\n", "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json", add)
+		code, out, errOut = h.run("self-update", "--json")
+		if code != 0 || errOut != "" || !strings.Contains(out, `"result":"failed"`) || !strings.Contains(out, `"ref":"`+tag+`"`) || !strings.Contains(out, msg) {
+			t.Fatalf("json: code=%d out=%s err=%s", code, out, errOut)
+		}
+	})
+	t.Run("still registered, json", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		h.writeClaudeRegistration(t, "stable")
+		t.Setenv("FAKE_CLAUDE_NO_REGISTER", "1")
+		code, out, errOut := h.run("self-update", "--json")
+		if code != 0 || errOut != "" || !strings.Contains(out, `"result":"failed"`) || !strings.Contains(out, "the marketplace is still registered at stable, not "+tag) {
+			t.Fatalf("json: code=%d out=%s err=%s", code, out, errOut)
+		}
+	})
+	t.Run("in step", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		code, out, errOut := h.run("self-update")
+		assertSelfUpdateResult(t, code, out, errOut, 0, selfUpdateUpToDate+"plugin claude (user): updated\n"+selfUpdateClaudeNext, "")
+		assertSelfUpdateCalls(t, h.agentCalls(t), "claude plugin list --json",
+			"claude plugin marketplace update vloop", "claude plugin update vloop@vloop --scope user")
+	})
+	t.Run("registration unreadable", func(t *testing.T) {
+		h := claudePinCase(t, pinned)
+		path := h.claudeRegistrationFile()
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte("{"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		code, out, errOut := h.run("self-update", "--json")
+		if code != 0 || errOut != "" || strings.Contains(out, `"failed"`) {
+			t.Fatalf("json: code=%d out=%s err=%s", code, out, errOut)
+		}
+		code, out, errOut = h.run("self-update")
+		if code != 0 || errOut != "" || !strings.Contains(out, "! plugin claude: cannot read ") ||
+			!strings.Contains(out, "known_marketplaces.json: ") || !strings.Contains(out, " — the registration is not checked\nplugin claude (user): updated\n") ||
+			strings.Contains(out, h.home) {
+			t.Fatalf("text: code=%d out=%s err=%s", code, out, errOut)
+		}
+	})
 }

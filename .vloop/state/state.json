@@ -5,9 +5,9 @@
   "base": "07bcf6fa346a1aecd3da3f7b81eaec78714d2998",
   "branch": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-07T20:59:57Z",
-  "updated": "2026-12-07T21:19:27Z",
+  "updated": "2026-12-07T21:40:04Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -104,8 +104,8 @@
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
       "status": "pending",
-      "attempts": 0,
-      "notes": ""
+      "attempts": 1,
+      "notes": "check go failed — see .vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603/checks/002-go.fail.log"
     },
     {
       "id": "T3",

@@ -1,0 +1,396 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief",
+  "run_id": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
+  "status": "ready",
+  "merged": null,
+  "tasks": {
+    "planned": 6,
+    "done": 1,
+    "blocked": 0,
+    "first_pass": 1,
+    "estimate": {
+      "min": 5,
+      "max": 6
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 150,
+      "test": 138,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 0,
+        "test": 8,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 150,
+      "test": 138,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 0,
+        "test": 8,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 0.92,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 687931,
+    "work_ms": 661737,
+    "review_ms": 26194,
+    "plan_ms": 673388,
+    "gates_ms": 7330,
+    "checks_ms": 286188,
+    "gate_review_ms": 41729,
+    "wall_ms": null
+  },
+  "rate": {
+    "code_per_min": 13.082707422692103,
+    "code_test_per_min": 25.118798251568837
+  },
+  "cost": {
+    "total_usd": 4.262296900000001,
+    "plan_usd": 3.3925000000000005,
+    "work_usd": 0.4997272,
+    "review_usd": 0.1794128,
+    "gate_review_usd": 0.19065690000000002,
+    "per_1000_code_lines_usd": 28.415312666666672
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 152,
+    "output": 89093,
+    "cache_read": 5361329,
+    "cache_creation": 284670,
+    "cache_hit_ratio": 0.9495546612196522
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 0,
+    "escaped": 0,
+    "total": 0,
+    "removal_efficiency": null
+  },
+  "interventions": {
+    "total": 0,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 0
+    }
+  },
+  "instructions": {
+    "plan": 5097,
+    "gate_review": 2698,
+    "work": 2805,
+    "review": 2734,
+    "verify": 2291,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 4,
+  "iterations": 1,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 150,
+        "test": 138,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 8,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 687931,
+      "cost_usd": 0.67914,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 0.92,
+      "per_1000_code_lines_usd": 4.5276
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T5",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T6",
+      "area": null,
+      "kind": "test",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 673388,
+      "cost_usd": 3.3925000000000005,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 41,
+      "permission_denials": 3,
+      "denials": [
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/d180b2d3-fbbf-4df6-ad6c-306d02546002/tool-results/bbsp7jkfs.txt"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "cd .vloop/state/runs/B20261204-2208-b50-i203-doctor-versions/*/ \u0026\u0026 ls; ls gates gates/*; python3 -c \"\nimport json;d=json.load(open('plan.json' if __import__('os').path.exists('plan.json') else 'state.…"
+        },
+        {
+          "tool_name": "Bash",
+          "text": "d=$(mktemp -d \"${TMPDIR:-/tmp}/gate.XXXXXX\"); go build -buildvcs=false -o $d/oracle .vloop/state/gates/T1/b53.go \u0026\u0026 for s in m2 l1 d1 d1-real guide commands; do $d/oracle $s 2\u003e\u00261 | head -30; echo \"---…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 41729,
+      "cost_usd": 0.19065690000000002,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 661737,
+      "cost_usd": 0.4997272,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 26,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "python3 - \u003c\u003c'EOF'\np='cmd/vloop/b13_e2e_test.go'\ns=open(p).read()\nold='''\t\t\treturn lines[i+1]\n\t\t}\n\t}\n\tt.Fatalf(\"no plugin line'''\nnew='''\t\t\t// the marketplace row (B53) sits between the plugin and what…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 26194,
+      "cost_usd": 0.1794128,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}
