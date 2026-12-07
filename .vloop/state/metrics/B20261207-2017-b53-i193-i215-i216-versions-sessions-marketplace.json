@@ -16,53 +16,53 @@
   },
   "size": {
     "delivered": {
-      "code": 150,
-      "test": 138,
+      "code": 219,
+      "test": 254,
       "docs": 0,
       "other": 0,
       "deleted": {
-        "code": 0,
+        "code": 1,
         "test": 8,
         "docs": 0,
         "other": 0
       }
     },
     "churn": {
-      "code": 150,
-      "test": 138,
+      "code": 219,
+      "test": 254,
       "docs": 0,
       "other": 0,
       "deleted": {
-        "code": 0,
+        "code": 1,
         "test": 8,
         "docs": 0,
         "other": 0
       }
     },
-    "test_code_ratio": 0.92,
+    "test_code_ratio": 1.1598173515981736,
     "rework": 1
   },
   "time": {
-    "agent_ms": 687931,
-    "work_ms": 661737,
+    "agent_ms": 1610212,
+    "work_ms": 1584018,
     "review_ms": 26194,
     "plan_ms": 673388,
-    "gates_ms": 7330,
-    "checks_ms": 286188,
+    "gates_ms": 14250,
+    "checks_ms": 585070,
     "gate_review_ms": 41729,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 13.082707422692103,
-    "code_test_per_min": 25.118798251568837
+    "code_per_min": 8.160416143961168,
+    "code_test_per_min": 17.62500838398919
   },
   "cost": {
-    "total_usd": 4.262296900000001,
+    "total_usd": 4.644979900000001,
     "plan_usd": 3.3925000000000005,
-    "work_usd": 0.4997272,
+    "work_usd": 0.8824102,
     "review_usd": 0.1794128,
     "gate_review_usd": 0.19065690000000002,
-    "per_1000_code_lines_usd": 28.415312666666672
+    "per_1000_code_lines_usd": 21.209953881278544
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 152,
-    "output": 89093,
-    "cache_read": 5361329,
-    "cache_creation": 284670,
-    "cache_hit_ratio": 0.9495546612196522
+    "input": 186,
+    "output": 100273,
+    "cache_read": 6125399,
+    "cache_creation": 333272,
+    "cache_hit_ratio": 0.9483719797481195
   },
   "models": {
     "plan": [
@@ -122,11 +122,11 @@
     "gate-review": null
   },
   "defects": {
-    "in_loop": 0,
+    "in_loop": 1,
     "operator": 0,
     "escaped": 0,
-    "total": 0,
-    "removal_efficiency": null
+    "total": 1,
+    "removal_efficiency": 1
   },
   "interventions": {
     "total": 0,
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 4,
-  "iterations": 1,
-  "iterations_per_closed": 1,
+  "iterations": 2,
+  "iterations_per_closed": 2,
   "by_task": [
     {
       "id": "T1",
@@ -185,24 +185,26 @@
       "id": "T2",
       "area": null,
       "kind": "feature",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
-        "code": 0,
-        "test": 0,
+        "code": 69,
+        "test": 116,
         "docs": 0,
         "other": 0,
         "deleted": {
-          "code": 0,
+          "code": 1,
           "test": 0,
           "docs": 0,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
-      "test_code_ratio": null,
-      "per_1000_code_lines_usd": null
+      "agent_ms": 922281,
+      "cost_usd": 0.382683,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.681159420289855,
+      "per_1000_code_lines_usd": 5.546130434782609
     },
     {
       "id": "T3",
@@ -388,6 +390,25 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 922281,
+      "cost_usd": 0.382683,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 17,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

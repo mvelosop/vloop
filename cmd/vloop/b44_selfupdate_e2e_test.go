@@ -73,6 +73,7 @@ const selfUpdateIntegrationAgent = `package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -89,6 +90,13 @@ func main() {
 	case len(args) == 3 && args[0] == "plugin" && args[1] == "list" && args[2] == "--json":
 		fmt.Println("[{\"id\":\"vloop@vloop\",\"version\":\"0.14.0\",\"scope\":\"user\",\"enabled\":true}]")
 	case len(args) == 4 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "add" && args[3] == "mvelosop/vloop@v0.15.0":
+		dir := filepath.Join(os.Getenv("CLAUDE_CONFIG_DIR"), "plugins")
+		_ = os.MkdirAll(dir, 0o755)
+		doc := "{\"vloop\":{\"source\":{\"source\":\"github\",\"repo\":\"mvelosop/vloop\",\"ref\":\"v0.15.0\"}}}"
+		if err := os.WriteFile(filepath.Join(dir, "known_marketplaces.json"), []byte(doc), 0o644); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 	case len(args) == 4 && args[0] == "plugin" && args[1] == "marketplace" && args[2] == "update" && args[3] == "vloop":
 	case len(args) == 5 && args[0] == "plugin" && args[1] == "update" && args[2] == "vloop@vloop" && args[3] == "--scope" && args[4] == "user":
 	default:

@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/6 done** · iteration 2
+**Status:** running · **2/6 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T21:40:04Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T21:45:40Z
 
 ## Progress
 
 - [x] **T1** — Read Claude's vloop registration and add doctor's marketplace row (M1)
-- [ ] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2) · 1 attempt(s)
+- [x] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2) · 1 attempt(s)
 - [ ] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1)
 - [ ] **T4** — Show each session kind's agent, model and effort in doctor (D1)
 - [ ] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
@@ -44,7 +44,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Keep Claude's registration in step in self-update: re-register and read back (M2)
 
-`pending` · 1 attempt(s) · depends on: T1
+`done` · 1 attempt(s) · depends on: T1
 
 self-update's B48 step trusts the user settings alone: when they are already at the tag it never looks at Claude's registration, so a registration left at another ref stays ignored (#216). This task extends B48's Claude pin steps (P1.3 and P1.4) to read the registration with T1's reader, re-register with claude plugin marketplace add mvelosop/vloop@&lt;tag&gt; when it differs, read it back, and say plainly when it cannot. A plugin failure never changes the exit code.
 
@@ -59,8 +59,6 @@ self-update's B48 step trusts the user settings alone: when they are already at 
 - Every existing self-update test that reaches P1.3 or P1.4 with a successful add has its fake claude hold or write an in-step registration (P1.3) or register on add (P1.4), and changes in nothing else. No existing test is weakened or deleted: an earlier test changes only where it pins behaviour this brief changes, and only to the new behaviour.
 - Committed tests the check runs cover each M2 case: re-registered, add exits 0 without registering (P1.3 and P1.4), add fails, in step, registration unreadable, and the two --json entries. A task that ships M2 and leaves no such test behind fails.
 - Every test this task adds or changes sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside its temporary directory and never reads or writes the real ~/.claude, ~/.copilot or a real agent; the doctor tests' shared harnesses (internal/cli and cmd/vloop) set CLAUDE_CONFIG_DIR inside the temporary directory and unset every VLOOP_AGENT_*, VLOOP_MODEL_* and VLOOP_EFFORT_* variable.
-
-**From the last attempt:** check go failed — see .vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603/checks/002-go.fail.log
 
 <details><summary>verify command</summary>
 

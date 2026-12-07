@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** self-update now reads Claude's registration at P1.3 and P1.4, re-registers with marketplace add when it differs, reads back, and reports the still-registered, failed-add and unreadable cases (M2), with tests.
 - **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_test.go
 - **Notes for next iteration:** New helpers in selfupdate.go: readRegistration (unreadable counts as in step), stillRegistered, updateSelfUpdateClaudeRegistered. Test fake claude registers on a successful add (FAKE_CLAUDE_REGISTRATION, FAKE_CLAUDE_NO_REGISTER disables); claudePinCase writes an in-step registration when settings pin v0.14.0. Existing tests changed only for that (contract M2): TestSelfUpdatePluginMarketplaceFailureAndCheckIsolation and TestSelfUpdateClaudeUsesClaudeConfigDir. A missing registration file counts as not in step.
+
+## T2 — Keep Claude's registration in step in self-update: re-register and read back (M2)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** self-update reads Claude's registration at P1.3/P1.4, re-registers with marketplace add, reads back and reports the still-registered, failed-add and unreadable cases (M2). This attempt fixed the failing cmd/vloop worked-example integration test.
+- **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_test.go, cmd/vloop/b44_selfupdate_e2e_test.go
+- **Notes for next iteration:** Previous attempt's check failed only because the fake claude in cmd/vloop/b44_selfupdate_e2e_test.go did not register on add; it now writes known_marketplaces.json under CLAUDE_CONFIG_DIR (contract M2: P1.4 read-back). Changed nothing else in that test.
