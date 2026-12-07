@@ -243,6 +243,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261205-121936-the-brief-did-not-name-vloop-operate-s-w](I20261205-121936-the-brief-did-not-name-vloop-operate-s-w.md) |
 | verify | verification-finding | partly | no-options | [I20261205-121937-v2-kept-the-not-fit-halt-messages-unchan](I20261205-121937-v2-kept-the-not-fit-halt-messages-unchan.md) |
 | verify | verification-finding | partly | no-options | [I20261205-121938-the-worked-example-assumed-a-gate-review](I20261205-121938-the-worked-example-assumed-a-gate-review.md) |
+| verify | verification-finding | partly | no-options | [I20261207-194650-the-iteration-and-domain-model-diagrams](I20261207-194650-the-iteration-and-domain-model-diagrams.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
