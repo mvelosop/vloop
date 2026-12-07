@@ -35,3 +35,10 @@ committing the plan
    work T3 · 8m05s · $0.43 · run $5.44 / $40.00
    check go
    CHECK FAIL T3 — check go failed — see .vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603/checks/004-go.fail.log; review skipped
+── iteration 5 (5 this run) · T3 · 2/6 done ──
+   Add vloop self-update --list and the self-update-list/v1 schema (L1)
+   work T3 · 0m31s · $0.13 · run $5.57 / $40.00
+   check go
+   review T3 · 0m34s · $0.17 · run $5.74 / $40.00
+   review: PASS
+   T3 done

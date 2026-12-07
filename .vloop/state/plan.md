@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/6 done** · iteration 4
+**Status:** running · **3/6 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T21:59:22Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:06:08Z
 
 ## Progress
 
 - [x] **T1** — Read Claude's vloop registration and add doctor's marketplace row (M1)
 - [x] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2) · 1 attempt(s)
-- [ ] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1) · 1 attempt(s)
+- [x] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1) · 1 attempt(s)
 - [ ] **T4** — Show each session kind's agent, model and effort in doctor (D1)
 - [ ] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
 - [ ] **T6** — Close: the worked example as a committed end-to-end test, and every gate at once
@@ -70,7 +70,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Add vloop self-update --list and the self-update-list/v1 schema (L1)
 
-`pending` · 1 attempt(s) · depends on: T1
+`done` · 1 attempt(s) · depends on: T1
 
 self-update --version &lt;v&gt; needs a version and nothing in vloop lists them (#193). --list lists every installable version from the Go module proxy, newest first, marks the running one and each channel's target, and shows each agent's marketplace pin (and Claude's registration, read with T1's reader) without judging it; it installs and writes nothing. The new flag changes the help, so docs/guide/commands.md is regenerated here to keep the commands-reference test in the check green.
 
@@ -85,8 +85,6 @@ self-update --version &lt;v&gt; needs a version and nothing in vloop lists them 
 - The vloop schema list expectations in the tests gain self-update-list/v1, and change in nothing else. No existing test is weakened or deleted: an earlier test changes only where it pins behaviour this brief changes, and only to the new behaviour.
 - Committed tests the check runs cover --list's lines, notes and padding, the refusals, the go list failures, the marketplace lines (pinned, undeclared, not registered, unreadable) and --json validating against the schema; the new fake go is a Go program, as B48's fakes. A task that ships --list and leaves no such test behind fails.
 - Every test this task adds or changes sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside its temporary directory and never reads or writes the real ~/.claude, ~/.copilot or a real agent; the doctor tests' shared harnesses (internal/cli and cmd/vloop) set CLAUDE_CONFIG_DIR inside the temporary directory and unset every VLOOP_AGENT_*, VLOOP_MODEL_* and VLOOP_EFFORT_* variable.
-
-**From the last attempt:** check go failed — see .vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603/checks/004-go.fail.log
 
 <details><summary>verify command</summary>
 

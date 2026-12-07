@@ -34,3 +34,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** vloop self-update --list lists installable versions newest first with running and channel notes and each agent's marketplace pin (Claude's registration too); --json emits self-update-list/v1, with its schema file. docs/guide/commands.md regenerated.
 - **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_list.go, internal/cli/selfupdate_list_test.go, schemas/self-update-list.v1.json, docs/guide/commands.md, internal/cli/schema_test.go, cmd/vloop/b2_e2e_test.go
 - **Notes for next iteration:** Existing tests changed only for the contract's new schema (L1): TestSchemaList and the cmd/vloop b2 schema list expectation gain self-update-list/v1, and TestSchemaList's JSON count goes 30 to 31. New logic lives in internal/cli/selfupdate_list.go and reuses goListVloop, readMarketplaceSource and claudeRegistrationPath. The usage refusal is checked in RunE before the go lookup; --list is checked through Flags().Changed, so --check=false also refuses.
+
+## T3 — Add vloop self-update --list and the self-update-list/v1 schema (L1)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** vloop self-update --list and the self-update-list/v1 schema exist (previous attempt's work); this attempt fixed the two tests that pin the embedded schema set.
+- **Files:** embed_test.go, internal/schema/schema_test.go, internal/cli/selfupdate_list.go, internal/cli/selfupdate_list_test.go, schemas/self-update-list.v1.json, docs/guide/commands.md
+- **Notes for next iteration:** Previous check failed only on TestSchemasAreEmbedded (30->31 entries) and schema TestNames (gains self-update-list/v1), both pinning the schema list the brief's L1 changes (contract L1).

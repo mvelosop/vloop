@@ -1,19 +1,16 @@
---- FAIL: TestSchemasAreEmbedded (0.00s)
-    embed_test.go:19: embedded schemas: 31 entries, err <nil>
-FAIL
-FAIL	github.com/mvelosop/vloop	0.288s
+ok  	github.com/mvelosop/vloop	0.150s
 ok  	github.com/mvelosop/vloop/cmd/gendocs	(cached)
-ok  	github.com/mvelosop/vloop/cmd/vloop	264.322s
+ok  	github.com/mvelosop/vloop/cmd/vloop	270.316s
 ok  	github.com/mvelosop/vloop/internal/brief	(cached)
 ok  	github.com/mvelosop/vloop/internal/budget	(cached)
 ok  	github.com/mvelosop/vloop/internal/classify	(cached)
-ok  	github.com/mvelosop/vloop/internal/cli	311.976s
-ok  	github.com/mvelosop/vloop/internal/closing	0.269s
+ok  	github.com/mvelosop/vloop/internal/cli	311.023s
+ok  	github.com/mvelosop/vloop/internal/closing	(cached)
 ok  	github.com/mvelosop/vloop/internal/config	(cached)
 ?   	github.com/mvelosop/vloop/internal/copilot	[no test files]
 ok  	github.com/mvelosop/vloop/internal/defect	(cached)
 ok  	github.com/mvelosop/vloop/internal/detect	(cached)
-ok  	github.com/mvelosop/vloop/internal/driver	21.466s
+ok  	github.com/mvelosop/vloop/internal/driver	(cached)
 ok  	github.com/mvelosop/vloop/internal/fence	(cached)
 ok  	github.com/mvelosop/vloop/internal/frontmatter	(cached)
 ok  	github.com/mvelosop/vloop/internal/gitcfg	(cached)
@@ -22,15 +19,9 @@ ok  	github.com/mvelosop/vloop/internal/install	(cached)
 ok  	github.com/mvelosop/vloop/internal/intervention	(cached)
 ok  	github.com/mvelosop/vloop/internal/metrics	(cached)
 ok  	github.com/mvelosop/vloop/internal/runs	(cached)
---- FAIL: TestNames (0.00s)
-    schema_test.go:72: Names() = [brief-review/v1 copilot-models/v1 defect/v1 export/v1 gate-ruling/v1 gate-verdict/v1 gate-verdict/v2 install/v1 intervention/v1 intervention/v2 iteration/v1 iteration/v2 iteration/v3 metrics/v1 metrics/v2 metrics/v3 metrics/v4 proposal/v1 request-ruling/v1 self-update-list/v1 self-update/v1 session/v1 session/v2 session/v3 session/v4 session/v5 state/v1 state/v2 verdict/v1 verify/v1 verify/v2], want [brief-review/v1 copilot-models/v1 defect/v1 export/v1 gate-ruling/v1 gate-verdict/v1 gate-verdict/v2 install/v1 intervention/v1 intervention/v2 iteration/v1 iteration/v2 iteration/v3 metrics/v1 metrics/v2 metrics/v3 metrics/v4 proposal/v1 request-ruling/v1 self-update/v1 session/v1 session/v2 session/v3 session/v4 session/v5 state/v1 state/v2 verdict/v1 verify/v1 verify/v2]
-FAIL
-FAIL	github.com/mvelosop/vloop/internal/schema	0.397s
-ok  	github.com/mvelosop/vloop/internal/state	3.495s
+ok  	github.com/mvelosop/vloop/internal/schema	0.243s
+ok  	github.com/mvelosop/vloop/internal/state	(cached)
 ok  	github.com/mvelosop/vloop/tools/agent-eval	(cached)
 ?   	github.com/mvelosop/vloop/tools/check	[no test files]
 ok  	github.com/mvelosop/vloop/tools/copilot-acceptance/kit	(cached)
 ok  	github.com/mvelosop/vloop/tools/release	(cached)
-FAIL
-check: test failed: exit status 1
-exit status 1
