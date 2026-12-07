@@ -55,18 +55,18 @@
   <text class="mono " x="394" y="637">Defect</text>
   <text class="mono note" x="394" y="661">origin, found-by, kind</text>
   <text class="mono note" x="394" y="680">derived | recorded</text>
-  <rect class="proc" x="40" y="610" width="170" height="70" rx="4"/>
+  <rect class="proc" x="40" y="610" width="190" height="70" rx="4"/>
   <text class="mono " x="54" y="637">Metrics</text>
   <text class="mono note" x="54" y="661">per brief, per task</text>
-  <rect class="proc" x="860" y="560" width="210" height="60" rx="4"/>
-  <text class="mono " x="874" y="587">Proposal</text>
-  <text class="mono note" x="874" y="611">work writes it</text>
-  <rect class="proc" x="860" y="636" width="210" height="60" rx="4"/>
-  <text class="mono " x="874" y="663">Verdict</text>
-  <text class="mono note" x="874" y="687">review writes it</text>
-  <rect class="proc" x="860" y="712" width="210" height="60" rx="4"/>
-  <text class="mono " x="874" y="739">Ruling</text>
-  <text class="mono note" x="874" y="763">a ruling session writes it</text>
+  <rect class="proc" x="800" y="560" width="270" height="60" rx="4"/>
+  <text class="mono " x="814" y="587">Proposal</text>
+  <text class="mono note" x="814" y="611">work writes it</text>
+  <rect class="proc" x="800" y="636" width="270" height="60" rx="4"/>
+  <text class="mono " x="814" y="663">Verdict</text>
+  <text class="mono note" x="814" y="687">review writes it</text>
+  <rect class="proc" x="800" y="712" width="270" height="60" rx="4"/>
+  <text class="mono " x="814" y="739">Ruling</text>
+  <text class="mono note" x="814" y="763">a ruling session writes it</text>
   <path class="wire" d="M270 85 H368"/><path class="head" d="M368 79 L379 85 L368 91 Z"/>
   <text class="note" x="325" y="75" text-anchor="middle">planned into</text>
   <text class="note" x="325" y="106" text-anchor="middle">0..1</text>
@@ -82,16 +82,16 @@
   <text class="note" x="725" y="402" text-anchor="middle">1..4</text>
   <path class="wire" d="M530 494 V599"/><path class="head" d="M524 599 L530 610 L536 599 Z"/>
   <text class="note" x="544" y="555" text-anchor="start">a gate or review failure derives 0..*</text>
-  <path class="wire" d="M235 190 V645 H222"/>
-  <path class="head" d="M222 639 L211 645 L222 651 Z"/>
+  <path class="wire" d="M245 190 V645 H242"/>
+  <path class="head" d="M242 639 L231 645 L242 651 Z"/>
   <text class="note" x="60" y="600" text-anchor="start">measured as 1</text>
-  <path class="wire" d="M255 190 V705 H368"/>
+  <path class="wire" d="M260 190 V705 H368"/>
   <path class="head" d="M368 699 L379 705 L368 711 Z"/>
-  <text class="note" x="262" y="725" text-anchor="start">recorded against 0..*</text>
-  <path class="wire" d="M830 494 V742"/>
-  <path class="wire" d="M830 590 H850"/><path class="head" d="M849 584 L860 590 L849 596 Z"/>
-  <path class="wire" d="M830 666 H850"/><path class="head" d="M849 660 L860 666 L849 672 Z"/>
-  <path class="wire" d="M830 742 H850"/><path class="head" d="M849 736 L860 742 L849 748 Z"/>
+  <text class="note" x="268" y="725" text-anchor="start">recorded against 0..*</text>
+  <path class="wire" d="M785 494 V742"/>
+  <path class="wire" d="M785 590 H790"/><path class="head" d="M789 584 L800 590 L789 596 Z"/>
+  <path class="wire" d="M785 666 H790"/><path class="head" d="M789 660 L800 666 L789 672 Z"/>
+  <path class="wire" d="M785 742 H790"/><path class="head" d="M789 736 L800 742 L789 748 Z"/>
   <line x1="40" y1="806" x2="1060" y2="806" stroke="#dde1e7"/>
   <rect class="sess" x="40" y="821" width="24" height="14" rx="3"/><text class="note" x="74" y="833">session, its own process</text>
   <rect class="opt" x="270" y="821" width="24" height="14" rx="3"/><text class="note" x="304" y="833">optional session</text>
