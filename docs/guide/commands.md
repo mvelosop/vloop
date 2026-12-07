@@ -404,11 +404,12 @@ vloop schema validate <name> <file>
 Update the vloop binary and installed plugins
 
 ```
-vloop self-update [--check] [--channel <c>] [--version <v>] [flags]
+vloop self-update [--check] [--channel <c>] [--version <v>] | --list [flags]
 ```
 
 - `--channel channel`: follow the channel stable (releases) or rc (candidates too); default: the running vloop's
 - `--check`: report whether an update is available without installing
+- `--list`: list the installable versions, the channels' targets and each agent's marketplace pin; installs nothing
 - `--version version`: install the exact version instead of following a channel
 
 ## vloop status

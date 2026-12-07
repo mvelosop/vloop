@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "vloop self-update --list lists installable versions newest first with running and channel notes and each agent's marketplace pin (Claude's registration too); --json emits self-update-list/v1, with its schema file. docs/guide/commands.md regenerated.",
+  "files": ["internal/cli/selfupdate.go", "internal/cli/selfupdate_list.go", "internal/cli/selfupdate_list_test.go", "schemas/self-update-list.v1.json", "docs/guide/commands.md", "internal/cli/schema_test.go", "cmd/vloop/b2_e2e_test.go"],
+  "verified": "vloop task gate T3 exited 0 (ok l1, ok commands); go test of internal/cli Schema and SelfUpdateList and cmd/vloop passed.",
+  "notes": "Existing tests changed only for the contract's new schema (L1): TestSchemaList and the cmd/vloop b2 schema list expectation gain self-update-list/v1, and TestSchemaList's JSON count goes 30 to 31. New logic lives in internal/cli/selfupdate_list.go and reuses goListVloop, readMarketplaceSource and claudeRegistrationPath. The usage refusal is checked in RunE before the go lookup; --list is checked through Flags().Changed, so --check=false also refuses."
+}

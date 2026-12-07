@@ -6,7 +6,7 @@
   "merged": null,
   "tasks": {
     "planned": 6,
-    "done": 1,
+    "done": 2,
     "blocked": 0,
     "first_pass": 1,
     "estimate": {
@@ -17,7 +17,7 @@
   "size": {
     "delivered": {
       "code": 219,
-      "test": 254,
+      "test": 262,
       "docs": 0,
       "other": 0,
       "deleted": {
@@ -29,7 +29,7 @@
     },
     "churn": {
       "code": 219,
-      "test": 254,
+      "test": 262,
       "docs": 0,
       "other": 0,
       "deleted": {
@@ -39,30 +39,30 @@
         "other": 0
       }
     },
-    "test_code_ratio": 1.1598173515981736,
+    "test_code_ratio": 1.1963470319634704,
     "rework": 1
   },
   "time": {
-    "agent_ms": 1610212,
-    "work_ms": 1584018,
-    "review_ms": 26194,
+    "agent_ms": 1675848,
+    "work_ms": 1625839,
+    "review_ms": 50009,
     "plan_ms": 673388,
-    "gates_ms": 14250,
-    "checks_ms": 585070,
+    "gates_ms": 21355,
+    "checks_ms": 839218,
     "gate_review_ms": 41729,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 8.160416143961168,
-    "code_test_per_min": 17.62500838398919
+    "code_per_min": 7.8408065647958525,
+    "code_test_per_min": 17.221132226789063
   },
   "cost": {
-    "total_usd": 4.644979900000001,
+    "total_usd": 5.0139066,
     "plan_usd": 3.3925000000000005,
-    "work_usd": 0.8824102,
-    "review_usd": 0.1794128,
+    "work_usd": 1.0923648,
+    "review_usd": 0.3383849,
     "gate_review_usd": 0.19065690000000002,
-    "per_1000_code_lines_usd": 21.209953881278544
+    "per_1000_code_lines_usd": 22.89455068493151
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 186,
-    "output": 100273,
-    "cache_read": 6125399,
-    "cache_creation": 333272,
-    "cache_hit_ratio": 0.9483719797481195
+    "input": 212,
+    "output": 105454,
+    "cache_read": 6498606,
+    "cache_creation": 403208,
+    "cache_hit_ratio": 0.9415504954632161
   },
   "models": {
     "plan": [
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 4,
-  "iterations": 2,
-  "iterations_per_closed": 2,
+  "iterations": 3,
+  "iterations_per_closed": 1.5,
   "by_task": [
     {
       "id": "T1",
@@ -185,10 +185,10 @@
       "id": "T2",
       "area": null,
       "kind": "feature",
-      "attempts": 1,
+      "attempts": 2,
       "churn": {
         "code": 69,
-        "test": 116,
+        "test": 124,
         "docs": 0,
         "other": 0,
         "deleted": {
@@ -198,13 +198,13 @@
           "other": 0
         }
       },
-      "agent_ms": 922281,
-      "cost_usd": 0.382683,
+      "agent_ms": 987917,
+      "cost_usd": 0.7516096999999999,
       "models": [
         "claude-sonnet-5-5"
       ],
-      "test_code_ratio": 1.681159420289855,
-      "per_1000_code_lines_usd": 5.546130434782609
+      "test_code_ratio": 1.7971014492753623,
+      "per_1000_code_lines_usd": 10.89289420289855
     },
     {
       "id": "T3",
@@ -409,6 +409,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 17,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 41821,
+      "cost_usd": 0.2099546,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace/20261207-204603",
+      "seq": 7,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 23815,
+      "cost_usd": 0.1589721,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

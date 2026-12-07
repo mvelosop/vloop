@@ -50,13 +50,19 @@ type selfUpdateDocument struct {
 }
 
 func newSelfUpdate(b Build, g *Globals) *cobra.Command {
-	var check bool
+	var check, list bool
 	var channel, version string
 	cmd := &cobra.Command{
-		Use:   "self-update [--check] [--channel <c>] [--version <v>]",
+		Use:   "self-update [--check] [--channel <c>] [--version <v>] | --list",
 		Short: "Update the vloop binary and installed plugins",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			if list {
+				if cmd.Flags().Changed("check") || cmd.Flags().Changed("channel") || cmd.Flags().Changed("version") {
+					return Usage(errors.New("--list cannot be used with --check, --channel or --version"))
+				}
+				return runSelfUpdateList(b, g, cmd.OutOrStdout())
+			}
 			opts := selfUpdateOptions{
 				check:      check,
 				explicit:   cmd.Flags().Changed("version"),
@@ -70,6 +76,7 @@ func newSelfUpdate(b Build, g *Globals) *cobra.Command {
 	cmd.Flags().BoolVar(&check, "check", false, "report whether an update is available without installing")
 	cmd.Flags().StringVar(&channel, "channel", "", "follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's")
 	cmd.Flags().StringVar(&version, "version", "", "install the exact `version` instead of following a channel")
+	cmd.Flags().BoolVar(&list, "list", false, "list the installable versions, the channels' targets and each agent's marketplace pin; installs nothing")
 	return cmd
 }
 

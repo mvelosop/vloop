@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** self-update reads Claude's registration at P1.3/P1.4, re-registers with marketplace add, reads back and reports the still-registered, failed-add and unreadable cases (M2). This attempt fixed the failing cmd/vloop worked-example integration test.
 - **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_test.go, cmd/vloop/b44_selfupdate_e2e_test.go
 - **Notes for next iteration:** Previous attempt's check failed only because the fake claude in cmd/vloop/b44_selfupdate_e2e_test.go did not register on add; it now writes known_marketplaces.json under CLAUDE_CONFIG_DIR (contract M2: P1.4 read-back). Changed nothing else in that test.
+
+## T3 — Add vloop self-update --list and the self-update-list/v1 schema (L1)
+
+- **Outcome:** check_failed (review: skipped)
+- **Summary:** vloop self-update --list lists installable versions newest first with running and channel notes and each agent's marketplace pin (Claude's registration too); --json emits self-update-list/v1, with its schema file. docs/guide/commands.md regenerated.
+- **Files:** internal/cli/selfupdate.go, internal/cli/selfupdate_list.go, internal/cli/selfupdate_list_test.go, schemas/self-update-list.v1.json, docs/guide/commands.md, internal/cli/schema_test.go, cmd/vloop/b2_e2e_test.go
+- **Notes for next iteration:** Existing tests changed only for the contract's new schema (L1): TestSchemaList and the cmd/vloop b2 schema list expectation gain self-update-list/v1, and TestSchemaList's JSON count goes 30 to 31. New logic lives in internal/cli/selfupdate_list.go and reuses goListVloop, readMarketplaceSource and claudeRegistrationPath. The usage refusal is checked in RunE before the go lookup; --list is checked through Flags().Changed, so --check=false also refuses.
