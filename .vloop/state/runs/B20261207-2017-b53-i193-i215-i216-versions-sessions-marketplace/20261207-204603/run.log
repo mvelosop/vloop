@@ -11,3 +11,10 @@ planned: B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace — 6 t
 reviewing the gates using sonnet (round 1)
    gate review · 0m42s · $0.19 · run $3.58 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/6 done ──
+   Read Claude's vloop registration and add doctor's marketplace row (M1)
+   work T1 · 11m02s · $0.50 · run $4.08 / $40.00
+   check go
+   review T1 · 0m26s · $0.18 · run $4.26 / $40.00
+   review: PASS
+   T1 done

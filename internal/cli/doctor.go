@@ -173,6 +173,11 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	} else {
 		add(doctorPlugin(b, root))
 	}
+	// an ignored marketplace breaks Claude in every repository, so the row
+	// follows whichever agent the sessions use; the preflight has none
+	if runBrief == nil && pathHas("claude") {
+		add(doctorMarketplace())
+	}
 	// a run's preflight does not run copilot plugin list (runBrief is set)
 	if copilotRow && runBrief == nil {
 		if copilotBad {

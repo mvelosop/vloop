@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/6 done** · iteration 0
+**Status:** running · **1/6 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T21:03:05Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T21:19:27Z
 
 ## Progress
 
-- [ ] **T1** — Read Claude's vloop registration and add doctor's marketplace row (M1)
+- [x] **T1** — Read Claude's vloop registration and add doctor's marketplace row (M1)
 - [ ] **T2** — Keep Claude's registration in step in self-update: re-register and read back (M2)
 - [ ] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1)
 - [ ] **T4** — Show each session kind's agent, model and effort in doctor (D1)
@@ -19,7 +19,7 @@
 
 ### T1 — Read Claude's vloop registration and add doctor's marketplace row (M1)
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Claude ignores the vloop marketplace in every repository once its registration (&lt;config dir&gt;/plugins/known_marketplaces.json) differs from the user settings pin that self-update writes, and vloop doctor today reports 0 problems in that state (#216). This task adds the reader of the registration, shared later by self-update's repair (T2) and --list (T3), and doctor's marketplace row that judges it. It is the foundation the later tasks reuse, so the shown/named/match rules of the brief's contract live here once.
 

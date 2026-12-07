@@ -135,12 +135,13 @@ func cleanEnv(home string) []string {
 	for _, kv := range os.Environ() {
 		k := strings.ToUpper(strings.SplitN(kv, "=", 2)[0])
 		if strings.HasPrefix(k, "VLOOP_") || k == "NO_COLOR" || k == "HOME" || k == "USERPROFILE" ||
-			k == "XDG_CONFIG_HOME" || k == "APPDATA" {
+			k == "XDG_CONFIG_HOME" || k == "APPDATA" || k == "CLAUDE_CONFIG_DIR" {
 			continue
 		}
 		env = append(env, kv)
 	}
-	env = append(env, "HOME="+home, "USERPROFILE="+home, "XDG_CONFIG_HOME="+filepath.Join(home, ".config"), "APPDATA="+home)
+	env = append(env, "HOME="+home, "USERPROFILE="+home, "XDG_CONFIG_HOME="+filepath.Join(home, ".config"), "APPDATA="+home,
+		"CLAUDE_CONFIG_DIR="+filepath.Join(home, ".claude"))
 	if copilotAPI != nil {
 		env = append(env, "VLOOP_COPILOT_API_URL="+copilotAPI.URL, "VLOOP_GITHUB_API_URL="+copilotAPI.URL)
 	}

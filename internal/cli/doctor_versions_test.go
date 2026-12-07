@@ -118,8 +118,8 @@ func TestDoctorCopilotNotInUse(t *testing.T) {
 	e.wantRow("listed", "copilot plugin", resNA, "0.0.9 · no session in use runs on copilot")
 	rows := e.rows()
 	for i, c := range rows {
-		if c.Name == "plugin" && (i+1 >= len(rows) || rows[i+1].Name != "copilot plugin") {
-			t.Errorf("copilot plugin is not right after plugin: %v", rows)
+		if c.Name == "marketplace" && (i+1 >= len(rows) || rows[i+1].Name != "copilot plugin") {
+			t.Errorf("copilot plugin is not right after marketplace: %v", rows)
 		}
 	}
 	for _, c := range []struct{ list, errText string }{
