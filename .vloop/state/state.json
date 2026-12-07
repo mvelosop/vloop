@@ -5,9 +5,9 @@
   "base": "07bcf6fa346a1aecd3da3f7b81eaec78714d2998",
   "branch": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
   "status": "running",
-  "iteration": 7,
+  "iteration": 8,
   "created": "2026-12-07T20:59:57Z",
-  "updated": "2026-12-07T22:26:22Z",
+  "updated": "2026-12-07T22:44:49Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -267,7 +267,7 @@
         "Every earlier gate's scenarios pass together."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T6/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     }

@@ -55,3 +55,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** concepts.md now explains the pin, the stable declaration and Claude's registration (with the ignored-marketplace message, fix command and self-update --list), and the doctor paragraph lists the session rows and the marketplace row.
 - **Files:** docs/guide/concepts.md
 - **Notes for next iteration:** commands.md regenerated with go run ./cmd/gendocs and was already current (no diff). Only concepts.md changed.
+
+## T6 — Close: the worked example as a committed end-to-end test, and every gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The worked example's L1, M1, M2 and D1 blocks now live as cmd/vloop/b53_e2e_test.go, driving a built binary with Go fakes for go, claude and copilot in a temporary home.
+- **Files:** cmd/vloop/b53_e2e_test.go, cmd/vloop/testdata/b53role/main.go
+- **Notes for next iteration:** One program, testdata/b53role, plays vloop (version from B53_MODULE/B53_VERSION) or, copied under the names go, claude and copilot, the call-logging fakes; the test builds it once. HOME, USERPROFILE and CLAUDE_CONFIG_DIR sit in the test's temp dir, VLOOP_* are unset, and go, claude and copilot are hidden from the host PATH. No production code changed. The D1 real-data check stays in the gate only.

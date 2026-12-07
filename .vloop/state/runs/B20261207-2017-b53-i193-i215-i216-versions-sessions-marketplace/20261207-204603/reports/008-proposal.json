@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T6",
+  "outcome": "done",
+  "summary": "The worked example's L1, M1, M2 and D1 blocks now live as cmd/vloop/b53_e2e_test.go, driving a built binary with Go fakes for go, claude and copilot in a temporary home.",
+  "files": ["cmd/vloop/b53_e2e_test.go", "cmd/vloop/testdata/b53role/main.go"],
+  "verified": "vloop task gate T6 exited 0 (ok m1 m2 l1 d1 d1-real guide commands); go test ./cmd/vloop -run TestB53 passes.",
+  "notes": "One program, testdata/b53role, plays vloop (version from B53_MODULE/B53_VERSION) or, copied under the names go, claude and copilot, the call-logging fakes; the test builds it once. HOME, USERPROFILE and CLAUDE_CONFIG_DIR sit in the test's temp dir, VLOOP_* are unset, and go, claude and copilot are hidden from the host PATH. No production code changed. The D1 real-data check stays in the gate only."
+}

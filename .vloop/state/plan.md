@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/6 done** · iteration 7
+**Status:** running · **6/6 done** · iteration 8
 
-**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:26:22Z
+**Brief:** `docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md` · **Updated:** 2026-12-07T22:44:49Z
 
 ## Progress
 
@@ -13,7 +13,7 @@
 - [x] **T3** — Add vloop self-update --list and the self-update-list/v1 schema (L1) · 1 attempt(s)
 - [x] **T4** — Show each session kind's agent, model and effort in doctor (D1)
 - [x] **T5** — Explain the pin, the stable declaration and Claude's registration in the guides (G1)
-- [ ] **T6** — Close: the worked example as a committed end-to-end test, and every gate at once
+- [x] **T6** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
 
@@ -142,7 +142,7 @@ pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1
 
 ### T6 — Close: the worked example as a committed end-to-end test, and every gate at once
 
-`pending` · depends on: T1, T2, T3, T4, T5
+`done` · depends on: T1, T2, T3, T4, T5
 
 The gates are scaffolding archived with the plan; what outlives the run is the committed tests the check runs. This task leaves the brief's worked example (L1, M1, M2, D1) as cmd/vloop/b53_e2e_test.go, driving the built binary with Go fakes for go, claude and copilot in temporary homes, and its gate runs every earlier gate's scenarios at once.
 
