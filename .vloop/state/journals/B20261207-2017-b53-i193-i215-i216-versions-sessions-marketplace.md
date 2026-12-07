@@ -62,3 +62,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The worked example's L1, M1, M2 and D1 blocks now live as cmd/vloop/b53_e2e_test.go, driving a built binary with Go fakes for go, claude and copilot in a temporary home.
 - **Files:** cmd/vloop/b53_e2e_test.go, cmd/vloop/testdata/b53role/main.go
 - **Notes for next iteration:** One program, testdata/b53role, plays vloop (version from B53_MODULE/B53_VERSION) or, copied under the names go, claude and copilot, the call-logging fakes; the test builds it once. HOME, USERPROFILE and CLAUDE_CONFIG_DIR sit in the test's temp dir, VLOOP_* are unset, and go, claude and copilot are hidden from the host PATH. No production code changed. The D1 real-data check stays in the gate only.
+
+## Run ended — complete
+
+- **Run:** `B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace` · 8 iteration(s) this run
+- **Plan:** 6/6 done, 0 blocked

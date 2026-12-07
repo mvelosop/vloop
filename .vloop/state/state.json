@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md",
   "base": "07bcf6fa346a1aecd3da3f7b81eaec78714d2998",
   "branch": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace",
-  "status": "running",
+  "status": "complete",
   "iteration": 8,
   "created": "2026-12-07T20:59:57Z",
-  "updated": "2026-12-07T22:44:49Z",
+  "updated": "2026-12-07T22:51:03Z",
   "shell": "pwsh",
   "checks": [
     {

@@ -1,0 +1,8 @@
+{"schema":"verify/v2","complete":true,"findings":[],"not_run":[
+{"line":"vloop self-update --list (the `running` note on v0.15.0-rc.9)","reason":"scratch build is a checkout build whose module version is a pseudo-version, so no row can be running; covered by b53_e2e_test.go"},
+{"line":"M2 lines (vloop self-update with registration repair)","reason":"self-update refuses a checkout build; covered by internal/cli/selfupdate_test.go and cmd/vloop/b53_e2e_test.go"},
+{"line":"D1 vloop doctor session rows with records and overrides","reason":"the fixture-setup command was denied; the live doctor run shows the row format and position only"},
+{"line":"Acceptance 1 and 2 (real agents)","reason":"the operator's, at close"}],
+"checked":{"example_lines":8,"sentences":10,"surfaces":4},
+"notes":"Run: L1 table, --json (validates against self-update-list/v1, listed by schema list), --check conflict exit 2, go failure exit 1, no-registration line; M1 mismatch problem text and position after plugin row, session rows immediately before claude row. Output prints a 'vloop: ' prefix on errors, as vloop's other messages do. Surfaces read: self-update --help, commands.md, concepts.md session/marketplace text, schema list. M2, D1 detail and the doctor pass/warn M1 cases were not exercised live."}
+
