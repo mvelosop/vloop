@@ -175,7 +175,7 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	} else if !hasClaude {
 		add("plugin", resNA, "")
 	} else {
-		add(doctorPlugin(b, root))
+		add(doctorPlugin(b, root, runBrief == nil))
 	}
 	// an ignored marketplace breaks Claude in every repository, so the row
 	// follows whichever agent the sessions use; the preflight has none
@@ -962,6 +962,24 @@ type claudePluginEntry struct {
 	Scope       string `json:"scope"`
 	ProjectPath string `json:"projectPath"`
 	Enabled     bool   `json:"enabled"`
+	// Errors and ErrorDetails are why Claude does not load an enabled entry.
+	Errors       []string `json:"errors"`
+	ErrorDetails []struct {
+		Type string `json:"type"`
+	} `json:"errorDetails"`
+}
+
+// notLoaded is why Claude does not load the entry, "" when it lists no error.
+func (p claudePluginEntry) notLoaded() string {
+	if len(p.Errors) == 0 {
+		return ""
+	}
+	for _, d := range p.ErrorDetails {
+		if d.Type == "marketplace-not-found" {
+			return "its marketplace is ignored — see the marketplace row"
+		}
+	}
+	return p.Errors[0]
 }
 
 func claudePluginMatches(root string, p claudePluginEntry) bool {
@@ -1031,13 +1049,18 @@ func unusedClaudePlugin(root string) string {
 	return ""
 }
 
-func doctorPlugin(b Build, root string) (string, string, string) {
+// doctorPlugin is the plugin row. loadErrors, set for the bare doctor, makes an
+// entry Claude does not load a problem; a run's sessions load the plugin with
+// --plugin-dir, so its preflight does not judge it.
+func doctorPlugin(b Build, root string, loadErrors bool) (string, string, string) {
 	var list []claudePluginEntry
 	if err := runPluginList("claude", root, &list); err != nil {
 		return "plugin", resWarning, "cannot read claude plugin list --json: " + err.Error()
 	}
 	p, counted := claudePluginInEffect(root, list)
 	switch {
+	case loadErrors && p != nil && p.notLoaded() != "":
+		return "plugin", resProblem, p.shown() + " · Claude does not load it: " + p.notLoaded()
 	case p != nil && p.Version == b.Version:
 		return "plugin", resPass, p.shown()
 	case p != nil:

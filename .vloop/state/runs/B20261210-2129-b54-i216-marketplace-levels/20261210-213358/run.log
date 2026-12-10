@@ -18,3 +18,10 @@ committing the plan
    review T1 · 0m26s · $0.21 · run $3.19 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/5 done ──
+   Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
+   work T2 · 5m40s · $0.27 · run $3.46 / $40.00
+   check go
+   review T2 · 0m20s · $0.18 · run $3.65 / $40.00
+   review: PASS
+   T2 done

@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/5 done** · iteration 1
+**Status:** running · **2/5 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:06:35Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:18:17Z
 
 ## Progress
 
 - [x] **T1** — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
-- [ ] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
+- [x] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
 - [ ] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
 - [ ] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
 - [ ] **T5** — Close: the worked example as a committed end-to-end test, and every gate at once
@@ -42,7 +42,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 When Claude ignores the vloop marketplace, `claude plugin list --json` still reports the plugin enabled and only its errors say Claude does not load it, so doctor's plugin row passes while /vloop:operate is gone. This task makes the bare doctor's plugin row a problem when the entry in effect carries errors, naming the ignored marketplace when that is the cause, decided from the entry itself and not from the marketplace row.
 

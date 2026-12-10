@@ -815,3 +815,51 @@ func TestDoctorGuidelinesRules(t *testing.T) {
 		t.Errorf("no file: result %s, want %s", result, resNA)
 	}
 }
+
+// A plugin entry with errors is one Claude does not load: a problem in the bare
+// doctor, judged before the version; the preflight and the n/a rows ignore it.
+func TestDoctorPluginLoadErrors(t *testing.T) {
+	e := newDoctorEnv(t)
+	ignored := `"errors":["Marketplace vloop is added but ignored."],"errorDetails":[{"type":"marketplace-not-found","marketplace":"vloop"}]`
+	entry := func(version, extra string) string {
+		return `[{"id":"vloop@vloop","version":"` + version + `","scope":"user","enabled":true,` + extra + `}]`
+	}
+	const seeRow = "0.1.0 (user) · Claude does not load it: its marketplace is ignored — see the marketplace row"
+	for _, c := range []struct{ list, result, want string }{
+		{entry("0.1.0", ignored), resProblem, seeRow},
+		{entry("0.1.0", `"errors":["Plugin manifest is invalid"]`), resProblem, "0.1.0 (user) · Claude does not load it: Plugin manifest is invalid"},
+		{entry("0.1.0", `"errors":["First","Second"],"errorDetails":[{"type":"manifest-invalid"}]`), resProblem, "0.1.0 (user) · Claude does not load it: First"},
+		{entry("0.0.9", `"errors":["Plugin manifest is invalid"]`), resProblem, "0.0.9 (user) · Claude does not load it: Plugin manifest is invalid"},
+		{entry("0.1.0", `"errors":[]`), resPass, "0.1.0 (user)"},
+	} {
+		e.plugins = c.list
+		e.claude(true)
+		if got, _ := e.check("plugin"); got.Result != c.result || got.Message != c.want {
+			t.Errorf("%s: %s %q, want %s %q", c.list, got.Result, got.Message, c.result, c.want)
+		}
+	}
+
+	// with the registration out of step, both rows are problems
+	e.plugins = entry("0.1.0", ignored)
+	e.claude(true)
+	e.pinAndRegister(gh("v1"), gh("stable"))
+	out, code := e.run("doctor")
+	if code != 1 || !strings.Contains(out, "✗ plugin "+seeRow) || !strings.Contains(out, "✗ marketplace Claude ignores") ||
+		!strings.Contains(out, "doctor: 2 problem(s)") {
+		t.Errorf("exit %d:\n%s", code, out)
+	}
+
+	// the preflight judges the entry as before
+	for _, c := range runDoctor(e.build, e.repo, new(string)) {
+		if c.Name == "plugin" && (c.Result != resPass || c.Message != "0.1.0 (user)") {
+			t.Errorf("preflight plugin row: %s %q", c.Result, c.Message)
+		}
+	}
+
+	// so does the n/a row, when no session in use runs on claude
+	e.copilotList(`[]`, "")
+	e.write(".vloop/config.toml", "[agent]\nplan = \"copilot\"\ngate-review = \"copilot\"\nwork = \"copilot\"\nreview = \"copilot\"\nverify = \"copilot\"\nreview-brief = \"copilot\"\n\n"+doctorCheckConfig)
+	if got, _ := e.check("plugin"); got.Result != resNA || got.Message != "0.1.0 (user) · "+claudeNotInUse {
+		t.Errorf("n/a plugin row: %s %q", got.Result, got.Message)
+	}
+}

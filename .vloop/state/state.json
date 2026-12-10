@@ -5,9 +5,9 @@
   "base": "d04fa5013118d7e5344af97aa5f2ffd51d730424",
   "branch": "B20261210-2129-b54-i216-marketplace-levels",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-10T21:45:26Z",
-  "updated": "2026-12-10T22:06:35Z",
+  "updated": "2026-12-10T22:18:17Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -95,7 +95,7 @@
         "Committed tests the go check runs cover both problem texts, the empty errors array and the unchanged preflight/n/a rows; a task that adds P2 and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

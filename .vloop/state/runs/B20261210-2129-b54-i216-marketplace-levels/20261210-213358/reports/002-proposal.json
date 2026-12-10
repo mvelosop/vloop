@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "The bare doctor's plugin row is now a problem when the entry in effect carries errors, naming the ignored marketplace on marketplace-not-found and otherwise quoting the first error; the preflight and n/a plugin rows are unchanged.",
+  "files": ["internal/cli/doctor.go", "internal/cli/doctor_test.go"],
+  "verified": "vloop task gate T2 exited 0 (ok p2); env -u VLOOP_PLAN_SHA256 go test ./internal/cli passed.",
+  "notes": "doctorPlugin takes a loadErrors flag, true only for the bare doctor. No earlier test needed a change: no existing stub entry carries errors. New test: TestDoctorPluginLoadErrors."
+}
