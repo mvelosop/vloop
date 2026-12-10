@@ -526,8 +526,10 @@ also its commit or module), then git, the install stamp, the config,
 effort, with where each comes from) and `session overrides` (the overrides in
 effect), `claude`, workspace trust, the gate shell, the plan, the branch, the
 `plugin` row (a warning when no vloop plugin is installed for this repository or
-per user), the `marketplace` row (Claude's registration of the vloop marketplace,
-a warning when Claude ignores it), a `copilot plugin` row (the same for Copilot CLI), `gate edits` (a
+per user), the `marketplace` row (the user pin, the project's declaration and Claude's
+registration of the vloop marketplace, a problem when Claude ignores it), a
+`copilot plugin` row (the same for Copilot CLI), a `copilot marketplace` row
+(Copilot's user pin and the project's declaration), `gate edits` (a
 warning, with the rule to add, unless the operator's settings let a session edit
 `.vloop/state/gates/`), the scoped `stacks` (printed only when `metrics.stacks`
 has scoped entries) and `self-hosting`. A passing plugin row shows the plugin's

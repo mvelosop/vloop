@@ -176,6 +176,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | repair | partly | no-options | [I20261001-1415-eval-port-fixed-by-hand](I20261001-1415-eval-port-fixed-by-hand.md) |
 | verify | repair | partly | no-options | [I20261001-2035-llm-grader-focus-fixed](I20261001-2035-llm-grader-focus-fixed.md) |
 | verify | repair | partly | no-options | [I20261004-1143-b9-verified-the-worked-example-held-by-h](I20261004-1143-b9-verified-the-worked-example-held-by-h.md) |
+| verify | repair | no | recommended | [I20261210-230056-restored-claude-s-vloop-marketplace-regi](I20261210-230056-restored-claude-s-vloop-marketplace-regi.md) |
 | verify | verification-finding | yes | no-options | [I20260929-2010-go-mod-not-tidy](I20260929-2010-go-mod-not-tidy.md) |
 | verify | verification-finding | partly | no-options | [I20260929-2012-brief-check-and-brief-list-started-a-rep](I20260929-2012-brief-check-and-brief-list-started-a-rep.md) |
 | verify | verification-finding | yes | no-options | [I20260929-2245-one-review-session-s-telemetry-record-wa](I20260929-2245-one-review-session-s-telemetry-record-wa.md) |
@@ -248,6 +249,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261207-194650-the-iteration-and-domain-model-diagrams](I20261207-194650-the-iteration-and-domain-model-diagrams.md) |
 | verify | verification-finding | partly | no-options | [I20261210-212212-m1-compares-claude-s-registration-with-t](I20261210-212212-m1-compares-claude-s-registration-with-t.md) |
 | verify | verification-finding | partly | no-options | [I20261210-212213-on-2026-12-07-claude-s-registration-move](I20261210-212213-on-2026-12-07-claude-s-registration-move.md) |
+| verify | verification-finding | partly | recommended | [I20261210-230051-fixed-verify-s-finding-myself-the-doctor](I20261210-230051-fixed-verify-s-finding-myself-the-doctor.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
