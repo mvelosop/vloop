@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "The 'Three things name the marketplace' bullet of docs/guide/concepts.md now explains doctor's marketplace row (three levels, only the user settings checked), the plugin row's `Claude does not load it` problem and the two-level copilot marketplace row. docs/guide/commands.md already matched the binary and is unchanged.",
+  "files": ["docs/guide/concepts.md"],
+  "verified": "vloop task gate T4 exited 0: ok guide, ok commands, gate T4: pass.",
+  "notes": "Only docs/guide/concepts.md changed; no help text changed in T1-T3, so commands.md needed no regeneration."
+}

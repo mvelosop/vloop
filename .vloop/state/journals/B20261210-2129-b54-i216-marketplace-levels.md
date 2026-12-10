@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The bare doctor now prints a copilot marketplace row right after the copilot plugin row: Copilot's user pin and the project declaration, n/a when the plugin row is n/a without a version, a warning for an unreadable file, never a problem.
 - **Files:** internal/cli/doctor.go, internal/cli/marketplace_registration.go, internal/cli/marketplace_registration_test.go
 - **Notes for next iteration:** Row is doctorCopilotMarketplace in internal/cli/marketplace_registration.go; no existing test expectation needed changing. go test ./internal/cli ./cmd/vloop passed with VLOOP_PLAN_SHA256 unset; the two packages take about 5 minutes each.
+
+## T4 — Explain every marketplace level, and which one Claude checks, in the guides (G2)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The 'Three things name the marketplace' bullet of docs/guide/concepts.md now explains doctor's marketplace row (three levels, only the user settings checked), the plugin row's `Claude does not load it` problem and the two-level copilot marketplace row. docs/guide/commands.md already matched the binary and is unchanged.
+- **Files:** docs/guide/concepts.md
+- **Notes for next iteration:** Only docs/guide/concepts.md changed; no help text changed in T1-T3, so commands.md needed no regeneration.

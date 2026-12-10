@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/5 done** · iteration 3
+**Status:** running · **4/5 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:35:28Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:42:23Z
 
 ## Progress
 
 - [x] **T1** — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
 - [x] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
 - [x] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
-- [ ] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
+- [x] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
 - [ ] **T5** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
@@ -88,7 +88,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Explain every marketplace level, and which one Claude checks, in the guides (G2)
 
-`pending` · depends on: T1, T2, T3
+`done` · depends on: T1, T2, T3
 
 The operator needs to know what each level that names the vloop marketplace is and which one Claude actually checks, or the new rows read as noise. This task rewrites the 'Three things name the marketplace' bullet of docs/guide/concepts.md for T1-T3, and makes sure docs/guide/commands.md is what the binary generates. If it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 

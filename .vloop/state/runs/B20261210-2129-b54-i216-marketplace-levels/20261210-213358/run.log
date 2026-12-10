@@ -32,3 +32,10 @@ committing the plan
    review T3 · 0m28s · $0.23 · run $4.21 / $40.00
    review: PASS
    T3 done
+── iteration 4 (4 this run) · T4 · 3/5 done ──
+   Explain every marketplace level, and which one Claude checks, in the guides (G2)
+   work T4 · 0m29s · $0.19 · run $4.40 / $40.00
+   check go
+   review T4 · 0m19s · $0.16 · run $4.56 / $40.00
+   review: PASS
+   T4 done
