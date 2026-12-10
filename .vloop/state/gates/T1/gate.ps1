@@ -1,5 +1,5 @@
-# T1 - the records: the schemas (state, proposal, iteration, gate-ruling/v1,
-# request-ruling/v1) on the samples beside this gate, run.gate-dispute in
-# vloop config, and its row in docs/guide/configuration.md.
+# T1 - M1: doctor's marketplace row, on the worked example's M1 lines (with the
+# plugin row still passing in the first), the unpinned and foreign pins, the
+# repository's declaration not compared, and no call or write.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B52Gate @("schemas", "config")
+Invoke-B53Gate @("m1")

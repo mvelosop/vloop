@@ -11,6 +11,9 @@ func TestDoctorSecondReviewOffSaysNothing(t *testing.T) {
 	e := newDoctorEnv(t)
 	e.write(".vloop/config.toml", doctorCheckConfig+"[agent]\nsecond-review = \"copilot\"\n")
 	for _, c := range runDoctor(e.build, e.repo, nil) {
+		if strings.HasPrefix(c.Name, "session ") {
+			continue // D1: the session rows name every kind
+		}
 		if strings.Contains(c.Name+c.Message, "second") {
 			t.Errorf("doctor speaks of the second review with it off: %s %s", c.Name, c.Message)
 		}

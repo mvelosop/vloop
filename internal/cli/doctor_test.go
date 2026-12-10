@@ -47,6 +47,14 @@ func newDoctorEnv(t *testing.T) *doctorEnv {
 	e.plugins = `[{"id":"vloop@vloop","version":"0.1.0","scope":"user","enabled":true}]`
 	t.Setenv("HOME", e.home)
 	t.Setenv("USERPROFILE", e.home)
+	t.Setenv("CLAUDE_CONFIG_DIR", filepath.Join(e.home, ".claude"))
+	for _, kv := range os.Environ() {
+		k, _, _ := strings.Cut(kv, "=")
+		if strings.HasPrefix(k, "VLOOP_AGENT_") || strings.HasPrefix(k, "VLOOP_MODEL_") || strings.HasPrefix(k, "VLOOP_EFFORT_") {
+			t.Setenv(k, "")
+			os.Unsetenv(k)
+		}
+	}
 	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -195,7 +203,7 @@ func TestDoctorWorkedExampleText(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		wantShell = "pwsh"
 	}
-	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
+	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ session plan claude (default) · model opus (default) · effort not set (default)\n✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)\n✓ session work claude (default) · model sonnet (default) · effort not set (default)\n✓ session review claude (default) · model sonnet (default) · effort not set (default)\n- session second-review off: run.second-review = off\n✓ session verify claude (default) · model sonnet (default) · effort not set (default)\n✓ session review-brief claude (default) · model opus (default) · effort not set (default)\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n✓ marketplace pinned undeclared · registered not registered\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
 	if code != 0 || out != want {
 		t.Errorf("exit %d, output:\n%s\nwant:\n%s", code, out, want)
 	}
@@ -759,9 +767,9 @@ func TestDoctorGateEditsFollowsPlugin(t *testing.T) {
 		t.Fatal(err)
 	}
 	for i, c := range doc.Checks {
-		if c.Name == "plugin" {
+		if c.Name == "marketplace" {
 			if i+1 >= len(doc.Checks) || doc.Checks[i+1].Name != "gate edits" {
-				t.Errorf("gate edits is not right after plugin: %v", doc.Checks)
+				t.Errorf("gate edits is not right after marketplace: %v", doc.Checks)
 			}
 			return
 		}

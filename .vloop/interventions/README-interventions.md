@@ -123,6 +123,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | halt | halt | partly | no-options | [I20261102-202406-run-1-halted-refs-moved-the-operator-s-a](I20261102-202406-run-1-halted-refs-moved-the-operator-s-a.md) |
 | halt | halt | partly | no-options | [I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w](I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w.md) |
 | halt | halt | yes | no-options | [I20261204-000938-b48-s-run-was-started-on-the-wrong-claud](I20261204-000938-b48-s-run-was-started-on-the-wrong-claud.md) |
+| halt | halt | yes | no-options | [I20261210-212200-pushed-the-work-branch-while-the-base-ch](I20261210-212200-pushed-the-work-branch-while-the-base-ch.md) |
 | halt | repair | partly | no-options | [I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur](I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur.md) |
 | halt | repair | yes | no-options | [I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th](I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th.md) |
 | halt | repair | partly | recommended | [I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio](I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio.md) |
@@ -244,6 +245,8 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261205-121937-v2-kept-the-not-fit-halt-messages-unchan](I20261205-121937-v2-kept-the-not-fit-halt-messages-unchan.md) |
 | verify | verification-finding | partly | no-options | [I20261205-121938-the-worked-example-assumed-a-gate-review](I20261205-121938-the-worked-example-assumed-a-gate-review.md) |
 | verify | verification-finding | partly | no-options | [I20261207-194650-the-iteration-and-domain-model-diagrams](I20261207-194650-the-iteration-and-domain-model-diagrams.md) |
+| verify | verification-finding | partly | no-options | [I20261210-212212-m1-compares-claude-s-registration-with-t](I20261210-212212-m1-compares-claude-s-registration-with-t.md) |
+| verify | verification-finding | partly | no-options | [I20261210-212213-on-2026-12-07-claude-s-registration-move](I20261210-212213-on-2026-12-07-claude-s-registration-move.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |

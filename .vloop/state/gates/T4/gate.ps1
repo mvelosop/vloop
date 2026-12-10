@@ -1,4 +1,4 @@
-# T4 - E3: an operator request concurred, rejected or left without a ruling,
-# no stall, and resumed.
-. (Join-Path $PSScriptRoot "../T1/harness.ps1")
-Invoke-B52Gate @("request-concur", "request-reject", "request-nostall", "resume-request")
+# T4 - D1: doctor's session rows and session overrides, on the worked
+# example's D1 lines, and the real-data check computed from this tree.
+. (Join-Path $PSScriptRoot "harness.ps1")
+Invoke-B53Gate @("d1", "d1-real")

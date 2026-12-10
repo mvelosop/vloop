@@ -1,0 +1,108 @@
+FAIL l1
+FAIL commands
+  - l1: --list: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned v0.15.0-rc.9 · registered stable
+copilot marketplace: pinned v0.15.0-rc.9
+
+  - l1: --list: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list: go: calls
+  
+want
+  list -m -json -versions github.com/mvelosop/vloop
+  - l1: --list --json: exit 2, stderr "vloop: unknown flag: --list\n"
+  - l1: --list --json: stdout is not one line:
+
+  - l1: --list --json: unexpected end of JSON input
+
+  - l1: --list --json: the document does not validate against self-update-list/v1
+  - l1: --list --json: go: calls
+  
+want
+  list -m -json -versions github.com/mvelosop/vloop
+  - l1: vloop schema list does not list self-update-list/v1:
+brief-review/v1
+copilot-models/v1
+defect/v1
+export/v1
+gate-ruling/v1
+gate-verdict/v1
+gate-verdict/v2
+install/v1
+intervention/v1
+intervention/v2
+iteration/v1
+iteration/v2
+iteration/v3
+metrics/v1
+metrics/v2
+metrics/v3
+metrics/v4
+proposal/v1
+request-ruling/v1
+self-update/v1
+session/v1
+session/v2
+session/v3
+session/v4
+session/v5
+state/v1
+state/v2
+verdict/v1
+verify/v1
+verify/v2
+
+  - l1: --list running rc.10: exit 2, stdout
+
+  - l1: --list from a checkout build: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list from a checkout build: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned undeclared · registered not registered
+
+  - l1: --list from a checkout build: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list, nothing declared: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, nothing declared: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned undeclared · registered not registered
+
+  - l1: --list, nothing declared: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list --json, nothing declared: marketplaces [] (unexpected end of JSON input)
+  - l1: --list, no agent on PATH: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, no agent on PATH: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+
+  - l1: --list, no agent on PATH: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list --json, no agent: unexpected end of JSON input
+  - l1: --list, unreadable settings: exit 2, stdout
+
+  - l1: self-update --list --check: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: self-update --list --channel rc: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: self-update --list --version v0.14.0: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: --list --check without go: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: --list without go: exit 2, stderr "vloop: unknown flag: --list\n"
+  - l1: --list, go list fails: exit 2, want 1 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, go list fails: stderr "vloop: unknown flag: --list\n", want "vloop: cannot list the versions: proxy unreachable\n"
+  - l1: --list, no versions: exit 2, want 1 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, no versions: stderr "vloop: unknown flag: --list\n", want "vloop: cannot list the versions: go list returned no versions\n"
+  - commands: docs/guide/commands.md does not document --list

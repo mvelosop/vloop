@@ -1,0 +1,127 @@
+package cli
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func writeIn(t *testing.T, dir, rel, content string) string {
+	t.Helper()
+	p := filepath.Join(dir, filepath.FromSlash(rel))
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func TestReadMarketplaceSourceShownNamedMatch(t *testing.T) {
+	dir := t.TempDir()
+	reg := writeIn(t, dir, "reg.json", `{"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "stable"}}}`)
+	got, err := readMarketplaceSource(reg, "")
+	if err != nil || !got.exists {
+		t.Fatalf("registration: %+v %v", got, err)
+	}
+	if got.shown("not registered") != "stable" || got.named() != "mvelosop/vloop@stable" {
+		t.Errorf("shown %q named %q", got.shown("x"), got.named())
+	}
+	unpinned := marketplaceSource{exists: true, source: "github", repo: "mvelosop/vloop"}
+	if unpinned.shown("x") != "unpinned" || unpinned.named() != "mvelosop/vloop" {
+		t.Errorf("unpinned: %q %q", unpinned.shown("x"), unpinned.named())
+	}
+	other := marketplaceSource{exists: true, source: "git", url: "https://example.com/v.git"}
+	if other.shown("x") != "not github mvelosop/vloop" || other.named() != "git https://example.com/v.git" {
+		t.Errorf("other: %q %q", other.shown("x"), other.named())
+	}
+	if p := (marketplaceSource{exists: true, source: "directory", path: "/p"}); p.named() != "directory /p" {
+		t.Errorf("path: %q", p.named())
+	}
+	if (marketplaceSource{}).shown("undeclared") != "undeclared" {
+		t.Error("missing source")
+	}
+	if !got.matches(marketplaceSource{exists: true, source: "github", repo: "mvelosop/vloop", ref: "stable"}) || got.matches(unpinned) {
+		t.Error("match")
+	}
+
+	pin := writeIn(t, dir, "settings.json", `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v1"}}}}`)
+	if p, err := readMarketplaceSource(pin, "extraKnownMarketplaces"); err != nil || p.ref != "v1" {
+		t.Errorf("pin: %+v %v", p, err)
+	}
+	none := writeIn(t, dir, "none.json", `{"model": "x"}`)
+	if p, err := readMarketplaceSource(none, "extraKnownMarketplaces"); err != nil || p.exists {
+		t.Errorf("no entry: %+v %v", p, err)
+	}
+	if p, err := readMarketplaceSource(filepath.Join(dir, "missing.json"), ""); err != nil || p.exists {
+		t.Errorf("missing file: %+v %v", p, err)
+	}
+	bad := writeIn(t, dir, "bad.json", "{")
+	if _, err := readMarketplaceSource(bad, ""); err == nil {
+		t.Error("unparsable file read without error")
+	}
+}
+
+func marketplaceRow(t *testing.T, e *doctorEnv) doctorCheck {
+	t.Helper()
+	c, _ := e.check("marketplace")
+	return c
+}
+
+func (e *doctorEnv) pinAndRegister(pin, reg string) {
+	cfg := filepath.Join(e.home, ".claude")
+	if pin != "" {
+		writeIn(e.t, cfg, "settings.json", `{"extraKnownMarketplaces": {"vloop": {"source": `+pin+`}}}`)
+	}
+	if reg != "" {
+		writeIn(e.t, cfg, "plugins/known_marketplaces.json", `{"vloop": {"source": `+reg+`}}`)
+	}
+}
+
+func gh(ref string) string {
+	if ref == "" {
+		return `{"source": "github", "repo": "mvelosop/vloop"}`
+	}
+	return `{"source": "github", "repo": "mvelosop/vloop", "ref": "` + ref + `"}`
+}
+
+func TestDoctorMarketplaceRow(t *testing.T) {
+	const fix = " — run claude plugin marketplace add "
+	for _, c := range []struct {
+		name, pin, reg, result, msg string
+	}{
+		{"match", gh("v1"), gh("v1"), resPass, "pinned v1 · registered v1"},
+		{"no pin", "", gh("stable"), resPass, "pinned undeclared · registered stable"},
+		{"no registration", gh("v1"), "", resPass, "pinned v1 · registered not registered"},
+		{"differ", gh("v1"), gh("stable"), resProblem, "Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v1, it is registered as mvelosop/vloop@stable" + fix + "mvelosop/vloop@v1"},
+		{"unpinned pin", gh(""), gh("stable"), resProblem, "Claude ignores the vloop marketplace: the user settings say mvelosop/vloop, it is registered as mvelosop/vloop@stable" + fix + "mvelosop/vloop"},
+		{"not github pin", `{"source": "git", "url": "https://example.com/v.git"}`, gh("stable"), resProblem,
+			"Claude ignores the vloop marketplace: the user settings say git https://example.com/v.git, it is registered as mvelosop/vloop@stable — make them agree: claude plugin marketplace remove vloop, then add it from the source the user settings name"},
+	} {
+		e := newDoctorEnv(t)
+		e.pinAndRegister(c.pin, c.reg)
+		e.wantRow(c.name, "marketplace", c.result, c.msg)
+		rows := e.rows()
+		for i, r := range rows {
+			if r.Name == "marketplace" && rows[i-1].Name != "plugin" {
+				t.Errorf("%s: the row follows %q, not plugin", c.name, rows[i-1].Name)
+			}
+		}
+	}
+
+	e := newDoctorEnv(t)
+	e.pinAndRegister(gh("v1"), "")
+	writeIn(t, filepath.Join(e.home, ".claude"), "plugins/known_marketplaces.json", "{")
+	got := marketplaceRow(t, e)
+	if got.Result != resWarning || !strings.HasPrefix(got.Message, "cannot read ~/.claude/plugins/known_marketplaces.json: ") {
+		t.Errorf("unparsable registration: %+v", got)
+	}
+
+	e = newDoctorEnv(t)
+	e.claude(false)
+	if hasRow(e.rows(), "marketplace") {
+		t.Error("marketplace row without claude on PATH")
+	}
+}

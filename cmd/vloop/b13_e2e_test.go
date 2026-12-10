@@ -49,6 +49,10 @@ func b13After(t *testing.T, out string) string {
 	lines := b5Lines(out)
 	for i, l := range lines {
 		if mark, rest, ok := strings.Cut(l, " "); ok && mark != "" && strings.HasPrefix(rest, "plugin") && i+1 < len(lines) {
+			// the marketplace row (B53) sits between the plugin and what follows
+			if _, next, _ := strings.Cut(lines[i+1], " "); strings.HasPrefix(next, "marketplace") && i+2 < len(lines) {
+				return lines[i+2]
+			}
 			return lines[i+1]
 		}
 	}

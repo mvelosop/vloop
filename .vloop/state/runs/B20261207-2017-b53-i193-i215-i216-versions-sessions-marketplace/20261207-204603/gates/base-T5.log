@@ -1,0 +1,11 @@
+FAIL guide
+FAIL commands
+  - guide: concepts.md, "Trying a release candidate": no "vloop self-update --list"
+  - guide: concepts.md, "Trying a release candidate": no "Marketplace \"vloop\" is added but ignored"
+  - guide: concepts.md, "Trying a release candidate": no "claude plugin marketplace add mvelosop/vloop@"
+  - guide: concepts.md, the doctor paragraph: no "`session"
+  - guide: concepts.md, the doctor paragraph: no "session overrides"
+  - guide: concepts.md, the doctor paragraph: no "`marketplace`"
+  - guide: concepts.md, the doctor paragraph: the session rows are not listed before `claude`
+  - guide: concepts.md, the doctor paragraph: the marketplace row is not listed after `plugin`
+  - commands: docs/guide/commands.md does not document --list

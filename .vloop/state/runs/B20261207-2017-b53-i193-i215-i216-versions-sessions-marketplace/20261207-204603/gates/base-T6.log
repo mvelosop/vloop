@@ -1,0 +1,450 @@
+FAIL m1
+FAIL m2
+FAIL l1
+FAIL d1
+FAIL d1-real
+FAIL guide
+FAIL commands
+  - m1: doctor, pin v0.15.0-rc.10, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v0.15.0-rc.10, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, registration stable: 0 marketplace rows, want 1
+  - m1: doctor --json: no marketplace check
+  - m1: doctor, pin v0.15.0-rc.10, registration v0.15.0-rc.10: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, registration v0.15.0-rc.10: 0 marketplace rows, want 1
+  - m1: doctor, no user settings entry, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned undeclared · registered stable"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, no user settings entry, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, pin v0.15.0-rc.10, no registration: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered not registered"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin v0.15.0-rc.10, no registration: 0 marketplace rows, want 1
+  - m1: doctor, pin unpinned, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin unpinned, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, pin from another source, registration stable: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say git https://example.com/vloop.git, it is registered as mvelosop/vloop@stable — make them agree: claude plugin marketplace remove vloop, then add it from the source the user settings name"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, pin from another source, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, the repository declares stable, pin and registration v0.15.0-rc.10: the row after the plugin row is "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 3 warning(s)
+
+  - m1: doctor, the repository declares stable, pin and registration v0.15.0-rc.10: 0 marketplace rows, want 1
+  - m1: doctor, every session on copilot, pin v0.15.0-rc.10, registration stable: the row after the plugin row is "- copilot plugin", want "✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v0.15.0-rc.10, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+- claude no session in use runs on claude
+✗ copilot copilot is not on PATH
+✗ copilot models model.plan opus is a Claude alias; model.work sonnet is a Claude alias; model.gate-review sonnet is a Claude alias; model.review sonnet is a Claude alias; model.verify sonnet is a Claude alias; model.review-brief opus is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.plan is copilot: experimental (docs/guide/configuration.md)
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! agent.gate-review is copilot: experimental (docs/guide/configuration.md)
+! agent.review is copilot: experimental (docs/guide/configuration.md)
+! agent.verify is copilot: experimental (docs/guide/configuration.md)
+! agent.review-brief is copilot: experimental (docs/guide/configuration.md)
+- trust no session in use runs on claude
+✓ gate shell
+- plan
+- branch
+- plugin 0.15.0-rc.10 (user) · no session in use runs on claude
+- copilot plugin
+- gate edits no session in use runs on claude
+- guidelines
+- self-hosting
+doctor: 5 problem(s), 7 warning(s)
+
+  - m1: doctor, every session on copilot, pin v0.15.0-rc.10, registration stable: 0 marketplace rows, want 1
+  - m1: doctor, known_marketplaces.json holding {: line "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json", want "! marketplace cannot read ~/.claude/plugins/known_marketplaces.json: "<reason>""
+  - m2: P1.3 re-register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace registered again at v0.15.0-rc.10 (was stable)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+  - m2: P1.3 re-register: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  plugin update vloop@vloop --scope project
+  - m2: P1.3 re-register: the registration is at "stable" after the run
+  - m2: P1.3 add does not register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+! plugin claude: the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.3 add does not register: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: P1.3 add does not register --json: claude entry {Agent:claude Scope:project Result:updated Message: Ref:v0.15.0-rc.10}, want result failed, message "the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10", ref v0.15.0-rc.10
+  - m2: P1.3 add does not register --json: unexpected call "plugin marketplace update vloop"
+  - m2: P1.3 add does not register --json: unexpected call "plugin update vloop@vloop --scope project"
+  - m2: P1.3 add fails: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+! plugin claude: cannot register the marketplace at v0.15.0-rc.10: network down — Claude ignores it, plugin not updated; run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.3 add fails: calls
+  plugin list --json
+  plugin marketplace update vloop
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: P1.3 add fails --json: claude entry {Agent:claude Scope:project Result:updated Message: Ref:v0.15.0-rc.10}, want result failed, message "cannot register the marketplace at v0.15.0-rc.10: network down — Claude ignores it, plugin not updated; run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10", ref v0.15.0-rc.10
+  - m2: P1.3 add fails --json: unexpected call "plugin marketplace update vloop"
+  - m2: P1.3 add fails --json: unexpected call "plugin update vloop@vloop --scope project"
+  - m2: P1.4 add does not register: stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace pinned to v0.15.0-rc.10 (was stable)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+want
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude: marketplace pinned to v0.15.0-rc.10 (was stable)
+! plugin claude: the marketplace is still registered at stable, not v0.15.0-rc.10 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+
+  - m2: P1.4 add does not register: calls
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  plugin update vloop@vloop --scope project
+want
+  plugin list --json
+  plugin marketplace add mvelosop/vloop@v0.15.0-rc.10
+  - m2: unreadable registration: exit 0, stdout
+vloop v0.15.0-rc.10 is up to date (newest on the rc channel: v0.15.0-rc.10)
+plugin claude (project): updated
+next: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository
+
+  - l1: --list: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned v0.15.0-rc.9 · registered stable
+copilot marketplace: pinned v0.15.0-rc.9
+
+  - l1: --list: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list: go: calls
+  
+want
+  list -m -json -versions github.com/mvelosop/vloop
+  - l1: --list --json: exit 2, stderr "vloop: unknown flag: --list\n"
+  - l1: --list --json: stdout is not one line:
+
+  - l1: --list --json: unexpected end of JSON input
+
+  - l1: --list --json: the document does not validate against self-update-list/v1
+  - l1: --list --json: go: calls
+  
+want
+  list -m -json -versions github.com/mvelosop/vloop
+  - l1: vloop schema list does not list self-update-list/v1:
+brief-review/v1
+copilot-models/v1
+defect/v1
+export/v1
+gate-ruling/v1
+gate-verdict/v1
+gate-verdict/v2
+install/v1
+intervention/v1
+intervention/v2
+iteration/v1
+iteration/v2
+iteration/v3
+metrics/v1
+metrics/v2
+metrics/v3
+metrics/v4
+proposal/v1
+request-ruling/v1
+self-update/v1
+session/v1
+session/v2
+session/v3
+session/v4
+session/v5
+state/v1
+state/v2
+verdict/v1
+verify/v1
+verify/v2
+
+  - l1: --list running rc.10: exit 2, stdout
+
+  - l1: --list from a checkout build: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list from a checkout build: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned undeclared · registered not registered
+
+  - l1: --list from a checkout build: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list, nothing declared: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, nothing declared: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+claude marketplace: pinned undeclared · registered not registered
+
+  - l1: --list, nothing declared: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list --json, nothing declared: marketplaces [] (unexpected end of JSON input)
+  - l1: --list, no agent on PATH: exit 2, want 0 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, no agent on PATH: stdout
+
+want
+v0.15.0-rc.10  candidate  channel rc
+v0.15.0-rc.9   candidate  running
+v0.14.0        release    channel stable
+v0.13.0        release
+
+  - l1: --list, no agent on PATH: stderr "vloop: unknown flag: --list\n", want ""
+  - l1: --list --json, no agent: unexpected end of JSON input
+  - l1: --list, unreadable settings: exit 2, stdout
+
+  - l1: self-update --list --check: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: self-update --list --channel rc: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: self-update --list --version v0.14.0: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: --list --check without go: stderr "vloop: unknown flag: --list\n", want "vloop: --list cannot be used with --check, --channel or --version\n"
+  - l1: --list without go: exit 2, stderr "vloop: unknown flag: --list\n"
+  - l1: --list, go list fails: exit 2, want 1 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, go list fails: stderr "vloop: unknown flag: --list\n", want "vloop: cannot list the versions: proxy unreachable\n"
+  - l1: --list, no versions: exit 2, want 1 (stdout "", stderr "vloop: unknown flag: --list\n")
+  - l1: --list, no versions: stderr "vloop: unknown flag: --list\n", want "vloop: cannot list the versions: go list returned no versions\n"
+  - d1: doctor, the worked example: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor --json: session checks
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, with records to skip: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, the plan complete: session rows
+
+want
+✓ session plan claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-01 · effort not set (default)
+✓ session work claude (default) · model opus (file) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) → claude-opus-5-5, seen 2026-11-20 · effort not set (default)
+  - d1: doctor, no records: session rows
+
+want
+✓ session plan claude (default) · model opus (default) · effort high (local)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model opus (file) · effort not set (default)
+✓ session review claude (default) · model haiku (env) · effort not set (default)
+- session second-review off: run.second-review = off
+- session verify off: run.verify = false
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ session overrides T2 model.work = sonnet · T2 effort.work = high
+  - d1: doctor, a Copilot kind: no row "✓ session work copilot (file) · model mai-code-2 (file) · effort not set (default)" in
+✓ vloop 0.15.0-rc.10
+✗ git user.name and user.email not set
+! install not initialized — run vloop init
+✓ config
+✗ checks no [[check]] is configured — a run needs at least one; see docs/guide/configuration.md
+✗ claude claude is not on PATH
+✗ copilot copilot is not on PATH
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+- plugin
+- copilot plugin
+- gate edits
+- guidelines
+- self-hosting
+doctor: 5 problem(s), 3 warning(s)
+
+  - d1-real: vloop -C <this repository> doctor: no row starting "✓ session work claude (default) · model sonnet (default) → claude-sonnet-5-5, seen 2026-12-06 · effort " in
+✓ vloop 0.0.0 (commit gate)
+✗ git user.name and user.email not set
+! install set up by vloop 0.15.0-rc.10, this binary is 0.0.0 — run vloop upgrade
+✓ config
+✓ platforms macos, windows
+✗ claude claude is not on PATH
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+✓ plan
+✓ branch
+- plugin
+- gate edits
+✓ guidelines 2 rule(s)
+✓ self-hosting
+doctor: 2 problem(s), 2 warning(s)
+
+  - guide: concepts.md, "Trying a release candidate": no "vloop self-update --list"
+  - guide: concepts.md, "Trying a release candidate": no "Marketplace \"vloop\" is added but ignored"
+  - guide: concepts.md, "Trying a release candidate": no "claude plugin marketplace add mvelosop/vloop@"
+  - guide: concepts.md, the doctor paragraph: no "`session"
+  - guide: concepts.md, the doctor paragraph: no "session overrides"
+  - guide: concepts.md, the doctor paragraph: no "`marketplace`"
+  - guide: concepts.md, the doctor paragraph: the session rows are not listed before `claude`
+  - guide: concepts.md, the doctor paragraph: the marketplace row is not listed after `plugin`
+  - commands: docs/guide/commands.md does not document --list

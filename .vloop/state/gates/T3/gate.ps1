@@ -1,4 +1,5 @@
-# T3 - E2: vloop task resume (--note, --decline, its refusals), the
-# intervention it records, vloop task reset, and the fences that deny it.
-. (Join-Path $PSScriptRoot "../T1/harness.ps1")
-Invoke-B52Gate @("resume-dispute", "resume-errors", "reset", "fence")
+# T3 - L1: vloop self-update --list and the self-update-list/v1 schema, on the
+# worked example's L1 lines, the document validating, no file written and no
+# agent called; and docs/guide/commands.md regenerated.
+. (Join-Path $PSScriptRoot "harness.ps1")
+Invoke-B53Gate @("l1", "commands")

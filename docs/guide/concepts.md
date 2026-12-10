@@ -315,6 +315,16 @@ Nothing stores the channel: a machine is on `rc` while its vloop is a candidate.
   already added, install the plugin and run `vloop self-update`. A stable vloop
   with a candidate's plugin makes `vloop doctor` warn about the mismatch; `vloop
   run` is unaffected, since its sessions use the plugin inside the binary.
+- **Three things name the marketplace:** the user settings pin that `vloop
+  self-update` writes, the repository's `stable` declaration (in
+  `.claude/settings.json`), and Claude's own registration of the marketplace.
+  Claude registers it once per user, and ignores that registration in every
+  repository when it differs from the user settings entry; `/plugin` then shows
+  `Marketplace "vloop" is added but ignored`. `vloop doctor`'s `marketplace` row
+  reports it, and `vloop self-update` repairs it, re-registering the marketplace
+  at the installed version's tag. By hand, `claude plugin marketplace add
+  mvelosop/vloop@<tag>` fixes it. `vloop self-update --list` shows the versions
+  each channel offers.
 
 ## What is redacted
 
@@ -500,9 +510,12 @@ This is preferred over `$PROFILE`, which reaches PowerShell only.
 (the binary's version, and for a build that is neither a release nor a candidate
 also its commit or module), then git, the install stamp, the config,
 `config.local` (when `.vloop/config.local.toml` exists), the `[[check]]` entries
-(`checks`), `claude`, workspace trust, the gate shell, the plan, the branch, the
+(`checks`), the `session <kind>` rows (each session kind's agent, model and
+effort, with where each comes from) and `session overrides` (the overrides in
+effect), `claude`, workspace trust, the gate shell, the plan, the branch, the
 `plugin` row (a warning when no vloop plugin is installed for this repository or
-per user), a `copilot plugin` row (the same for Copilot CLI), `gate edits` (a
+per user), the `marketplace` row (Claude's registration of the vloop marketplace,
+a warning when Claude ignores it), a `copilot plugin` row (the same for Copilot CLI), `gate edits` (a
 warning, with the rule to add, unless the operator's settings let a session edit
 `.vloop/state/gates/`), the scoped `stacks` (printed only when `metrics.stacks`
 has scoped entries) and `self-hosting`. A passing plugin row shows the plugin's

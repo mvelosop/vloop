@@ -50,13 +50,19 @@ type selfUpdateDocument struct {
 }
 
 func newSelfUpdate(b Build, g *Globals) *cobra.Command {
-	var check bool
+	var check, list bool
 	var channel, version string
 	cmd := &cobra.Command{
-		Use:   "self-update [--check] [--channel <c>] [--version <v>]",
+		Use:   "self-update [--check] [--channel <c>] [--version <v>] | --list",
 		Short: "Update the vloop binary and installed plugins",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			if list {
+				if cmd.Flags().Changed("check") || cmd.Flags().Changed("channel") || cmd.Flags().Changed("version") {
+					return Usage(errors.New("--list cannot be used with --check, --channel or --version"))
+				}
+				return runSelfUpdateList(b, g, cmd.OutOrStdout())
+			}
 			opts := selfUpdateOptions{
 				check:      check,
 				explicit:   cmd.Flags().Changed("version"),
@@ -70,6 +76,7 @@ func newSelfUpdate(b Build, g *Globals) *cobra.Command {
 	cmd.Flags().BoolVar(&check, "check", false, "report whether an update is available without installing")
 	cmd.Flags().StringVar(&channel, "channel", "", "follow the `channel` stable (releases) or rc (candidates too); default: the running vloop's")
 	cmd.Flags().StringVar(&version, "version", "", "install the exact `version` instead of following a channel")
+	cmd.Flags().BoolVar(&list, "list", false, "list the installable versions, the channels' targets and each agent's marketplace pin; installs nothing")
 	return cmd
 }
 
@@ -317,7 +324,7 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 		return updateSelfUpdateClaudeSteps(tool, found, true, "", out, jsonOutput)
 	}
 	if state.exists && state.pinned && state.ref == tag {
-		return updateSelfUpdateClaudeSteps(tool, found, true, tag, out, jsonOutput)
+		return updateSelfUpdateClaudeRegistered(tool, found, tag, out, jsonOutput)
 	}
 
 	old := pinOld(state)
@@ -335,6 +342,13 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 		line := fmt.Sprintf("plugin claude: marketplace pinned to %s (was %s)", tag, old)
 		if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 			return nil, false, err
+		}
+		reg, ok, err := readRegistration(tag, out, jsonOutput)
+		if err != nil {
+			return nil, false, err
+		}
+		if !ok {
+			return stillRegistered(reg, tag, out, jsonOutput)
 		}
 		return updateSelfUpdateClaudeSteps(tool, found, false, tag, out, jsonOutput)
 	}
@@ -361,6 +375,71 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: ref}
 	err = reportSelfUpdatePlugin(out, jsonOutput, line)
 	return []selfUpdatePlugin{result}, false, err
+}
+
+// registrationInStep reports whether Claude's registration is github
+// mvelosop/vloop at tag.
+func registrationInStep(reg marketplaceSource, tag string) bool {
+	return reg.isVloopGithub() && reg.ref == tag
+}
+
+// readRegistration reads Claude's registration (M2). ok is false only when it
+// was read and is not in step; a registration that cannot be read is reported
+// and counts as in step.
+func readRegistration(tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) (marketplaceSource, bool, error) {
+	file, err := claudeRegistrationPath()
+	if err == nil {
+		var reg marketplaceSource
+		reg, err = readMarketplaceSource(file, "")
+		if err == nil {
+			return reg, registrationInStep(reg, tag), nil
+		}
+	}
+	shownFile := "~/.claude/plugins/known_marketplaces.json"
+	if file != "" {
+		shownFile = displaySelfUpdatePath(file)
+	}
+	line := fmt.Sprintf("! plugin claude: cannot read %s: %s — the registration is not checked", shownFile, pinFileReason(err))
+	return marketplaceSource{}, true, reportSelfUpdatePlugin(out, jsonOutput, line)
+}
+
+// stillRegistered reports a registration that is not at tag after the add.
+func stillRegistered(reg marketplaceSource, tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+	message := fmt.Sprintf("the marketplace is still registered at %s, not %s — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add %s@%s", reg.shown("not registered"), tag, pinRepo, tag)
+	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: tag}
+	err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin claude: "+message)
+	return []selfUpdatePlugin{result}, false, err
+}
+
+// updateSelfUpdateClaudeRegistered is P1.3 with M2: the settings are at tag,
+// so Claude's registration is checked and re-made when it differs.
+func updateSelfUpdateClaudeRegistered(tool string, found []claudePluginEntry, tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+	reg, ok, err := readRegistration(tag, out, jsonOutput)
+	if err != nil {
+		return nil, false, err
+	}
+	if ok {
+		return updateSelfUpdateClaudeSteps(tool, found, true, tag, out, jsonOutput)
+	}
+	raw, addErr := exec.Command(tool, "plugin", "marketplace", "add", pinRepo+"@"+tag).CombinedOutput()
+	if addErr != nil {
+		message := fmt.Sprintf("cannot register the marketplace at %s: %s — Claude ignores it, plugin not updated; run claude plugin marketplace add %s@%s", tag, pinFailureMessage(raw, addErr), pinRepo, tag)
+		result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: tag}
+		err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin claude: "+message)
+		return []selfUpdatePlugin{result}, false, err
+	}
+	back, ok, err := readRegistration(tag, out, jsonOutput)
+	if err != nil {
+		return nil, false, err
+	}
+	if !ok {
+		return stillRegistered(back, tag, out, jsonOutput)
+	}
+	line := fmt.Sprintf("plugin claude: marketplace registered again at %s (was %s)", tag, reg.shown("not registered"))
+	if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
+		return nil, false, err
+	}
+	return updateSelfUpdateClaudeSteps(tool, found, false, tag, out, jsonOutput)
 }
 
 // oldRef is the ref the marketplace entry carried before the run, "" if none.

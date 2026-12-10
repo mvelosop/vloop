@@ -1,0 +1,34 @@
+ok  	github.com/mvelosop/vloop	(cached)
+ok  	github.com/mvelosop/vloop/cmd/gendocs	(cached)
+--- FAIL: TestSelfUpdateWorkedExampleIntegration (1.48s)
+    b44_selfupdate_e2e_test.go:148: got code=0 out="installing vloop v0.15.0 (from v0.14.0)…\ninstalled vloop v0.15.0 at ~/go/bin\nplugin claude: marketplace pinned to v0.15.0 (was undeclared)\n! plugin claude: the marketplace is still registered at not registered, not v0.15.0 — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add mvelosop/vloop@v0.15.0\nnext: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository\n" err=""
+        want code=0 out="installing vloop v0.15.0 (from v0.14.0)…\ninstalled vloop v0.15.0 at ~/go/bin\nplugin claude: marketplace pinned to v0.15.0 (was undeclared)\nplugin claude (user): updated\nnext: vloop upgrade in each repository that uses vloop, and vloop self-update there for a plugin installed for that repository\n" err=""
+FAIL
+FAIL	github.com/mvelosop/vloop/cmd/vloop	249.992s
+ok  	github.com/mvelosop/vloop/internal/brief	(cached)
+ok  	github.com/mvelosop/vloop/internal/budget	(cached)
+ok  	github.com/mvelosop/vloop/internal/classify	(cached)
+ok  	github.com/mvelosop/vloop/internal/cli	296.905s
+ok  	github.com/mvelosop/vloop/internal/closing	(cached)
+ok  	github.com/mvelosop/vloop/internal/config	(cached)
+?   	github.com/mvelosop/vloop/internal/copilot	[no test files]
+ok  	github.com/mvelosop/vloop/internal/defect	(cached)
+ok  	github.com/mvelosop/vloop/internal/detect	(cached)
+ok  	github.com/mvelosop/vloop/internal/driver	(cached)
+ok  	github.com/mvelosop/vloop/internal/fence	(cached)
+ok  	github.com/mvelosop/vloop/internal/frontmatter	(cached)
+ok  	github.com/mvelosop/vloop/internal/gitcfg	(cached)
+ok  	github.com/mvelosop/vloop/internal/gitrun	(cached)
+ok  	github.com/mvelosop/vloop/internal/install	(cached)
+ok  	github.com/mvelosop/vloop/internal/intervention	(cached)
+ok  	github.com/mvelosop/vloop/internal/metrics	(cached)
+ok  	github.com/mvelosop/vloop/internal/runs	(cached)
+ok  	github.com/mvelosop/vloop/internal/schema	(cached)
+ok  	github.com/mvelosop/vloop/internal/state	(cached)
+ok  	github.com/mvelosop/vloop/tools/agent-eval	(cached)
+?   	github.com/mvelosop/vloop/tools/check	[no test files]
+ok  	github.com/mvelosop/vloop/tools/copilot-acceptance/kit	(cached)
+ok  	github.com/mvelosop/vloop/tools/release	(cached)
+FAIL
+check: test failed: exit status 1
+exit status 1

@@ -1,0 +1,80 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief",
+  "verdict": "FIX",
+  "findings": [
+    {
+      "kind": "runnability",
+      "section": "Shape (tasks 3 and 5); G1",
+      "summary": "Task 3 adds the --list flag, but docs/guide/commands.md is only regenerated in task 5. Two tests in the [[check]] (go test ./...) fail as soon as the flag exists, so the check is red after task 3 and task 3 can never pass.",
+      "evidence": "internal/cli/commands_doc_test.go:14 TestCommandsReferenceIsCurrent compares docs/guide/commands.md with the binary (\"out of date: run go generate ./...\"); internal/cli/guide_test.go:148 TestGuideCommandsNamesEveryCommandAndFlag fails on any flag that commands.md does not contain. commands.md:407 has `vloop self-update [--check] [--channel <c>] [--version <v>]`. .vloop/config.toml's only [[check]] is `go run ./tools/check` on paths **.",
+      "fix": "Task 3 regenerates docs/guide/commands.md (go generate ./...) in the same task. G1 then only checks that it is current, and its 'regenerated from the binary' bullet moves to task 3."
+    },
+    {
+      "kind": "runnability",
+      "section": "Constraints (No task may weaken a check); M2.2",
+      "summary": "After M2, every existing test where the pin moves and the add succeeds reads back 'not registered', because the current fakes' add writes no registration. Those tests then get the 'still registered' line and no update. The constraint lists only B48's 'already at the tag' tests as changeable, so a reviewer may reject the fake changes these other tests also need.",
+      "evidence": "internal/cli/selfupdate_test.go:129-145: the fake `plugin marketplace add` exits 0 and writes nothing. cmd/vloop/b44_selfupdate_e2e_test.go:91: the add case does nothing. Successful pinned-to expectations are at selfupdate_test.go:1164, 1204, 1746 and b44_selfupdate_e2e_test.go:165.",
+      "fix": "Extend the constraint: every existing fake claude whose `marketplace add` succeeds (internal/cli/selfupdate_test.go, cmd/vloop/b44_selfupdate_e2e_test.go, and any candidate/plugin_ref test that reaches P1.4) writes the registration at the added ref, as the worked example's fake does. Their expected output and calls stay as they are."
+    },
+    {
+      "kind": "runnability",
+      "section": "Worked example, D1 Real-data check; Violations",
+      "summary": "As written, the real-data check runs the full `vloop doctor` in this repository. That calls the real `claude plugin list --json` and reads the real ~/.claude (trust, settings, and now known_marketplaces.json), which the violations list forbids. Its exit code and other rows also depend on the operator's machine: an operator in #216's state gets exit 1 from M1.",
+      "evidence": "internal/cli/doctor.go:100-205 runDoctor always runs the claude/trust/plugin rows. doctor.go:864 reads ~/.claude.json. Violations: 'A test that reads or writes the real ~/.claude ... or a real agent'.",
+      "fix": "State that the real-data check is a Go test. It runs the session rows against the repository root (or `vloop doctor` with HOME, USERPROFILE and CLAUDE_CONFIG_DIR in a temp dir and no claude on PATH), compares only the `session work` row, ignores the exit code, and computes the id and date from .vloop/state/**/sessions/*.json."
+    },
+    {
+      "kind": "consistency",
+      "section": "D1.2 (the model id)",
+      "summary": "The rule picks 'the newest by ended' and says a record 'that cannot be read' shows nothing. It does not say what happens to records without `ended`, and an unreadable record could be read as suppressing the id for every row.",
+      "evidence": "Of this repository's 1,047 records under .vloop/state/**/sessions/, 199 (older session schema, e.g. .vloop/state/runs/B20261002-2135-vloop-v1-security/20261003-121705/sessions/003-work.json) carry `started` but no `ended`.",
+      "fix": "Pin it: records without `ended`, and records that cannot be read or parsed, are skipped. The id is shown from the newest remaining match, and nothing is shown when no match remains."
+    },
+    {
+      "kind": "consistency",
+      "section": "M2.4 and M2.5 (--json)",
+      "summary": "M2.5 says each `!` case is a plugin entry with result `failed`. M2.4 (the registration cannot be read) is a `!` line followed by B48's path, which updates the plugin. It is not settled whether --json then carries a `failed` claude entry next to the `updated` ones. The worked example pins only the 'network down' case.",
+      "evidence": "Brief lines 263-269; the worked example's M2 JSON paragraph covers only 'network down'.",
+      "fix": "Choose and write down one option. Recommended: M2.4 adds no entry (it is a notice, like the `pinned to` line) and the entries are the updates'. Otherwise, pin its entry's `message` and `ref`."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example M1 and M2 ('{' cases)",
+      "summary": "The expected `~/.claude/plugins/known_marketplaces.json` only appears when CLAUDE_CONFIG_DIR is <HOME>/.claude. The fixture text says only that it 'points inside' the temp dir. The `<reason>` value is left unpinned.",
+      "evidence": "Brief lines 319-321 and 378-379, 420-421. The existing convention is internal/cli/selfupdate_test.go:969 `CLAUDE_CONFIG_DIR = <home>/.claude`. Go's json.Unmarshal of `{` returns `unexpected end of JSON input`.",
+      "fix": "State that the fixtures set CLAUDE_CONFIG_DIR to <HOME>/.claude, and write the reason literally: `unexpected end of JSON input`."
+    },
+    {
+      "kind": "runnability",
+      "section": "Constraints (No test touches ... the real user settings)",
+      "summary": "The shared doctor test harness sets HOME and USERPROFILE, but it does not set CLAUDE_CONFIG_DIR or clear the VLOOP_AGENT_*/VLOOP_MODEL_*/VLOOP_EFFORT_* variables. If a developer has CLAUDE_CONFIG_DIR set, the new M1 row makes every existing doctor test read their real registration. Any such VLOOP_* variable changes the new session rows' sources.",
+      "evidence": "internal/cli/doctor_test.go:48-67 newDoctorEnv clears only GIT_*, VLOOP_SHELL, VLOOP_LANGUAGE, VLOOP_METRICS_STACKS and the tokens. It is used by 12 test files.",
+      "fix": "Name it in the constraint: newDoctorEnv sets CLAUDE_CONFIG_DIR to <home>/.claude and clears VLOOP_AGENT_*, VLOOP_MODEL_* and VLOOP_EFFORT_* for every key in config.Keys."
+    },
+    {
+      "kind": "consistency",
+      "section": "L1.1 (flags)",
+      "summary": "It is not said which refusal wins for `--list --check` when go is not on PATH: today's go check (exit 1) runs before the flag checks, but L1.1 lists the usage error (exit 2) first.",
+      "evidence": "internal/cli/selfupdate.go:89-103: LookPath(\"go\") runs before the --channel/--version usage errors.",
+      "fix": "Add one sentence. Recommended: the usage error comes first, since flag combinations are judged before the environment."
+    }
+  ],
+  "decisions": [
+    "L1 is a --list flag on self-update, not a vloop versions command or extra --check lines (operator-decided).",
+    "D1's model id comes from this repository's session records, from any kind with the same agent and model, and is shown only when it differs from the alias.",
+    "D1's rows are passes, never warnings; the existing Copilot-model and run.second-review: warnings stay where they are.",
+    "D1 and M1 are in the bare doctor only, not in the run's preflight. Agreed: the run is unaffected by an ignored marketplace.",
+    "M1 and M2 read Claude's private file <config dir>/plugins/known_marketplaces.json rather than the CLI, because the CLI omits ignored marketplaces. The format is pinned only by the 2026-12-07 measurement; a Claude update could change it silently.",
+    "M1 is a problem (doctor exit 1) whichever agent the sessions use. A Copilot-only operator who has claude installed will see doctor fail; acceptable, since Claude is broken in every repository in that state.",
+    "M1 ignores managed settings and the repository's .claude/settings.json declaration.",
+    "M2 re-registers with marketplace add only, never remove + reinstall, and runs no marketplace update after it.",
+    "M2's --json `message` is the whole text after `! plugin claude: `, including the advice. B48's entries carry only the reason or `<line>`. This is not listed under 'Decided here'; worth a conscious yes.",
+    "L1 runs on a checkout build (current is then `(devel)` or a pseudo-version, with no `running` mark), and its channel targets are computed from the one -versions list.",
+    "Copilot gets no M1/M2; only its pin is shown in --list.",
+    "`session overrides` lists only tasks that are not done, in a plan that is not complete (planning, running, halted, blocked and stalled plans included)."
+  ],
+  "checked": "facts (selfupdate.go/selfupdate_pin.go functions and B48's P1 steps, doctor row order and n/a convention, config.Keys defaults and Source words, run.verify/run.second-review values, VLOOP_* naming, task model/effort {work,review} in state/v2, plan/task status enums, session record fields and the measured alias→id, schemas/ and schema-list tests, concepts.md sections, domain P-6/P-8/C-1..C-4); consistency (worked-example L1 padding computed, D1 example values recomputed from its table, M1/M2 messages vs contract); rules (CLAUDE.md, guidelines, P-8); runnability (task order against the go [[check]], existing tests and fakes the change touches); vloop brief check: ok, 0 warnings",
+  "header": "Reviewed 2026-12-07: FIX, 8 findings"
+}
+
