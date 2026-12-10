@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
   "base": "d04fa5013118d7e5344af97aa5f2ffd51d730424",
   "branch": "B20261210-2129-b54-i216-marketplace-levels",
-  "status": "running",
+  "status": "complete",
   "iteration": 5,
   "created": "2026-12-10T21:45:26Z",
-  "updated": "2026-12-10T22:50:58Z",
+  "updated": "2026-12-10T22:57:12Z",
   "shell": "pwsh",
   "checks": [
     {

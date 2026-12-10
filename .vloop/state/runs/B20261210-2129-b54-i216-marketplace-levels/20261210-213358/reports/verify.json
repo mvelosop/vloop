@@ -1,0 +1,16 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "surface",
+      "claim": "docs/guide/concepts.md:529-530: \"the `marketplace` row (Claude's registration of the vloop marketplace, a warning when Claude ignores it), a `copilot plugin` row (the same for Copilot CLI), `gate edits`\"",
+      "observed": "The list of doctor's rows has no `copilot marketplace` row, which doctor now prints right after `copilot plugin`. It also describes the `marketplace` row as the registration alone, though it now prints `user <pin> · project <declaration> · registered <registration>`, and calls an ignored marketplace a warning, though doctor prints it as a problem with exit 1 (`✗ marketplace Claude ignores the vloop marketplace: …`). The bullet at lines 318-340 of the same file says the new behaviour.",
+      "where": "brief M3 and C2; docs/guide/concepts.md:529-530; vloop doctor with the registration at stable and the user settings at v0.15.0-rc.10"
+    }
+  ],
+  "not_run": [],
+  "checked": { "example_lines": 14, "sentences": 22, "surfaces": 8 },
+  "notes": "The worked example ran against a binary built from this tree, with stub claude, copilot and gh scripts and with HOME and CLAUDE_CONFIG_DIR inside .vloop/tmp; no real agent or user settings were used. In the copilot cases, doctor's exit code and totals also include problems from the stub environment (Copilot login, models), so only the rows the brief gives were compared. That the run preflight's plugin row is unchanged was checked by reading the code, not by running vloop run. The wrong word \"warning\" in the finding may predate this run."
+}
+

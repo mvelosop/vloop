@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/5 done** · iteration 5
+**Status:** complete · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:50:58Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:57:12Z
 
 ## Progress
 
