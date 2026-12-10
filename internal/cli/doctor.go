@@ -186,8 +186,10 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	if copilotRow && runBrief == nil {
 		if copilotBad {
 			add("copilot plugin", resNA, "")
+			add("copilot marketplace", resNA, "")
 		} else {
 			add(doctorCopilotPlugin(b, root))
+			add(doctorCopilotMarketplace(root))
 		}
 	}
 	// an installed copilot that no session in use runs on shows its plugin too;
@@ -195,6 +197,7 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 	if cerr == nil && !copilotRow && runBrief == nil {
 		if v := unusedCopilotPlugin(root); v != "" {
 			add("copilot plugin", resNA, v+" · "+copilotNotInUse)
+			add(doctorCopilotMarketplace(root))
 		}
 	}
 	if !claudeUsed {

@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The bare doctor's plugin row is now a problem when the entry in effect carries errors, naming the ignored marketplace on marketplace-not-found and otherwise quoting the first error; the preflight and n/a plugin rows are unchanged.
 - **Files:** internal/cli/doctor.go, internal/cli/doctor_test.go
 - **Notes for next iteration:** doctorPlugin takes a loadErrors flag, true only for the bare doctor. No earlier test needed a change: no existing stub entry carries errors. New test: TestDoctorPluginLoadErrors.
+
+## T3 — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The bare doctor now prints a copilot marketplace row right after the copilot plugin row: Copilot's user pin and the project declaration, n/a when the plugin row is n/a without a version, a warning for an unreadable file, never a problem.
+- **Files:** internal/cli/doctor.go, internal/cli/marketplace_registration.go, internal/cli/marketplace_registration_test.go
+- **Notes for next iteration:** Row is doctorCopilotMarketplace in internal/cli/marketplace_registration.go; no existing test expectation needed changing. go test ./internal/cli ./cmd/vloop passed with VLOOP_PLAN_SHA256 unset; the two packages take about 5 minutes each.

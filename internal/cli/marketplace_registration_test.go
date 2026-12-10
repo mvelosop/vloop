@@ -166,3 +166,68 @@ func TestDoctorMarketplaceRowProjectDeclaration(t *testing.T) {
 		t.Errorf("unreadable registration and declaration: %+v", got)
 	}
 }
+
+// rowAfterCopilotPlugin is the row that follows the copilot plugin row.
+func rowAfterCopilotPlugin(t *testing.T, e *doctorEnv) doctorCheck {
+	t.Helper()
+	rows := e.rows()
+	for i, r := range rows {
+		if r.Name == "copilot plugin" && i+1 < len(rows) {
+			return rows[i+1]
+		}
+	}
+	t.Fatalf("no row after a copilot plugin row: %v", rows)
+	return doctorCheck{}
+}
+
+func TestDoctorCopilotMarketplaceRow(t *testing.T) {
+	const bad = "unexpected end of JSON input"
+	gh := func(ref string) string {
+		return `{"extraKnownMarketplaces":{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"` + ref + `"}}}}`
+	}
+	for _, c := range []struct {
+		name, pin, project, result, msg string
+	}{
+		{"both", gh("v1"), gh("stable"), resPass, "user v1 · project stable"},
+		{"no entry", `{}`, gh("stable"), resPass, "user undeclared · project stable"},
+		{"no files", "", "", resPass, "user undeclared · project undeclared"},
+		{"bad pin", "{", gh("stable"), resWarning, "cannot read ~/.copilot/settings.json: " + bad},
+		{"bad declaration", gh("v1"), "{", resWarning, "cannot read .claude/settings.json: " + bad},
+		{"both bad", "{", "{", resWarning, "cannot read ~/.copilot/settings.json: " + bad},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			e := newDoctorEnv(t)
+			e.copilotList("["+copilotEntry("0.1.0")+"]", "")
+			if c.pin != "" {
+				writeIn(t, filepath.Join(e.home, ".copilot"), "settings.json", c.pin)
+			}
+			os.Remove(filepath.Join(e.repo, ".claude", "settings.json"))
+			if c.project != "" {
+				e.write(".claude/settings.json", c.project)
+			}
+			want := doctorCheck{"copilot marketplace", c.result, c.msg}
+			if got := rowAfterCopilotPlugin(t, e); got != want {
+				t.Errorf("in use: %+v, want %+v", got, want)
+			}
+			// installed but no session in use runs on it
+			e.write(".vloop/config.toml", doctorCheckConfig)
+			if got := rowAfterCopilotPlugin(t, e); got != want {
+				t.Errorf("not in use: %+v, want %+v", got, want)
+			}
+		})
+	}
+}
+
+func TestDoctorCopilotMarketplaceRowNA(t *testing.T) {
+	e := newDoctorEnv(t)
+	e.copilotList("[]", "")
+	os.Remove(filepath.Join(e.stub, "copilot"))
+	want := doctorCheck{"copilot marketplace", resNA, ""}
+	if got := rowAfterCopilotPlugin(t, e); got != want {
+		t.Errorf("copilot cannot be run: %+v", got)
+	}
+	e.write(".vloop/config.toml", doctorCheckConfig)
+	if rows := e.rows(); hasRow(rows, "copilot marketplace") {
+		t.Errorf("a copilot marketplace row without a copilot plugin row: %v", rows)
+	}
+}

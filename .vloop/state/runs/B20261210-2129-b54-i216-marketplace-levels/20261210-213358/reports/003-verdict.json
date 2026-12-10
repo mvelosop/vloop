@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "A `copilot marketplace` row follows the `copilot plugin` row immediately whenever doctor prints that row, and is not printed otherwise.",
+      "met": true,
+      "evidence": "internal/cli/doctor.go: doctorCopilotMarketplace is added directly after each of the three places that add the copilot plugin row (bad copilot, in use, not in use) and nowhere else; rowAfterCopilotPlugin tests the position in use and not in use, and TestDoctorCopilotMarketplaceRowNA the absence."
+    },
+    {
+      "criterion": "It is n/a (`- copilot marketplace`, no text) when the copilot plugin row is n/a without a version, as when copilot cannot be run.",
+      "met": true,
+      "evidence": "doctor.go copilotBad branch adds copilot marketplace as resNA with an empty message, the only path where the plugin row is n/a without a version (doctorCopilotPlugin returns only pass or warning); TestDoctorCopilotMarketplaceRowNA removes the copilot stub."
+    },
+    {
+      "criterion": "Otherwise, including when the copilot plugin row is n/a with a version (copilot installed, no session in use runs on it), it passes as exactly `user <Copilot pin shown> · project <declaration shown>`, the Copilot pin being extraKnownMarketplaces.vloop.source in copilotSettingsPath's file; a missing file or entry shows `undeclared`.",
+      "met": true,
+      "evidence": "marketplace_registration.go doctorCopilotMarketplace reads extraKnownMarketplaces from copilotSettingsPath and passes 'user ... · project ...' with shown(\"undeclared\"); the unused path adds it too; tests 'both', 'no entry', 'no files'."
+    },
+    {
+      "criterion": "A file that cannot be read or parsed gives the warning `cannot read <file>: <reason>`, <file> being `~/.copilot/settings.json` or `.claude/settings.json`, <reason> as in M3; Copilot's settings are read first and named when both fail.",
+      "met": true,
+      "evidence": "doctorCopilotMarketplace reads the Copilot settings first, then the declaration, with pinFileReason; tests 'bad pin', 'bad declaration', 'both bad' assert the exact texts, including ~/.copilot/settings.json."
+    },
+    {
+      "criterion": "The row is never a problem; a difference between the two levels is neither a warning nor a problem. It writes no file, starts no session and runs no copilot command doctor does not run today; it does not check folder trust.",
+      "met": true,
+      "evidence": "The function returns only pass or warning, compares nothing, and only calls two file reads; the diff adds no command, write, session or trust check."
+    },
+    {
+      "criterion": "Committed tests the go check runs cover the pass, the undeclared, the n/a, both warnings and the position; a task that adds the row and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted.",
+      "met": true,
+      "evidence": "TestDoctorCopilotMarketplaceRow and TestDoctorCopilotMarketplaceRowNA are in internal/cli and the go check passed (checks/go.log); no existing test line was changed or deleted in the diff, and none needed it."
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}

@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/5 done** · iteration 2
+**Status:** running · **3/5 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:18:17Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:35:28Z
 
 ## Progress
 
 - [x] **T1** — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
 - [x] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
-- [ ] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
+- [x] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
 - [ ] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
 - [ ] **T5** — Close: the worked example as a committed end-to-end test, and every gate at once
 
@@ -65,7 +65,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 Copilot names the vloop marketplace at two levels, its user settings and the repository's declaration, and keeps no separate registration, so nothing can fall out of step; the operator still needs to see both. This task adds a `copilot marketplace` row right after the `copilot plugin` row, never a problem, reusing T1's reading of the declaration.
 

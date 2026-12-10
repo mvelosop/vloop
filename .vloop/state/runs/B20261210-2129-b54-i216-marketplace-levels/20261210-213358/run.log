@@ -25,3 +25,10 @@ committing the plan
    review T2 · 0m20s · $0.18 · run $3.65 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/5 done ──
+   Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
+   work T3 · 10m46s · $0.33 · run $3.98 / $40.00
+   check go
+   review T3 · 0m28s · $0.23 · run $4.21 / $40.00
+   review: PASS
+   T3 done
