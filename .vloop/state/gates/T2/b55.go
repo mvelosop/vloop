@@ -496,11 +496,11 @@ func scenarioS1() {
 	}
 
 	skill := read("plugin/skills/plan/SKILL.md")
-	rule := "never an M3 listed command. The rule covers every .ps1 file in the gate folder, a helper the gates share included: the driver checks each one and refuses the whole plan if one calls an M3 listed command."
+	rule := "never an M3 listed command. The rule covers every .ps1 file in the gate folder, shared helpers included."
 	if !strings.Contains(skill, rule) {
 		fail("plugin/skills/plan/SKILL.md: the sentence on helper scripts does not follow \"never an M3 listed command.\" verbatim")
 	}
-	step := "2. `vloop task validate` passes. It runs the gate-shape and stray-folder checks the driver applies when it accepts the plan; fix every problem it reports."
+	step := "2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks."
 	if !strings.Contains(skill, step) {
 		fail("plugin/skills/plan/SKILL.md: \"Before you finish\" step 2 is not the brief's sentence verbatim")
 	} else if strings.Count(skill, "2. `vloop task validate` passes.") != 1 {

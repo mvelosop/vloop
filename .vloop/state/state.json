@@ -7,7 +7,7 @@
   "status": "stalled",
   "iteration": 3,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-10T23:57:20Z",
+  "updated": "2026-12-10T23:58:21Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -71,7 +71,7 @@
       "title": "Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence",
       "goal": "The plan skill states the M3 rule only for verify commands and never says a shared helper .ps1 in a gate folder counts, nor that `vloop task validate` now runs the driver's acceptance checks. This task adds the brief's two verbatim sentences to plugin/skills/plan/SKILL.md and rewrites the sentence in docs/guide/concepts.md that names `vloop task validate`, so plan sessions and readers know what the command checks.",
       "kind": "docs",
-      "fixtures": "36cd9aa6477b182197b4dbdb849f86a0ceb615e86aadd9c2391fe88b1b7149db",
+      "fixtures": "2316e577bbdebc6c497dd01b6ce4066880578649cdf3411de96455f6535f83e1",
       "references": [
         {
           "path": "plugin/skills/plan/SKILL.md",
@@ -90,22 +90,31 @@
         "T1"
       ],
       "acceptance": [
-        "In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, a helper the gates share included: the driver checks each one and refuses the whole plan if one calls an M3 listed command.` (line wrapping is free).",
-        "'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes. It runs the gate-shape and stray-folder checks the driver applies when it accepts the plan; fix every problem it reports. — with `vloop task validate` in backticks; no other step changes.",
+        "In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, shared helpers included.` (line wrapping is free).",
+        "'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks. — with `vloop task validate` in backticks; no other step changes.",
         "docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.",
         "No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
       "status": "pending",
-      "attempts": 2,
-      "notes": "Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else."
+      "attempts": 0,
+      "notes": "Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.",
+      "gate_history": [
+        {
+          "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
+          "replaced_at": "2026-12-10T23:58:21Z",
+          "reason": "the brief's two plan-skill sentences were shortened to fit the skill's 4,200-word ceiling (halt at T2: 4,228 words)",
+          "by": "operator",
+          "fixtures": "36cd9aa6477b182197b4dbdb849f86a0ceb615e86aadd9c2391fe88b1b7149db"
+        }
+      ]
     },
     {
       "id": "T3",
       "title": "Close: the worked example as a committed end-to-end test, and every gate at once",
       "goal": "The gates are scaffolding archived with the plan; what outlives the run is the committed tests the go check runs. This task leaves the brief's worked example as an end-to-end test driving the built vloop binary against fixture repositories in temporary directories, and its gate runs every earlier gate's scenarios together.",
       "kind": "test",
-      "fixtures": "b77732fe8eaefc1ce844f2eb0d29e1acba3c871b05dc3d8fb3cf9a9233a8a3cc",
+      "fixtures": "b02af6a3f9fd7d77345116e9ee6da6e9139489fa03b1ab7ace2a581fbbc8d438",
       "references": [
         {
           "path": "docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md",
@@ -129,7 +138,16 @@
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
       "status": "pending",
       "attempts": 0,
-      "notes": ""
+      "notes": "",
+      "gate_history": [
+        {
+          "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
+          "replaced_at": "2026-12-10T23:58:21Z",
+          "reason": "the brief's two plan-skill sentences were shortened to fit the skill's 4,200-word ceiling (halt at T2: 4,228 words)",
+          "by": "operator",
+          "fixtures": "b77732fe8eaefc1ce844f2eb0d29e1acba3c871b05dc3d8fb3cf9a9233a8a3cc"
+        }
+      ]
     }
   ]
 }

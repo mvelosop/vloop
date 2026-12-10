@@ -45,8 +45,8 @@ The plan skill states the M3 rule only for verify commands and never says a shar
 
 **Acceptance**
 
-- In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, a helper the gates share included: the driver checks each one and refuses the whole plan if one calls an M3 listed command.` (line wrapping is free).
-- 'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes. It runs the gate-shape and stray-folder checks the driver applies when it accepts the plan; fix every problem it reports. — with `vloop task validate` in backticks; no other step changes.
+- In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, shared helpers included.` (line wrapping is free).
+- 'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks. — with `vloop task validate` in backticks; no other step changes.
 - docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.
 - No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes.
 
