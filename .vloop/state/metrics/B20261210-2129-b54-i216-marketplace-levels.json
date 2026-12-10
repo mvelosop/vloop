@@ -2,7 +2,7 @@
   "schema": "metrics/v4",
   "brief": "B20261210-2129-b54-i216-marketplace-levels.loop-brief",
   "run_id": "B20261210-2129-b54-i216-marketplace-levels",
-  "status": "ready",
+  "status": "consumed",
   "merged": null,
   "tasks": {
     "planned": 5,
@@ -50,19 +50,21 @@
     "gates_ms": 51862,
     "checks_ms": 1599553,
     "gate_review_ms": 106329,
-    "wall_ms": null
+    "verify_ms": 82312,
+    "wall_ms": 4667000
   },
   "rate": {
     "code_per_min": 1.8623903780502273,
     "code_test_per_min": 13.667542290529894
   },
   "cost": {
-    "total_usd": 5.1674738,
+    "total_usd": 5.5360132,
     "plan_usd": 2.2334448,
     "work_usd": 1.5878058000000002,
     "review_usd": 0.9567761,
     "gate_review_usd": 0.3894471,
-    "per_1000_code_lines_usd": 83.34635161290322
+    "per_1000_code_lines_usd": 89.29053548387097,
+    "verify_usd": 0.3685394
   },
   "credits": {
     "total": 0,
@@ -72,11 +74,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 244,
-    "output": 91267,
-    "cache_read": 6133094,
-    "cache_creation": 631071,
-    "cache_hit_ratio": 0.906671077990701
+    "input": 268,
+    "output": 100771,
+    "cache_read": 6681808,
+    "cache_creation": 685716,
+    "cache_hit_ratio": 0.9068942228553684
   },
   "models": {
     "plan": [
@@ -89,6 +91,9 @@
       "claude-sonnet-5-5"
     ],
     "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
       "claude-sonnet-5-5"
     ]
   },
@@ -105,6 +110,9 @@
     "second-review": [],
     "gate-review": [
       "claude"
+    ],
+    "verify": [
+      "claude"
     ]
   },
   "second_review": {
@@ -119,23 +127,24 @@
     "plan": null,
     "work": null,
     "review": null,
-    "gate-review": null
+    "gate-review": null,
+    "verify": null
   },
   "defects": {
     "in_loop": 0,
-    "operator": 0,
+    "operator": 2,
     "escaped": 0,
-    "total": 0,
-    "removal_efficiency": null
+    "total": 2,
+    "removal_efficiency": 1
   },
   "interventions": {
-    "total": 1,
+    "total": 4,
     "by_agreement": {
-      "recommended": 0,
+      "recommended": 2,
       "other-option": 0,
       "adjusted": 0,
       "different": 0,
-      "no-options": 1
+      "no-options": 2
     }
   },
   "instructions": {
@@ -532,6 +541,25 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 10,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2129-b54-i216-marketplace-levels/20261210-213358",
+      "seq": 13,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 82312,
+      "cost_usd": 0.3685394,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 18,
       "permission_denials": 0,
       "denials": [],
       "is_error": false
