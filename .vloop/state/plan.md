@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/5 done** · iteration 4
+**Status:** running · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:42:23Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:50:58Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
 - [x] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
 - [x] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
-- [ ] **T5** — Close: the worked example as a committed end-to-end test, and every gate at once
+- [x] **T5** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
 
@@ -109,7 +109,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 
 ### T5 — Close: the worked example as a committed end-to-end test, and every gate at once
 
-`pending` · depends on: T1, T2, T3, T4
+`done` · depends on: T1, T2, T3, T4
 
 The gates are scaffolding archived with the plan; what outlives the run is the committed tests the check runs. This task leaves the brief's worked example (M3, P2, C2) as cmd/vloop/b54_e2e_test.go, driving the built binary with fakes for claude and copilot in temporary homes, and its gate runs every earlier gate's scenarios at once.
 

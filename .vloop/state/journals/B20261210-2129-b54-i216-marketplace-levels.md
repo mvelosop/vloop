@@ -34,3 +34,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The 'Three things name the marketplace' bullet of docs/guide/concepts.md now explains doctor's marketplace row (three levels, only the user settings checked), the plugin row's `Claude does not load it` problem and the two-level copilot marketplace row. docs/guide/commands.md already matched the binary and is unchanged.
 - **Files:** docs/guide/concepts.md
 - **Notes for next iteration:** Only docs/guide/concepts.md changed; no help text changed in T1-T3, so commands.md needed no regeneration.
+
+## T5 — Close: the worked example as a committed end-to-end test, and every gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** cmd/vloop/b54_e2e_test.go now reproduces the worked example's M3, P2 and C2 blocks as whole doctor rows, exit codes and problem counts against the built binary, with logging fakes in temporary homes.
+- **Files:** cmd/vloop/b54_e2e_test.go, cmd/vloop/testdata/b53role/main.go
+- **Notes for next iteration:** No production code changed; no contract defect found. testdata/b53role, shared with the B53 test, gained two additions only: the fake copilot answers plugin list from FAKE_COPILOT_PLUGINS (default [] as before), and a fake gh exits 1 so no real login is read. The fakes are compiled Go, so the test has no Windows skip.

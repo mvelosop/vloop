@@ -39,3 +39,10 @@ committing the plan
    review T4 · 0m19s · $0.16 · run $4.56 / $40.00
    review: PASS
    T4 done
+── iteration 5 (5 this run) · T5 · 4/5 done ──
+   Close: the worked example as a committed end-to-end test, and every gate at once
+   work T5 · 2m25s · $0.43 · run $4.99 / $40.00
+   check go
+   review T5 · 0m27s · $0.17 · run $5.17 / $40.00
+   review: PASS
+   T5 done
