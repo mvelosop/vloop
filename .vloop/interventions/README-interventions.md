@@ -87,6 +87,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | design | decision | no | recommended | [I20261025-230701-release-0-13-0-after-the-two-hardening-b](I20261025-230701-release-0-13-0-after-the-two-hardening-b.md) |
 | design | decision | no | recommended | [I20261025-230702-hardening-order-the-loop-s-judgment-b20](I20261025-230702-hardening-order-the-loop-s-judgment-b20.md) |
 | design | decision | no | different | [I20261025-230710-no-operator-override-to-mark-a-blocked-t](I20261025-230710-no-operator-override-to-mark-a-blocked-t.md) |
+| design | decision | no | no-options | [I20261210-213349-marked-b54-ready-without-the-operator-s](I20261210-213349-marked-b54-ready-without-the-operator-s.md) |
 | design | direction | no | no-options | [I20260929-1830-naming-and-scope-corrections-on-review-o](I20260929-1830-naming-and-scope-corrections-on-review-o.md) |
 | design | direction | no | no-options | [I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl](I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl.md) |
 | design | direction | no | no-options | [I20260929-2318-b3-split-in-two-and-the-roadmap-renumber](I20260929-2318-b3-split-in-two-and-the-roadmap-renumber.md) |
