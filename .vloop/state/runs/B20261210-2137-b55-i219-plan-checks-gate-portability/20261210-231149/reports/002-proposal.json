@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "blocked",
+  "summary": "Both verbatim texts are in plugin/skills/plan/SKILL.md and docs/guide/concepts.md and the task gate passes, but the go check fails: the added sentences put the plan skill at 4,228 words, over its ceiling of 4,200.",
+  "files": ["plugin/skills/plan/SKILL.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T2 exited 0 (ok s1); go run ./tools/check, with VLOOP_PLAN_SHA256 unset, failed only in TestPluginSkillsWithinBudget: plan: 4,228 words, over its ceiling of 4,200.",
+  "notes": "Decision needed from the operator. The skill had 4,175 words at HEAD, and the brief's verbatim sentences do not fit in the remaining 25. T2 forbids other rewording and any Go change, yet requires the go check to pass. Suggested fix: allow T2 to raise Ceilings[\"plan\"] in internal/budget/budget.go (for example to 4250, with a dated comment naming B55/#219), and update the pinned \"4,200\" in TestCheck in internal/budget/budget_test.go. The text edits are done and need no change. Separately: inside a session, VLOOP_PLAN_SHA256 makes the TestTaskGate* tests in internal/cli fail; unset it to run them."
+}

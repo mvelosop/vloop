@@ -13,3 +13,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** `vloop task validate` now runs the driver's gate-shape and stray-folder checks once the structure has no problem, through the new driver.AcceptanceProblems that loadPlan also calls; its short help and docs/guide/commands.md are updated.
 - **Files:** internal/driver/gateshape.go, internal/driver/plan.go, internal/cli/task_validate.go, internal/cli/task_validate_test.go, docs/guide/commands.md
 - **Notes for next iteration:** S1 (plan skill) and the docs/guide/concepts.md sentence are not touched; they belong to T2. New tests are the TestTaskValidate{GateShape,StrayGateFolder,OnePlatform,StructureHidesGateShape} functions in internal/cli/task_validate_test.go; no existing test changed. The full internal/cli package was not run, only the tests matching TaskValidate|CommandsReference|Message|Status|Doctor|PlanShell.
+
+## T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
+
+- **Outcome:** blocked (review: skipped)
+- **Summary:** Both verbatim texts are in plugin/skills/plan/SKILL.md and docs/guide/concepts.md and the task gate passes, but the go check fails: the added sentences put the plan skill at 4,228 words, over its ceiling of 4,200.
+- **Files:** plugin/skills/plan/SKILL.md, docs/guide/concepts.md
+- **Notes for next iteration:** Decision needed from the operator. The skill had 4,175 words at HEAD, and the brief's verbatim sentences do not fit in the remaining 25. T2 forbids other rewording and any Go change, yet requires the go check to pass. Suggested fix: allow T2 to raise Ceilings["plan"] in internal/budget/budget.go (for example to 4250, with a dated comment naming B55/#219), and update the pinned "4,200" in TestCheck in internal/budget/budget_test.go. The text edits are done and need no change. Separately: inside a session, VLOOP_PLAN_SHA256 makes the TestTaskGate* tests in internal/cli fail; unset it to run them.
