@@ -27,3 +27,12 @@ committing the plan
    work T2 · 0m23s · $0.18 · run $2.51 / $40.00
    work session reported blocked
    T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.
+   no recorded progress (2/2)
+
+═══ stalled ═══
+run:    B20261210-2137-b55-i219-plan-checks-gate-portability/20261210-231149  (3 iteration(s) this run)
+plan:   1/3 done, 0 blocked
+no recorded progress 2 times running — read .vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261210-231149/
+
+T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.
+T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.

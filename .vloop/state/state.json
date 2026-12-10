@@ -4,7 +4,7 @@
   "brief": "docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md",
   "base": "198169eda576f6dd82e565465c736ecc4b94e17c",
   "branch": "B20261210-2137-b55-i219-plan-checks-gate-portability",
-  "status": "running",
+  "status": "stalled",
   "iteration": 3,
   "created": "2026-12-10T23:20:40Z",
   "updated": "2026-12-10T23:57:20Z",

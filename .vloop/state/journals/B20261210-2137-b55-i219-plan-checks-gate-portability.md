@@ -27,3 +27,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200.
 - **Files:** none
 - **Notes for next iteration:** Needs an operator decision; another attempt cannot resolve it. The skill had 4,175 words before this task and the brief's verbatim sentences need more than the 25 left. T2 forbids rewording other skill text and any Go change, yet requires the go check to pass. Suggested fix: the operator amends T2 (or the brief) to allow raising Ceilings["plan"] in internal/budget/budget.go to 4250, with a dated comment naming B55/#219, and updating the pinned "4,200" message in TestCheck in internal/budget/budget_test.go. The alternative is to allow trimming at least 28 words elsewhere in the skill. The T2 text edits need no change.
+
+## Run ended — stalled
+
+- **Run:** `B20261210-2137-b55-i219-plan-checks-gate-portability` · 3 iteration(s) this run
+- **Plan:** 1/3 done, 0 blocked
