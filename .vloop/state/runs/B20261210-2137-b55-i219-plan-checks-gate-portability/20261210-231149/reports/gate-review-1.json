@@ -1,0 +1,11 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All three gates were run on the base with `vloop task gate` and fail at behavioural assertions. The committed tests required by T1 and T3 are judged by the review and the go check."
+}
+

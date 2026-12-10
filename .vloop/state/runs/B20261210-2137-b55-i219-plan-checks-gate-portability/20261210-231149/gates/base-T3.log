@@ -1,0 +1,42 @@
+FAIL v1
+FAIL parity
+FAIL help
+FAIL s1
+  - v1: common.ps1 calling sh: vloop task validate printed
+      | plan ok
+    want
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/common.ps1 calls sh, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+  - v1: common.ps1 calling sh: vloop task validate exited 0, want 1
+  - v1: common.ps1 calling sh: vloop task validate --json exited 0, want 1
+  - v1: common.ps1 calling sh: --json ok is true, want false
+  - v1: common.ps1 calling sh: --json problems are [], want ["gate shape rejected: T1  .vloop/state/gates/T1/common.ps1 calls sh, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain"]
+  - v1: a stray folder T9: vloop task validate printed
+      | plan ok
+    want
+      | ✗ .vloop/state/gates/T9 is a gate folder for T9, which is not a task of the plan
+      | 1 problem(s)
+  - v1: a stray folder T9: vloop task validate exited 0, want 1
+  - v1: a stray folder T9: vloop task validate --json exited 0, want 1
+  - v1: a stray folder T9: --json ok is true, want false
+  - v1: a stray folder T9: --json problems are [], want [".vloop/state/gates/T9 is a gate folder for T9, which is not a task of the plan"]
+  - parity: several shape problems and two stray folders: vloop task validate printed
+      | plan ok
+    want
+      | ✗ gate shape rejected: T3  diffs against main rather than HEAD; a gate re-runs for the life of the plan and that baseline decays on the next commit
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/common.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | ✗ gate shape rejected: T2  calls grep, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | ✗ gate shape rejected: T2  .vloop/state/gates/T2/common.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | ✗ .vloop/state/gates/T8 is a gate folder for T8, which is not a task of the plan
+      | ✗ .vloop/state/gates/T9 is a gate folder for T9, which is not a task of the plan
+      | 6 problem(s)
+  - parity: several shape problems and two stray folders: vloop task validate exited 0, want 1
+  - parity: several shape problems and two stray folders: vloop task validate --json exited 0, want 1
+  - parity: several shape problems and two stray folders: --json ok is true, want false
+  - parity: several shape problems and two stray folders: --json problems are [], want ["gate shape rejected: T3  diffs against main rather than HEAD; a gate re-runs for the life of the plan and that baseline decays on the next commit" "gate shape rejected: T1  .vloop/state/gates/T1/common.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain" "gate shape rejected: T2  calls grep, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain" "gate shape rejected: T2  .vloop/state/gates/T2/common.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain" ".vloop/state/gates/T8 is a gate folder for T8, which is not a task of the plan" ".vloop/state/gates/T9 is a gate folder for T9, which is not a task of the plan"]
+  - help: vloop task --help lists validate as "Check the plan's structure", want "Check the plan's structure and its gates' shape"
+  - help: docs/guide/commands.md's vloop task validate section does not open with "Check the plan's structure and its gates' shape"
+  - s1: plugin/skills/plan/SKILL.md: the sentence on helper scripts does not follow "never an M3 listed command." verbatim
+  - s1: plugin/skills/plan/SKILL.md: "Before you finish" step 2 is not the brief's sentence verbatim
+  - s1: docs/guide/concepts.md: the sentence naming vloop task validate is not the brief's verbatim
+  - s1: docs/guide/concepts.md still says "refuse a result that fails `vloop task validate`."
