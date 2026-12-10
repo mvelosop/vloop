@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T1",
+  "outcome": "done",
+  "summary": "Doctor's marketplace row now reads `user <pin> · project <declaration> · registered <registration>`, with a warning for an unreadable .claude/settings.json that never hides the problem or the other files' warnings.",
+  "files": ["internal/cli/marketplace_registration.go", "internal/cli/doctor.go", "internal/cli/marketplace_registration_test.go", "internal/cli/doctor_test.go", "cmd/vloop/b5_e2e_test.go", "cmd/vloop/b53_e2e_test.go"],
+  "verified": "vloop task gate T1 exited 0 (ok m3); go test ./cmd/vloop passed; go test ./internal/cli passed except TaskGate tests, which pass with VLOOP_PLAN_SHA256 unset.",
+  "notes": "T3 can reuse readProjectDeclaration(root) in internal/cli/marketplace_registration.go. Repos in newDoctorEnv already declare `stable` in .claude/settings.json (vloop init), so their expected rows say `project stable`; B53's e2e uses a bare git repo, so `project undeclared`. The driver sets VLOOP_PLAN_SHA256 in the session, which fails internal/cli TaskGate tests unrelated to the change: run them with `env -u VLOOP_PLAN_SHA256`. Contract M3: the changed expectations in the four test files are the new row text only."
+}

@@ -425,13 +425,13 @@ func TestB53WorkedExampleM1(t *testing.T) {
 	e = newM1(true)
 	e.pin("v0.15.0-rc.10")
 	e.register("v0.15.0-rc.10")
-	if row := rowAfterPlugin(e.run("doctor").out); row != "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10" {
+	if row := rowAfterPlugin(e.run("doctor").out); row != "✓ marketplace user v0.15.0-rc.10 · project undeclared · registered v0.15.0-rc.10" {
 		t.Fatalf("in step: %q", row)
 	}
 
 	e = newM1(true)
 	e.register("stable")
-	if row := rowAfterPlugin(e.run("doctor").out); row != "✓ marketplace pinned undeclared · registered stable" {
+	if row := rowAfterPlugin(e.run("doctor").out); row != "✓ marketplace user undeclared · project undeclared · registered stable" {
 		t.Fatalf("no settings entry: %q", row)
 	}
 

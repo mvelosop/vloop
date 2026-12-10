@@ -5,9 +5,9 @@
   "base": "d04fa5013118d7e5344af97aa5f2ffd51d730424",
   "branch": "B20261210-2129-b54-i216-marketplace-levels",
   "status": "running",
-  "iteration": 0,
+  "iteration": 1,
   "created": "2026-12-10T21:45:26Z",
-  "updated": "2026-12-10T21:48:35Z",
+  "updated": "2026-12-10T22:06:35Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -59,7 +59,7 @@
         "Tests set HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside their temporary directory and never read the real ~/.claude, ~/.copilot or a real agent."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

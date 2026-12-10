@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/5 done** · iteration 0
+**Status:** running · **1/5 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T21:48:35Z
+**Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md` · **Updated:** 2026-12-10T22:06:35Z
 
 ## Progress
 
-- [ ] **T1** — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
+- [x] **T1** — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
 - [ ] **T2** — Report a Claude plugin that Claude does not load in doctor's plugin row (P2)
 - [ ] **T3** — Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)
 - [ ] **T4** — Explain every marketplace level, and which one Claude checks, in the guides (G2)
@@ -18,7 +18,7 @@
 
 ### T1 — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
 
-`pending` · depends on: none
+`done` · depends on: none
 
 B53's marketplace row shows only two of the three levels that name the vloop marketplace, so the operator cannot see what the repository's own .claude/settings.json declares. This task adds the project declaration to the row and renames 'pinned' to 'user', without changing what is a problem: the registration against the user settings. T2 and T3 build on the same reader and texts.
 

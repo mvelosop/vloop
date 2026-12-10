@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.3575566,
+  "duration_ms": 716542,
+  "effort": null,
+  "ended": "2026-12-10T22:00:33Z",
+  "is_error": false,
+  "iteration": 1,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 56732,
+      "cache_read_input_tokens": 625406,
+      "cost_usd": 0.3575566,
+      "input_tokens": 24,
+      "output_tokens": 6804
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "sed -n '/func.*m3/,/^func.*p2/p' .vloop/state/gates/T1/b54.go",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261210-2129-b54-i216-marketplace-levels",
+  "schema": "session/v3",
+  "started": "2026-12-10T21:48:36Z",
+  "task": "T1",
+  "turns": 14,
+  "wall_ms": 717037
+}

@@ -11,3 +11,10 @@ planned: B20261210-2129-b54-i216-marketplace-levels — 5 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 1m46s · $0.39 · run $2.62 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/5 done ──
+   Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
+   work T1 · 11m57s · $0.36 · run $2.98 / $40.00
+   check go
+   review T1 · 0m26s · $0.21 · run $3.19 / $40.00
+   review: PASS
+   T1 done

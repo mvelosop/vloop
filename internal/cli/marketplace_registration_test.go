@@ -92,9 +92,9 @@ func TestDoctorMarketplaceRow(t *testing.T) {
 	for _, c := range []struct {
 		name, pin, reg, result, msg string
 	}{
-		{"match", gh("v1"), gh("v1"), resPass, "pinned v1 · registered v1"},
-		{"no pin", "", gh("stable"), resPass, "pinned undeclared · registered stable"},
-		{"no registration", gh("v1"), "", resPass, "pinned v1 · registered not registered"},
+		{"match", gh("v1"), gh("v1"), resPass, "user v1 · project stable · registered v1"},
+		{"no pin", "", gh("stable"), resPass, "user undeclared · project stable · registered stable"},
+		{"no registration", gh("v1"), "", resPass, "user v1 · project stable · registered not registered"},
 		{"differ", gh("v1"), gh("stable"), resProblem, "Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v1, it is registered as mvelosop/vloop@stable" + fix + "mvelosop/vloop@v1"},
 		{"unpinned pin", gh(""), gh("stable"), resProblem, "Claude ignores the vloop marketplace: the user settings say mvelosop/vloop, it is registered as mvelosop/vloop@stable" + fix + "mvelosop/vloop"},
 		{"not github pin", `{"source": "git", "url": "https://example.com/v.git"}`, gh("stable"), resProblem,
@@ -123,5 +123,46 @@ func TestDoctorMarketplaceRow(t *testing.T) {
 	e.claude(false)
 	if hasRow(e.rows(), "marketplace") {
 		t.Error("marketplace row without claude on PATH")
+	}
+}
+
+func TestDoctorMarketplaceRowProjectDeclaration(t *testing.T) {
+	const problem = "Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v1, it is registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v1"
+	declare := func(ref string) string {
+		return `{"extraKnownMarketplaces": {"vloop": {"source": ` + gh(ref) + `}}}`
+	}
+	for _, c := range []struct {
+		name, project, local, reg, result, msg string
+	}{
+		{"three levels", declare("stable"), "", gh("v1"), resPass, "user v1 · project stable · registered v1"},
+		{"no entry", `{}`, "", gh("v1"), resPass, "user v1 · project undeclared · registered v1"},
+		{"local not read", `{}`, declare("v9"), gh("v1"), resPass, "user v1 · project undeclared · registered v1"},
+		{"unreadable", "{", "", gh("v1"), resWarning, "cannot read .claude/settings.json: unexpected end of JSON input"},
+		{"unreadable under problem", "{", "", gh("stable"), resProblem, problem},
+		{"differs from both", declare("v9"), "", gh("stable"), resProblem, problem},
+	} {
+		e := newDoctorEnv(t)
+		e.pinAndRegister(gh("v1"), c.reg)
+		if c.project != "" {
+			e.settings("project", c.project)
+		}
+		if c.local != "" {
+			e.settings("local", c.local)
+		}
+		e.wantRow(c.name, "marketplace", c.result, c.msg)
+	}
+
+	missing := newDoctorEnv(t)
+	missing.pinAndRegister(gh("v1"), gh("v1"))
+	if err := os.Remove(filepath.Join(missing.repo, ".claude", "settings.json")); err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	missing.wantRow("missing file", "marketplace", resPass, "user v1 · project undeclared · registered v1")
+
+	e := newDoctorEnv(t)
+	e.pinAndRegister(gh("v1"), "{")
+	e.settings("project", "{")
+	if got := marketplaceRow(t, e); got.Result != resWarning || !strings.HasPrefix(got.Message, "cannot read ~/.claude/plugins/known_marketplaces.json: ") {
+		t.Errorf("unreadable registration and declaration: %+v", got)
 	}
 }

@@ -6,3 +6,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Brief:** `docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md`
 - **Tasks:** 5
+
+## T1 — Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Doctor's marketplace row now reads `user <pin> · project <declaration> · registered <registration>`, with a warning for an unreadable .claude/settings.json that never hides the problem or the other files' warnings.
+- **Files:** internal/cli/marketplace_registration.go, internal/cli/doctor.go, internal/cli/marketplace_registration_test.go, internal/cli/doctor_test.go, cmd/vloop/b5_e2e_test.go, cmd/vloop/b53_e2e_test.go
+- **Notes for next iteration:** T3 can reuse readProjectDeclaration(root) in internal/cli/marketplace_registration.go. Repos in newDoctorEnv already declare `stable` in .claude/settings.json (vloop init), so their expected rows say `project stable`; B53's e2e uses a bare git repo, so `project undeclared`. The driver sets VLOOP_PLAN_SHA256 in the session, which fails internal/cli TaskGate tests unrelated to the change: run them with `env -u VLOOP_PLAN_SHA256`. Contract M3: the changed expectations in the four test files are the new row text only.

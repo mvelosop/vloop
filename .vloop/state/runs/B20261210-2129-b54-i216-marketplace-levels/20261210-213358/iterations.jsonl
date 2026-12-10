@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":325895,"exit":0,"name":"go"}],"ended":"2026-12-10T22:06:35Z","gate":{"duration_ms":9960,"exit":0},"iteration":1,"outcome":"done","run_id":"B20261210-2129-b54-i216-marketplace-levels","schema":"iteration/v2","started":"2026-12-10T21:48:35Z","task":"T1"}
