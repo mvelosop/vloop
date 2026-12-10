@@ -987,16 +987,11 @@ func (p *Planner) loadPlan(t term) (*state.Plan, error) {
 		problems = append(problems, pr)
 	}
 	if len(rep.Problems) == 0 {
-		problems = append(problems, GateShapeProblems(root, &plan)...)
-	}
-	if len(rep.Problems) == 0 {
-		stray, err := state.StrayGateFolders(root, &plan)
+		found, err := AcceptanceProblems(root, &plan)
 		if err != nil {
 			return nil, err
 		}
-		for _, id := range stray {
-			problems = append(problems, fmt.Sprintf("%s/%s is a gate folder for %s, which is not a task of the plan", state.GatesDir, id, id))
-		}
+		problems = append(problems, found...)
 	}
 	if len(problems) > 0 {
 		return nil, reject(problems)

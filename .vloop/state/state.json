@@ -5,9 +5,9 @@
   "base": "198169eda576f6dd82e565465c736ecc4b94e17c",
   "branch": "B20261210-2137-b55-i219-plan-checks-gate-portability",
   "status": "running",
-  "iteration": 0,
+  "iteration": 1,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-10T23:22:17Z",
+  "updated": "2026-12-10T23:40:24Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -62,7 +62,7 @@
         "Committed tests the go check runs cover the new behaviour: at least a shape problem from a helper .ps1 on a mixed-platform repo (text and --json), a stray folder, a single-platform repo passing, and a structure problem hiding the shape checks (e.g. in internal/cli); a change that leaves no such test fails review. Tests build their repositories in temporary directories, use no agent or network, and an existing test changes only where it pinned behaviour this contract changes (e.g. a fixture repository that now carries a stray gate folder), and only to the new behaviour."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

@@ -9,3 +9,10 @@ planned: B20261210-2137-b55-i219-plan-checks-gate-portability — 3 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 0m52s · $0.31 · run $1.63 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/3 done ──
+   Make vloop task validate run the driver's gate-shape and stray-folder checks
+   work T1 · 12m12s · $0.36 · run $1.99 / $40.00
+   check go
+   review T1 · 0m17s · $0.15 · run $2.14 / $40.00
+   review: PASS
+   T1 done

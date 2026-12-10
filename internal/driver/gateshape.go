@@ -240,6 +240,21 @@ func GateShapeProblems(root string, p *state.Plan) []string {
 	return out
 }
 
+// AcceptanceProblems are the reasons a plan whose structure has no problem is
+// still refused: GateShapeProblems, then the gate folders of no task of the
+// plan. The driver and `vloop task validate` both call it.
+func AcceptanceProblems(root string, p *state.Plan) ([]string, error) {
+	out := GateShapeProblems(root, p)
+	stray, err := state.StrayGateFolders(root, p)
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range stray {
+		out = append(out, fmt.Sprintf("%s/%s is a gate folder for %s, which is not a task of the plan", state.GatesDir, id, id))
+	}
+	return out, nil
+}
+
 // HeadDiffAdvisory names the tasks whose verify diffs against HEAD without
 // reading VLOOP_ACTIVE_TASK or VLOOP_GATE_TASK: during another task's iteration
 // the only uncommitted work in the tree is that task's, not this gate's.

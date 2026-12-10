@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/3 done** · iteration 0
+**Status:** running · **1/3 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-10T23:22:17Z
+**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-10T23:40:24Z
 
 ## Progress
 
-- [ ] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
+- [x] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
 - [ ] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
 - [ ] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
 
@@ -16,7 +16,7 @@
 
 ### T1 — Make vloop task validate run the driver's gate-shape and stray-folder checks
 
-`pending` · depends on: none
+`done` · depends on: none
 
 In #219 a plan whose shared gate helper called sh passed `vloop task validate` and was then refused whole by the driver on acceptance, losing the planning spend. This task moves the acceptance step that follows the structure check (GateShapeProblems, then the stray gate folders) out of loadPlan into one exported function of internal/driver, and has both loadPlan and `vloop task validate` call it, so the plan session can find, before it finishes, exactly the problems the driver would refuse the plan for. The command's short help and the generated docs/guide/commands.md change with it.
 
