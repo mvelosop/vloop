@@ -2,7 +2,7 @@
 name: B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief
 description: Let the plan session find a gate that breaks the platform rule before it finishes — vloop task validate runs the gate-shape and stray-folder checks the driver runs when it accepts a plan, and the plan skill says the rule covers every script in a gate folder, shared helpers included
 kind: brief
-status: draft
+status: ready
 created: 2026-12-10
 seeds: Issue #219 (plan sessions are not told the platform rule the gate shape check enforces)
 depends-on: [B20261210-2129-b54-i216-marketplace-levels.loop-brief]
@@ -19,7 +19,7 @@ depends-on: [B20261210-2129-b54-i216-marketplace-levels.loop-brief]
 - **Roadmap:** the row for B55 in `docs/design-notes/vloop-roadmap-b18-b21.md`
   points at this brief.
 - **Preflight:** 2026-12-10, macOS (darwin/arm64): go1.27.1, pwsh 7.6.7, Claude Code 2.1.345; `go run ./tools/check` passes on `92175f96` (B54's merge); `vloop task validate` and `--json` print today's output (`plan ok`, `{"ok":true,"problems":[],"warnings":[]}`); `vloop doctor` 0 problems, 0 warnings. The run creates no new paths outside tests' temporary directories.
-- **Review:** pending.
+- **Review:** 2026-12-10, `vloop brief review` (opus): FIX, 3 findings, all fixed (the S1 and concepts texts pinned verbatim; a copied helper is no exception; the summary's account of the skill corrected); 0 operator questions (the operator was away). No re-review: no structural change.
 - **Run environment:** macOS or Windows, gates in pwsh. No session uses the
   network or a real agent.
 
@@ -31,8 +31,9 @@ refuses a plan whose gate scripts call a command missing on one of them
 finds this only when it loads the finished plan, and a refused plan is
 discarded whole: in #219 a shared helper, `common.ps1`, called `sh`, all six
 gates used it, and about 8 USD and 20 minutes of planning were lost. The plan
-skill states the rule, but for "each `verify` command", and the plan
-session's own last check, `vloop task validate`, checks only the plan's
+skill states the rule in its "In the plan's shell" bullet, under "Each
+`verify` command must be", and never says that a helper script in a gate
+folder counts too; and the plan session's own last check, `vloop task validate`, checks only the plan's
 structure, so it passes such a plan.
 
 **The goal:** the plan session finds a gate that breaks the shape rules before
@@ -102,23 +103,24 @@ what the driver calls, so the two cannot disagree.
 
 ### S1 — the plan skill
 
-- The "In the plan's shell" bullet: when `platforms` lists two or more
-  platforms, the rule covers the `verify` command **and every `.ps1` file in
-  the task's gate folder**, a shared helper included; a helper the gates
-  share is copied into each gate folder that uses it or written in pwsh
-  without M3 commands.
-- "Before you finish", step 2: `vloop task validate` passes; it runs the
-  gate-shape and stray-folder checks the driver applies when it accepts the
-  plan, and a problem it reports is fixed before finishing, never reported.
+- The "In the plan's shell" bullet gains, right after the sentence ending
+  "never an M3 listed command.", this sentence, verbatim:
+  `The rule covers every .ps1 file in the gate folder, a helper the gates share included: the driver checks each one and refuses the whole plan if one calls an M3 listed command.`
+  A copied helper is no exception: each copy is checked, so a helper calling
+  an M3 command is a problem in every folder that holds it.
+- "Before you finish", step 2 becomes, verbatim:
+  `2. vloop task validate passes. It runs the gate-shape and stray-folder checks the driver applies when it accepts the plan; fix every problem it reports.`
+  (with `vloop task validate` in backticks in the skill).
 
 ### G1 — the guides
 
 - `vloop task validate`'s short help becomes `Check the plan's structure and its gates' shape`,
   and `docs/guide/commands.md` is regenerated.
-- `docs/guide/concepts.md`: the sentence "the `vloop task` commands that
-  change it refuse a result that fails `vloop task validate`" says instead
-  that they refuse a result whose structure fails it, since they do not run
-  the shape checks.
+- `docs/guide/concepts.md`: the words "refuse a result that fails `vloop
+  task validate`." become, verbatim, "refuse a result whose structure fails
+  `vloop task validate`; the command also runs the gate-shape and
+  stray-folder checks the driver applies when it accepts a plan." (the
+  commands that change a plan do not run the shape checks).
 
 ### Decided here, because the cited documents leave it underdetermined
 
@@ -198,7 +200,7 @@ gate computes it from the fixture's config rather than hard-coding it.
 
 1. **V1**, with the help text and `docs/guide/commands.md` regenerated in the
    same task. Gated on the worked example's lines, in fixtures.
-2. **S1 and the concepts sentence.** Gated on the texts present. If it fails
+2. **S1 and the concepts sentence.** Gated on the verbatim sentences above, present in their files. If it fails
    review twice on wording rather than on its gate, it is blocked and the
    operator finishes it by hand.
 3. **Close:** every earlier gate at once, and the worked example line by
