@@ -318,13 +318,25 @@ Nothing stores the channel: a machine is on `rc` while its vloop is a candidate.
 - **Three things name the marketplace:** the user settings pin that `vloop
   self-update` writes, the repository's `stable` declaration (in
   `.claude/settings.json`), and Claude's own registration of the marketplace.
-  Claude registers it once per user, and ignores that registration in every
-  repository when it differs from the user settings entry; `/plugin` then shows
-  `Marketplace "vloop" is added but ignored`. `vloop doctor`'s `marketplace` row
-  reports it, and `vloop self-update` repairs it, re-registering the marketplace
-  at the installed version's tag. By hand, `claude plugin marketplace add
-  mvelosop/vloop@<tag>` fixes it. `vloop self-update --list` shows the versions
-  each channel offers.
+  `vloop doctor`'s `marketplace` row shows all three, as `user <pin> · project
+  <declaration> · registered <registration>`. Claude registers the marketplace
+  once per user and checks that registration against the user (or managed)
+  settings only: the repository's declaration says what the team installs, and
+  does not override your pin in that check. So a declaration that differs from
+  your pin is neither a warning nor a problem. A registration that differs from
+  the user settings is a problem: Claude then ignores it in every repository,
+  and `/plugin` shows `Marketplace "vloop" is added but ignored` (`vloop
+  doctor` does not read the managed settings). The `plugin` row reports the
+  effect: a problem saying `Claude does not load it` when Claude lists errors
+  for the plugin, pointing at the `marketplace` row when the ignored
+  marketplace is the cause and quoting Claude's first error otherwise. `vloop
+  self-update` repairs the registration, re-registering the marketplace at the
+  installed version's tag. By hand, `claude plugin marketplace add
+  mvelosop/vloop@<tag>` fixes it. Copilot has its own row, `copilot
+  marketplace`, with two levels, `user <pin> · project <declaration>`: its user
+  settings and the same declaration. It keeps no registration apart from its
+  user settings, so that row is never a problem. `vloop self-update --list`
+  shows the versions each channel offers.
 
 ## What is redacted
 
@@ -514,8 +526,10 @@ also its commit or module), then git, the install stamp, the config,
 effort, with where each comes from) and `session overrides` (the overrides in
 effect), `claude`, workspace trust, the gate shell, the plan, the branch, the
 `plugin` row (a warning when no vloop plugin is installed for this repository or
-per user), the `marketplace` row (Claude's registration of the vloop marketplace,
-a warning when Claude ignores it), a `copilot plugin` row (the same for Copilot CLI), `gate edits` (a
+per user), the `marketplace` row (the user pin, the project's declaration and Claude's
+registration of the vloop marketplace, a problem when Claude ignores it), a
+`copilot plugin` row (the same for Copilot CLI), a `copilot marketplace` row
+(Copilot's user pin and the project's declaration), `gate edits` (a
 warning, with the rule to add, unless the operator's settings let a session edit
 `.vloop/state/gates/`), the scoped `stacks` (printed only when `metrics.stacks`
 has scoped entries) and `self-hosting`. A passing plugin row shows the plugin's

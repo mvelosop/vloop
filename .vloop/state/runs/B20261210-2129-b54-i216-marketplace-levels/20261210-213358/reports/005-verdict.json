@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "cmd/vloop/b54_e2e_test.go reproduces the worked example's M3, P2 and C2 blocks line by line against the built binary (whole row lines, the two-problem count and exit codes), with fake claude and copilot that log their calls, and asserts that doctor writes no file and calls nothing but --version and plugin list --json.",
+      "met": true,
+      "evidence": "cmd/vloop/b54_e2e_test.go: TestB54WorkedExampleM3/P2/C2 build testdata/b53role and compare whole rows with the brief's M3, P2 and C2 lines; M3 and P2 assert exit codes, P2 asserts the 'doctor: 2 problem(s), ' summary; b54Doctor compares a snapshot of home and work before and after and allows only --version and plugin list --json from claude and copilot; fakeClaude and fakeCopilot log each call."
+    },
+    {
+      "criterion": "The test sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside its temporary directory, unsets VLOOP_* variables, and never reaches the network, a real agent or the real user settings; where its fakes are shell scripts it skips on Windows as the doctor tests do.",
+      "met": true,
+      "evidence": "b53Env.environ (b53_e2e_test.go) drops inherited VLOOP_*, FAKE_*, COPILOT_HOME and sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR under t.TempDir; claude, copilot, go and gh are fakes with real ones hidden from PATH; tokens are empty and the API URLs point at a closed loopback port. The fakes are compiled Go, not shell scripts, so no Windows skip is needed."
+    },
+    {
+      "criterion": "No production code changes in this task unless the end-to-end test exposes a contract defect, which is then fixed to the contract and named in the proposal.",
+      "met": true,
+      "evidence": "git status/diff: outside .vloop only the new test and additive changes to cmd/vloop/testdata/b53role/main.go (fake gh, FAKE_COPILOT_PLUGINS defaulting to [] as before); no production code changed."
+    },
+    {
+      "criterion": "Every earlier gate's scenarios pass together.",
+      "met": true,
+      "evidence": "gates/T5.log shows ok for m3, p2, c2, guide and commands; the go check log shows cmd/vloop passing (281s, not cached)."
+    }
+  ],
+  "findings": [],
+  "notes": "The C2 block of the worked example states no exit codes, so the test asserts rows and position only there."
+}

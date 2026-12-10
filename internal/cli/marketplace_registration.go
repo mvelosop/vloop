@@ -125,9 +125,16 @@ func (s marketplaceSource) matches(o marketplaceSource) bool {
 	return s.source == o.source && s.repo == o.repo && s.url == o.url && s.path == o.path && s.ref == o.ref
 }
 
-// doctorMarketplace is the marketplace row: the user settings' pin against
-// Claude's registration. It reads two files and runs nothing.
-func doctorMarketplace() (string, string, string) {
+// readProjectDeclaration is the vloop marketplace the repository at root
+// declares in .claude/settings.json (not settings.local.json).
+func readProjectDeclaration(root string) (marketplaceSource, error) {
+	return readMarketplaceSource(filepath.Join(root, ".claude", "settings.json"), "extraKnownMarketplaces")
+}
+
+// doctorMarketplace is the marketplace row: the user settings' pin, the
+// repository's declaration and Claude's registration. Only the pin against the
+// registration is judged. It reads three files and runs nothing.
+func doctorMarketplace(root string) (string, string, string) {
 	const name = "marketplace"
 	settings, err := claudeSettingsPath()
 	if err != nil {
@@ -146,11 +153,36 @@ func doctorMarketplace() (string, string, string) {
 		return name, resWarning, "cannot read " + displaySelfUpdatePath(file) + ": " + pinFileReason(err)
 	}
 	if !pin.exists || !reg.exists || pin.matches(reg) {
-		return name, resPass, "pinned " + pin.shown("undeclared") + " · registered " + reg.shown("not registered")
+		project, err := readProjectDeclaration(root)
+		if err != nil {
+			return name, resWarning, "cannot read .claude/settings.json: " + pinFileReason(err)
+		}
+		return name, resPass, "user " + pin.shown("undeclared") + " · project " + project.shown("undeclared") + " · registered " + reg.shown("not registered")
 	}
 	msg := "Claude ignores the vloop marketplace: the user settings say " + pin.named() + ", it is registered as " + reg.named() + " — "
 	if pin.source == "github" {
 		return name, resProblem, msg + "run claude plugin marketplace add " + pin.named()
 	}
 	return name, resProblem, msg + "make them agree: claude plugin marketplace remove vloop, then add it from the source the user settings name"
+}
+
+// doctorCopilotMarketplace is the copilot marketplace row: Copilot's user pin
+// and the repository's declaration. Copilot keeps no registration apart from
+// its user settings, so it is never a problem. It reads two files and runs
+// nothing.
+func doctorCopilotMarketplace(root string) (string, string, string) {
+	const name = "copilot marketplace"
+	settings, err := copilotSettingsPath()
+	if err != nil {
+		return name, resWarning, "cannot read the Copilot user settings: " + err.Error()
+	}
+	pin, err := readMarketplaceSource(settings, "extraKnownMarketplaces")
+	if err != nil {
+		return name, resWarning, "cannot read " + displaySelfUpdatePath(settings) + ": " + pinFileReason(err)
+	}
+	project, err := readProjectDeclaration(root)
+	if err != nil {
+		return name, resWarning, "cannot read .claude/settings.json: " + pinFileReason(err)
+	}
+	return name, resPass, "user " + pin.shown("undeclared") + " · project " + project.shown("undeclared")
 }

@@ -87,6 +87,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | design | decision | no | recommended | [I20261025-230701-release-0-13-0-after-the-two-hardening-b](I20261025-230701-release-0-13-0-after-the-two-hardening-b.md) |
 | design | decision | no | recommended | [I20261025-230702-hardening-order-the-loop-s-judgment-b20](I20261025-230702-hardening-order-the-loop-s-judgment-b20.md) |
 | design | decision | no | different | [I20261025-230710-no-operator-override-to-mark-a-blocked-t](I20261025-230710-no-operator-override-to-mark-a-blocked-t.md) |
+| design | decision | no | no-options | [I20261210-213349-marked-b54-ready-without-the-operator-s](I20261210-213349-marked-b54-ready-without-the-operator-s.md) |
 | design | direction | no | no-options | [I20260929-1830-naming-and-scope-corrections-on-review-o](I20260929-1830-naming-and-scope-corrections-on-review-o.md) |
 | design | direction | no | no-options | [I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl](I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl.md) |
 | design | direction | no | no-options | [I20260929-2318-b3-split-in-two-and-the-roadmap-renumber](I20260929-2318-b3-split-in-two-and-the-roadmap-renumber.md) |
@@ -175,6 +176,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | repair | partly | no-options | [I20261001-1415-eval-port-fixed-by-hand](I20261001-1415-eval-port-fixed-by-hand.md) |
 | verify | repair | partly | no-options | [I20261001-2035-llm-grader-focus-fixed](I20261001-2035-llm-grader-focus-fixed.md) |
 | verify | repair | partly | no-options | [I20261004-1143-b9-verified-the-worked-example-held-by-h](I20261004-1143-b9-verified-the-worked-example-held-by-h.md) |
+| verify | repair | no | recommended | [I20261210-230056-restored-claude-s-vloop-marketplace-regi](I20261210-230056-restored-claude-s-vloop-marketplace-regi.md) |
 | verify | verification-finding | yes | no-options | [I20260929-2010-go-mod-not-tidy](I20260929-2010-go-mod-not-tidy.md) |
 | verify | verification-finding | partly | no-options | [I20260929-2012-brief-check-and-brief-list-started-a-rep](I20260929-2012-brief-check-and-brief-list-started-a-rep.md) |
 | verify | verification-finding | yes | no-options | [I20260929-2245-one-review-session-s-telemetry-record-wa](I20260929-2245-one-review-session-s-telemetry-record-wa.md) |
@@ -247,6 +249,8 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261207-194650-the-iteration-and-domain-model-diagrams](I20261207-194650-the-iteration-and-domain-model-diagrams.md) |
 | verify | verification-finding | partly | no-options | [I20261210-212212-m1-compares-claude-s-registration-with-t](I20261210-212212-m1-compares-claude-s-registration-with-t.md) |
 | verify | verification-finding | partly | no-options | [I20261210-212213-on-2026-12-07-claude-s-registration-move](I20261210-212213-on-2026-12-07-claude-s-registration-move.md) |
+| verify | verification-finding | partly | recommended | [I20261210-230051-fixed-verify-s-finding-myself-the-doctor](I20261210-230051-fixed-verify-s-finding-myself-the-doctor.md) |
+| verify | verification-finding | partly | no-options | [I20261210-230440-claude-s-vloop-marketplace-registration](I20261210-230440-claude-s-vloop-marketplace-registration.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |

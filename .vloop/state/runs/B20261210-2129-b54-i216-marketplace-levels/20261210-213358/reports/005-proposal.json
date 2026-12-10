@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "cmd/vloop/b54_e2e_test.go now reproduces the worked example's M3, P2 and C2 blocks as whole doctor rows, exit codes and problem counts against the built binary, with logging fakes in temporary homes.",
+  "files": ["cmd/vloop/b54_e2e_test.go", "cmd/vloop/testdata/b53role/main.go"],
+  "verified": "vloop task gate T5 passed (ok m3, p2, c2, guide, commands); go test ./cmd/vloop -run 'TestB5[34]' passed with VLOOP_PLAN_SHA256 unset.",
+  "notes": "No production code changed; no contract defect found. testdata/b53role, shared with the B53 test, gained two additions only: the fake copilot answers plugin list from FAKE_COPILOT_PLUGINS (default [] as before), and a fake gh exits 1 so no real login is read. The fakes are compiled Go, so the test has no Windows skip."
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.7986828,
+  "duration_ms": 130562,
+  "effort": null,
+  "ended": "2026-12-10T21:33:08Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "opus",
+  "models_used": {
+    "claude-opus-5-5": {
+      "cache_creation_input_tokens": 51513,
+      "cache_read_input_tokens": 511914,
+      "cost_usd": 0.7986828,
+      "input_tokens": 24,
+      "output_tokens": 14205
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "cat \u003e .vloop/tmp/brief-review.json \u003c\u003c'EOF'\n{\"schema\": \"brief-review/v1\",\n \"brief\": \"B20261210-2129-b54-i216-marketplace-levels.loop-brief\",\n \"verdict\": \"FIX\",\n \"findings\": [\n  {\"kind\": \"runnability\", …",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "review-brief",
+  "run_id": "B20261210-2129-b54-i216-marketplace-levels",
+  "schema": "session/v5",
+  "started": "2026-12-10T21:30:57Z",
+  "turns": 14,
+  "wall_ms": 131017
+}

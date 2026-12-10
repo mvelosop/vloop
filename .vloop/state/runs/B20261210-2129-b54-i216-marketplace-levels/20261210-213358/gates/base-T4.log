@@ -1,0 +1,5 @@
+FAIL guide
+ok   commands
+  - guide: concepts.md, the "Three things name the marketplace" bullet: no "managed"
+  - guide: concepts.md, the "Three things name the marketplace" bullet: no "Claude does not load it"
+  - guide: concepts.md, the "Three things name the marketplace" bullet: no "copilot marketplace"

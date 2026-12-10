@@ -1,4 +1,4 @@
-# T4 - D1: doctor's session rows and session overrides, on the worked
-# example's D1 lines, and the real-data check computed from this tree.
+# T4 - G2: the "Three things name the marketplace" bullet of concepts.md, and
+# docs/guide/commands.md as the binary generates it.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B53Gate @("d1", "d1-real")
+Invoke-B54Gate @("guide", "commands")

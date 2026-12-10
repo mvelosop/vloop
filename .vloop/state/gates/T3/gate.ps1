@@ -1,5 +1,5 @@
-# T3 - L1: vloop self-update --list and the self-update-list/v1 schema, on the
-# worked example's L1 lines, the document validating, no file written and no
-# agent called; and docs/guide/commands.md regenerated.
+# T3 - C2: the copilot marketplace row, on the worked example's C2 lines and
+# its position after the copilot plugin row, the read-warning order, and the
+# Claude marketplace row unaffected; no call or write.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B53Gate @("l1", "commands")
+Invoke-B54Gate @("c2")

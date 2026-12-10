@@ -1,0 +1,13 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []},
+    {"task": "T5", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All five gates were run on the base and fail on the missing behaviour (row texts, the missing copilot marketplace row, the missing guide wording), not on harness errors. The T5 gate does not check that cmd/vloop/b54_e2e_test.go exists, so the review judges that criterion from the diff and the go check. The same applies to the committed-test criteria of T1 to T3 and to the unchanged preflight row, self-update --list and settings.local.json."
+}
+

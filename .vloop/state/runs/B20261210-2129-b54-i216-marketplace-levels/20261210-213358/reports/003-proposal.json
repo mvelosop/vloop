@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "The bare doctor now prints a copilot marketplace row right after the copilot plugin row: Copilot's user pin and the project declaration, n/a when the plugin row is n/a without a version, a warning for an unreadable file, never a problem.",
+  "files": ["internal/cli/doctor.go", "internal/cli/marketplace_registration.go", "internal/cli/marketplace_registration_test.go"],
+  "verified": "vloop task gate T3 exited 0: ok c2, gate T3 pass.",
+  "notes": "Row is doctorCopilotMarketplace in internal/cli/marketplace_registration.go; no existing test expectation needed changing. go test ./internal/cli ./cmd/vloop passed with VLOOP_PLAN_SHA256 unset; the two packages take about 5 minutes each."
+}

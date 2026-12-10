@@ -1,7 +1,7 @@
 // Command b53role is the test program of cmd/vloop/b53_e2e_test.go: one
-// binary that plays vloop (this checkout's command tree, the running module
+// binary, shared with b54_e2e_test.go, that plays vloop (this checkout's command tree, the running module
 // version taken from B53_MODULE and B53_VERSION) or, by the name it runs
-// under, a fake go, claude or copilot that logs every call to FAKE_LOG_DIR and
+// under, a fake go, claude, copilot or gh that logs every call to FAKE_LOG_DIR and
 // answers as the environment says. It never reaches the network.
 package main
 
@@ -24,6 +24,10 @@ func main() {
 		os.Exit(fakeClaude(os.Args[1:]))
 	case "copilot":
 		os.Exit(fakeCopilot(os.Args[1:]))
+	case "gh":
+		// no login: the real gh is never asked for a token
+		logCall("gh", os.Args[1:])
+		os.Exit(1)
 	}
 	version := os.Getenv("B53_VERSION")
 	if version == "" {
@@ -138,7 +142,11 @@ func fakeClaude(args []string) int {
 func fakeCopilot(args []string) int {
 	logCall("copilot", args)
 	if strings.Join(args, " ") == "plugin list --json" {
-		fmt.Println("[]")
+		list := os.Getenv("FAKE_COPILOT_PLUGINS")
+		if list == "" {
+			list = "[]"
+		}
+		fmt.Println(list)
 		return 0
 	}
 	if strings.Join(args, " ") == "--version" {

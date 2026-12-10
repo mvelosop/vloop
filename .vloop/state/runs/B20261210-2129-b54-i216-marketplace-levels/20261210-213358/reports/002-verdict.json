@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "In the bare vloop doctor, when the plugin entry in effect has a non-empty errors array the plugin row is a problem, before any version comparison: `<entry shown> · Claude does not load it: its marketplace is ignored — see the marketplace row` when any errorDetails member has type marketplace-not-found, otherwise `<entry shown> · Claude does not load it: <the first errors member>`; <entry shown> is today's pass text (e.g. `0.15.0-rc.10 (project)`).",
+      "met": true,
+      "evidence": "internal/cli/doctor.go: the new first case of doctorPlugin's switch comes before the version cases and prints p.shown() + ' · Claude does not load it: ' + notLoaded(), which gives the marketplace text on marketplace-not-found and Errors[0] otherwise; TestDoctorPluginLoadErrors asserts the exact texts, including a 0.0.9 entry with errors"
+    },
+    {
+      "criterion": "An entry without errors, or with an empty array, is judged exactly as today.",
+      "met": true,
+      "evidence": "notLoaded() returns \"\" when len(Errors)==0, so the switch falls to the unchanged cases; the test asserts that an empty errors array passes"
+    },
+    {
+      "criterion": "P2 is decided from the plugin list entry, not from the marketplace row's result or the registration files.",
+      "met": true,
+      "evidence": "doctorPlugin reads only the entry from claude plugin list --json (p.notLoaded()); it reads no marketplace row result or registration file"
+    },
+    {
+      "criterion": "The run's preflight plugin row (vloop run, vloop brief review) and the n/a plugin row printed when no session in use runs on claude do not change; doctor runs no claude command it does not run today.",
+      "met": true,
+      "evidence": "runDoctor passes loadErrors = runBrief == nil, so the preflight does not judge errors; unusedClaudePlugin is untouched and no claude command is added; the test asserts the preflight and n/a rows"
+    },
+    {
+      "criterion": "With registration stable and the ignored-marketplace entry, doctor prints both the plugin and the marketplace problems and its summary starts `doctor: 2 problem(s)`; exit 1.",
+      "met": true,
+      "evidence": "TestDoctorPluginLoadErrors registers stable with the ignored entry and asserts both ✗ rows, 'doctor: 2 problem(s)' and exit 1; the go check passed"
+    },
+    {
+      "criterion": "Committed tests the go check runs cover both problem texts, the empty errors array and the unchanged preflight/n/a rows; a task that adds P2 and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted.",
+      "met": true,
+      "evidence": "TestDoctorPluginLoadErrors in internal/cli/doctor_test.go covers both texts, the empty array and the preflight and n/a rows; the diff only adds it, with no existing expectation changed; go.log shows internal/cli and cmd/vloop ok"
+    }
+  ],
+  "findings": [],
+  "notes": "none"
+}

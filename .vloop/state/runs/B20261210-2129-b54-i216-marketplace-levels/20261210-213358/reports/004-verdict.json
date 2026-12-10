@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "The 'Three things name the marketplace' bullet of docs/guide/concepts.md says that doctor's `marketplace` row shows the user settings pin, the repository's declaration and Claude's registration; that Claude checks its registration against the user (or managed) settings only; that the repository's declaration says what the team installs and does not override the user's pin in that check; describes the plugin row's `Claude does not load it` problem; and describes the `copilot marketplace` row with its two levels and no registration.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md:321-339: the row shows all three as `user <pin> · project <declaration> · registered <registration>`; Claude checks the registration against the user (or managed) settings only; the declaration does not override the pin; the plugin row's `Claude does not load it` problem; `copilot marketplace` with two levels and no registration."
+    },
+    {
+      "criterion": "The bullet keeps what is still true from B53: the message /plugin shows (`Marketplace \"vloop\" is added but ignored`), that self-update repairs it, the by-hand `claude plugin marketplace add mvelosop/vloop@<tag>` and `vloop self-update --list`.",
+      "met": true,
+      "evidence": "docs/guide/concepts.md:326-339 keeps the /plugin message `Marketplace \"vloop\" is added but ignored`, the self-update repair, `claude plugin marketplace add mvelosop/vloop@<tag>` and `vloop self-update --list`."
+    },
+    {
+      "criterion": "docs/guide/commands.md is what the binary generates (regenerated only if a help text changed).",
+      "met": true,
+      "evidence": "docs/guide/commands.md is not in git diff HEAD; the T4 gate's commands step (comparison with the binary's output) passes."
+    },
+    {
+      "criterion": "Nothing outside the guides and commands.md changes; what the guide says matches what T1-T3 built (row names and texts).",
+      "met": true,
+      "evidence": "git status shows only docs/guide/concepts.md changed in the product; row names and texts match internal/cli/marketplace_registration.go (doctorMarketplace, doctorCopilotMarketplace) and internal/cli/doctor.go (doctorPlugin)."
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}

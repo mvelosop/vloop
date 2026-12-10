@@ -203,7 +203,7 @@ func TestDoctorWorkedExampleText(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		wantShell = "pwsh"
 	}
-	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ session plan claude (default) · model opus (default) · effort not set (default)\n✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)\n✓ session work claude (default) · model sonnet (default) · effort not set (default)\n✓ session review claude (default) · model sonnet (default) · effort not set (default)\n- session second-review off: run.second-review = off\n✓ session verify claude (default) · model sonnet (default) · effort not set (default)\n✓ session review-brief claude (default) · model opus (default) · effort not set (default)\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n✓ marketplace pinned undeclared · registered not registered\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
+	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ session plan claude (default) · model opus (default) · effort not set (default)\n✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)\n✓ session work claude (default) · model sonnet (default) · effort not set (default)\n✓ session review claude (default) · model sonnet (default) · effort not set (default)\n- session second-review off: run.second-review = off\n✓ session verify claude (default) · model sonnet (default) · effort not set (default)\n✓ session review-brief claude (default) · model opus (default) · effort not set (default)\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n✓ marketplace user undeclared · project stable · registered not registered\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
 	if code != 0 || out != want {
 		t.Errorf("exit %d, output:\n%s\nwant:\n%s", code, out, want)
 	}
@@ -813,5 +813,53 @@ func TestDoctorGuidelinesRules(t *testing.T) {
 	}
 	if _, result, _ := doctorGuidelines(t.TempDir()); result != resNA {
 		t.Errorf("no file: result %s, want %s", result, resNA)
+	}
+}
+
+// A plugin entry with errors is one Claude does not load: a problem in the bare
+// doctor, judged before the version; the preflight and the n/a rows ignore it.
+func TestDoctorPluginLoadErrors(t *testing.T) {
+	e := newDoctorEnv(t)
+	ignored := `"errors":["Marketplace vloop is added but ignored."],"errorDetails":[{"type":"marketplace-not-found","marketplace":"vloop"}]`
+	entry := func(version, extra string) string {
+		return `[{"id":"vloop@vloop","version":"` + version + `","scope":"user","enabled":true,` + extra + `}]`
+	}
+	const seeRow = "0.1.0 (user) · Claude does not load it: its marketplace is ignored — see the marketplace row"
+	for _, c := range []struct{ list, result, want string }{
+		{entry("0.1.0", ignored), resProblem, seeRow},
+		{entry("0.1.0", `"errors":["Plugin manifest is invalid"]`), resProblem, "0.1.0 (user) · Claude does not load it: Plugin manifest is invalid"},
+		{entry("0.1.0", `"errors":["First","Second"],"errorDetails":[{"type":"manifest-invalid"}]`), resProblem, "0.1.0 (user) · Claude does not load it: First"},
+		{entry("0.0.9", `"errors":["Plugin manifest is invalid"]`), resProblem, "0.0.9 (user) · Claude does not load it: Plugin manifest is invalid"},
+		{entry("0.1.0", `"errors":[]`), resPass, "0.1.0 (user)"},
+	} {
+		e.plugins = c.list
+		e.claude(true)
+		if got, _ := e.check("plugin"); got.Result != c.result || got.Message != c.want {
+			t.Errorf("%s: %s %q, want %s %q", c.list, got.Result, got.Message, c.result, c.want)
+		}
+	}
+
+	// with the registration out of step, both rows are problems
+	e.plugins = entry("0.1.0", ignored)
+	e.claude(true)
+	e.pinAndRegister(gh("v1"), gh("stable"))
+	out, code := e.run("doctor")
+	if code != 1 || !strings.Contains(out, "✗ plugin "+seeRow) || !strings.Contains(out, "✗ marketplace Claude ignores") ||
+		!strings.Contains(out, "doctor: 2 problem(s)") {
+		t.Errorf("exit %d:\n%s", code, out)
+	}
+
+	// the preflight judges the entry as before
+	for _, c := range runDoctor(e.build, e.repo, new(string)) {
+		if c.Name == "plugin" && (c.Result != resPass || c.Message != "0.1.0 (user)") {
+			t.Errorf("preflight plugin row: %s %q", c.Result, c.Message)
+		}
+	}
+
+	// so does the n/a row, when no session in use runs on claude
+	e.copilotList(`[]`, "")
+	e.write(".vloop/config.toml", "[agent]\nplan = \"copilot\"\ngate-review = \"copilot\"\nwork = \"copilot\"\nreview = \"copilot\"\nverify = \"copilot\"\nreview-brief = \"copilot\"\n\n"+doctorCheckConfig)
+	if got, _ := e.check("plugin"); got.Result != resNA || got.Message != "0.1.0 (user) · "+claudeNotInUse {
+		t.Errorf("n/a plugin row: %s %q", got.Result, got.Message)
 	}
 }

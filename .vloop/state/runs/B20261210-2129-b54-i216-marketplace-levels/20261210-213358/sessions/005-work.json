@@ -1,0 +1,28 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.2717433,
+  "duration_ms": 339430,
+  "effort": null,
+  "ended": "2026-12-10T22:12:15Z",
+  "is_error": false,
+  "iteration": 2,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 46807,
+      "cache_read_input_tokens": 369293,
+      "cost_usd": 0.2717433,
+      "input_tokens": 18,
+      "output_tokens": 4755
+    }
+  },
+  "permission_denials": [],
+  "phase": "work",
+  "run_id": "B20261210-2129-b54-i216-marketplace-levels",
+  "schema": "session/v3",
+  "started": "2026-12-10T22:06:35Z",
+  "task": "T2",
+  "turns": 13,
+  "wall_ms": 340102
+}
