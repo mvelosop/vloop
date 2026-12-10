@@ -1,0 +1,274 @@
+FAIL c2
+  - c2: doctor, copilot in use, Copilot pin v0.15.0-rc.10, declaration stable: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "✓ copilot marketplace user v0.15.0-rc.10 · project stable"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, copilot in use, Copilot pin v0.15.0-rc.10, declaration stable: 0 copilot marketplace rows, want 1
+  - c2: doctor, copilot in use, Copilot pin v0.15.0-rc.10, declaration stable: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]
+  - c2: doctor, copilot in use, Copilot pin v0.15.0-rc.10, declaration stable: doctor --json: copilot marketplace  ""
+  - c2: doctor, copilot in use, no extraKnownMarketplaces in Copilot's settings: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "✓ copilot marketplace user undeclared · project stable"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, copilot in use, no extraKnownMarketplaces in Copilot's settings: 0 copilot marketplace rows, want 1
+  - c2: doctor, copilot in use, no extraKnownMarketplaces in Copilot's settings: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]
+  - c2: doctor, copilot in use, no extraKnownMarketplaces in Copilot's settings: doctor --json: copilot marketplace  ""
+  - c2: doctor, copilot in use, no Copilot settings, no declaration: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "✓ copilot marketplace user undeclared · project undeclared"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, copilot in use, no Copilot settings, no declaration: 0 copilot marketplace rows, want 1
+  - c2: doctor, copilot in use, no Copilot settings, no declaration: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project undeclared · registered v0.15.0-rc.10"]
+  - c2: doctor, copilot in use, no Copilot settings, no declaration: doctor --json: copilot marketplace  ""
+  - c2: doctor, copilot installed, no session in use runs on it: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "✓ copilot marketplace user v0.15.0-rc.10 · project stable"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+- copilot plugin 0.15.0-rc.10 · no session in use runs on copilot
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - c2: doctor, copilot installed, no session in use runs on it: 0 copilot marketplace rows, want 1
+  - c2: doctor, copilot installed, no session in use runs on it: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]
+  - c2: doctor, copilot installed, no session in use runs on it: doctor --json: copilot marketplace  ""
+  - c2: doctor, Copilot user settings holding {: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "! copilot marketplace cannot read ~/.copilot/settings.json: unexpected end of JSON input"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, Copilot user settings holding {: 0 copilot marketplace rows, want 1
+  - c2: doctor, Copilot user settings holding {: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]
+  - c2: doctor, declaration holding {: the row after the copilot plugin row is
+  "! gate edits cannot read .claude/settings.json: unexpected end of JSON input"
+want
+  "! copilot marketplace cannot read .claude/settings.json: unexpected end of JSON input"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits cannot read .claude/settings.json: unexpected end of JSON input
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, declaration holding {: 0 copilot marketplace rows, want 1
+  - c2: doctor, declaration holding {: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["! marketplace cannot read .claude/settings.json: unexpected end of JSON input"]
+  - c2: doctor, both holding {: Copilot's named: the row after the copilot plugin row is
+  "! gate edits cannot read .claude/settings.json: unexpected end of JSON input"
+want
+  "! copilot marketplace cannot read ~/.copilot/settings.json: unexpected end of JSON input"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✓ copilot
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+✓ copilot plugin 0.15.0-rc.10
+! gate edits cannot read .claude/settings.json: unexpected end of JSON input
+- guidelines
+- self-hosting
+doctor: 2 problem(s), 4 warning(s)
+
+  - c2: doctor, both holding {: Copilot's named: 0 copilot marketplace rows, want 1
+  - c2: doctor, both holding {: Copilot's named: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["! marketplace cannot read .claude/settings.json: unexpected end of JSON input"]
+  - c2: doctor, copilot cannot be run: the row after the copilot plugin row is
+  "! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json"
+want
+  "- copilot marketplace"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work copilot (file) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+✗ copilot copilot is not on PATH
+✗ copilot models model.work sonnet is a Claude alias; ids not checked against the list
+✗ copilot login no GitHub login reaches Copilot sessions: set COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN, or run gh auth login
+! agent.work is copilot: experimental (docs/guide/configuration.md)
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+- copilot plugin
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 3 problem(s), 4 warning(s)
+
+  - c2: doctor, copilot cannot be run: 0 copilot marketplace rows, want 1
+  - c2: doctor, copilot cannot be run: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]
+  - c2: doctor, copilot neither installed nor in use: marketplace rows ["✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"], want ["✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"]

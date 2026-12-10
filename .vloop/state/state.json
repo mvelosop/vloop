@@ -2,12 +2,12 @@
   "schema": "state/v2",
   "run_id": "B20261210-2129-b54-i216-marketplace-levels",
   "brief": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
-  "base": "ec2f6b300b5d57e65b2617c9b33cbdfe5ef5143f",
+  "base": "d04fa5013118d7e5344af97aa5f2ffd51d730424",
   "branch": "B20261210-2129-b54-i216-marketplace-levels",
-  "status": "planning",
+  "status": "running",
   "iteration": 0,
-  "created": "2026-12-10T21:33:58Z",
-  "updated": "2026-12-10T21:33:58Z",
+  "created": "2026-12-10T21:45:26Z",
+  "updated": "2026-12-10T21:48:35Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -20,8 +20,197 @@
   ],
   "gate_scratch": [],
   "gate_review": {
-    "rounds": 0,
-    "verdict": ""
+    "rounds": 1,
+    "verdict": "PASS"
   },
-  "tasks": []
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Show the user pin, the project declaration and the registration in doctor's marketplace row (M3)",
+      "goal": "B53's marketplace row shows only two of the three levels that name the vloop marketplace, so the operator cannot see what the repository's own .claude/settings.json declares. This task adds the project declaration to the row and renames 'pinned' to 'user', without changing what is a problem: the registration against the user settings. T2 and T3 build on the same reader and texts.",
+      "kind": "feature",
+      "fixtures": "ba9d2cda65c35eb02233f460a1b06017240787ada259278a0448d281c53fdfc7",
+      "references": [
+        {
+          "path": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
+          "why": "M3 and its worked-example lines: the exact pass and warning texts, and the order in which read warnings and the problem are judged"
+        },
+        {
+          "path": "docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md",
+          "why": "M1: how a source is shown (undeclared, unpinned, not github mvelosop/vloop), named and matched; the problem text this task must leave unchanged"
+        },
+        {
+          "path": "internal/cli/marketplace_registration.go",
+          "why": "doctorMarketplace, readMarketplaceSource and marketplaceSource.shown: the reader and row this task changes"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "C-1 (agents' settings read as B48/B53 read them), C-2 (paths shown with ~), C-4 (messages in English)"
+        }
+      ],
+      "depends_on": [],
+      "acceptance": [
+        "With claude on PATH the bare vloop doctor's marketplace row passes as exactly `user <pin shown> · project <declaration shown> · registered <registration shown>`, the declaration being extraKnownMarketplaces.vloop.source of the repository root's .claude/settings.json, shown as B53's M1 shows a source; a missing file or entry shows `undeclared`.",
+        "The problem is unchanged and judged on the user pin and the registration only: a declaration that differs from either (or matches neither) is never a warning or a problem, and the problem text stays B53's.",
+        "A .claude/settings.json that cannot be read or parsed gives the warning `cannot read .claude/settings.json: <reason>` worded by pinFileReason (`unexpected end of JSON input` for a file holding `{`), shown only when the user settings and the registration read cleanly and raise no problem; an unreadable declaration never hides the problem nor the other files' warnings.",
+        "Only the root .claude/settings.json is read (not .claude/settings.local.json); the row writes no file, starts no agent and runs no command it did not run before; doctor --json carries the same text as the row's message.",
+        "vloop self-update, its --list lines (`claude marketplace: pinned …`) and self-update-list/v1 do not change.",
+        "Committed tests the go check runs cover the three-level pass, the undeclared and unreadable declaration, and the problem with a differing declaration (e.g. in internal/cli/marketplace_registration_test.go); a task that changes the row and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted.",
+        "Tests set HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside their temporary directory and never read the real ~/.claude, ~/.copilot or a real agent."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T2",
+      "title": "Report a Claude plugin that Claude does not load in doctor's plugin row (P2)",
+      "goal": "When Claude ignores the vloop marketplace, `claude plugin list --json` still reports the plugin enabled and only its errors say Claude does not load it, so doctor's plugin row passes while /vloop:operate is gone. This task makes the bare doctor's plugin row a problem when the entry in effect carries errors, naming the ignored marketplace when that is the cause, decided from the entry itself and not from the marketplace row.",
+      "kind": "feature",
+      "fixtures": "f5e4fd6fe93f6578af9b927aeddcebabb4318ba2550a6c92177f58dccb5a010c",
+      "references": [
+        {
+          "path": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
+          "why": "P2 and its worked-example lines: the exact problem texts, that the errors are judged before the version, and that the preflight's and the n/a plugin rows do not change"
+        },
+        {
+          "path": "internal/cli/doctor.go",
+          "why": "runDoctor (where the bare doctor and the preflight part), doctorPlugin and claudePluginEntry: the row and entry this task changes"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "P-8 (what a gate judges) and C-4 (messages in English)"
+        }
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "acceptance": [
+        "In the bare vloop doctor, when the plugin entry in effect has a non-empty errors array the plugin row is a problem, before any version comparison: `<entry shown> · Claude does not load it: its marketplace is ignored — see the marketplace row` when any errorDetails member has type marketplace-not-found, otherwise `<entry shown> · Claude does not load it: <the first errors member>`; <entry shown> is today's pass text (e.g. `0.15.0-rc.10 (project)`).",
+        "An entry without errors, or with an empty array, is judged exactly as today.",
+        "P2 is decided from the plugin list entry, not from the marketplace row's result or the registration files.",
+        "The run's preflight plugin row (vloop run, vloop brief review) and the n/a plugin row printed when no session in use runs on claude do not change; doctor runs no claude command it does not run today.",
+        "With registration stable and the ignored-marketplace entry, doctor prints both the plugin and the marketplace problems and its summary starts `doctor: 2 problem(s)`; exit 1.",
+        "Committed tests the go check runs cover both problem texts, the empty errors array and the unchanged preflight/n/a rows; a task that adds P2 and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T3",
+      "title": "Add doctor's copilot marketplace row: Copilot's user pin and the project declaration (C2)",
+      "goal": "Copilot names the vloop marketplace at two levels, its user settings and the repository's declaration, and keeps no separate registration, so nothing can fall out of step; the operator still needs to see both. This task adds a `copilot marketplace` row right after the `copilot plugin` row, never a problem, reusing T1's reading of the declaration.",
+      "kind": "feature",
+      "fixtures": "bf4289539c3200f0d9a56a739b5d419f2cc5f24b266bcfd999c65c54922462a3",
+      "references": [
+        {
+          "path": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
+          "why": "C2 and its worked-example lines: when the row is n/a, pass or warning, its exact texts, its position, and which file a warning names when both fail"
+        },
+        {
+          "path": "internal/cli/selfupdate_pin.go",
+          "why": "copilotSettingsPath: the Copilot user settings this row reads"
+        },
+        {
+          "path": "internal/cli/doctor.go",
+          "why": "runDoctor (the row order and the n/a convention) and doctorCopilotPlugin: the row this one follows"
+        },
+        {
+          "path": "docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md",
+          "why": "M1: how a source is shown"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "C-2 (~/.copilot/settings.json shown with ~) and C-4"
+        }
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "acceptance": [
+        "A `copilot marketplace` row follows the `copilot plugin` row immediately whenever doctor prints that row, and is not printed otherwise.",
+        "It is n/a (`- copilot marketplace`, no text) when the copilot plugin row is n/a without a version, as when copilot cannot be run.",
+        "Otherwise, including when the copilot plugin row is n/a with a version (copilot installed, no session in use runs on it), it passes as exactly `user <Copilot pin shown> · project <declaration shown>`, the Copilot pin being extraKnownMarketplaces.vloop.source in copilotSettingsPath's file; a missing file or entry shows `undeclared`.",
+        "A file that cannot be read or parsed gives the warning `cannot read <file>: <reason>`, <file> being `~/.copilot/settings.json` or `.claude/settings.json`, <reason> as in M3; Copilot's settings are read first and named when both fail.",
+        "The row is never a problem; a difference between the two levels is neither a warning nor a problem. It writes no file, starts no session and runs no copilot command doctor does not run today; it does not check folder trust.",
+        "Committed tests the go check runs cover the pass, the undeclared, the n/a, both warnings and the position; a task that adds the row and leaves no such test fails review. The doctor tests that pin the old text are brought to the new text and nothing else: internal/cli/doctor_test.go, internal/cli/marketplace_registration_test.go, cmd/vloop/b5_e2e_test.go and cmd/vloop/b53_e2e_test.go (whose doctor tests skip only on Windows) are the ones to search; no other expectation is loosened or deleted."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T4",
+      "title": "Explain every marketplace level, and which one Claude checks, in the guides (G2)",
+      "goal": "The operator needs to know what each level that names the vloop marketplace is and which one Claude actually checks, or the new rows read as noise. This task rewrites the 'Three things name the marketplace' bullet of docs/guide/concepts.md for T1-T3, and makes sure docs/guide/commands.md is what the binary generates. If it fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.",
+      "kind": "docs",
+      "fixtures": "87f0ae8e58e322f03ff624bb45f15ea4c5c7afc23ab0a0b6b574ef4099d621fb",
+      "references": [
+        {
+          "path": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
+          "why": "G2: what the bullet must say"
+        },
+        {
+          "path": "docs/guide/concepts.md",
+          "why": "the 'Three things name the marketplace' bullet of 'Trying a release candidate': the text this task changes"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "C-4: the guide stays in English"
+        }
+      ],
+      "depends_on": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "acceptance": [
+        "The 'Three things name the marketplace' bullet of docs/guide/concepts.md says that doctor's `marketplace` row shows the user settings pin, the repository's declaration and Claude's registration; that Claude checks its registration against the user (or managed) settings only; that the repository's declaration says what the team installs and does not override the user's pin in that check; describes the plugin row's `Claude does not load it` problem; and describes the `copilot marketplace` row with its two levels and no registration.",
+        "The bullet keeps what is still true from B53: the message /plugin shows (`Marketplace \"vloop\" is added but ignored`), that self-update repairs it, the by-hand `claude plugin marketplace add mvelosop/vloop@<tag>` and `vloop self-update --list`.",
+        "docs/guide/commands.md is what the binary generates (regenerated only if a help text changed).",
+        "Nothing outside the guides and commands.md changes; what the guide says matches what T1-T3 built (row names and texts)."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T5",
+      "title": "Close: the worked example as a committed end-to-end test, and every gate at once",
+      "goal": "The gates are scaffolding archived with the plan; what outlives the run is the committed tests the check runs. This task leaves the brief's worked example (M3, P2, C2) as cmd/vloop/b54_e2e_test.go, driving the built binary with fakes for claude and copilot in temporary homes, and its gate runs every earlier gate's scenarios at once.",
+      "kind": "test",
+      "fixtures": "ab26a3581aea50d36e92c8b4633063b9387ce5b164c0ea5696a2a33b31ec52bf",
+      "references": [
+        {
+          "path": "docs/briefs/B20261210-2129-b54-i216-marketplace-levels.loop-brief.md",
+          "why": "the Worked example: every block this test reproduces line by line, with its fixtures"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "P-8: the gate runs no suite; the test is the check's, not the gate's"
+        }
+      ],
+      "depends_on": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "acceptance": [
+        "cmd/vloop/b54_e2e_test.go reproduces the worked example's M3, P2 and C2 blocks line by line against the built binary (whole row lines, the two-problem count and exit codes), with fake claude and copilot that log their calls, and asserts that doctor writes no file and calls nothing but --version and plugin list --json.",
+        "The test sets HOME, USERPROFILE and CLAUDE_CONFIG_DIR inside its temporary directory, unsets VLOOP_* variables, and never reaches the network, a real agent or the real user settings; where its fakes are shell scripts it skips on Windows as the doctor tests do.",
+        "No production code changes in this task unless the end-to-end test exposes a contract defect, which is then fixed to the contract and named in the proposal.",
+        "Every earlier gate's scenarios pass together."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    }
+  ]
 }

@@ -1,0 +1,192 @@
+FAIL m3
+  - m3: doctor, user v0.15.0-rc.10, declaration stable, registration v0.15.0-rc.10: the row after the plugin row is
+  "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+want
+  "✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, user v0.15.0-rc.10, declaration stable, registration v0.15.0-rc.10: doctor --json: marketplace pass "pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+  - m3: doctor, user stable, no declaration entry, registration stable: the row after the plugin row is
+  "✓ marketplace pinned stable · registered stable"
+want
+  "✓ marketplace user stable · project undeclared · registered stable"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned stable · registered stable
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, user stable, no .claude/settings.json, registration stable: the row after the plugin row is
+  "✓ marketplace pinned stable · registered stable"
+want
+  "✓ marketplace user stable · project undeclared · registered stable"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned stable · registered stable
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, declaration holding {, user and registration v0.15.0-rc.10: the row after the plugin row is
+  "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+want
+  "! marketplace cannot read .claude/settings.json: unexpected end of JSON input"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+! gate edits cannot read .claude/settings.json: unexpected end of JSON input
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, declaration holding {, user and registration v0.15.0-rc.10: doctor --json: marketplace pass "pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+  - m3: doctor, declaration stable differs from user and registration v0.15.0-rc.10 — no warning: the row after the plugin row is
+  "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+want
+  "✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, user v0.15.0-rc.10, declaration stable, registration not registered: the row after the plugin row is
+  "✓ marketplace pinned v0.15.0-rc.10 · registered not registered"
+want
+  "✓ marketplace user v0.15.0-rc.10 · project stable · registered not registered"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered not registered
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
+  - m3: doctor, declaration unpinned: the row after the plugin row is
+  "✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10"
+want
+  "✓ marketplace user v0.15.0-rc.10 · project unpinned · registered v0.15.0-rc.10"
+✓ vloop 0.15.0-rc.10
+✓ git
+! install not initialized — run vloop init
+✓ config
+✓ session plan claude (default) · model opus (default) · effort not set (default)
+✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)
+✓ session work claude (default) · model sonnet (default) · effort not set (default)
+✓ session review claude (default) · model sonnet (default) · effort not set (default)
+- session second-review off: run.second-review = off
+✓ session verify claude (default) · model sonnet (default) · effort not set (default)
+✓ session review-brief claude (default) · model opus (default) · effort not set (default)
+✓ claude
+! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
+✓ gate shell
+- plan
+- branch
+✓ plugin 0.15.0-rc.10 (user)
+✓ marketplace pinned v0.15.0-rc.10 · registered v0.15.0-rc.10
+! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add "Edit(./.vloop/state/gates/**)" to permissions.allow in .claude/settings.json
+- guidelines
+- self-hosting
+doctor: 0 problem(s), 3 warning(s)
+
