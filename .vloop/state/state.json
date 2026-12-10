@@ -5,9 +5,9 @@
   "base": "198169eda576f6dd82e565465c736ecc4b94e17c",
   "branch": "B20261210-2137-b55-i219-plan-checks-gate-portability",
   "status": "running",
-  "iteration": 2,
+  "iteration": 3,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-10T23:56:51Z",
+  "updated": "2026-12-10T23:57:20Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -97,8 +97,8 @@
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
       "status": "pending",
-      "attempts": 1,
-      "notes": "Both verbatim texts are in plugin/skills/plan/SKILL.md and docs/guide/concepts.md and the task gate passes, but the go check fails: the added sentences put the plan skill at 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else."
+      "attempts": 2,
+      "notes": "Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else."
     },
     {
       "id": "T3",

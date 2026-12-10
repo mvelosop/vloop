@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Both verbatim texts are in plugin/skills/plan/SKILL.md and docs/guide/concepts.md and the task gate passes, but the go check fails: the added sentences put the plan skill at 4,228 words, over its ceiling of 4,200.
 - **Files:** plugin/skills/plan/SKILL.md, docs/guide/concepts.md
 - **Notes for next iteration:** Decision needed from the operator. The skill had 4,175 words at HEAD, and the brief's verbatim sentences do not fit in the remaining 25. T2 forbids other rewording and any Go change, yet requires the go check to pass. Suggested fix: allow T2 to raise Ceilings["plan"] in internal/budget/budget.go (for example to 4250, with a dated comment naming B55/#219), and update the pinned "4,200" in TestCheck in internal/budget/budget_test.go. The text edits are done and need no change. Separately: inside a session, VLOOP_PLAN_SHA256 makes the TestTaskGate* tests in internal/cli fail; unset it to run them.
+
+## T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
+
+- **Outcome:** blocked (review: skipped)
+- **Summary:** Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200.
+- **Files:** none
+- **Notes for next iteration:** Needs an operator decision; another attempt cannot resolve it. The skill had 4,175 words before this task and the brief's verbatim sentences need more than the 25 left. T2 forbids rewording other skill text and any Go change, yet requires the go check to pass. Suggested fix: the operator amends T2 (or the brief) to allow raising Ceilings["plan"] in internal/budget/budget.go to 4250, with a dated comment naming B55/#219, and updating the pinned "4,200" message in TestCheck in internal/budget/budget_test.go. The alternative is to allow trimming at least 28 words elsewhere in the skill. The T2 text edits need no change.

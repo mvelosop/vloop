@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/3 done** · iteration 2
+**Status:** running · **1/3 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-10T23:56:51Z
+**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-10T23:57:20Z
 
 ## Progress
 
 - [x] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
-- [ ] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence · 1 attempt(s)
+- [ ] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence · 2 attempt(s)
 - [ ] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
@@ -39,7 +39,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
 
-`pending` · 1 attempt(s) · depends on: T1
+`pending` · 2 attempt(s) · depends on: T1
 
 The plan skill states the M3 rule only for verify commands and never says a shared helper .ps1 in a gate folder counts, nor that `vloop task validate` now runs the driver's acceptance checks. This task adds the brief's two verbatim sentences to plugin/skills/plan/SKILL.md and rewrites the sentence in docs/guide/concepts.md that names `vloop task validate`, so plan sessions and readers know what the command checks.
 
@@ -50,7 +50,7 @@ The plan skill states the M3 rule only for verify commands and never says a shar
 - docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.
 - No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes.
 
-**From the last attempt:** Both verbatim texts are in plugin/skills/plan/SKILL.md and docs/guide/concepts.md and the task gate passes, but the go check fails: the added sentences put the plan skill at 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.
+**From the last attempt:** Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.
 
 <details><summary>verify command</summary>
 
