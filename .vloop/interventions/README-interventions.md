@@ -123,6 +123,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | halt | halt | partly | no-options | [I20261102-202406-run-1-halted-refs-moved-the-operator-s-a](I20261102-202406-run-1-halted-refs-moved-the-operator-s-a.md) |
 | halt | halt | partly | no-options | [I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w](I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w.md) |
 | halt | halt | yes | no-options | [I20261204-000938-b48-s-run-was-started-on-the-wrong-claud](I20261204-000938-b48-s-run-was-started-on-the-wrong-claud.md) |
+| halt | halt | yes | no-options | [I20261210-212200-pushed-the-work-branch-while-the-base-ch](I20261210-212200-pushed-the-work-branch-while-the-base-ch.md) |
 | halt | repair | partly | no-options | [I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur](I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur.md) |
 | halt | repair | yes | no-options | [I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th](I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th.md) |
 | halt | repair | partly | recommended | [I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio](I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio.md) |
