@@ -17,3 +17,10 @@ committing the plan
    review T1 · 0m23s · $0.19 · run $3.23 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/4 done ──
+   Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
+   work T2 · 0m28s · $0.13 · run $3.36 / $40.00
+   check go
+   review T2 · 0m09s · $0.08 · run $3.45 / $40.00
+   review: PASS
+   T2 done

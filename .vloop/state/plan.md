@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/4 done** · iteration 1
+**Status:** running · **2/4 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T20:41:22Z
+**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T20:46:54Z
 
 ## Progress
 
 - [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
-- [ ] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
+- [x] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
 - [ ] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
 - [ ] **T4** — Close: the worked example's brief review lines and every earlier gate at once
 
@@ -43,7 +43,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
 
-`pending` · depends on: none
+`done` · depends on: none
 
 TestWorkedExampleB6RealData compares every ref of this repository before and after its run, remote-tracking ones included, so a push, a fetch or an editor's auto-fetch while the suite runs fails it. A run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file, never a remote-tracking ref, so the refs closure leaves refs/remotes/ out and says why.
 

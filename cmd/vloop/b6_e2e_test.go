@@ -248,9 +248,18 @@ func TestWorkedExampleB6RealData(t *testing.T) {
 	// must not move, and no path the run wrote in its clone may have changed
 	// here — a run that leaked out of its clone writes exactly those paths, and
 	// someone editing other files is not mistaken for it. (.git/config is left
-	// out: editors rewrite it while a run is in progress.)
+	// out: editors rewrite it while a run is in progress. Remote-tracking refs,
+	// under refs/remotes/, are left out too: they move only with the operator's
+	// own pushes and fetches, an editor's auto-fetch included, and a run that
+	// leaked out of its clone would write HEAD, a local branch, a tag, a hook or
+	// a file instead, never one of them.)
 	refs := func() string {
-		out := runGit(t, root, "rev-parse", "HEAD") + runGit(t, root, "for-each-ref", "--format=%(objectname) %(refname)")
+		out := runGit(t, root, "rev-parse", "HEAD")
+		for _, line := range strings.SplitAfter(runGit(t, root, "for-each-ref", "--format=%(objectname) %(refname)"), "\n") {
+			if !strings.Contains(line, " refs/remotes/") {
+				out += line
+			}
+		}
 		hooks := filepath.Join(root, ".git", "hooks")
 		entries, _ := os.ReadDir(hooks)
 		for _, e := range entries {
