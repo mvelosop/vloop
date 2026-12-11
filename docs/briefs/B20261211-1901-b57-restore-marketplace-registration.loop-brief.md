@@ -20,7 +20,7 @@ depends-on: [B20261210-2150-b56-i220-trust-from-ancestors.loop-brief]
 - **Roadmap:** the row for B57 in `docs/design-notes/vloop-roadmap-b18-b21.md`
   points at this brief.
 - **Preflight:** 2026-12-11, macOS (darwin/arm64): go1.27.1, pwsh 7.6.7, Claude Code 2.1.345; `go run ./tools/check` passes on `166b0822`; `vloop doctor` built from it: 0 problems, 1 warning (`self-hosting`, an unstamped `go run` build); a sample file in a new `internal/` package is not ignored. Measured: `claude plugin marketplace add mvelosop/vloop@<ref>` takes 0.5 s when the registration is already there and 3.9 s when it moved (a throwaway `CLAUDE_CONFIG_DIR`); the bug itself was reproduced for #116220 on 2026-12-10. The Windows side of the gates is unproven here.
-- **Review:** see the header line added at review.
+- **Review:** 2026-12-11, `vloop brief review` (opus): FIX, 5 findings, all fixed (who covers the `vloop run` and Copilot lines, and task 1 writes their tests; existing tests isolated from the real `~/.claude/`; the reader moves out of `internal/cli` and the path comes from the session's environment, none set meaning no file; a 60 s limit on the restore command; `<reason>` from standard output and error together, the stub's `boom` on standard error); 0 operator questions. No re-review: no structural change. The review session itself moved the operator's registration to `stable`, restored by hand.
 - **Run environment:** macOS or Windows, gates in pwsh. No session or test
   reads or writes the real `~/.claude/`, starts a real agent or uses the
   network: every test and gate sets `HOME`, `USERPROFILE` and
@@ -59,8 +59,9 @@ Unchanged: the session's arguments (`--setting-sources project` stays), doctor,
 One step around the session the driver already runs in one place
 (`Runner.Run` in `internal/driver/session.go`, which the plan, gate-review,
 work, review, second-review, verify and brief-review sessions all go
-through), reading the registration with the reader doctor and self-update use;
-and a filter in one test.
+through), reading the registration with the reader doctor and self-update use,
+moved out of `internal/cli` so the driver can use it; and a filter in one
+test.
 
 ## Why this shape, and what was rejected
 
@@ -95,7 +96,8 @@ and a filter in one test.
 - `internal/driver/agent.go` — `claudeAdapter`: the binary and environment a Claude session runs with
 - `internal/driver/briefreview.go` — `BriefReview.Run`: its `Runner` has no run log; its warnings go to standard error
 - `internal/cli/marketplace_registration.go` — `marketplaceSource`, `readMarketplaceSource`, `claudeRegistrationPath`, `named`, `matches`: the reader R1 reuses
-- `internal/cli/selfupdate.go` — `updateSelfUpdateClaudeRegistered`: how self-update re-registers and reads back, the pattern R1 follows
+- `internal/cli/selfupdate.go` — `updateSelfUpdateClaudeRegistered`: how self-update re-registers and reads back, the pattern R1 follows; `lastSelfUpdateLine`, the reason a failed command gives
+- `internal/cli/selfupdate_pin.go` — `claudeSettingsPath` (reads the process's own environment, which R1 cannot use as is) and `pinFailureMessage`
 - `cmd/vloop/b6_e2e_test.go` — `TestWorkedExampleB6RealData`, the `refs` closure R2 changes
 - `docs/guide/concepts.md` — the "Three things name the marketplace" bullet, which G1 extends
 
@@ -111,7 +113,11 @@ phase and however the session ends (exit 0, a failure, a timeout):
    environment: `$CLAUDE_CONFIG_DIR/plugins/known_marketplaces.json` when
    `CLAUDE_CONFIG_DIR` is set and not empty there, else
    `<home>/.claude/plugins/known_marketplaces.json`, `<home>` being the home
-   folder of that environment (`HOME`, or `USERPROFILE` on Windows).
+   folder of that environment (`HOME`, or `USERPROFILE` on Windows). The
+   environment is the one the session gets (`Runner.Env`, else the process's),
+   not the process's own variables read directly. An environment with none of
+   `CLAUDE_CONFIG_DIR`, `HOME` and `USERPROFILE` set means no file: not
+   restorable.
 2. **Restorable** means: that read succeeded and the entry's source is github
    `mvelosop/vloop` with a non-empty `ref`. Anything else (no file, no entry,
    another source, no ref, an unreadable or malformed file) means the driver
@@ -120,10 +126,12 @@ phase and however the session ends (exit 0, a failure, a timeout):
    the entry again. Equal to before (as `matches` compares) → nothing, no
    line. Different, missing or unreadable → it runs, with the same `claude`
    binary, environment and working folder the session had,
-   `claude plugin marketplace add mvelosop/vloop@<before ref>`, then reads the
-   entry once more:
+   `claude plugin marketplace add mvelosop/vloop@<before ref>`, with a time
+   limit of 60 s (the command and anything it started are stopped then), and
+   reads the entry once more:
    - equal to before → the **restored** line;
-   - the command failed, or the entry still differs → the **failed** line.
+   - the command failed or timed out, or the entry still differs → the
+     **failed** line.
 4. Nothing of this changes the session's result, the run's ending, its exit
    code, a task or a commit. A Copilot session is not touched.
 
@@ -136,16 +144,23 @@ missing, or `unreadable` when it could not be read:
 
 `<phase>` is the session's phase as the session records name it (`plan`,
 `gate-review`, `work`, `review`, `second-review`, `verify`, `review-brief`).
-`<reason>` is the command's last output line (or its error), or `still
-registered as <entry>` when the read-back differs.
+`<reason>` is, for a failed command, the last non-empty line of its standard
+output and standard error together (as `vloop self-update` reports a failed
+`claude` command), or its error when it printed nothing; `timed out after 60s`
+for a timeout; and `still registered as <entry>` (`<entry>` as `<after>` is
+spelled) when the command succeeded but the read-back differs.
 
 **Where the lines go:** in `vloop run`, the run log (`run.log`, through
 `Runner.Logf`); in `vloop brief review`, standard error, where its other
 warnings go. Neither goes to standard output.
 
 **One reader.** Doctor, `vloop self-update` and the driver read the
-registration through the same code (moved to a package `internal/cli` and
-`internal/driver` both import, if needed), not a copy.
+registration through the same code, not a copy. Since `internal/cli` imports
+`internal/driver`, the reader (the source type, reading the vloop entry,
+comparing two entries, spelling one as `named` does, and the read error's
+reason) moves to a package both import, and the registration path is computed
+from a given environment; doctor and self-update keep their output unchanged,
+passing the process's own environment.
 
 ### R2 — the B6 real-data test
 
@@ -210,7 +225,8 @@ Every line runs with a temporary `HOME`/`USERPROFILE`/`CLAUDE_CONFIG_DIR` and a
 stub `claude` first on `PATH`. The stub, as a session (`-p`), rewrites the
 vloop entry's `ref` to `stable` when the fixture says the session moves it, and
 prints a session record; as `plugin marketplace add mvelosop/vloop@<ref>` it
-writes that ref (or fails, when the fixture says so).
+writes that ref, or, when the fixture says it fails, prints `boom` on standard
+error and exits 1 without writing.
 
 ```
 registration mvelosop/vloop@v0.15.0-rc.11; the session moves it to stable
@@ -240,10 +256,13 @@ vloop run <brief>
 ```
 
 The brief review's exit code depends on what the stub session leaves; a gate
-compares the exit codes with and without the failure, not a fixed value. The
-`vloop run` and Copilot lines are covered by end-to-end tests with stub agents;
-the verify session cannot run `vloop run` or `vloop brief review` with a real
-agent.
+compares the exit codes with and without the failure, not a fixed value.
+**Who covers which lines:** the `vloop brief review` lines are gated, from each
+gate's own harness and stub `claude` (tasks 1 and 4). The `vloop run` and
+Copilot lines are covered by end-to-end tests task 1 writes, with stub agents
+(they run in the check), and judged by the review and verify; no gate drives
+`vloop run`. The verify session cannot run `vloop run` or `vloop brief review`
+with a real agent.
 
 ## Acceptance, at close (the operator's)
 
@@ -271,6 +290,13 @@ passes.
 - **No test or gate reads or writes the real `~/.claude/`**: `HOME`,
   `USERPROFILE` and `CLAUDE_CONFIG_DIR` point into the test's temporary
   directory, and a stub `claude` comes first on `PATH`.
+- **Existing tests are isolated too.** Once R1 lands, every test that starts a
+  stub Claude session reads a registration file around it. Each test package
+  that does (at least `internal/driver`, `internal/cli` and `cmd/vloop`)
+  points `HOME`, `USERPROFILE` and `CLAUDE_CONFIG_DIR` at a temporary
+  directory before its first session, in `TestMain` or in each fixture, so no
+  test reads the real `~/.claude/` or can run the real `claude plugin
+  marketplace add`. This is part of task 1.
 - **Fixtures resolve their temporary directory first** (`/var` →
   `/private/var` on macOS) before they write paths into files.
 - **Gates judge from outside the work (P-8).** A gate never runs the suite,
@@ -287,14 +313,15 @@ passes.
 
 3 to 4 tasks, in this order:
 
-1. **R1**, the restore and its lines, with the shared reader. Gated on the
-   worked example's `vloop brief review` lines, from the gate's own harness
-   and stub `claude`.
+1. **R1**, the restore and its lines, with the shared reader, the test
+   isolation below, and end-to-end tests for the worked example's `vloop run`
+   and Copilot lines. Gated on the worked example's `vloop brief review`
+   lines, from the gate's own harness and stub `claude`.
 2. **R2**, the test's filter and its comment. Gated on the source: the `refs`
    closure leaves out refs/remotes/ and still compares `HEAD`, the other refs
    and the hooks.
 3. **G1, the texts.** Gated on the verbatim sentences above, present in their
    files with whitespace collapsed. If it fails review twice on wording rather
    than on its gate, it is blocked and the operator finishes it by hand.
-4. **Close:** every earlier gate at once, and the worked example line by line,
-   as a gate.
+4. **Close:** every earlier gate at once, and the worked example's `vloop
+   brief review` lines one by one, as a gate.
