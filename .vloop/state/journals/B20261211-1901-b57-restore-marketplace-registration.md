@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Added the two pinned sentences to docs/domain/execution/session.md and docs/guide/concepts.md; no other doc text described the post-session registration behaviour.
 - **Files:** docs/domain/execution/session.md, docs/guide/concepts.md
 - **Notes for next iteration:** Grep for known_marketplaces, registration and --setting-sources in docs, README.md, internal and plugin found no other text to change. With VLOOP_PLAN_SHA256 set, go run ./tools/check fails in internal/cli tests unrelated to this task.
+
+## T4 — Close: the worked example's brief review lines and every earlier gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Checked the finished contract as a whole; no change was needed. The T4 gate (restore, b6src, docs) passes.
+- **Files:** none
+- **Notes for next iteration:** No files changed. Inside a driver session VLOOP_PLAN_SHA256 is set, which makes TestTaskGate* in internal/cli fail; with it unset (env -u VLOOP_PLAN_SHA256) they pass. Every other package passes.

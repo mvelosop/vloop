@@ -5,9 +5,9 @@
   "base": "96d019a6037b7907b208c380e0c78a42e93ffe03",
   "branch": "B20261211-1901-b57-restore-marketplace-registration",
   "status": "running",
-  "iteration": 3,
+  "iteration": 4,
   "created": "2026-12-11T20:30:00Z",
-  "updated": "2026-12-11T21:03:55Z",
+  "updated": "2026-12-11T21:20:19Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -166,7 +166,7 @@
         "The gate (.vloop/state/gates/T4, scenarios restore, b6src and docs) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     }

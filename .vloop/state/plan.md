@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/4 done** · iteration 3
+**Status:** running · **4/4 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T21:03:55Z
+**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T21:20:19Z
 
 ## Progress
 
 - [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
 - [x] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
 - [x] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
-- [ ] **T4** — Close: the worked example's brief review lines and every earlier gate at once
+- [x] **T4** — Close: the worked example's brief review lines and every earlier gate at once
 
 ## Tasks
 
@@ -85,7 +85,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Close: the worked example's brief review lines and every earlier gate at once
 
-`pending` · depends on: T1, T2, T3
+`done` · depends on: T1, T2, T3
 
 Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example's vloop brief review lines one by one, the B6 test's refs closure and the texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale comment, generated help out of date), not to add behaviour.
 

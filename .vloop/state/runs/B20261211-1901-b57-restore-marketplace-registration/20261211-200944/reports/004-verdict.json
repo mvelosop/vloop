@@ -1,0 +1,5 @@
+{"schema":"verdict/v1","task":"T4","verdict":"PASS","criteria":[
+{"criterion":"Every vloop brief review line of the brief's worked example holds: the restored line on stderr and the registration back at v0.15.0-rc.11; no marketplace line and no add when nothing moved or there is no file; the failed line with boom and the same exit code as a successful restore.","met":true,"evidence":"Gate log gates/T4.log prints 'ok: restore, b6src, docs'; the restore scenario covers these lines; no product diff, so earlier tasks' work stands."},
+{"criterion":"Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added; docs/guide/commands.md matches the generated help if any help text changed. The go check passes.","met":true,"evidence":"git status shows no product changes (only run records); checks.json go exit 0."},
+{"criterion":"The gate (.vloop/state/gates/T4, scenarios restore, b6src and docs) passes.","met":true,"evidence":"gates/T4.log: ok: restore, b6src, docs"}],
+"findings":[],"notes":"Chore task with no change, as the goal allows."}
