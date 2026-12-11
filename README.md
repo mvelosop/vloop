@@ -12,9 +12,9 @@ gates check them, and independent reviews judge them. vloop makes one commit per
 - **git**, with the repository you want to work in.
 - The **`claude` CLI**, signed in, when a session runs on Claude (the default).
   vloop starts it for those sessions.
-- **Workspace trust**, when a session runs on Claude: open the repository once with
-  `claude` and accept the trust prompt, or sessions started by vloop cannot work.
-  `vloop doctor` checks it.
+- **Workspace trust**, when a session runs on Claude: open the repository, or a
+  folder above it, once with `claude` and accept the trust prompt, or sessions
+  started by vloop cannot work. `vloop doctor` checks it.
 - The **`copilot` CLI** and a **GitHub login** its sessions can use, when a session
   runs on Copilot (experimental). See [Running on GitHub Copilot](#running-sessions-on-github-copilot).
 - **PowerShell 7 (`pwsh`)** on every machine of a team that works on more than

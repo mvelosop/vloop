@@ -90,6 +90,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | design | decision | no | different | [I20261025-230710-no-operator-override-to-mark-a-blocked-t](I20261025-230710-no-operator-override-to-mark-a-blocked-t.md) |
 | design | decision | no | no-options | [I20261210-213349-marked-b54-ready-without-the-operator-s](I20261210-213349-marked-b54-ready-without-the-operator-s.md) |
 | design | decision | no | recommended | [I20261210-231145-marked-b55-ready-without-the-operator-s](I20261210-231145-marked-b55-ready-without-the-operator-s.md) |
+| design | decision | no | recommended | [I20261211-004412-marked-b56-ready-without-the-operator-s](I20261211-004412-marked-b56-ready-without-the-operator-s.md) |
 | design | direction | no | no-options | [I20260929-1830-naming-and-scope-corrections-on-review-o](I20260929-1830-naming-and-scope-corrections-on-review-o.md) |
 | design | direction | no | no-options | [I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl](I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl.md) |
 | design | direction | no | no-options | [I20260929-2318-b3-split-in-two-and-the-roadmap-renumber](I20260929-2318-b3-split-in-two-and-the-roadmap-renumber.md) |
@@ -257,6 +258,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261210-230440-claude-s-vloop-marketplace-registration](I20261210-230440-claude-s-vloop-marketplace-registration.md) |
 | verify | verification-finding | partly | recommended | [I20261211-003311-fixed-verify-s-two-findings-myself-vloop](I20261211-003311-fixed-verify-s-two-findings-myself-vloop.md) |
 | verify | verification-finding | partly | no-options | [I20261211-003844-the-verbatim-plan-skill-sentences-the-br](I20261211-003844-the-verbatim-plan-skill-sentences-the-br.md) |
+| verify | verification-finding | partly | no-options | [I20261211-020414-on-macos-a-trust-key-whose-home-part-dif](I20261211-020414-on-macos-a-trust-key-whose-home-part-dif.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
@@ -275,6 +277,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | close | context-supply | partly | no-options | [I20261105-232222-trust-acceptance-for-the-b37-kit-s-scrat](I20261105-232222-trust-acceptance-for-the-b37-kit-s-scrat.md) |
 | close | repair | yes | no-options | [I20260929-2048-local-main-reset-to-the-pre-merge-commit](I20260929-2048-local-main-reset-to-the-pre-merge-commit.md) |
 | close | repair | yes | no-options | [I20261105-232223-run-sh-gatereview-sh-and-verify-sh-are-n](I20261105-232223-run-sh-gatereview-sh-and-verify-sh-are-n.md) |
+| close | repair | yes | recommended | [I20261211-020413-restored-claude-s-vloop-marketplace-regi](I20261211-020413-restored-claude-s-vloop-marketplace-regi.md) |
 | next | carry-forward | no | no-options | [I20260930-0900-the-shell-loop-fixed-so-sessions-cannot](I20260930-0900-the-shell-loop-fixed-so-sessions-cannot.md) |
 | next | carry-forward | partly | no-options | [I20260930-0950-the-operator-role-written-down-claude-md](I20260930-0950-the-operator-role-written-down-claude-md.md) |
 | next | ceremony | yes | no-options | [I20260930-1010-the-b4-draft-reached-main-inside-an-unre](I20260930-1010-the-b4-draft-reached-main-inside-an-unre.md) |

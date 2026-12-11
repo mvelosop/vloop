@@ -1,0 +1,5 @@
+FAIL preflight: vloop brief review, ~/src trusted, repository at ~/src/repo-wt: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop brief review, ~/src true, the repository itself false: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop run, ~/src trusted, repository at ~/src/repo-wt: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop run, ~/src true, the repository itself false: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+4 failure(s)

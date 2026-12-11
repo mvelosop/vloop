@@ -1,0 +1,59 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "A folder is trusted when, for the repository root as vloop resolves it or the same path with symbolic links resolved, ~/.claude.json's projects has an entry with hasTrustDialogAccepted true whose key names the candidate or a folder above it; the folders above are those filepath.Dir gives, applied until the result stops changing, so the filesystem root (/ or C:\\) is included.",
+      "met": true,
+      "evidence": "doctor.go doctorTrusted: candidates are root and EvalSymlinks(root); each own entry is tried, then filepath.Dir repeated until it stops changing, so the filesystem root is reached; only entries with Trusted true are collected."
+    },
+    {
+      "criterion": "A key names a folder when, after a trailing separator is dropped (unless the key is a filesystem root), it equals the folder as trustKeyMatch compares: ~/src and ~/src/ name a folder above ~/src/repo-wt; ~/sr and ~/src/repo do not. A violation looks like a strings.HasPrefix match on the raw key that is not cut at a separator.",
+      "met": true,
+      "evidence": "platform.go trustFolder spells keys and folders with / and drops a trailing separator except on filesystem roots; comparison is whole-string through trustKeyMatch, no prefix match. doctor_trust_test.go covers 'sr', 'repo' and trailing separator."
+    },
+    {
+      "criterion": "Any trusted entry at or above the root grants trust: a nearer entry with hasTrustDialogAccepted false does not revoke it; the home folder counts like any other folder above.",
+      "met": true,
+      "evidence": "doctor.go only collects true entries, so a false one revokes nothing; home is walked like any folder. Tests 'own false' and 'home'; gate case '~/src true, the repository itself false'."
+    },
+    {
+      "criterion": "vloop doctor's trust row: with an entry for the root itself, '✓ trust' with no text (also when a folder above is trusted too); trusted only through a folder above, '✓ trust inherited from <folder>', <folder> being the nearest trusted folder above, spelled as its key (trailing separator dropped), / for \\, and ~ for the home folder or a path inside it (~/src, ~/SRC on macOS for a key spelled SRC, ~ for the home itself).",
+      "met": true,
+      "evidence": "doctorTrusted returns empty from for the root's own entry (checked before any ancestor) and otherwise the nearest trusted key; runDoctor adds 'inherited from <from>'. Gate log: ok: doctor, with whole-line comparisons including ~ and ~/SRC."
+    },
+    {
+      "criterion": "Untrusted (no entry, only false entries, a missing or unreadable ~/.claude.json): the warning row unchanged, '! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog'. The trust row is a pass or a warning, never a problem, so it never changes doctor's exit code.",
+      "met": true,
+      "evidence": "doctor.go: an unreadable file or bad JSON returns false; the warning line in runDoctor is unchanged context in the diff and the result stays resWarning, never a problem."
+    },
+    {
+      "criterion": "The ~ spelling reuses displaySelfUpdatePath in internal/cli/selfupdate.go (moved to a shared helper if needed), not a copy of its logic; self-update's own output is unchanged.",
+      "met": true,
+      "evidence": "doctor.go calls displaySelfUpdatePath(key) directly (same package, no move or copy); selfupdate.go is not in the diff."
+    },
+    {
+      "criterion": "There is one rule: doctor, runPreflight and briefReviewPreflight all reach it through the same function; no caller carries a second copy of the walk or the comparison. doctorTrusted's comment describes the ancestor rule.",
+      "met": true,
+      "evidence": "The walk and comparison exist only in doctorTrusted; brief_review.go calls it, and runPreflight reaches it through runDoctor's trust row (run.go), whose pass rows print nothing. The comment on doctorTrusted states the ancestor rule."
+    },
+    {
+      "criterion": "Committed unit tests in internal/cli (run by the go check) cover the worked example's doctor lines and the edges above: inherited from ~/src, the root's own entry, ~/src true with the root false, ~/sr and ~/src/repo refused, the nearest of ~ and ~/src named, ~/src/ with a trailing separator, case on darwin and windows. Every such test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks; none reads or writes the real ~/.claude.json.",
+      "met": true,
+      "evidence": "internal/cli/doctor_trust_test.go covers every listed case; both tests set HOME and USERPROFILE to an EvalSymlinks-resolved temporary directory before writing .claude.json. checks/go.log passes."
+    },
+    {
+      "criterion": "No existing test is weakened; one changes only where it pinned the exact-path rule, and only to the new behaviour. If any help text changes, docs/guide/commands.md is regenerated. The go check (go run ./tools/check) passes.",
+      "met": true,
+      "evidence": "git status and diff show no existing test modified; no help text changed; the go check exited 0 (.vloop/tmp/checks.json)."
+    },
+    {
+      "criterion": "The gate (.vloop/state/gates/T1, scenario doctor) passes: every doctor trust row it compares, as a whole trimmed line.",
+      "met": true,
+      "evidence": "gates/T1.log: 'ok: doctor'; the oracle compares each trust row as a whole trimmed line (the filesystem-root case by prefix, its exact value being asserted in doctor_trust_test.go)."
+    }
+  ],
+  "findings": [],
+  "notes": "With a symlinked root, the nearest-folder search walks the unresolved path first, so a farther ancestor of it wins over a nearer one of the resolved path; the brief does not say which is nearest then. TestDoctorTrustRowNamesTheFolderAbove is skipped on Windows through newDoctorEnv; the direct doctorTrusted test still runs there."
+}

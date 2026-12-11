@@ -1,0 +1,76 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261210-2150-b56-i220-trust-from-ancestors.loop-brief",
+  "verdict": "FIX",
+  "findings": [
+    {
+      "kind": "rule",
+      "section": "Constraints; Violations the review must rule on",
+      "summary": "The constraint 'Each gate runs the tests it needs (go test ./internal/cli -run …, go test ./cmd/vloop -run …)' contradicts P-8, which says a gate never runs the suite, a check, or a test a task writes. The violations list quotes P-8 without its third clause, so it does not catch this. A planner that follows the brief writes gates the gate review must reject.",
+      "evidence": "docs/domain/domain-model.md:167-170 (P-8: 'it never runs the repository's suite, a check, or a test a task writes'). B55 carried the same sentence (B55 brief lines 190-191), but its gates were built from outside: .vloop/state/gates/T1..T3 build their own probe (go build … b55.go) and contain no go test.",
+      "fix": "Replace the constraint with: gates judge from outside, building vloop and running it against a fixture home (HOME/USERPROFILE and ~/.claude.json in a temporary directory), never go test, the suite, the check or a test a task writes (P-8). Extend the violation item to quote all three clauses of P-8."
+    },
+    {
+      "kind": "runnability",
+      "section": "Worked example; Constraints (fixtures)",
+      "summary": "On macOS the temporary directory is reached through a symlink (/var -> /private/var). vloop's root comes from os.Getwd, and a pwsh gate or a test subprocess usually gets the resolved /private/var/… path, so both candidates (the root and EvalSymlinks(root)) are /private/var/…. A fixture key written from an unresolved HOME (/var/folders/…/src) is then above neither candidate, and doctor shows the warning instead of '✓ trust inherited from ~/src'. Abbreviating against the unresolved HOME also fails, so a correct implementation can show an absolute path instead of ~/src. Not settled by running, but existing fixtures already work around the same thing (they write both r.dir and EvalSymlinks(r.dir) as keys, and doctor_test resolves only the repo).",
+      "evidence": "cmd/vloop/b5_e2e_test.go:98-105 and cmd/vloop/run_harness_test.go:217-224 write both spellings; internal/cli/doctor_test.go:44-45 resolves e.repo but not e.home; internal/cli/doctor.go:888-891 (candidates are root and EvalSymlinks(root) only).",
+      "fix": "In the worked example's note, say that the fixture's home is the temporary directory with symbolic links resolved (HOME, the keys and the repository all spelled that way). Or decide that the ~ abbreviation, and the match, also try the home with symlinks resolved, and list that under 'Decided here'."
+    },
+    {
+      "kind": "fact",
+      "section": "Worked example (the ~/sr case)",
+      "summary": "The refusal line is written 'preflight failed — 1 problem(s), nothing has run', but vloop prints errors with the 'vloop: ' prefix. The count of 1 also depends on claude being on PATH; without claude a second '✗ claude' problem makes it 2.",
+      "evidence": "cmd/vloop/main.go:20 fmt.Fprintln(os.Stderr, \"vloop:\", err); cmd/vloop/b39_local_config_test.go:83 expects \"vloop: preflight failed — 1 problem(s), nothing has run\"; internal/cli/brief_review.go:115-122 counts the claude and trust problems separately.",
+      "fix": "Write 'vloop: preflight failed — 1 problem(s), nothing has run', and state that the line assumes claude on PATH (a stub), or have the gate check only the '✗ trust …' line and exit 1."
+    },
+    {
+      "kind": "consistency",
+      "section": "T1 — the rule; Decided here (the filesystem root)",
+      "summary": "The rule says a key names a folder above when it equals the candidate cut at one of its separators. Cutting '/src/repo' before its first separator gives '' and not '/'; on Windows, 'C:/Users/x' gives 'C:' and not 'C:/'. So the literal rule excludes the filesystem root that 'Decided here' includes. Keys with a trailing separator ('~/src/') are not addressed either.",
+      "evidence": "Brief, T1 paragraph 1 and 'The walk stops at the filesystem root, including it'.",
+      "fix": "State the root literally ('/' on macOS and Linux, '<drive>:/' on Windows, matching when the key is that root). Say whether a trailing '/' on a key is trimmed before comparing (recommended: trimmed, except for the root itself)."
+    },
+    {
+      "kind": "consistency",
+      "section": "T2 — doctor's trust row",
+      "summary": "'<folder> being the nearest trusted folder above' does not say whether it is spelled as the settings key spells it or as the candidate path spells it. The worked example's macOS line ('~/SRC' for a repository under ~/src) pins the key's spelling, but the contract does not say so.",
+      "evidence": "Brief, T2 bullet 2 compared with the last line of the worked example.",
+      "fix": "Add: '<folder> is the matching key as ~/.claude.json spells it, with \\ as / and the home folder as ~'."
+    },
+    {
+      "kind": "consistency",
+      "section": "G1 — the guides; Shape task 3",
+      "summary": "Task 3 is 'gated on the text present', but only the README text is literal. The concepts.md change is only described ('trust given to a folder above counts … and the row names that folder'), so no gate can compare it. The README line it replaces is also wrapped across two lines (README.md:15-16), so a gate looking for the verbatim sentence on one line fails on a correct edit.",
+      "evidence": "README.md:15-16 'open the repository once with\\n  `claude` and accept the trust prompt'; docs/guide/concepts.md:529 and :541 name the row only as 'workspace trust'.",
+      "fix": "Give concepts.md a literal phrase the gate checks (for example 'trust given to a folder above counts, and the row names it: `trust inherited from <folder>`'). Say that gates compare guide text with whitespace and line breaks collapsed."
+    },
+    {
+      "kind": "fact",
+      "section": "Binding references (domain-model line)",
+      "summary": "The citation 'C-1, the user's Claude settings are the one file vloop reads outside the repository' is not what C-1 says (C-1: config lives in the repo only, nothing is global), and the code does not support it either: doctor also reads ~/.claude/settings.json and Copilot's settings. C-2's '~' rule covers only self-update run outside a repository, so T2's use of it extends the rule rather than citing it.",
+      "evidence": "docs/domain/domain-model.md:228-235; internal/cli/doctor.go:1166 (~/.claude/settings.json), internal/cli/selfupdate_pin.go:30-41.",
+      "fix": "Cite C-1 for what it says (vloop writes no global config; it only reads ~/.claude.json). Say that T2 applies C-2's ~ abbreviation to doctor's trust row. Since G1 rewrites doctorTrusted's comment anyway, drop 'the one read outside the repository' from it."
+    },
+    {
+      "kind": "decision",
+      "section": "Why this shape; Decided here",
+      "summary": "Three statements about Claude Code's behaviour come from neither the tool nor its docs: an entry with false is 'what Claude records for a folder it has only listed'; Claude 'never records trust for' the home folder; and the ancestor rule itself (the preflight found no ancestor entry on this machine). The repository's guideline says an external tool's behaviour is taken from the tool or its docs, never from memory. Unsure whether this changes anything, because #220 does state the rule 'it or any of its ancestors'.",
+      "evidence": "CLAUDE.md repository guidelines (D20261001-1338, D20260930-2009); the brief's Preflight line; issue #220 body.",
+      "fix": "Cite the source of each claim (issue #220's reproduction for the ancestor rule; Claude Code's docs or an observed ~/.claude.json for the other two), or present them as the author's reading and leave the real-machine check to the acceptance step, as the preflight already does for the ancestor rule."
+    }
+  ],
+  "decisions": [
+    "A nearer entry with hasTrustDialogAccepted false does not revoke trust from an ancestor. Matches #220's wording; I agree, but its rationale about what Claude records is unsourced.",
+    "An entry for the home folder grants trust like any other. Sensible: vloop does not second-guess the settings file.",
+    "When several ancestors are trusted, the nearest one is named.",
+    "The walk includes the filesystem root (the literal form is still to be pinned; see the findings).",
+    "The untrusted message is unchanged. Reasonable now that the dialog's remedy works again, but a user whose dialog never appears for a parent folder still gets no hint about parents.",
+    "Managed settings are not read.",
+    "The exact-path alternative (keep the rule and print the setting to add) is rejected, as the operator chose on 2026-12-10.",
+    "The run's preflight prints nothing new. Verified: writeRunPreflightChecks prints only problems and some warnings, never a passing trust row."
+  ],
+  "checked": "facts: doctorTrusted and its three callers (internal/cli/doctor.go:158, :869-901; brief_review.go:119; run.go:185 through runDoctor and writeRunPreflightChecks:246), trustKeyMatch (platform.go), doctor's text format, README and concepts.md trust text, roadmap row, issue #220, domain C-1/C-2/C-4/P-8; consistency of the contract, the worked example and the shape; rules against P-8 and CLAUDE.md; runnability of the task order against the single [[check]] (go run ./tools/check) and of the gates on macOS and Windows; vloop brief check passes (copy with status ready).",
+  "header": "Reviewed 2026-12-11: FIX, 8 findings"
+}
+

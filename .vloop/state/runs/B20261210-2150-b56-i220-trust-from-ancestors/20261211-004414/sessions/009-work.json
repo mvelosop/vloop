@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.1656839,
+  "duration_ms": 358929,
+  "effort": null,
+  "ended": "2026-12-11T01:45:18Z",
+  "is_error": false,
+  "iteration": 4,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 31932,
+      "cache_read_input_tokens": 213779,
+      "cost_usd": 0.1656839,
+      "input_tokens": 14,
+      "output_tokens": 1655
+    }
+  },
+  "permission_denials": [
+    {
+      "file_path": "~/.claude/projects/-Users-USER-source-personal-vloop/122d4893-df86-43ee-aae5-ac42e99e3273/tool-results/bdp9zl0u4.txt",
+      "tool_name": "Read"
+    }
+  ],
+  "phase": "work",
+  "run_id": "B20261210-2150-b56-i220-trust-from-ancestors",
+  "schema": "session/v3",
+  "started": "2026-12-11T01:39:18Z",
+  "task": "T4",
+  "turns": 9,
+  "wall_ms": 359601
+}

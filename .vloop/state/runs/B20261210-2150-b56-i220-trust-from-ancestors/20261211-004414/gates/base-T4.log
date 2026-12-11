@@ -1,0 +1,15 @@
+FAIL doctor: ~/src trusted, repository at ~/src/repo-wt: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~/src true, the repository itself false: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~ and ~/src trusted: the nearest is named: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~/SRC trusted (case-insensitive host): trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/SRC"
+FAIL doctor: ~/src/ with a trailing separator: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: the home folder trusted: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~"
+FAIL doctor: the filesystem root trusted: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from "
+FAIL preflight: vloop brief review, ~/src trusted, repository at ~/src/repo-wt: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop brief review, ~/src true, the repository itself false: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop run, ~/src trusted, repository at ~/src/repo-wt: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL preflight: vloop run, ~/src true, the repository itself false: the trust preflight refused: ["✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog"]
+FAIL docs: docs/guide/concepts.md lacks the sentence "Workspace trust counts as Claude Code counts it: a folder is trusted when it or any folder above it is trusted in `~/.claude.json`, and the trust row then names the nearest trusted folder above (`✓ trust inherited from ~/src`)."
+FAIL docs: README.md lacks "open the repository, or a folder above it, once with `claude` and accept the trust prompt"
+FAIL docs: README.md still has "open the repository once with `claude` and accept the trust prompt"
+14 failure(s)

@@ -1,0 +1,490 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261210-2150-b56-i220-trust-from-ancestors.loop-brief",
+  "run_id": "B20261210-2150-b56-i220-trust-from-ancestors",
+  "status": "consumed",
+  "merged": null,
+  "tasks": {
+    "planned": 4,
+    "done": 4,
+    "blocked": 0,
+    "first_pass": 4,
+    "estimate": {
+      "min": 3,
+      "max": 4
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 56,
+      "test": 220,
+      "docs": 7,
+      "other": 0,
+      "deleted": {
+        "code": 17,
+        "test": 3,
+        "docs": 4,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 56,
+      "test": 220,
+      "docs": 7,
+      "other": 0,
+      "deleted": {
+        "code": 17,
+        "test": 3,
+        "docs": 4,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 3.9285714285714284,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 1963645,
+    "work_ms": 1861961,
+    "review_ms": 101684,
+    "plan_ms": 270585,
+    "gates_ms": 24906,
+    "checks_ms": 1301363,
+    "gate_review_ms": 72234,
+    "verify_ms": 101603,
+    "wall_ms": 4084000
+  },
+  "rate": {
+    "code_per_min": 1.7111035854240455,
+    "code_test_per_min": 8.433296242447081
+  },
+  "cost": {
+    "total_usd": 3.6313492,
+    "plan_usd": 1.3543376000000003,
+    "work_usd": 0.9801445999999999,
+    "review_usd": 0.7500245999999999,
+    "gate_review_usd": 0.2691444,
+    "per_1000_code_lines_usd": 64.84552142857143,
+    "verify_usd": 0.277698
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 206,
+    "output": 68780,
+    "cache_read": 4236044,
+    "cache_creation": 460591,
+    "cache_hit_ratio": 0.9018921441028129
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ],
+    "verify": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null,
+    "verify": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 1,
+    "escaped": 0,
+    "total": 1,
+    "removal_efficiency": 1
+  },
+  "interventions": {
+    "total": 3,
+    "by_agreement": {
+      "recommended": 2,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 1
+    }
+  },
+  "instructions": {
+    "plan": 5119,
+    "gate_review": 2698,
+    "work": 2805,
+    "review": 2734,
+    "verify": 2291,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 2,
+  "iterations": 4,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 56,
+        "test": 101,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 17,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 431107,
+      "cost_usd": 0.5714286,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.8035714285714286,
+      "per_1000_code_lines_usd": 10.204082142857143
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "test",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 119,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 3,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 410379,
+      "cost_usd": 0.5136883999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "docs",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 7,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 4,
+          "other": 0
+        }
+      },
+      "agent_ms": 744626,
+      "cost_usd": 0.3131857,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "chore",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 377533,
+      "cost_usd": 0.33186649999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 270585,
+      "cost_usd": 1.3543376000000003,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 24,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 72234,
+      "cost_usd": 0.2691444,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 14,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "sed -n '/^func newFixture/,/^var preflightFailed/p' .vloop/state/gates/T1/b56.go"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 393765,
+      "cost_usd": 0.3180437,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 12,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 37342,
+      "cost_usd": 0.2533849,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 12,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 381452,
+      "cost_usd": 0.30981529999999996,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 12,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 28927,
+      "cost_usd": 0.20387309999999997,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 7,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 727143,
+      "cost_usd": 0.18660170000000004,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 8,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 17483,
+      "cost_usd": 0.126584,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 9,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 4,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 359601,
+      "cost_usd": 0.1656839,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Read",
+          "text": "~/.claude/projects/-Users-USER-source-personal-vloop/122d4893-df86-43ee-aae5-ac42e99e3273/tool-results/bdp9zl0u4.txt"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 10,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 4,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 17932,
+      "cost_usd": 0.16618259999999999,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 5,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 101603,
+      "cost_usd": 0.277698,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 18,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}

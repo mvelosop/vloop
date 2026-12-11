@@ -1,33 +1,38 @@
-# Plan — B20261210-2137-b55-i219-plan-checks-gate-portability
+# Plan — B20261210-2150-b56-i220-trust-from-ancestors
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** complete · **3/3 done** · iteration 6
+**Status:** complete · **4/4 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-11T00:32:30Z
+**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:57:47Z
 
 ## Progress
 
-- [x] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
-- [x] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
-- [x] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
+- [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+- [x] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+- [x] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
+- [x] **T4** — Close: the whole worked example and every earlier gate at once
 
 ## Tasks
 
-### T1 — Make vloop task validate run the driver's gate-shape and stray-folder checks
+### T1 — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
 
 `done` · depends on: none
 
-In #219 a plan whose shared gate helper called sh passed `vloop task validate` and was then refused whole by the driver on acceptance, losing the planning spend. This task moves the acceptance step that follows the structure check (GateShapeProblems, then the stray gate folders) out of loadPlan into one exported function of internal/driver, and has both loadPlan and `vloop task validate` call it, so the plan session can find, before it finishes, exactly the problems the driver would refuse the plan for. The command's short help and the generated docs/guide/commands.md change with it.
+Claude Code treats a folder as trusted when it or any folder above it has hasTrustDialogAccepted true in ~/.claude.json, and then writes no entry of its own; vloop only accepts an exact entry, so it refuses worktrees and clones under a trusted folder with a remedy that cannot work (#220). This task changes the one rule, doctorTrusted, that doctor, vloop run's preflight and vloop brief review's preflight all use, and makes doctor's trust row say which folder above granted the trust. The preflights then pass without further change; T2 proves that end to end.
 
 **Acceptance**
 
-- With the plan's structure valid, `vloop task validate` adds as problems, in order, every line driver.GateShapeProblems returns, word for word, then one line per stray gate folder worded `.vloop/state/gates/<name> is a gate folder for <name>, which is not a task of the plan`; with any structure problem it reports the structure problems only, as today.
-- Output and exit codes are today's: each problem as `✗ <problem>`, then `plan ok` (exit 0) or `<n> problem(s)` (exit 1); `--json` prints `{"ok":…,"problems":[…],"warnings":[…]}` with the problem lines without `✗ `. The worked example's six blocks hold line by line, the platform text being config.FormatPlatforms' output.
-- The step after the structure check lives in one exported function of internal/driver, called by both loadPlan and `vloop task validate`; the stray-folder message is built only there. Violations: a second copy of the shape or stray-folder rules anywhere, a message worded differently from the driver's, or the CLI re-implementing the walk over gate folders.
-- Unchanged: the M3 list, GateShapeProblems' rules and messages, what the driver does with a refused plan (discard and halt), the acceptance warnings (blind folder references, the HEAD-diff advisory, which V1 does not add), the `vloop task` commands that change a plan (structure only) and `vloop doctor`'s plan row; no new exit code or JSON field.
-- `vloop task validate`'s Short is exactly `Check the plan's structure and its gates' shape`, and docs/guide/commands.md is regenerated with `go generate ./...` (TestCommandsReferenceIsCurrent in the go check passes).
-- Committed tests the go check runs cover the new behaviour: at least a shape problem from a helper .ps1 on a mixed-platform repo (text and --json), a stray folder, a single-platform repo passing, and a structure problem hiding the shape checks (e.g. in internal/cli); a change that leaves no such test fails review. Tests build their repositories in temporary directories, use no agent or network, and an existing test changes only where it pinned behaviour this contract changes (e.g. a fixture repository that now carries a stray gate folder), and only to the new behaviour.
+- A folder is trusted when, for the repository root as vloop resolves it or the same path with symbolic links resolved, ~/.claude.json's projects has an entry with hasTrustDialogAccepted true whose key names the candidate or a folder above it; the folders above are those filepath.Dir gives, applied until the result stops changing, so the filesystem root (/ or C:\) is included.
+- A key names a folder when, after a trailing separator is dropped (unless the key is a filesystem root), it equals the folder as trustKeyMatch compares: ~/src and ~/src/ name a folder above ~/src/repo-wt; ~/sr and ~/src/repo do not. A violation looks like a strings.HasPrefix match on the raw key that is not cut at a separator.
+- Any trusted entry at or above the root grants trust: a nearer entry with hasTrustDialogAccepted false does not revoke it; the home folder counts like any other folder above.
+- vloop doctor's trust row: with an entry for the root itself, '✓ trust' with no text (also when a folder above is trusted too); trusted only through a folder above, '✓ trust inherited from &lt;folder&gt;', &lt;folder&gt; being the nearest trusted folder above, spelled as its key (trailing separator dropped), / for \, and ~ for the home folder or a path inside it (~/src, ~/SRC on macOS for a key spelled SRC, ~ for the home itself).
+- Untrusted (no entry, only false entries, a missing or unreadable ~/.claude.json): the warning row unchanged, '! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog'. The trust row is a pass or a warning, never a problem, so it never changes doctor's exit code.
+- The ~ spelling reuses displaySelfUpdatePath in internal/cli/selfupdate.go (moved to a shared helper if needed), not a copy of its logic; self-update's own output is unchanged.
+- There is one rule: doctor, runPreflight and briefReviewPreflight all reach it through the same function; no caller carries a second copy of the walk or the comparison. doctorTrusted's comment describes the ancestor rule.
+- Committed unit tests in internal/cli (run by the go check) cover the worked example's doctor lines and the edges above: inherited from ~/src, the root's own entry, ~/src true with the root false, ~/sr and ~/src/repo refused, the nearest of ~ and ~/src named, ~/src/ with a trailing separator, case on darwin and windows. Every such test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks; none reads or writes the real ~/.claude.json.
+- No existing test is weakened; one changes only where it pinned the exact-path rule, and only to the new behaviour. If any help text changes, docs/guide/commands.md is regenerated. The go check (go run ./tools/check) passes.
+- The gate (.vloop/state/gates/T1, scenario doctor) passes: every doctor trust row it compares, as a whole trimmed line.
 
 <details><summary>verify command</summary>
 
@@ -37,18 +42,21 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 </details>
 
-### T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
+### T2 — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
 
 `done` · depends on: T1
 
-The plan skill states the M3 rule only for verify commands and never says a shared helper .ps1 in a gate folder counts, nor that `vloop task validate` now runs the driver's acceptance checks. This task adds the brief's two verbatim sentences to plugin/skills/plan/SKILL.md and rewrites the sentence in docs/guide/concepts.md that names `vloop task validate`, so plan sessions and readers know what the command checks.
+The run's and the brief review's preflights refuse an untrusted folder; after T1 they must pass a folder trusted through one above it and still refuse ~/sr, printing nothing new. This task leaves the end-to-end tests with stub agents that keep that true, and fixes any caller that does not reach T1's rule. The gate drives both commands with a stub claude that always fails, so the preflight always stops them and only the trust line differs.
 
 **Acceptance**
 
-- In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, shared helpers included.` (line wrapping is free).
-- 'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks. — with `vloop task validate` in backticks; no other step changes.
-- docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.
-- No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes.
+- With ~/.claude.json projects {"~/src": true} and the repository at ~/src/repo-wt (also with ~/src/repo-wt false beside it), vloop brief review &lt;brief&gt; and vloop run &lt;brief&gt; print no '✗ trust' line and go on to their next check.
+- With {"~/sr": true}, both print '  ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog' and 'vloop: preflight failed — &lt;n&gt; problem(s), nothing has run', and exit 1, as today.
+- The preflights print nothing new and their messages are unchanged; neither carries its own copy of the trust rule (both call the one T1 changed).
+- Committed tests leave this behind for the go check: an end-to-end test of vloop run with stub agents in cmd/vloop (the run harness, run_harness_test.go, whose stub claude is a POSIX script and skips on windows) passing the trust preflight with a trust inherited from a folder above, and a test of vloop brief review's preflight (internal/cli/brief_review_test.go or cmd/vloop) passing with ~/src and refusing with ~/sr. The windows-skipped tests are named here because no gate runs them; the review reads them.
+- Every test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks before writing keys or creating the repository; none reads or writes the real ~/.claude.json, starts a real agent or uses the network.
+- No existing test is weakened. The go check passes.
+- The gate (.vloop/state/gates/T2, scenario preflight) passes.
 
 <details><summary>verify command</summary>
 
@@ -58,23 +66,44 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 </details>
 
-### T3 — Close: the worked example as a committed end-to-end test, and every gate at once
+### T3 — Say in the concepts guide and the README that trust is inherited from a folder above
 
-`done` · depends on: T1, T2
+`done` · depends on: T1
 
-The gates are scaffolding archived with the plan; what outlives the run is the committed tests the go check runs. This task leaves the brief's worked example as an end-to-end test driving the built vloop binary against fixture repositories in temporary directories, and its gate runs every earlier gate's scenarios together.
+Operators read the guides to learn why vloop refuses an untrusted folder and how to fix it; with T1 the rule now matches Claude's, and the guides must say so in the brief's exact words. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 
 **Acceptance**
 
-- A committed test the go check runs (e.g. cmd/vloop/b55_e2e_test.go) reproduces the worked example's six blocks line by line against the built binary — whole output lines, problem counts and exit codes, text and --json — computing the platform text with config.FormatPlatforms rather than hard-coding it.
-- The test builds its repositories in temporary directories, addresses them with git -C, unsets VLOOP_* variables, and reaches no agent, network or real user settings; it runs on macOS and Windows alike.
-- No production code changes in this task unless the end-to-end test exposes a contract defect, which is then fixed to the contract and named in the proposal.
-- Every earlier gate's scenarios pass together.
+- docs/guide/concepts.md, right after the sentence ending 'and `self-hosting`.', has verbatim (line wrapping free): 'Workspace trust counts as Claude Code counts it: a folder is trusted when it or any folder above it is trusted in `~/.claude.json`, and the trust row then names the nearest trusted folder above (`✓ trust inherited from ~/src`).'
+- README.md's 'Workspace trust' bullet reads 'open the repository, or a folder above it, once with `claude` and accept the trust prompt' where it read 'open the repository once with `claude` and accept the trust prompt'; the rest of the bullet is unchanged.
+- No other prose claims more about Claude's rule than the brief does (issue #220's 'it or any of its ancestors'); no file outside these two changes, except docs/guide/commands.md if regenerated.
+- The go check passes; the gate (.vloop/state/gates/T3, scenario docs) passes, comparing with runs of whitespace collapsed.
 
 <details><summary>verify command</summary>
 
 ```sh
 pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
+```
+
+</details>
+
+### T4 — Close: the whole worked example and every earlier gate at once
+
+`done` · depends on: T1, T2, T3
+
+Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example line by line (doctor, brief review, run) and the guides' texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale docs/guide/commands.md, a comment that still describes the exact-path rule), not to add behaviour.
+
+**Acceptance**
+
+- Every line of the brief's worked example holds: the doctor rows for ~/src, the root's own entry, ~/src with the root false, ~/sr, ~ with ~/src, and ~/SRC on macOS; brief review and run pass the trust preflight with ~/src and refuse with ~/sr (exit 1).
+- doctorTrusted's comment in internal/cli/doctor.go describes the ancestor rule; docs/guide/commands.md matches the generated help (regenerated if any help text changed).
+- Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added. The go check passes.
+- The gate (.vloop/state/gates/T4, scenarios doctor, preflight and docs) passes.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
 ```
 
 </details>

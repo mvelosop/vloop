@@ -1,0 +1,4 @@
+FAIL docs: docs/guide/concepts.md lacks the sentence "Workspace trust counts as Claude Code counts it: a folder is trusted when it or any folder above it is trusted in `~/.claude.json`, and the trust row then names the nearest trusted folder above (`✓ trust inherited from ~/src`)."
+FAIL docs: README.md lacks "open the repository, or a folder above it, once with `claude` and accept the trust prompt"
+FAIL docs: README.md still has "open the repository once with `claude` and accept the trust prompt"
+3 failure(s)

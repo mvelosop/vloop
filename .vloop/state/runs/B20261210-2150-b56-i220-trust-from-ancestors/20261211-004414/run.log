@@ -1,0 +1,48 @@
+the plan B20261210-2137-b55-i219-plan-checks-gate-portability was for docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md — you asked for docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md: resetting and planning fresh
+checking the base: go
+planning from docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md using opus
+   plan · 4m31s · $1.35 · run $1.35 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+planned: B20261210-2150-b56-i220-trust-from-ancestors — 4 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 1m12s · $0.27 · run $1.62 / $40.00
+committing the plan
+── iteration 1 (1 this run) · T1 · 0/4 done ──
+   Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+   work T1 · 6m34s · $0.32 · run $1.94 / $40.00
+   check go
+   review T1 · 0m37s · $0.25 · run $2.19 / $40.00
+   review: PASS
+   T1 done
+── iteration 2 (2 this run) · T2 · 1/4 done ──
+   Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+   work T2 · 6m21s · $0.31 · run $2.50 / $40.00
+   check go
+   review T2 · 0m29s · $0.20 · run $2.71 / $40.00
+   review: PASS
+   T2 done
+── iteration 3 (3 this run) · T3 · 2/4 done ──
+   Say in the concepts guide and the README that trust is inherited from a folder above
+   work T3 · 12m07s · $0.19 · run $2.90 / $40.00
+   check go
+   review T3 · 0m17s · $0.13 · run $3.02 / $40.00
+   review: PASS
+   T3 done
+── iteration 4 (4 this run) · T4 · 3/4 done ──
+   Close: the whole worked example and every earlier gate at once
+   work T4 · 6m00s · $0.17 · run $3.19 / $40.00
+   check go
+   review T4 · 0m18s · $0.17 · run $3.35 / $40.00
+   review: PASS
+   T4 done
+   check go
+   verify · 1m42s · $0.28 · run $3.63 / $40.00
+verify: 1 finding(s); 3 example line(s) not run — see .vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414/reports/verify.json
+
+═══ complete ═══
+run:    B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414  (4 iteration(s) this run)
+plan:   4/4 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261210-2150-b56-i220-trust-from-ancestors.md

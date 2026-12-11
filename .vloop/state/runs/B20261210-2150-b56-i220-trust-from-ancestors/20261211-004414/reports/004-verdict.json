@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Every line of the brief's worked example holds: the doctor rows for ~/src, the root's own entry, ~/src with the root false, ~/sr, ~ with ~/src, and ~/SRC on macOS; brief review and run pass the trust preflight with ~/src and refuse with ~/sr (exit 1).",
+      "met": true,
+      "evidence": "The T4 gate log reads 'ok: doctor, preflight, docs'. In .vloop/state/gates/T4/b56.go the doctor scenario covers ~/src, the root's own entry, root false, ~/sr, ~ with ~/src and ~/SRC (darwin/windows); the preflight scenario runs brief review and run, requiring no trust line with ~/src and the trust refusal with exit 1 for ~/sr."
+    },
+    {
+      "criterion": "doctorTrusted's comment in internal/cli/doctor.go describes the ancestor rule; docs/guide/commands.md matches the generated help (regenerated if any help text changed).",
+      "met": true,
+      "evidence": "internal/cli/doctor.go doctorTrusted's comment states the ancestor rule, up to and including the filesystem root. The diff from the plan commit changes no help string, so docs/guide/commands.md needed no regeneration, and the go check passes."
+    },
+    {
+      "criterion": "Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added. The go check passes.",
+      "met": true,
+      "evidence": "git diff HEAD touches only vloop's records, so no behaviour was added and no fix needed a test. checks.json: go exit 0, and its log shows every package ok."
+    },
+    {
+      "criterion": "The gate (.vloop/state/gates/T4, scenarios doctor, preflight and docs) passes.",
+      "met": true,
+      "evidence": "The run's gates/T4.log ends 'ok: doctor, preflight, docs', and gate.ps1 invokes exactly those scenarios."
+    }
+  ],
+  "findings": [],
+  "notes": "The gate ran on macOS only; the Windows path is not exercised in this run. The real-worktree check of Claude's ancestor rule remains the operator's acceptance at close."
+}

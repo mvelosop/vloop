@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -155,8 +156,12 @@ func runDoctor(b Build, root string, runBrief *string) []doctorCheck {
 
 	if !claudeUsed {
 		add("trust", resNA, claudeNotInUse)
-	} else if doctorTrusted(root) {
-		add("trust", resPass, "")
+	} else if trusted, from := doctorTrusted(root); trusted {
+		msg := ""
+		if from != "" {
+			msg = "inherited from " + from
+		}
+		add("trust", resPass, msg)
 	} else {
 		add("trust", resWarning, "this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog")
 	}
@@ -867,15 +872,22 @@ func pathHas(name string) bool {
 }
 
 // doctorTrusted reads the user's Claude settings, the one read outside the
-// repository: .projects[<root>].hasTrustDialogAccepted in ~/.claude.json.
-func doctorTrusted(root string) bool {
+// repository (~/.claude.json), and applies Claude's rule: the repository root,
+// as given or with its symbolic links resolved, is trusted when a projects
+// entry with hasTrustDialogAccepted true names it or any folder above it, up to
+// and including the filesystem root. An entry that says false revokes nothing.
+// A missing or unreadable file is untrusted.
+//
+// from is empty when the root has its own trusted entry; otherwise it is the
+// nearest trusted folder above, as its key spells it, for display.
+func doctorTrusted(root string) (trusted bool, from string) {
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return false
+		return false, ""
 	}
 	raw, err := os.ReadFile(filepath.Join(home, ".claude.json"))
 	if err != nil {
-		return false
+		return false, ""
 	}
 	var doc struct {
 		Projects map[string]struct {
@@ -883,23 +895,41 @@ func doctorTrusted(root string) bool {
 		} `json:"projects"`
 	}
 	if json.Unmarshal(raw, &doc) != nil {
-		return false
+		return false, ""
 	}
-	keys := []string{root}
-	if real, err := filepath.EvalSymlinks(root); err == nil {
-		keys = append(keys, real)
-	}
-	for key, proj := range doc.Projects {
-		if !proj.Trusted {
-			continue
+	var keys []string
+	for _, key := range slices.Sorted(maps.Keys(doc.Projects)) {
+		if doc.Projects[key].Trusted {
+			keys = append(keys, trustFolder(key))
 		}
-		for _, k := range keys {
-			if trustKeyMatch(hostOS, key, k) {
-				return true
+	}
+	named := func(folder string) (string, bool) {
+		folder = trustFolder(folder)
+		for _, key := range keys {
+			if trustKeyMatch(hostOS, key, folder) {
+				return key, true
+			}
+		}
+		return "", false
+	}
+	candidates := []string{root}
+	if real, err := filepath.EvalSymlinks(root); err == nil {
+		candidates = append(candidates, real)
+	}
+	for _, c := range candidates {
+		if _, ok := named(c); ok {
+			return true, ""
+		}
+	}
+	for _, c := range candidates {
+		for dir := c; filepath.Dir(dir) != dir; {
+			dir = filepath.Dir(dir)
+			if key, ok := named(dir); ok {
+				return true, displaySelfUpdatePath(key)
 			}
 		}
 	}
-	return false
+	return false, ""
 }
 
 // doctorPlanInfo is the part of the plan the doctor reads.

@@ -1,4 +1,5 @@
-# T2 - S1 and G1's concepts sentence: the brief's verbatim sentences in the
-# plan skill and in docs/guide/concepts.md.
+# T2 - the preflights: vloop brief review and vloop run pass the trust
+# preflight with a trust inherited from ~/src (no "✗ trust" line) and refuse
+# with ~/sr, printing the untrusted line and exiting 1.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B55Gate @("s1")
+Invoke-B56Gate @("preflight")

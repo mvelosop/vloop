@@ -116,7 +116,7 @@ func briefReviewPreflight(root string, cmd *cobra.Command) error {
 		fmt.Fprintf(errOut, "  ✗ claude %s\n", problem)
 		bad++
 	}
-	if !doctorTrusted(root) {
+	if trusted, _ := doctorTrusted(root); !trusted {
 		fmt.Fprintf(errOut, "  ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog\n")
 		bad++
 	}
