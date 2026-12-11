@@ -6,3 +6,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md`
 - **Tasks:** 4
+
+## T1 — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+
+- **Outcome:** done (review: PASS)
+- **Summary:** doctorTrusted now counts a trusted entry at or above the repository root (or its symlink-resolved path), and doctor's trust row shows 'inherited from <folder>' when only a folder above grants it.
+- **Files:** internal/cli/doctor.go, internal/cli/platform.go, internal/cli/brief_review.go, internal/cli/doctor_trust_test.go
+- **Notes for next iteration:** doctorTrusted returns (trusted, from); from is empty for the root's own entry. The run preflight reaches it through runDoctor's trust row, brief review calls it directly, so T2 needs no production change. trustFolder in platform.go drops one trailing separator except on filesystem roots. Inside a loop session VLOOP_PLAN_SHA256 makes the existing TestTaskGate* tests fail in go run ./tools/check; they pass with it unset, and no other test failed. vet, mod tidy, gofmt and the linux/windows builds pass. No help text changed.

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T1",
+  "outcome": "done",
+  "summary": "doctorTrusted now counts a trusted entry at or above the repository root (or its symlink-resolved path), and doctor's trust row shows 'inherited from <folder>' when only a folder above grants it.",
+  "files": ["internal/cli/doctor.go", "internal/cli/platform.go", "internal/cli/brief_review.go", "internal/cli/doctor_trust_test.go"],
+  "verified": "vloop task gate T1 exited 0: 'ok: doctor', gate T1: pass.",
+  "notes": "doctorTrusted returns (trusted, from); from is empty for the root's own entry. The run preflight reaches it through runDoctor's trust row, brief review calls it directly, so T2 needs no production change. trustFolder in platform.go drops one trailing separator except on filesystem roots. Inside a loop session VLOOP_PLAN_SHA256 makes the existing TestTaskGate* tests fail in go run ./tools/check; they pass with it unset, and no other test failed. vet, mod tidy, gofmt and the linux/windows builds pass. No help text changed."
+}

@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/4 done** · iteration 0
+**Status:** running · **1/4 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T00:55:51Z
+**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:08:40Z
 
 ## Progress
 
-- [ ] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+- [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
 - [ ] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
 - [ ] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
 - [ ] **T4** — Close: the whole worked example and every earlier gate at once
@@ -17,7 +17,7 @@
 
 ### T1 — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Claude Code treats a folder as trusted when it or any folder above it has hasTrustDialogAccepted true in ~/.claude.json, and then writes no entry of its own; vloop only accepts an exact entry, so it refuses worktrees and clones under a trusted folder with a remedy that cannot work (#220). This task changes the one rule, doctorTrusted, that doctor, vloop run's preflight and vloop brief review's preflight all use, and makes doctor's trust row say which folder above granted the trust. The preflights then pass without further change; T2 proves that end to end.
 

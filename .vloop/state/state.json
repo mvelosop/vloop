@@ -5,9 +5,9 @@
   "base": "224048302d8a6aa80d2625201f166d7c8509536a",
   "branch": "B20261210-2150-b56-i220-trust-from-ancestors",
   "status": "running",
-  "iteration": 0,
+  "iteration": 1,
   "created": "2026-12-11T00:53:42Z",
-  "updated": "2026-12-11T00:55:51Z",
+  "updated": "2026-12-11T01:08:40Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -58,7 +58,7 @@
         "The gate (.vloop/state/gates/T1, scenario doctor) passes: every doctor trust row it compares, as a whole trimmed line."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

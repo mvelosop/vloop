@@ -17,6 +17,16 @@ func trustKeyMatch(goos, key, path string) bool {
 	return key == path
 }
 
+// trustFolder spells a folder or project key for comparison: "/" separators,
+// and no trailing one unless the folder is a filesystem root ("/", "C:/").
+func trustFolder(path string) string {
+	path = strings.ReplaceAll(path, `\`, "/")
+	if t := strings.TrimSuffix(path, "/"); t != "" && !strings.HasSuffix(t, ":") {
+		return t
+	}
+	return path
+}
+
 // hookCounts reports whether a pre-commit hook file is active: on Windows by
 // its presence, elsewhere by its executable bit.
 func hookCounts(goos string, mode uint32) bool {

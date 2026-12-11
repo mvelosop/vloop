@@ -10,3 +10,10 @@ planned: B20261210-2150-b56-i220-trust-from-ancestors — 4 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 1m12s · $0.27 · run $1.62 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/4 done ──
+   Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+   work T1 · 6m34s · $0.32 · run $1.94 / $40.00
+   check go
+   review T1 · 0m37s · $0.25 · run $2.19 / $40.00
+   review: PASS
+   T1 done
