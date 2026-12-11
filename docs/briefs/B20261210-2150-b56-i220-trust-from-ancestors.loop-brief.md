@@ -2,7 +2,7 @@
 name: B20261210-2150-b56-i220-trust-from-ancestors.loop-brief
 description: Make vloop's trust check follow Claude Code's rule — a folder is trusted when it or any folder above it has hasTrustDialogAccepted true — in doctor, the run's preflight and the brief review's preflight, with doctor naming the folder that granted it
 kind: brief
-status: draft
+status: ready
 created: 2026-12-10
 seeds: Issue #220 (trust preflight ignores trust inherited from a parent folder)
 depends-on: [B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief]
@@ -18,7 +18,7 @@ depends-on: [B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief]
 - **Roadmap:** the row for B56 in `docs/design-notes/vloop-roadmap-b18-b21.md`
   points at this brief.
 - **Preflight:** 2026-12-11, macOS (darwin/arm64): go1.27.1, pwsh 7.6.7, Claude Code 2.1.345; `go run ./tools/check` passes on `da49b505` (B55's merge); `vloop doctor` built from that commit: 0 problems, 1 warning (`self-hosting`: an unstamped `go run` build), `✓ trust` from this repository's own entry; `~/.claude.json` has 27 trusted entries and none for a folder above this repository, so the ancestor rule's real-machine check is the operator's acceptance at close. The run creates no new paths outside tests' temporary directories.
-- **Review:** pending.
+- **Review:** 2026-12-11, `vloop brief review` (opus): FIX, 8 findings, all fixed (P-8 quoted whole and the gates judge from a harness; fixtures resolve their temporary directory; the refusal line as printed, count unpinned; the folders above defined with `filepath.Dir`, root included, trailing separators dropped; the folder's spelling pinned; the concepts sentence verbatim and whitespace-collapsed comparison; the domain citations corrected; Claude's rule sourced to #220 only); 0 operator questions (the operator was away). No re-review: no structural change.
 - **Run environment:** macOS or Windows, gates in pwsh. No session reads or
   writes the real `~/.claude.json`, starts a real agent or uses the network.
 
@@ -59,15 +59,20 @@ walk; doctor's row gains a text.
   vloop refusing a folder Claude itself trusts.
 - **Any trusted entry at or above the root grants trust**, whatever entries
   between say. Rejected: letting a nearer entry with `hasTrustDialogAccepted:
-  false` revoke it; #220's rule is "it or any of its ancestors", and an entry
-  with `false` is what Claude records for a folder it has only listed.
-- **The home folder counts like any other**: Claude never records trust for
-  it (its answer holds for one session), so an entry for it is not expected,
-  and vloop does not second-guess one that is there.
+  false` revoke it; #220 states Claude's rule as "it or any of its
+  ancestors", with no exception for a nearer `false`.
+- **The home folder counts like any other** folder above: an entry for it
+  with `true` grants trust like any other.
+- **Where Claude's rule comes from:** issue #220, which observed it (a
+  worktree under a trusted `~/src` opens without the trust dialog and gets
+  no entry). Neither this brief's author nor its preflight could confirm it
+  from Claude's documentation or on this machine (no trusted entry sits above
+  this repository); the operator's acceptance at close checks it on a real
+  worktree, and the brief claims nothing more about Claude than #220 does.
 
 ## Binding references
 
-- `docs/domain/domain-model.md` — C-1, the user's Claude settings are the one file vloop reads outside the repository; C-2, paths shown with `~`; C-4, messages stay English; P-8, what a gate judges
+- `docs/domain/domain-model.md` — C-2, the `~` spelling of a path under the home folder (stated there for `self-update`; this brief extends it to the trust row, see "Decided here"); C-4, messages stay English; P-8, what a gate judges and what it never runs
 - `internal/cli/doctor.go` — `doctorTrusted` and the `trust` row in `runDoctor`
 - `internal/cli/platform.go` — `trustKeyMatch`: separators and case, which the ancestor comparison keeps
 - `internal/cli/run.go` — `runPreflight`: an untrusted folder stops a run
@@ -83,9 +88,12 @@ The candidates are the repository root as vloop resolves it, and the same
 path with symbolic links resolved (as today). A folder is **trusted** when, for
 either candidate, `~/.claude.json`'s `projects` has an entry with
 `hasTrustDialogAccepted: true` whose key names the candidate or a folder above
-it. A key names a folder above when, compared as `trustKeyMatch` compares
-(`/` for `\`, case-insensitive on macOS and Windows), it equals the candidate
-cut at one of its separators: `~/src` names a folder above `~/src/repo-wt`;
+it. The folders above a candidate are those `filepath.Dir` gives, applied
+again and again until the result stops changing, so the filesystem root (`/`,
+or `C:\` on Windows) is the last of them. A key names a folder when, after a
+trailing separator is dropped (unless the key is a filesystem root), it equals
+that folder as `trustKeyMatch` compares (`/` for `\`, case-insensitive on
+macOS and Windows): `~/src` and `~/src/` name a folder above `~/src/repo-wt`;
 `~/sr` and `~/src/repo` do not.
 
 A missing or unreadable `~/.claude.json` is untrusted, as today.
@@ -94,8 +102,12 @@ A missing or unreadable `~/.claude.json` is untrusted, as today.
 
 - Trusted by an entry for the root itself: `✓ trust`, no text, as today.
 - Trusted only through a folder above: `✓ trust inherited from <folder>`,
-  `<folder>` being the nearest trusted folder above, shown with `~` for the
-  home folder (C-2).
+  `<folder>` being the nearest trusted folder above, spelled as its key is
+  spelled in `~/.claude.json` (trailing separator dropped), with `/` for
+  `\`, and with the home folder written `~` when the key is the home folder
+  or inside it. The `~` spelling reuses the code `self-update` uses for it
+  (`displaySelfUpdatePath` in `internal/cli/selfupdate.go`, moved to a shared
+  helper if needed), not a copy.
 - Untrusted: today's warning, unchanged. The row is a pass or a warning,
   never a problem, so it never changes doctor's exit code (1 only with a
   problem). A run or brief review the trust preflight refuses exits 1, as
@@ -107,8 +119,13 @@ where they refused before.
 ### G1 — the guides
 
 - `docs/guide/concepts.md`, the doctor paragraph that lists the workspace
-  trust row: trust given to a folder above counts, as Claude counts it, and
-  the row names that folder.
+  trust row: right after the sentence ending "and `self-hosting`.", this
+  sentence, verbatim (line wrapping is free):
+  "Workspace trust counts as Claude Code counts it: a folder is trusted when
+  it or any folder above it is trusted in `~/.claude.json`, and the trust row
+  then names the nearest trusted folder above (`✓ trust inherited from ~/src`)."
+- A gate comparing these texts compares them with runs of whitespace
+  collapsed, since the files wrap lines.
 - `README.md`, the "Workspace trust" bullet: "open the repository once with
   `claude` and accept the trust prompt" becomes, verbatim, "open the
   repository, or a folder above it, once with `claude` and accept the trust
@@ -125,6 +142,8 @@ where they refused before.
   here once and accept the trust dialog" works again for the folders it is
   shown for.
 - **Managed settings are not read**: vloop never read them for trust.
+- **The `~` spelling in the trust row** extends C-2's rule (stated for
+  `self-update`) to this row, as other doctor rows already write `~/...`.
 
 ### Violations the review must rule on
 
@@ -132,7 +151,7 @@ where they refused before.
   `USERPROFILE` to a temporary directory).
 - A prefix match that is not cut at a separator (`~/sr` granting `~/src`).
 - A second copy of the rule for one of the three callers.
-- A gate that runs the suite or the check (P-8).
+- A gate that runs the suite, a check, or a test a task writes (P-8).
 
 ## Worked example
 
@@ -153,7 +172,7 @@ vloop doctor                 -> ✓ trust inherited from ~/src
 projects {"~/sr": {"hasTrustDialogAccepted": true}}
 vloop doctor                 -> ! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
 vloop brief review <brief>   -> ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog
-                                preflight failed — 1 problem(s), nothing has run      exit 1
+                                vloop: preflight failed — <n> problem(s), nothing has run      exit 1
 
 projects {"~": {"hasTrustDialogAccepted": true}, "~/src": {"hasTrustDialogAccepted": true}}; repository at ~/src/repo-wt
 vloop doctor                 -> ✓ trust inherited from ~/src
@@ -162,7 +181,9 @@ on macOS, projects {"~/SRC": {"hasTrustDialogAccepted": true}}
 vloop doctor                 -> ✓ trust inherited from ~/SRC
 ```
 
-The keys are absolute paths in the fixture; `~` above stands for the test's
+In the refusal, `<n>` counts every preflight problem (a fixture without
+`claude` on `PATH` adds `✗ claude`); a gate checks the `✗ trust` line and the
+exit code, not the count. The keys are absolute paths in the fixture; `~` above stands for the test's
 home. `vloop run`'s line is covered by an end-to-end test with stub agents;
 the verify session cannot run `vloop run` or `vloop brief review`.
 
@@ -185,9 +206,16 @@ entry of its own; `vloop doctor` there shows `✓ trust inherited from <parent>`
 - **Gates are pwsh and portable** (a mixed team: macOS and Windows).
 - **No test reads or writes the real `~/.claude.json`**: `HOME` and
   `USERPROFILE` point into the test's temporary directory.
-- **Gates follow the diff surface.** Each gate runs the tests it needs
-  (`go test ./internal/cli -run …`, `go test ./cmd/vloop -run …`), never the
-  whole suite or the check (P-8).
+- **Fixtures resolve their temporary directory first.** On macOS it is
+  reached through a symbolic link (`/var` → `/private/var`). A test or gate
+  passes its temporary directory through `filepath.EvalSymlinks` (or pwsh's
+  `Resolve-Path` plus the link target) before it sets `HOME`, writes the
+  `projects` keys, and creates the repository, so the root, its resolved path,
+  the keys and the home folder all agree.
+- **Gates judge from outside the work (P-8).** A gate never runs the suite,
+  a check, or a test a task writes: it builds the binary and drives it from
+  its own harness in its gate folder, against fixtures it builds itself. The
+  tests the tasks write run in the check.
 - **No task may weaken a check to pass.** An earlier test changes only where it
   pins behaviour the contract changes, and only to the new behaviour.
 - Tests build their fixtures in temporary directories and address repositories
@@ -202,7 +230,8 @@ entry of its own; `vloop doctor` there shows `✓ trust inherited from <parent>`
 2. **The preflights**, end to end with stub agents: `vloop brief review` and
    `vloop run` pass with an inherited trust and refuse with `~/sr`. Gated on
    those lines.
-3. **G1, the guides.** Gated on the text present. If it fails review twice on
+3. **G1, the guides.** Gated on the verbatim texts above, present in their
+   files with whitespace collapsed. If it fails review twice on
    wording rather than on its gate, it is blocked and the operator finishes it
    by hand.
 4. **Close:** every earlier gate at once, and the worked example line by line,
