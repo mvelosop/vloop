@@ -1,0 +1,12 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All four gates ran on the base on macOS and failed at behavioural assertions; the control cases (own entry, ~/sr, no settings file) raised no failure. Run times were about 2 to 10 seconds. Windows behaviour was checked by reading the oracle only. The windows-skipped tests T2 names, symlink resolution and the reuse of displaySelfUpdatePath are for the review and the go check."
+}
+

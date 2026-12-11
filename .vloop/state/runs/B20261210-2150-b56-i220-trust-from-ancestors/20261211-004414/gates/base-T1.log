@@ -1,0 +1,8 @@
+FAIL doctor: ~/src trusted, repository at ~/src/repo-wt: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~/src true, the repository itself false: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~ and ~/src trusted: the nearest is named: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: ~/SRC trusted (case-insensitive host): trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/SRC"
+FAIL doctor: ~/src/ with a trailing separator: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~/src"
+FAIL doctor: the home folder trusted: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from ~"
+FAIL doctor: the filesystem root trusted: trust row is "! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog", want "✓ trust inherited from "
+7 failure(s)

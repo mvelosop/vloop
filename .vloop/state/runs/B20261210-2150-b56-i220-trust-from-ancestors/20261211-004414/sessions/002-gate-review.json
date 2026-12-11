@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.2691444,
+  "duration_ms": 71767,
+  "effort": null,
+  "ended": "2026-12-11T00:55:51Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 46729,
+      "cache_read_input_tokens": 323964,
+      "cost_usd": 0.2691444,
+      "input_tokens": 16,
+      "output_tokens": 4980
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "sed -n '/^func newFixture/,/^var preflightFailed/p' .vloop/state/gates/T1/b56.go",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "gate-review",
+  "run_id": "B20261210-2150-b56-i220-trust-from-ancestors",
+  "schema": "session/v3",
+  "started": "2026-12-11T00:54:39Z",
+  "turns": 14,
+  "wall_ms": 72234
+}
