@@ -8,7 +8,7 @@
     "planned": 3,
     "done": 1,
     "blocked": 1,
-    "first_pass": 1,
+    "first_pass": 2,
     "estimate": {
       "min": 3,
       "max": 4
@@ -43,26 +43,26 @@
     "rework": 1
   },
   "time": {
-    "agent_ms": 2503227,
-    "work_ms": 2469153,
-    "review_ms": 34074,
+    "agent_ms": 2564893,
+    "work_ms": 2507779,
+    "review_ms": 57114,
     "plan_ms": 229991,
-    "gates_ms": 7541,
-    "checks_ms": 656864,
+    "gates_ms": 10495,
+    "checks_ms": 939411,
     "gate_review_ms": 52268,
     "wall_ms": 2883000
   },
   "rate": {
-    "code_per_min": 0.6951027613556422,
-    "code_test_per_min": 2.0853082840669264
+    "code_per_min": 0.6783908724457511,
+    "code_test_per_min": 2.0351726173372535
   },
   "cost": {
-    "total_usd": 3.0337222,
+    "total_usd": 3.4502517,
     "plan_usd": 1.3219786000000002,
-    "work_usd": 1.0813696,
-    "review_usd": 0.3251094,
+    "work_usd": 1.3436488,
+    "review_usd": 0.4793597,
     "gate_review_usd": 0.3052646,
-    "per_1000_code_lines_usd": 104.61111034482758
+    "per_1000_code_lines_usd": 118.97419655172413
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 176,
-    "output": 54067,
-    "cache_read": 3637269,
-    "cache_creation": 366996,
-    "cache_hit_ratio": 0.9083088001546283
+    "input": 202,
+    "output": 61614,
+    "cache_read": 4087784,
+    "cache_creation": 440985,
+    "cache_hit_ratio": 0.9025855983621887
   },
   "models": {
     "plan": [
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 2,
-  "iterations": 5,
-  "iterations_per_closed": 5,
+  "iterations": 6,
+  "iterations_per_closed": 6,
   "by_task": [
     {
       "id": "T1",
@@ -210,7 +210,7 @@
       "id": "T3",
       "area": null,
       "kind": "test",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
         "code": 0,
         "test": 0,
@@ -223,9 +223,11 @@
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
+      "agent_ms": 61666,
+      "cost_usd": 0.41652950000000005,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
       "test_code_ratio": null,
       "per_1000_code_lines_usd": null
     }
@@ -408,6 +410,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 6,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 38626,
+      "cost_usd": 0.26227920000000005,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 11,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 6,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 23040,
+      "cost_usd": 0.1542503,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

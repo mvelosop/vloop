@@ -12,3 +12,11 @@
    review T3 · 0m23s · $0.15 · run $0.74 / $40.00
    review: PASS
    T3 done
+   check go
+   verify · 1m25s · $0.33 · run $1.07 / $40.00
+verify: 2 finding(s); 4 example line(s) not run — see .vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840/reports/verify.json
+
+═══ complete ═══
+run:    B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840  (2 iteration(s) this run)
+plan:   3/3 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261210-2137-b55-i219-plan-checks-gate-portability.md
