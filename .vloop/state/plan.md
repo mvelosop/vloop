@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** blocked · **1/3 done** · iteration 4
+**Status:** running · **2/3 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-11T00:05:28Z
+**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-11T00:20:29Z
 
 ## Progress
 
 - [x] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
-- [ ] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence · **blocked**
+- [x] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
 - [ ] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
@@ -39,7 +39,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
 
-`blocked` · **blocked** · depends on: T1
+`done` · depends on: T1
 
 The plan skill states the M3 rule only for verify commands and never says a shared helper .ps1 in a gate folder counts, nor that `vloop task validate` now runs the driver's acceptance checks. This task adds the brief's two verbatim sentences to plugin/skills/plan/SKILL.md and rewrites the sentence in docs/guide/concepts.md that names `vloop task validate`, so plan sessions and readers know what the command checks.
 
@@ -49,8 +49,6 @@ The plan skill states the M3 rule only for verify commands and never says a shar
 - 'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks. — with `vloop task validate` in backticks; no other step changes.
 - docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.
 - No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes.
-
-**From the last attempt:** gate disputed: The gate was not fully updated when the step 2 sentence was shortened: it requires exactly one occurrence of '2. `vloop task validate` passes.' (with a period), which the amended sentence, 'passes; it also runs ...', never contains. Only a duplicated or leftover old step 2 would satisfy it. — scenarioS1 in .vloop/state/gates/T2/b55.go: strings.Count(skill, "2. `vloop task validate` passes.") != 1 fails with 'step 2 appears more than once'. The same function first requires the new 'passes;' sentence, which is present; acceptance 2 says step 2 reads exactly that.
 
 <details><summary>verify command</summary>
 

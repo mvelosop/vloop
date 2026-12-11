@@ -49,3 +49,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Run:** `B20261210-2137-b55-i219-plan-checks-gate-portability` · 0 iteration(s) this run
 - **Plan:** 1/3 done, 1 blocked
+
+## T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The plan skill carries the brief's two amended sentences verbatim and docs/guide/concepts.md carries the rewritten task validate sentence; both were committed by earlier T2 iterations, and this session verified them without editing anything.
+- **Files:** plugin/skills/plan/SKILL.md, docs/guide/concepts.md
+- **Notes for next iteration:** T2's edits are already in HEAD (the blocked-iteration commits), so this iteration's working-tree diff holds no source change; compare against the T1 commit. go run ./tools/check inside a session fails only in internal/cli TestTaskGate*, because the session sets VLOOP_PLAN_SHA256; those tests pass with it unset (env -u VLOOP_PLAN_SHA256 go test -run TestTaskGate ./internal/cli). All other test packages, including internal/budget, and vet, gofmt, mod tidy and both cross-builds pass.

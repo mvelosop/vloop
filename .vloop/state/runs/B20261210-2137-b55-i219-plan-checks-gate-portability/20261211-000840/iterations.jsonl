@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":323663,"exit":0,"name":"go"}],"ended":"2026-12-11T00:20:29Z","gate":{"duration_ms":1516,"exit":0},"iteration":5,"outcome":"done","run_id":"B20261210-2137-b55-i219-plan-checks-gate-portability","schema":"iteration/v2","started":"2026-12-11T00:08:40Z","task":"T2"}

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "The plan skill carries the brief's two amended sentences verbatim and docs/guide/concepts.md carries the rewritten task validate sentence; both were committed by earlier T2 iterations, and this session verified them without editing anything.",
+  "files": ["plugin/skills/plan/SKILL.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T2 exited 0 (ok s1, gate T2: pass).",
+  "notes": "T2's edits are already in HEAD (the blocked-iteration commits), so this iteration's working-tree diff holds no source change; compare against the T1 commit. go run ./tools/check inside a session fails only in internal/cli TestTaskGate*, because the session sets VLOOP_PLAN_SHA256; those tests pass with it unset (env -u VLOOP_PLAN_SHA256 go test -run TestTaskGate ./internal/cli). All other test packages, including internal/budget, and vet, gofmt, mod tidy and both cross-builds pass."
+}
