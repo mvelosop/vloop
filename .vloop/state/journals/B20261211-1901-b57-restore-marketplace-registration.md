@@ -34,3 +34,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Checked the finished contract as a whole; no change was needed. The T4 gate (restore, b6src, docs) passes.
 - **Files:** none
 - **Notes for next iteration:** No files changed. Inside a driver session VLOOP_PLAN_SHA256 is set, which makes TestTaskGate* in internal/cli fail; with it unset (env -u VLOOP_PLAN_SHA256) they pass. Every other package passes.
+
+## Run ended — complete
+
+- **Run:** `B20261211-1901-b57-restore-marketplace-registration` · 4 iteration(s) this run
+- **Plan:** 4/4 done, 0 blocked

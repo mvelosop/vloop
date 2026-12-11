@@ -38,3 +38,11 @@ committing the plan
    review T4 · 0m11s · $0.08 · run $3.86 / $40.00
    review: PASS
    T4 done
+   check go
+   verify · 0m25s · $0.16 · run $4.03 / $40.00
+verify: no findings; 3 example line(s) not run — see .vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944/reports/verify.json
+
+═══ complete ═══
+run:    B20261211-1901-b57-restore-marketplace-registration/20261211-200944  (4 iteration(s) this run)
+plan:   4/4 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261211-1901-b57-restore-marketplace-registration.md
