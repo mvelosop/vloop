@@ -334,7 +334,7 @@ Nothing stores the channel: a machine is on `rc` while its vloop is a candidate.
   marketplace is the cause and quoting Claude's first error otherwise. `vloop
   self-update` repairs the registration, re-registering the marketplace at the
   installed version's tag. By hand, `claude plugin marketplace add
-  mvelosop/vloop@<tag>` fixes it. Copilot has its own row, `copilot
+  mvelosop/vloop@<tag>` fixes it. A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review. Copilot has its own row, `copilot
   marketplace`, with two levels, `user <pin> · project <declaration>`: its user
   settings and the same declaration. It keeps no registration apart from its
   user settings, so that row is never a problem. `vloop self-update --list`

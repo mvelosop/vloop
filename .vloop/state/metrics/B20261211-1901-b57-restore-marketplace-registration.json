@@ -6,9 +6,9 @@
   "merged": null,
   "tasks": {
     "planned": 4,
-    "done": 1,
+    "done": 2,
     "blocked": 0,
-    "first_pass": 1,
+    "first_pass": 2,
     "estimate": {
       "min": 3,
       "max": 4
@@ -17,52 +17,52 @@
   "size": {
     "delivered": {
       "code": 289,
-      "test": 496,
+      "test": 507,
       "docs": 0,
       "other": 0,
       "deleted": {
         "code": 130,
-        "test": 44,
+        "test": 46,
         "docs": 0,
         "other": 0
       }
     },
     "churn": {
       "code": 289,
-      "test": 496,
+      "test": 507,
       "docs": 0,
       "other": 0,
       "deleted": {
         "code": 130,
-        "test": 44,
+        "test": 46,
         "docs": 0,
         "other": 0
       }
     },
-    "test_code_ratio": 1.7162629757785468,
+    "test_code_ratio": 1.754325259515571,
     "rework": 1
   },
   "time": {
-    "agent_ms": 902808,
-    "work_ms": 879320,
-    "review_ms": 23488,
+    "agent_ms": 939832,
+    "work_ms": 907335,
+    "review_ms": 32497,
     "plan_ms": 274894,
-    "gates_ms": 5269,
-    "checks_ms": 327007,
+    "gates_ms": 6750,
+    "checks_ms": 613863,
     "gate_review_ms": 41788,
     "wall_ms": null
   },
   "rate": {
-    "code_per_min": 19.206741632772417,
-    "code_test_per_min": 52.17056118244411
+    "code_per_min": 18.450105976387267,
+    "code_test_per_min": 50.81759293150265
   },
   "cost": {
-    "total_usd": 3.2348213999999995,
+    "total_usd": 3.4458047,
     "plan_usd": 1.7058311999999995,
-    "work_usd": 1.0750343,
-    "review_usd": 0.1876005,
+    "work_usd": 1.2043153,
+    "review_usd": 0.2693028,
     "gate_review_usd": 0.26635539999999996,
-    "per_1000_code_lines_usd": 11.193153633217992
+    "per_1000_code_lines_usd": 11.923199653979239
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 158,
-    "output": 66747,
-    "cache_read": 5635198,
-    "cache_creation": 287650,
-    "cache_hit_ratio": 0.9514084571246425
+    "input": 180,
+    "output": 69594,
+    "cache_read": 5941931,
+    "cache_creation": 325599,
+    "cache_hit_ratio": 0.9480226430386856
   },
   "models": {
     "plan": [
@@ -166,7 +166,7 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 0,
-  "iterations": 1,
+  "iterations": 2,
   "iterations_per_closed": 1,
   "by_task": [
     {
@@ -198,22 +198,24 @@
       "id": "T2",
       "area": null,
       "kind": "test",
-      "attempts": 0,
+      "attempts": 1,
       "churn": {
         "code": 0,
-        "test": 0,
+        "test": 11,
         "docs": 0,
         "other": 0,
         "deleted": {
           "code": 0,
-          "test": 0,
+          "test": 2,
           "docs": 0,
           "other": 0
         }
       },
-      "agent_ms": 0,
-      "cost_usd": 0,
-      "models": [],
+      "agent_ms": 37024,
+      "cost_usd": 0.21098329999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
       "test_code_ratio": null,
       "per_1000_code_lines_usd": null
     },
@@ -337,6 +339,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 28015,
+      "cost_usd": 0.12928099999999998,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 9009,
+      "cost_usd": 0.08170229999999999,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 3,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

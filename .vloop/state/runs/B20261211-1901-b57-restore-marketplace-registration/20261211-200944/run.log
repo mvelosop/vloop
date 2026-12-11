@@ -24,3 +24,10 @@ committing the plan
    review T2 · 0m09s · $0.08 · run $3.45 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/4 done ──
+   Say in the docs that the driver restores Claude's vloop registration after each session
+   work T3 · 11m09s · $0.14 · run $3.58 / $40.00
+   check go
+   review T3 · 0m13s · $0.09 · run $3.68 / $40.00
+   review: PASS
+   T3 done

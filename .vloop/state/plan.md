@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/4 done** · iteration 2
+**Status:** running · **3/4 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T20:46:54Z
+**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T21:03:55Z
 
 ## Progress
 
 - [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
 - [x] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
-- [ ] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
+- [x] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
 - [ ] **T4** — Close: the worked example's brief review lines and every earlier gate at once
 
 ## Tasks
@@ -64,7 +64,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Say in the docs that the driver restores Claude's vloop registration after each session
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 The texts that describe what the driver does after a session, and how the marketplace registration moves, must match T1's behaviour. The brief pins two sentences verbatim; every other text that describes the same thing is brought in line so no document contradicts the new behaviour.
 

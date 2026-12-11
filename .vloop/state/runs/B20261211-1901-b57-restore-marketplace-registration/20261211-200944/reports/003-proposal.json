@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "Added the two pinned sentences to docs/domain/execution/session.md and docs/guide/concepts.md; no other doc text described the post-session registration behaviour.",
+  "files": ["docs/domain/execution/session.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T3 exited 0 (pass); go run ./tools/check passes with VLOOP_PLAN_SHA256 unset.",
+  "notes": "Grep for known_marketplaces, registration and --setting-sources in docs, README.md, internal and plugin found no other text to change. With VLOOP_PLAN_SHA256 set, go run ./tools/check fails in internal/cli tests unrelated to this task."
+}

@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The refs closure in TestWorkedExampleB6RealData now drops refs/remotes/ lines from for-each-ref output; HEAD, other refs and hooks still compared. The comment says why.
 - **Files:** cmd/vloop/b6_e2e_test.go
 - **Notes for next iteration:** none
+
+## T3 — Say in the docs that the driver restores Claude's vloop registration after each session
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Added the two pinned sentences to docs/domain/execution/session.md and docs/guide/concepts.md; no other doc text described the post-session registration behaviour.
+- **Files:** docs/domain/execution/session.md, docs/guide/concepts.md
+- **Notes for next iteration:** Grep for known_marketplaces, registration and --setting-sources in docs, README.md, internal and plugin found no other text to change. With VLOOP_PLAN_SHA256 set, go run ./tools/check fails in internal/cli tests unrelated to this task.

@@ -1,0 +1,28 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.0943327,
+  "duration_ms": 12306,
+  "effort": null,
+  "ended": "2026-12-11T21:03:54Z",
+  "is_error": false,
+  "iteration": 3,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 17926,
+      "cache_read_input_tokens": 95327,
+      "cost_usd": 0.0943327,
+      "input_tokens": 8,
+      "output_tokens": 1308
+    }
+  },
+  "permission_denials": [],
+  "phase": "review",
+  "run_id": "B20261211-1901-b57-restore-marketplace-registration",
+  "schema": "session/v3",
+  "started": "2026-12-11T21:03:41Z",
+  "task": "T3",
+  "turns": 4,
+  "wall_ms": 13139
+}
