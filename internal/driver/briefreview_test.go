@@ -179,3 +179,33 @@ func TestBriefReviewRefusesALiveLoop(t *testing.T) {
 		t.Error("a folder was made")
 	}
 }
+
+// TestBriefReviewRestoresRegistrationToStderr: the review session moves Claude's
+// registration; the restored line goes to standard error, never standard output.
+func TestBriefReviewRestoresRegistrationToStderr(t *testing.T) {
+	cfg, _ := filepath.EvalSymlinks(t.TempDir())
+	t.Setenv("CLAUDE_CONFIG_DIR", cfg)
+	file := filepath.Join(cfg, "plugins", "known_marketplaces.json")
+	if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	entry := func(ref string) string {
+		return `{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"` + ref + `"}}}`
+	}
+	if err := os.WriteFile(file, []byte(entry("v0.15.0-rc.11")), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	body := "if [ \"$1\" = plugin ]; then printf '%s' '" + entry("v0.15.0-rc.11") + "' >\"" + file + "\"; exit 0; fi\n" +
+		"printf '%s' '" + entry("stable") + "' >\"" + file + "\"\n" + writeReport(reviewPassReport)
+	b, out, errb := reviewRepo(t, body)
+	if verdict, err := b.Run(); err != nil || verdict != "PASS" {
+		t.Fatalf("verdict %q err %v", verdict, err)
+	}
+	want := "marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to mvelosop/vloop@stable\n"
+	if !strings.Contains(errb.String(), want) || strings.Contains(out.String(), "marketplace:") {
+		t.Errorf("stderr %q stdout %q", errb.String(), out.String())
+	}
+	if got, _ := os.ReadFile(file); !strings.Contains(string(got), "v0.15.0-rc.11") {
+		t.Errorf("registration %s", got)
+	}
+}

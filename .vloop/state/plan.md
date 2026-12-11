@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/4 done** · iteration 0
+**Status:** running · **1/4 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T20:20:45Z
+**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T20:41:22Z
 
 ## Progress
 
-- [ ] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
+- [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
 - [ ] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
 - [ ] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
 - [ ] **T4** — Close: the worked example's brief review lines and every earlier gate at once
@@ -17,7 +17,7 @@
 
 ### T1 — Restore Claude's vloop marketplace registration after every Claude session the driver starts
 
-`pending` · depends on: none
+`done` · depends on: none
 
 A `claude -p --setting-sources project` session rewrites Claude's user-level registration of the vloop marketplace to `stable` (anthropics/claude-code#116220), so every vloop run and brief review leaves the operator's interactive Claude ignoring the marketplace. This task makes Runner.Run read the registration before each Claude session and, when the session moved it, re-register it at the ref it had before through Claude's own `claude plugin marketplace add`, logging what it did. It also moves the registration reader out of internal/cli so doctor, self-update and the driver share one reader, and isolates every existing test from the real ~/.claude/.
 

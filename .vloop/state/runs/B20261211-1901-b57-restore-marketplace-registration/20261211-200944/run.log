@@ -10,3 +10,10 @@ planned: B20261211-1901-b57-restore-marketplace-registration — 4 tasks
 reviewing the gates using sonnet (round 1)
    gate review · 0m42s · $0.27 · run $1.97 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/4 done ──
+   Restore Claude's vloop marketplace registration after every Claude session the driver starts
+   work T1 · 14m39s · $1.08 · run $3.05 / $40.00
+   check go
+   review T1 · 0m23s · $0.19 · run $3.23 / $40.00
+   review: PASS
+   T1 done

@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"golang.org/x/mod/semver"
+
+	"github.com/mvelosop/vloop/internal/marketplace"
 )
 
 type selfUpdateListVersion struct {
@@ -67,11 +69,11 @@ func listPinShown(path string, err error) string {
 	if err != nil {
 		return "unreadable (" + pinFileReason(err) + ")"
 	}
-	pin, err := readMarketplaceSource(path, "extraKnownMarketplaces")
+	pin, err := marketplace.Read(path, "extraKnownMarketplaces")
 	if err != nil {
 		return "unreadable (" + pinFileReason(err) + ")"
 	}
-	return pin.shown("undeclared")
+	return pin.Shown("undeclared")
 }
 
 func listRegistrationShown() string {
@@ -79,11 +81,11 @@ func listRegistrationShown() string {
 	if err != nil {
 		return "unreadable (" + pinFileReason(err) + ")"
 	}
-	reg, err := readMarketplaceSource(file, "")
+	reg, err := marketplace.Read(file, "")
 	if err != nil {
 		return "unreadable (" + pinFileReason(err) + ")"
 	}
-	return reg.shown("not registered")
+	return reg.Shown("not registered")
 }
 
 func runSelfUpdateList(b Build, g *Globals, out interface{ Write([]byte) (int, error) }) error {

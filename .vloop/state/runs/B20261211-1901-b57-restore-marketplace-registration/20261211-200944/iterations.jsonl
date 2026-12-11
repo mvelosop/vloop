@@ -1,0 +1,1 @@
+{"attempt":1,"checks":[{"duration_ms":327007,"exit":0,"name":"go"}],"ended":"2026-12-11T20:41:22Z","gate":{"duration_ms":5269,"exit":0},"iteration":1,"outcome":"done","run_id":"B20261211-1901-b57-restore-marketplace-registration","schema":"iteration/v2","started":"2026-12-11T20:20:46Z","task":"T1"}

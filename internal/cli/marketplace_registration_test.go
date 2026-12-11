@@ -19,51 +19,6 @@ func writeIn(t *testing.T, dir, rel, content string) string {
 	return p
 }
 
-func TestReadMarketplaceSourceShownNamedMatch(t *testing.T) {
-	dir := t.TempDir()
-	reg := writeIn(t, dir, "reg.json", `{"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "stable"}}}`)
-	got, err := readMarketplaceSource(reg, "")
-	if err != nil || !got.exists {
-		t.Fatalf("registration: %+v %v", got, err)
-	}
-	if got.shown("not registered") != "stable" || got.named() != "mvelosop/vloop@stable" {
-		t.Errorf("shown %q named %q", got.shown("x"), got.named())
-	}
-	unpinned := marketplaceSource{exists: true, source: "github", repo: "mvelosop/vloop"}
-	if unpinned.shown("x") != "unpinned" || unpinned.named() != "mvelosop/vloop" {
-		t.Errorf("unpinned: %q %q", unpinned.shown("x"), unpinned.named())
-	}
-	other := marketplaceSource{exists: true, source: "git", url: "https://example.com/v.git"}
-	if other.shown("x") != "not github mvelosop/vloop" || other.named() != "git https://example.com/v.git" {
-		t.Errorf("other: %q %q", other.shown("x"), other.named())
-	}
-	if p := (marketplaceSource{exists: true, source: "directory", path: "/p"}); p.named() != "directory /p" {
-		t.Errorf("path: %q", p.named())
-	}
-	if (marketplaceSource{}).shown("undeclared") != "undeclared" {
-		t.Error("missing source")
-	}
-	if !got.matches(marketplaceSource{exists: true, source: "github", repo: "mvelosop/vloop", ref: "stable"}) || got.matches(unpinned) {
-		t.Error("match")
-	}
-
-	pin := writeIn(t, dir, "settings.json", `{"extraKnownMarketplaces": {"vloop": {"source": {"source": "github", "repo": "mvelosop/vloop", "ref": "v1"}}}}`)
-	if p, err := readMarketplaceSource(pin, "extraKnownMarketplaces"); err != nil || p.ref != "v1" {
-		t.Errorf("pin: %+v %v", p, err)
-	}
-	none := writeIn(t, dir, "none.json", `{"model": "x"}`)
-	if p, err := readMarketplaceSource(none, "extraKnownMarketplaces"); err != nil || p.exists {
-		t.Errorf("no entry: %+v %v", p, err)
-	}
-	if p, err := readMarketplaceSource(filepath.Join(dir, "missing.json"), ""); err != nil || p.exists {
-		t.Errorf("missing file: %+v %v", p, err)
-	}
-	bad := writeIn(t, dir, "bad.json", "{")
-	if _, err := readMarketplaceSource(bad, ""); err == nil {
-		t.Error("unparsable file read without error")
-	}
-}
-
 func marketplaceRow(t *testing.T, e *doctorEnv) doctorCheck {
 	t.Helper()
 	c, _ := e.check("marketplace")

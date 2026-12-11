@@ -94,7 +94,7 @@ func (b *BriefReview) Run() (string, error) {
 	}
 	rel := strings.TrimSuffix(relRunDir(root, dir), "/")
 	r := &Runner{Root: root, Version: b.Version, RunID: runID, RunDir: dir,
-		Claude: b.Claude, Now: b.Now, Home: b.Home, User: b.User, Timeout: b.Timeout, Judge: b.Judge}
+		Claude: b.Claude, Now: b.Now, Home: b.Home, User: b.User, Timeout: b.Timeout, Judge: b.Judge, Notice: b.Err}
 
 	fmt.Fprintf(b.Err, "reviewing %s using %s (agent %s)\n", b.Brief, model, agent)
 	before := refsState(root)
