@@ -44,3 +44,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Run:** `B20261210-2137-b55-i219-plan-checks-gate-portability` · 1 iteration(s) this run
 - **Plan:** 1/3 done, 1 blocked
+
+## Run ended — blocked
+
+- **Run:** `B20261210-2137-b55-i219-plan-checks-gate-portability` · 0 iteration(s) this run
+- **Plan:** 1/3 done, 1 blocked
