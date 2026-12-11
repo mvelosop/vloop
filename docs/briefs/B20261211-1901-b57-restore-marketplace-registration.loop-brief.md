@@ -2,7 +2,7 @@
 name: B20261211-1901-b57-restore-marketplace-registration.loop-brief
 description: Make the driver put Claude's vloop marketplace registration back after every Claude session it starts, when the session moved it, and stop the B6 real-data test from failing on a push or a fetch
 kind: brief
-status: draft
+status: ready
 created: 2026-12-11
 seeds: Review board RB20261211-0204-I193-I216-I219+1, change points 5.1 (from 2.1 and 4.1) and 5.3 (from 4.2); anthropics/claude-code#116220; B53's push that failed TestWorkedExampleB6RealData
 depends-on: [B20261210-2150-b56-i220-trust-from-ancestors.loop-brief]
