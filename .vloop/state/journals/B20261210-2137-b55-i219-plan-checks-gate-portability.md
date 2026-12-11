@@ -32,3 +32,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 
 - **Run:** `B20261210-2137-b55-i219-plan-checks-gate-portability` · 3 iteration(s) this run
 - **Plan:** 1/3 done, 0 blocked
+
+## T2 — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
+
+- **Outcome:** blocked (review: skipped)
+- **Summary:** The plan skill now carries the brief's two shortened sentences verbatim (4,197 words by wc, under the 4,200 ceiling) and the concepts sentence was already in place; the task gate cannot pass for the correct step 2 text.
+- **Files:** plugin/skills/plan/SKILL.md
+- **Notes for next iteration:** The skill and concepts edits meet the acceptance and need no change. Only the T2 gate needs replacing: its step-2 count still looks for the old text ending 'passes.' while the amended step 2 reads 'passes;'. The reported message is misleading: the count is 0, not more than 1. T3 runs the same s1 scenario, and its copy of b55.go has the same stale count (line 506), so it needs the same fix.

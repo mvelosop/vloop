@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md",
   "base": "198169eda576f6dd82e565465c736ecc4b94e17c",
   "branch": "B20261210-2137-b55-i219-plan-checks-gate-portability",
-  "status": "stalled",
-  "iteration": 3,
+  "status": "running",
+  "iteration": 4,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-10T23:58:21Z",
+  "updated": "2026-12-11T00:04:47Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -96,9 +96,9 @@
         "No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
-      "status": "pending",
+      "status": "blocked",
       "attempts": 0,
-      "notes": "Both verbatim texts are already committed and the task gate passes, but the go check still fails: the plan skill is 4,228 words, over its ceiling of 4,200. — T2 GATE PASSES while the session reports blocked — the work satisfies its own gate; the block is about something else.",
+      "notes": "gate disputed: The gate was not fully updated when the step 2 sentence was shortened: it requires exactly one occurrence of '2. `vloop task validate` passes.' (with a period), which the amended sentence, 'passes; it also runs ...', never contains. Only a duplicated or leftover old step 2 would satisfy it. — scenarioS1 in .vloop/state/gates/T2/b55.go: strings.Count(skill, \"2. `vloop task validate` passes.\") != 1 fails with 'step 2 appears more than once'. The same function first requires the new 'passes;' sentence, which is present; acceptance 2 says step 2 reads exactly that.",
       "gate_history": [
         {
           "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
