@@ -1,0 +1,276 @@
+{
+  "schema": "review/v1",
+  "id": "RB20261211-0204-I193-I216-I219+1",
+  "title": "Review B53–B56 · #216 #219 #220",
+  "subtitle": "The highlights of the overnight series B53–B56. We discuss the points one at a time in the chat; the board keeps only what we agree.",
+  "mode": "highlights",
+  "subjects": [
+    {
+      "kind": "brief",
+      "ref": "B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief"
+    },
+    {
+      "kind": "brief",
+      "ref": "B20261210-2129-b54-i216-marketplace-levels.loop-brief"
+    },
+    {
+      "kind": "brief",
+      "ref": "B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief"
+    },
+    {
+      "kind": "brief",
+      "ref": "B20261210-2150-b56-i220-trust-from-ancestors.loop-brief"
+    }
+  ],
+  "language": "en",
+  "artifact": "https://claude.ai/artifact/PohHpruiSM23FAjhfuJoLE",
+  "status": "paused",
+  "created": "2026-12-11T02:05:57Z",
+  "updated": "2026-12-11T17:30:00Z",
+  "sections": [
+    {
+      "id": "s1",
+      "n": 1,
+      "title": "What could not be verified",
+      "intro": "Claims the runs and I could not check on this machine.",
+      "kind": "points"
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "title": "Findings",
+      "intro": "What verification and the runs found, fixed or left open. Merged as #218 (B53), #221 (B54), #222 (B55), #223 (B56).",
+      "kind": "points"
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "title": "Decisions taken on your behalf",
+      "intro": "You were away; at every fork I took the recommended option and recorded it as an intervention. Each point lists what was chosen and what was rejected.",
+      "kind": "points"
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "title": "Pending",
+      "intro": "What is left open, including changes made on your machine.",
+      "kind": "points"
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "title": "Agreed repository changes, for a brief",
+      "intro": "Filled as we agree changes; it becomes the seed of the next brief.",
+      "kind": "changes"
+    }
+  ],
+  "items": [
+    {
+      "id": "1-1",
+      "section": "s1",
+      "n": 1,
+      "title": "B56: Claude's own ancestor-trust rule is unconfirmed",
+      "attention": false,
+      "owner": "operator",
+      "entry": "docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md, \"Acceptance, at close\"",
+      "resolved": true,
+      "detail": "B56 makes vloop count a folder as trusted when it or any folder above it has `hasTrustDialogAccepted: true`, the rule issue #220 reports for Claude Code. Neither the brief nor the run could confirm Claude's rule: this machine has no trusted entry above the repository, and I did not edit `~/.claude.json`.\n\nWorth a look: the brief's acceptance is yours. `git worktree add` a folder under a trusted parent with no entry of its own, open `claude` there (no dialog expected), then `vloop doctor` should show `✓ trust inherited from <parent>`.",
+      "agreement-at": "2026-12-11T10:20:00Z",
+      "agreement": "Confirmed by the operator: ~/source/personal trusted, ~/source/personal/test-trust created under it (its own entry hasTrustDialogAccepted false). Claude opened there without a trust dialog; vloop doctor built from main (bef70c12) showed `✓ trust inherited from ~/source/personal`. B56's rule matches Claude."
+    },
+    {
+      "id": "1-2",
+      "section": "s1",
+      "n": 2,
+      "title": "B53: self-update --list against a real release",
+      "attention": true,
+      "owner": "operator",
+      "entry": "docs/briefs/B20261207-2017-b53-i193-i215-i216-versions-sessions-marketplace.loop-brief.md, Acceptance",
+      "resolved": true,
+      "detail": "B53's Acceptance 1 needs a published release to list. Acceptance 2 holds (no v1.0.0 in the list). None of B53–B56 is released yet: the installed `vloop` is still rc.10, which has neither B53's marketplace and session rows nor B54's levels.\n\nWorth a look: cut the next candidate, then run `vloop self-update --list` to close Acceptance 1.",
+      "agreement-at": "2026-12-11T17:30:00Z",
+      "agreement": "Both acceptance steps pass on rc.11 (2026-12-11). (2) `vloop self-update --list` lists rc.11 (running, channel rc) down to v0.11.0, v0.14.0 on stable, the retracted v1.0.0 absent. (1) In a throwaway CLAUDE_CONFIG_DIR: marketplace added at stable, plugin installed for the project, user settings' ref set to v0.15.0-rc.11 by hand; doctor showed `✗ marketplace Claude ignores the vloop marketplace: the user settings say mvelosop/vloop@v0.15.0-rc.11, it is registered as mvelosop/vloop@stable — run …` and the plugin row's problem; `vloop self-update` printed `plugin claude: marketplace registered again at v0.15.0-rc.11 (was stable)`; doctor then showed `✓ marketplace user v0.15.0-rc.11 · project stable · registered v0.15.0-rc.11` (B54's wording, superseding the brief's `pinned`). `/plugin` was not opened interactively; `claude plugin list` shows vloop@vloop 0.15.0-rc.11 enabled. The real ~/.claude registration was untouched."
+    },
+    {
+      "id": "2-1",
+      "section": "s2",
+      "n": 1,
+      "title": "Claude Code bug reproduced and filed: anthropics/claude-code#116220",
+      "attention": true,
+      "resolved": true,
+      "detail": "A `claude -p` session started with `--setting-sources project` that lasts more than about 4 s rewrites `~/.claude/plugins/known_marketplaces.json` to the project's ref (`stable`), overriding your user pin. The same long session with every setting source, or a short one with the same flags, leaves it alone. The 2026-12-09 attempts missed it because the sessions were too short. Reproduced on Claude Code 2.1.345 and filed with generic placeholders (no repository name or path), as you asked earlier: reproduce, then file.\n\nWorth a look: every vloop session uses `--setting-sources project`, so every run and brief review breaks the interactive plugin until the registration is restored (it moved during B54's review, B55's review and run, and B56's run). See 4.1.",
+      "agreement-at": "2026-12-11T10:25:00Z",
+      "agreement": "Noted. #116220 is open with labels bug, has repro, platform:macos, area:plugins and no reply yet; the registration is at the rc.10 pin. What vloop does about it is decided in 4.1."
+    },
+    {
+      "id": "2-2",
+      "section": "s2",
+      "n": 2,
+      "title": "B54: concepts.md's list of doctor rows was stale",
+      "resolved": true,
+      "detail": "Verify found that `docs/guide/concepts.md` still described the marketplace row as the registration alone, called an ignored marketplace a warning, and had no `copilot marketplace` row. I fixed the sentence by hand before close. Doctor now prints `✓ marketplace user v0.15.0-rc.10 · project stable · registered v0.15.0-rc.10`, as you asked. Fine."
+    },
+    {
+      "id": "2-3",
+      "section": "s2",
+      "n": 3,
+      "title": "B55 halted twice: my verbatim sentences broke the skill's word ceiling",
+      "attention": true,
+      "resolved": true,
+      "detail": "The brief pinned two plan-skill sentences verbatim, which put `plugin/skills/plan/SKILL.md` at 4,228 words, over its 4,200 ceiling (`internal/budget`). T2 was blocked twice. I shortened the sentences with the same meaning (4,196 words) and kept the ceiling. Then my gate amendment left one uniqueness count on the old wording; the work session disputed the gate correctly, and I fixed it and reset T2. Cost: $3.78 for the brief, about 75 min wall.\n\nWorth a look: both were brief-author defects. The brief review could count the words a brief pins into a skill against that skill's ceiling (see 4.3).",
+      "agreement-at": "2026-12-11T10:40:00Z",
+      "agreement": "Both halts were brief-author defects; the second (a stale count on the old wording) came from my hand amendment of the gates, noted only. The prevention goes to `plugin/skills/operate`, not create-brief: checked when a brief is marked ready, it catches every brief, whoever wrote it. Step: for each text the brief pins into a file under a size limit (a skill's word budget), paste it into a copy and run that limit's test. Folded into change point 5.2 together with merging the repo-local skills into the plugin's. Rejected: create-brief's preflight only (misses briefs not written with it); doing nothing (it was preventable in seconds)."
+    },
+    {
+      "id": "2-4",
+      "section": "s2",
+      "n": 4,
+      "title": "B55: two stale texts named validate as structure-only",
+      "resolved": true,
+      "detail": "Verify found that `vloop task`'s overview help (`internal/cli/task.go`) and `Amend`'s comment (`internal/state/amend.go`) still described `vloop task validate` as structure-only. I fixed both by hand. I also ran the worked example's four lines that verify could not run with a built binary; all matched. Fine."
+    },
+    {
+      "id": "2-5",
+      "section": "s2",
+      "n": 5,
+      "title": "B56: ~ spelling misses a case-different home on macOS",
+      "attention": true,
+      "resolved": true,
+      "detail": "On macOS, a trust key whose home part differs only in letter case (`/Users/X/...` vs `/Users/x/...`) grants trust correctly, but doctor shows it as an absolute path instead of `~/...`. The reused self-update helper `displaySelfUpdatePath` (`internal/cli/selfupdate.go`) compares case-sensitively on macOS, while the trust match does not. Recorded as a finding at close and left open.\n\nWorth a look: cosmetic, but the fix touches self-update's display too. Fix it in a small brief, or leave it?",
+      "agreement-at": "2026-12-11T10:45:00Z",
+      "agreement": "Leave it, known. Claude writes trust keys from the folder's real path, so a case-different home part only comes from a hand-typed key; trust is still granted, only the row is less readable. Rejected: fixing it in B57 (changes self-update's display for a cosmetic case that may never occur); a GitHub issue (not worth tracking)."
+    },
+    {
+      "id": "3-1",
+      "section": "s3",
+      "n": 1,
+      "title": "B54's decided-here list (#216)",
+      "attention": true,
+      "resolved": true,
+      "detail": "Your rule: the user pin applies unless the project overrides it; doctor shows both levels, and a difference between them is not a warning. What I decided within it:\n- only the root `.claude/settings.json` is read for the declaration;\n- the `copilot marketplace` row does not check whether Copilot trusts the folder;\n- the plugin row is a problem (exit 1) when Claude does not load the plugin, and it points to the marketplace row rather than repeating the fix;\n- the row's word `pinned` became `user`;\n- no watcher for the registration move.\n\nWorth a look: you did not read this list before the run.",
+      "agreement-at": "2026-12-11T10:50:00Z",
+      "agreement": "Accepted as decided, to see how it works in practice. Item 1 (root `.claude/settings.json` only, not `.claude/settings.local.json`) is the one to revisit if doctor and Claude ever disagree on a local declaration. Item 5 (no watcher) is replaced by 4.1's agreement: B57 restores the registration after each session (change point 5.1)."
+    },
+    {
+      "id": "3-2",
+      "section": "s3",
+      "n": 2,
+      "title": "B55's decided-here list (#219)",
+      "attention": true,
+      "resolved": true,
+      "detail": "Your choice: tell the plan session the rule and let it check itself. What I decided:\n- `vloop task validate` runs the driver's checks from one shared function;\n- the commands that change a plan stay structure-only;\n- doctor's plan row does not gain the shape checks;\n- the driver's acceptance warnings stay out of validate;\n- no new exit code or JSON field;\n- the gate-review skill is unchanged.\n\nRejected: keeping a refused plan for a revision round, and writing the shell and platforms into the prompt. During the run: shortened the sentences instead of raising the skill's ceiling to 4,250, which the session suggested.\n\nWorth a look: you did not read this list before the run.",
+      "agreement-at": "2026-12-11T10:55:00Z",
+      "agreement": "Accepted. Two gaps acknowledged: (2) the plan-changing commands stay structure-only, so an operator amendment could bring in a gate shape the driver would refuse; closed by one sentence in `plugin/skills/operate`, \"after amending a gate, run `vloop task validate`\", added to change point 5.2. (6) gate review is not told the shape rule; left as is, since the driver refuses a bad shape before any work; revisit if gate review keeps passing gates the driver then refuses."
+    },
+    {
+      "id": "3-3",
+      "section": "s3",
+      "n": 3,
+      "title": "B56's decided-here list (#220)",
+      "attention": true,
+      "resolved": true,
+      "detail": "Your choice: match Claude, so ancestors count. What I decided:\n- any trusted entry at or above the root grants trust, and a nearer `false` does not revoke it;\n- the walk includes the filesystem root;\n- the row names the nearest trusted folder, spelled as its key, with `~` for home (extending C-2 from self-update);\n- the untrusted message is unchanged;\n- managed settings are not read.\n\nWorth a look: you did not read this list before the run, and the rule rests on #220's report only (see 1.1).",
+      "agreement-at": "2026-12-11T11:00:00Z",
+      "agreement": "Accepted. The operator's test-trust check (1.1) confirmed the rule and items 1 and 3: a folder with its own `false` entry under trusted `~/source/personal` opened in Claude without a dialog, and doctor showed `✓ trust inherited from ~/source/personal`. The `~` case gap is 2.5, left as known. Managed settings stay unread."
+    },
+    {
+      "id": "3-4",
+      "section": "s3",
+      "n": 4,
+      "title": "Filed the Claude Code issue without your repository's name",
+      "resolved": true,
+      "detail": "Filed as anthropics/claude-code#116220 once the bug reproduced, which is what you asked for earlier. The body uses `<owner>/<repo>` and generic refs; no path, user name or repository is named. Fine, unless you want to add the real repository for the maintainers."
+    },
+    {
+      "id": "3-5",
+      "section": "s3",
+      "n": 5,
+      "title": "Re-registered Claude's vloop marketplace on your machine",
+      "resolved": true,
+      "detail": "I ran doctor's remedy, `claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.10`, several times while testing and after the runs; the last was at the end of the series. Your user-level registration is now at your pin, and the current doctor shows 0 problems. I did not change `~/.claude/settings.json` or `~/.claude.json`. Fine."
+    },
+    {
+      "id": "4-1",
+      "section": "s4",
+      "n": 1,
+      "title": "Should vloop work around #116220?",
+      "attention": true,
+      "resolved": true,
+      "detail": "Until Claude fixes it, every vloop session re-breaks your interactive plugin. Options:\n- after each Claude session, vloop re-registers the user pin when the registration moved (doctor already knows how to compare);\n- stop passing `--setting-sources project`, which gives up the repeatability it was added for;\n- do nothing, and rely on doctor's problem row and its remedy.\n\nWorth a look: my recommendation is the first, as a small brief: it keeps sessions repeatable and undoes the side effect.",
+      "resolved-at": "2026-12-11T16:48:09.274Z",
+      "agreement-at": "2026-12-11T10:25:00Z",
+      "agreement": "Option 1, as brief B57 (change point 5.1): the driver reads Claude's vloop marketplace entry before each Claude session and, if the ref moved, re-registers the old ref with `claude plugin marketplace add mvelosop/vloop@<old ref>` and logs one line. It only touches Claude's own record through Claude's own command, so no vloop state goes to ~/.claude; once #116220 is fixed it never triggers. Rejected: dropping `--setting-sources project` (gives up the session repeatability it was added for); detect-only or waiting for Anthropic (every run and brief review keeps breaking the interactive plugin until a hand fix). Order agreed: finish the board, cut rc.11, then write and run B57 on rc.11 so its run uses B53–B56's skills."
+    },
+    {
+      "id": "4-2",
+      "section": "s4",
+      "n": 2,
+      "title": "B53's push during the base checks",
+      "attention": true,
+      "resolved": true,
+      "detail": "Pushing the work branch while the base checks ran created a remote-tracking ref, and `TestWorkedExampleB6RealData` (which counts `refs/remotes`) failed. Recorded as intervention I20261210-212200. Options: the test ignores `refs/remotes/*`, or the operator playbook pushes only after the run. Overnight I pushed only after each run ended.\n\nWorth a look: pick one.",
+      "agreement-at": "2026-12-11T11:05:00Z",
+      "agreement": "The test ignores `refs/remotes/*` (change point 5.3). A run leaking out of its clone would write HEAD, refs/heads, hooks or files here, never remote-tracking refs, which only move with the operator's own pushes and fetches (VS Code's auto-fetch included); same reasoning as `.git/config` already being left out. Rejected: pushing only after the run (a rule to remember, and does not cover auto-fetch)."
+    },
+    {
+      "id": "4-3",
+      "section": "s4",
+      "n": 3,
+      "title": "Automation ideas from the interventions",
+      "attention": true,
+      "resolved": true,
+      "detail": "- The brief review (or preflight) counts the words a brief pins verbatim into a skill against that skill's ceiling (B55's halt).\n- A brief's docs item comes from grepping every text that names the changed command or row, not only its help and the guide (the B54 and B55 verify findings).\n- After an operator amends a pinned sentence, run the gate against the new text before resuming (my B55 gate slip).\n\nWorth a look: which of these, if any, should become briefs?",
+      "agreement-at": "2026-12-11T11:10:00Z",
+      "agreement": "All three go into change point 5.2, no new brief: (1) the pinned-text size check, already agreed in 2.3; (2) `create-brief`'s survey: list every text that names the changed command or row, found by grep, not only its help and the guide (B54 and B55 verify findings); (3) `operate`: after amending a pinned sentence and its gates, run `vloop task gate <id>` before resuming (the B55 gate slip). About 40 words across the two skills, within 5.2's ceiling raise."
+    },
+    {
+      "id": "4-4",
+      "section": "s4",
+      "n": 4,
+      "title": "No release yet for B53–B56",
+      "attention": true,
+      "owner": "operator",
+      "entry": ".claude/skills/vloop-operator/SKILL.md, the release",
+      "resolved": true,
+      "detail": "`main` is at `bef70c12` with all four merged. The installed binary is rc.10, so your own `vloop doctor` does not yet show the new marketplace, session, plugin or trust rows. A next candidate (rc.11) would ship them and unblock 1.2. I did not cut a release: it is outward-facing and was not part of your instruction.",
+      "agreement-at": "2026-12-11T11:12:00Z",
+      "agreement": "Cut v0.15.0-rc.11 from main right after this board, before writing B57, so B57's run uses B53–B56's skills and doctor (sessions load the plugin from the binary that starts them). Then check 1.2 against the installed rc.11. Closes when rc.11 is published and installed."
+    },
+    {
+      "id": "5-1",
+      "section": "s5",
+      "n": 1,
+      "title": "B57: restore Claude's marketplace registration after each session",
+      "origin": [
+        "2.1",
+        "4.1"
+      ],
+      "resolved": false,
+      "detail": "**Problem.** anthropics/claude-code#116220: a `claude -p --setting-sources project` session longer than about 4 s rewrites the vloop entry in `~/.claude/plugins/known_marketplaces.json` to the project's ref (`stable`), so the operator's interactive Claude ignores the marketplace after every run or brief review.\n\n**Change.** Around every Claude session the driver starts (plan, gate review, work, review, second review, verify, brief review): read the vloop entry's ref before; after, if it differs, run `claude plugin marketplace add mvelosop/vloop@<ref before>` and log one line naming both refs. No entry before, or not Claude: do nothing.\n\n**Planted failures it must catch.**\n- the ref moved during a session and was not restored;\n- a restore when nothing moved, or when there was no entry before;\n- a restore attempted for a Copilot session;\n- the restore's failure halting the run (it should warn, not halt).\n\n**For the brief to decide.** Whether to restore after every session or once at the end of the run; the log line's wording; whether doctor mentions the workaround; how tests fake `claude` and the registration file in a temporary HOME."
+    },
+    {
+      "id": "5-2",
+      "section": "s5",
+      "n": 2,
+      "title": "Merge the repo-local skills into the plugin's, plus the pinned-text size check",
+      "origin": [
+        "2.3",
+        "3.2",
+        "4.3"
+      ],
+      "resolved": false,
+      "detail": "**Problem.** This repository carries two local skills on top of the plugin's: `.claude/skills/vloop-operator` (on `/vloop:operate`) and `.claude/skills/vloop-architect` (on `/vloop:create-brief`). Half of what they say is generic and every project needs it; the plugin's skills do not have it. And B54–B55 showed missing checks: text a brief pins into a size-limited file is not measured before the run; stale texts naming a changed command are found only at verify; an amended gate is first run by a work session.\n\n**Change.**\n- `plugin/skills/operate`: add, when a brief is marked ready, for each text it pins into a file under a size limit, paste it into a copy and run that limit's test. Add: after amending a gate, run `vloop task validate` (the plan-changing commands are structure-only, 3.2), and after amending a pinned sentence and its gates, run `vloop task gate <id>` before resuming (4.3). Move in the generic parts of vloop-operator: cite domain invariants by ID; the BSD-tool rules for `sh` gates; VS Code's ignored editor keys; `git remote set-head origin <default>` in a throwaway clone; the `Vloop-Brief:` line in the trailer paragraph, checked with `git log -1 --format='%(trailers:key=Vloop-Brief,valueonly)'`.\n- `plugin/skills/create-brief`: in the survey, list every text that names the changed command or row, found by grep, not only its help and the guide (4.3). Move in the generic parts of vloop-architect: bind by invariant (cite IDs, one path per entry); real numbers from telemetry (`vloop metrics`, the runs folder), never from hand-rounded records; a real-data check where the slice can read the repository's own history; the standing constraints (sessions never move refs; tests build fixtures in temporary directories and address them with `git -C`); un-backtick paths that exist only after the run.\n- `CLAUDE.md`: a section for what is particular to this repository: the roadmap row (scope from it at writing, marked consumed at close); `tools/interventions-index.sh --write`/`--check`; releasing with `tools/release`; mixed team with `pwsh` portable gates; B1–B7's history under `.loop/state/runs/`; the acceptance briefs' flaws stay where they are (never under `plugin/`).\n- Delete both local skills and every pointer to them (`CLAUDE.md`'s interactive-session paragraph, docs, the plugin's own references if any).\n- Raise the ceilings in `internal/budget` for operate (1,900, at 1,899 now) and create-brief (1,700, at 1,692 now) with dated reasons, or trim.\n\n**Planted failures it must catch.**\n- a pinned text that would push a skill over its ceiling passes the ready step unflagged;\n- operate does not tell the operator to run `vloop task validate` after amending a gate, or `vloop task gate <id>` before resuming;\n- create-brief's survey does not ask for a grep of the texts naming the changed command;\n- the acceptance-flaw rule, or any repository name, roadmap or tools/ path, appears under `plugin/`;\n- a reference to vloop-operator or vloop-architect survives anywhere;\n- a skill over its new ceiling.\n\n**For the brief to decide.** Whether this goes in the same brief as 5.1 (B57) or its own; the exact wording each moved rule keeps; the new ceilings."
+    },
+    {
+      "id": "5-3",
+      "section": "s5",
+      "n": 3,
+      "title": "TestWorkedExampleB6RealData ignores refs/remotes",
+      "origin": [
+        "4.2"
+      ],
+      "resolved": false,
+      "detail": "**Problem.** `cmd/vloop/b6_e2e_test.go` (`TestWorkedExampleB6RealData`, the `refs` closure near line 252) compares every ref of this repository before and after a run in a throwaway clone, `refs/remotes/*` included. A push or a fetch during the test (the operator's, or VS Code's auto-fetch) moves a remote-tracking ref and fails it (intervention I20261210-212200).\n\n**Change.** Leave `refs/remotes/` out of the comparison, and say why in the comment next to the `.git/config` exclusion: remote-tracking refs move only with the operator's pushes and fetches; a leaked run writes HEAD, refs/heads, hooks or files.\n\n**Planted failures it must catch.**\n- a local branch or HEAD moved by a leaked run still fails the test;\n- a hook changed still fails it;\n- a new `refs/remotes/origin/<x>` created during the run does not.\n\n**For the brief to decide.** Whether to exclude by prefix in `for-each-ref` (`refs/heads refs/tags` only) or filter `refs/remotes/` out; goes in B57 with 5.1."
+    }
+  ]
+}
