@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** Tests now show vloop run and vloop brief review passing the trust preflight with trust inherited from ~/src and refusing with ~/sr. No production change: both already reach doctorTrusted from T1.
 - **Files:** cmd/vloop/run_harness_test.go, cmd/vloop/run_trust_test.go, internal/cli/brief_review_trust_test.go
 - **Notes for next iteration:** newRunRepo now delegates to newRunRepoAt(t, dir, home), so a test can place the repository under the fake home; newRunRepo behaves as before. TestRunPreflightInheritedTrust (cmd/vloop) skips on windows because the stub claude is a POSIX script. TestBriefReviewPreflightInheritedTrust (internal/cli) runs on every platform with no claude on PATH. go run ./tools/check was run with VLOOP_PLAN_SHA256 unset.
+
+## T3 — Say in the concepts guide and the README that trust is inherited from a folder above
+
+- **Outcome:** done (review: PASS)
+- **Summary:** docs/guide/concepts.md now states, in the brief's words, that workspace trust is inherited from a folder above, and the README's Workspace trust bullet says 'open the repository, or a folder above it'.
+- **Files:** README.md, docs/guide/concepts.md
+- **Notes for next iteration:** README.md is at 199 lines and TestReadmeMatchesCommandTree caps it below 200; the bullet was rewrapped to keep the count. No help text changed, so commands.md was not regenerated. go run ./tools/check passes with VLOOP_PLAN_SHA256 unset.

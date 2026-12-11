@@ -534,7 +534,10 @@ registration of the vloop marketplace, a problem when Claude ignores it), a
 (Copilot's user pin and the project's declaration), `gate edits` (a
 warning, with the rule to add, unless the operator's settings let a session edit
 `.vloop/state/gates/`), the scoped `stacks` (printed only when `metrics.stacks`
-has scoped entries) and `self-hosting`. A passing plugin row shows the plugin's
+has scoped entries) and `self-hosting`. Workspace trust counts as Claude Code
+counts it: a folder is trusted when it or any folder above it is trusted in
+`~/.claude.json`, and the trust row then names the nearest trusted folder above
+(`✓ trust inherited from ~/src`). A passing plugin row shows the plugin's
 version, and Claude's also its scope. The `plugin` row judges the plugin Claude
 loads: the first enabled one that `claude plugin list` shows for the repository
 (for Copilot CLI, the first enabled `vloop` entry of its list). The `claude`,

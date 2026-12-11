@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "docs/guide/concepts.md, right after the sentence ending 'and `self-hosting`.', has verbatim (line wrapping free): 'Workspace trust counts as Claude Code counts it: a folder is trusted when it or any folder above it is trusted in `~/.claude.json`, and the trust row then names the nearest trusted folder above (`\u2713 trust inherited from ~/src`).'",
+      "met": true,
+      "evidence": "docs/guide/concepts.md diff: the sentence follows 'and `self-hosting`.' directly and matches the brief word for word, differing only in line wrapping."
+    },
+    {
+      "criterion": "README.md's 'Workspace trust' bullet reads 'open the repository, or a folder above it, once with `claude` and accept the trust prompt' where it read 'open the repository once with `claude` and accept the trust prompt'; the rest of the bullet is unchanged.",
+      "met": true,
+      "evidence": "README.md diff: the bullet reads 'open the repository, or a folder above it, once with `claude` and accept the trust prompt'; the rest is only rewrapped."
+    },
+    {
+      "criterion": "No other prose claims more about Claude's rule than the brief does (issue #220's 'it or any of its ancestors'); no file outside these two changes, except docs/guide/commands.md if regenerated.",
+      "met": true,
+      "evidence": "git diff HEAD changes only README.md and docs/guide/concepts.md (plus the run's records under .vloop/); a search for 'trust' in README.md and docs/guide finds no other claim about the ancestor rule."
+    },
+    {
+      "criterion": "The go check passes; the gate (.vloop/state/gates/T3, scenario docs) passes, comparing with runs of whitespace collapsed.",
+      "met": true,
+      "evidence": "checks.json: go exit 0; the run's gates/T3.log says 'ok: docs'."
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}

@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/4 done** · iteration 2
+**Status:** running · **3/4 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:21:10Z
+**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:39:18Z
 
 ## Progress
 
 - [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
 - [x] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
-- [ ] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
+- [x] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
 - [ ] **T4** — Close: the whole worked example and every earlier gate at once
 
 ## Tasks
@@ -68,7 +68,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Say in the concepts guide and the README that trust is inherited from a folder above
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 Operators read the guides to learn why vloop refuses an untrusted folder and how to fix it; with T1 the rule now matches Claude's, and the guides must say so in the brief's exact words. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 
