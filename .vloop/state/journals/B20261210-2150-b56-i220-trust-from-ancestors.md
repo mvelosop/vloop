@@ -34,3 +34,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The finished contract holds together: the worked example (doctor, brief review, run) and the guides' texts pass in one gate. No fix was needed and no source file changed.
 - **Files:** none
 - **Notes for next iteration:** doctorTrusted's comment already describes the ancestor rule (from T1). No help text changed in this plan, so docs/guide/commands.md was not regenerated; the cmd/gendocs tests pass. go run ./tools/check exited 0 with VLOOP_PLAN_SHA256 unset. The gate ran on macOS only.
+
+## Run ended — complete
+
+- **Run:** `B20261210-2150-b56-i220-trust-from-ancestors` · 4 iteration(s) this run
+- **Plan:** 4/4 done, 0 blocked

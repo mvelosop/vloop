@@ -1,0 +1,27 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.277698,
+  "duration_ms": 101043,
+  "effort": null,
+  "ended": "2026-12-11T01:57:47Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 41881,
+      "cache_read_input_tokens": 427800,
+      "cost_usd": 0.277698,
+      "input_tokens": 22,
+      "output_tokens": 6735
+    }
+  },
+  "permission_denials": [],
+  "phase": "verify",
+  "run_id": "B20261210-2150-b56-i220-trust-from-ancestors",
+  "schema": "session/v3",
+  "started": "2026-12-11T01:56:05Z",
+  "turns": 18,
+  "wall_ms": 101603
+}

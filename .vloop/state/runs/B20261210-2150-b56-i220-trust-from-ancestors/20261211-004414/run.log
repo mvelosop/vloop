@@ -38,3 +38,11 @@ committing the plan
    review T4 · 0m18s · $0.17 · run $3.35 / $40.00
    review: PASS
    T4 done
+   check go
+   verify · 1m42s · $0.28 · run $3.63 / $40.00
+verify: 1 finding(s); 3 example line(s) not run — see .vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414/reports/verify.json
+
+═══ complete ═══
+run:    B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414  (4 iteration(s) this run)
+plan:   4/4 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261210-2150-b56-i220-trust-from-ancestors.md

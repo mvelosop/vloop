@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md",
   "base": "224048302d8a6aa80d2625201f166d7c8509536a",
   "branch": "B20261210-2150-b56-i220-trust-from-ancestors",
-  "status": "running",
+  "status": "complete",
   "iteration": 4,
   "created": "2026-12-11T00:53:42Z",
-  "updated": "2026-12-11T01:51:25Z",
+  "updated": "2026-12-11T01:57:47Z",
   "shell": "pwsh",
   "checks": [
     {

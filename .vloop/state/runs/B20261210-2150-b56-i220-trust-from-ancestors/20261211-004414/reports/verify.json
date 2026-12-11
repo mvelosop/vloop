@@ -1,0 +1,20 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "contract",
+      "claim": "with the home folder written `~` when the key is the home folder or inside it",
+      "observed": "On macOS, a key inside the home folder but spelled with different case in the home part (home .../v/homecase, key .../v/HOMECASE/real) grants trust, yet doctor prints the absolute path (`✓ trust inherited from /.../v/HOMECASE/real`), not `~/real`. The reused self-update helper compares case-sensitively on macOS, while the trust match does not. Edge case; the brief also asks to reuse that helper.",
+      "where": "brief Behaviour contract T2; internal/cli/selfupdate.go:839 displaySelfUpdatePath, called from doctorTrusted in internal/cli/doctor.go"
+    }
+  ],
+  "not_run": [
+    { "line": "vloop brief review <brief>   -> passes the trust preflight (no \"✗ trust\" line)", "reason": "denied by the verify fence; covered by internal/cli/brief_review_trust_test.go" },
+    { "line": "vloop run <brief>            -> passes the trust preflight", "reason": "denied by the verify fence; covered by cmd/vloop/run_trust_test.go" },
+    { "line": "vloop brief review <brief>   -> ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog / vloop: preflight failed — <n> problem(s), nothing has run      exit 1", "reason": "denied by the verify fence; covered by internal/cli/brief_review_trust_test.go" }
+  ],
+  "checked": { "example_lines": 6, "sentences": 20, "surfaces": 12 },
+  "notes": "All six doctor lines of the worked example printed the trust row as written, run on macOS with temporary home folders. Their overall doctor exit was 1 because of other problems in the bare fixture; the example states no exit code for them. Claude Code's own ancestor rule was not checked; it is the operator's acceptance at close."
+}
+
