@@ -5,9 +5,9 @@
   "base": "198169eda576f6dd82e565465c736ecc4b94e17c",
   "branch": "B20261210-2137-b55-i219-plan-checks-gate-portability",
   "status": "running",
-  "iteration": 5,
+  "iteration": 6,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-11T00:20:29Z",
+  "updated": "2026-12-11T00:26:23Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -143,7 +143,7 @@
         "Every earlier gate's scenarios pass together."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": "",
       "gate_history": [

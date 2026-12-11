@@ -56,3 +56,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The plan skill carries the brief's two amended sentences verbatim and docs/guide/concepts.md carries the rewritten task validate sentence; both were committed by earlier T2 iterations, and this session verified them without editing anything.
 - **Files:** plugin/skills/plan/SKILL.md, docs/guide/concepts.md
 - **Notes for next iteration:** T2's edits are already in HEAD (the blocked-iteration commits), so this iteration's working-tree diff holds no source change; compare against the T1 commit. go run ./tools/check inside a session fails only in internal/cli TestTaskGate*, because the session sets VLOOP_PLAN_SHA256; those tests pass with it unset (env -u VLOOP_PLAN_SHA256 go test -run TestTaskGate ./internal/cli). All other test packages, including internal/budget, and vet, gofmt, mod tidy and both cross-builds pass.
+
+## T3 — Close: the worked example as a committed end-to-end test, and every gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The brief's worked example is now a committed end-to-end test that drives the built vloop binary against fixture repositories, checking the whole text and --json output and exit code of vloop task validate for each of the six blocks.
+- **Files:** cmd/vloop/b55_e2e_test.go
+- **Notes for next iteration:** No production code and no earlier test changed. TestB55WorkedExample passed with VLOOP_PLAN_SHA256 unset; gofmt and go vet (darwin and windows, cmd/vloop) were clean. The full test suite was not run.

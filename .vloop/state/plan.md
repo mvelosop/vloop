@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/3 done** · iteration 5
+**Status:** running · **3/3 done** · iteration 6
 
-**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-11T00:20:29Z
+**Brief:** `docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md` · **Updated:** 2026-12-11T00:26:23Z
 
 ## Progress
 
 - [x] **T1** — Make vloop task validate run the driver's gate-shape and stray-folder checks
 - [x] **T2** — Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence
-- [ ] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
+- [x] **T3** — Close: the worked example as a committed end-to-end test, and every gate at once
 
 ## Tasks
 
@@ -60,7 +60,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 ### T3 — Close: the worked example as a committed end-to-end test, and every gate at once
 
-`pending` · depends on: T1, T2
+`done` · depends on: T1, T2
 
 The gates are scaffolding archived with the plan; what outlives the run is the committed tests the go check runs. This task leaves the brief's worked example as an end-to-end test driving the built vloop binary against fixture repositories in temporary directories, and its gate runs every earlier gate's scenarios together.
 

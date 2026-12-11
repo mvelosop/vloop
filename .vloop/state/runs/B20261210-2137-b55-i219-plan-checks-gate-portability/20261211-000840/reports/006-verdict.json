@@ -1,0 +1,13 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {"criterion": "A committed test the go check runs (e.g. cmd/vloop/b55_e2e_test.go) reproduces the worked example's six blocks line by line against the built binary — whole output lines, problem counts and exit codes, text and --json — computing the platform text with config.FormatPlatforms rather than hard-coding it.", "met": true, "evidence": "cmd/vloop/b55_e2e_test.go: TestB55WorkedExample covers the sh helper (text and --json), Write-Output, the stray T9 folder, macos only, and a structure problem reported alone; b55Validate compares the whole stdout, stderr, exit code and JSON object against binPath; the platform text comes from config.FormatPlatforms; the go check log shows cmd/vloop ran, uncached, and passed"},
+    {"criterion": "The test builds its repositories in temporary directories, addresses them with git -C, unsets VLOOP_* variables, and reaches no agent, network or real user settings; it runs on macOS and Windows alike.", "met": true, "evidence": "b55Repo uses t.TempDir and git -C init; b55Run drops VLOOP_*, HOME, USERPROFILE and XDG_CONFIG_HOME and sets a temporary home; task validate starts no agent or network; paths go through filepath.FromSlash and CRLF is normalised"},
+    {"criterion": "No production code changes in this task unless the end-to-end test exposes a contract defect, which is then fixed to the contract and named in the proposal.", "met": true, "evidence": "git status shows only the new test file outside .vloop/"},
+    {"criterion": "Every earlier gate's scenarios pass together.", "met": true, "evidence": "T3 gate log: v1, parity, help and s1 all ok in one run"}
+  ],
+  "findings": [],
+  "notes": "The test's git init runs with the real HOME, so it reads the user's global git config, as several earlier e2e tests do; the vloop binary itself runs with a temporary home. Windows was not run here."
+}

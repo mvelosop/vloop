@@ -7,7 +7,7 @@
   "tasks": {
     "planned": 3,
     "done": 1,
-    "blocked": 0,
+    "blocked": 1,
     "first_pass": 1,
     "estimate": {
       "min": 3,
@@ -18,24 +18,24 @@
     "delivered": {
       "code": 29,
       "test": 58,
-      "docs": 10,
+      "docs": 11,
       "other": 0,
       "deleted": {
         "code": 8,
         "test": 0,
-        "docs": 5,
+        "docs": 7,
         "other": 0
       }
     },
     "churn": {
       "code": 29,
       "test": 58,
-      "docs": 10,
+      "docs": 14,
       "other": 0,
       "deleted": {
         "code": 8,
         "test": 0,
-        "docs": 5,
+        "docs": 10,
         "other": 0
       }
     },
@@ -43,26 +43,26 @@
     "rework": 1
   },
   "time": {
-    "agent_ms": 2123644,
-    "work_ms": 2106277,
-    "review_ms": 17367,
+    "agent_ms": 2503227,
+    "work_ms": 2469153,
+    "review_ms": 34074,
     "plan_ms": 229991,
-    "gates_ms": 6025,
-    "checks_ms": 333201,
+    "gates_ms": 7541,
+    "checks_ms": 656864,
     "gate_review_ms": 52268,
-    "wall_ms": 2394000
+    "wall_ms": 2883000
   },
   "rate": {
-    "code_per_min": 0.8193463687887423,
-    "code_test_per_min": 2.4580391063662272
+    "code_per_min": 0.6951027613556422,
+    "code_test_per_min": 2.0853082840669264
   },
   "cost": {
-    "total_usd": 2.7126313000000004,
+    "total_usd": 3.0337222,
     "plan_usd": 1.3219786000000002,
-    "work_usd": 0.9377637,
-    "review_usd": 0.14762440000000002,
+    "work_usd": 1.0813696,
+    "review_usd": 0.3251094,
     "gate_review_usd": 0.3052646,
-    "per_1000_code_lines_usd": 93.5390103448276
+    "per_1000_code_lines_usd": 104.61111034482758
   },
   "credits": {
     "total": 0,
@@ -72,11 +72,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 152,
-    "output": 49909,
-    "cache_read": 3291120,
-    "cache_creation": 305784,
-    "cache_hit_ratio": 0.9149482243256708
+    "input": 176,
+    "output": 54067,
+    "cache_read": 3637269,
+    "cache_creation": 366996,
+    "cache_hit_ratio": 0.9083088001546283
   },
   "models": {
     "plan": [
@@ -129,9 +129,9 @@
     "removal_efficiency": null
   },
   "interventions": {
-    "total": 2,
+    "total": 3,
     "by_agreement": {
-      "recommended": 2,
+      "recommended": 3,
       "other-option": 0,
       "adjusted": 0,
       "different": 0,
@@ -139,7 +139,7 @@
     }
   },
   "instructions": {
-    "plan": 5150,
+    "plan": 5119,
     "gate_review": 2698,
     "work": 2805,
     "review": 2734,
@@ -153,8 +153,8 @@
     "plan_to_merge_ms": null
   },
   "permission_denials": 2,
-  "iterations": 4,
-  "iterations_per_closed": 4,
+  "iterations": 5,
+  "iterations_per_closed": 5,
   "by_task": [
     {
       "id": "T1",
@@ -185,21 +185,21 @@
       "id": "T2",
       "area": null,
       "kind": "docs",
-      "attempts": 3,
+      "attempts": 4,
       "churn": {
         "code": 0,
         "test": 0,
-        "docs": 9,
+        "docs": 13,
         "other": 0,
         "deleted": {
           "code": 0,
           "test": 0,
-          "docs": 4,
+          "docs": 9,
           "other": 0
         }
       },
-      "agent_ms": 1374541,
-      "cost_usd": 0.5771763,
+      "agent_ms": 1754124,
+      "cost_usd": 0.8982671999999999,
       "models": [
         "claude-sonnet-5-5"
       ],
@@ -370,6 +370,44 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 5,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 362876,
+      "cost_usd": 0.1436059,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 5,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 16707,
+      "cost_usd": 0.177485,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
       "permission_denials": 0,
       "denials": [],
       "is_error": false

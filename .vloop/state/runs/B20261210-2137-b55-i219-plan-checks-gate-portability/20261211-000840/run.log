@@ -5,3 +5,10 @@
    review T2 · 0m17s · $0.18 · run $0.32 / $40.00
    review: PASS
    T2 done
+── iteration 6 (2 this run) · T3 · 2/3 done ──
+   Close: the worked example as a committed end-to-end test, and every gate at once
+   work T3 · 0m39s · $0.26 · run $0.58 / $40.00
+   check go
+   review T3 · 0m23s · $0.15 · run $0.74 / $40.00
+   review: PASS
+   T3 done
