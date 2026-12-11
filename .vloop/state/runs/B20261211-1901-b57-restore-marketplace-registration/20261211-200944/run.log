@@ -1,0 +1,12 @@
+the plan B20261210-2150-b56-i220-trust-from-ancestors was for docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md — you asked for docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md: resetting and planning fresh
+checking the base: go
+planning from docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md using opus
+   plan · 4m35s · $1.71 · run $1.71 / $40.00
+checking the gate of T1 on the base
+checking the gate of T2 on the base
+checking the gate of T3 on the base
+checking the gate of T4 on the base
+planned: B20261211-1901-b57-restore-marketplace-registration — 4 tasks
+reviewing the gates using sonnet (round 1)
+   gate review · 0m42s · $0.27 · run $1.97 / $40.00
+committing the plan

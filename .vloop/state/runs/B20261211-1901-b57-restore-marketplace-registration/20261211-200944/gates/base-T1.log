@@ -1,0 +1,39 @@
+FAIL restore: the session moves it to stable: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to mvelosop/vloop@stable
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it to stable: want the stub's add called once, got 0 call(s)
+FAIL restore: the session moves it to stable: the registration afterwards is {exists:true source:github repo:mvelosop/vloop ref:stable}, want github mvelosop/vloop@v0.15.0-rc.11
+FAIL restore: the session moves it; the add fails with boom: want on standard error the one line
+  warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11: boom — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.11
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it; the add fails with boom: want the stub's add called once, got 0 call(s)
+FAIL restore: the session moves it; the add succeeds but leaves it moved: want on standard error the one line
+  warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11: still registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.11
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it; the add succeeds but leaves it moved: want the stub's add called once, got 0 call(s)
+FAIL restore: the session removes the entry: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to not registered
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session removes the entry: want the stub's add called once, got 0 call(s)
+FAIL restore: the session removes the entry: the registration afterwards is {exists:false source: repo: ref:}, want github mvelosop/vloop@v0.15.0-rc.11
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to mvelosop/vloop@stable
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: want the stub's add called once, got 0 call(s)
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: the registration afterwards is {exists:true source:github repo:mvelosop/vloop ref:stable}, want github mvelosop/vloop@v0.15.0-rc.11
+13 failure(s)

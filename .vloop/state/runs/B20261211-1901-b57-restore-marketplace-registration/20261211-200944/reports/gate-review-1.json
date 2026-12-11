@@ -1,0 +1,12 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "Each gate ran on the base and failed at its behavioural or text assertion (T1: 13 restore failures; T2: no refs/remotes filter and no comment; T3: both sentences missing; T4: 17, the union). The worked example's restored and failed lines match the oracle's constants verbatim. The docs anchors exist in the base texts. Criteria not exercised by a gate (Runner.Env path, the 60 s timeout, vloop run and Copilot lines, test isolation, single reader) are judged by the go check and the review, as the brief states."
+}
+

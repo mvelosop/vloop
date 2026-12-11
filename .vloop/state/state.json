@@ -2,12 +2,12 @@
   "schema": "state/v2",
   "run_id": "B20261211-1901-b57-restore-marketplace-registration",
   "brief": "docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md",
-  "base": "d69dedee989e29b445beeb598d0becfe2a0c8aa9",
+  "base": "96d019a6037b7907b208c380e0c78a42e93ffe03",
   "branch": "B20261211-1901-b57-restore-marketplace-registration",
-  "status": "planning",
+  "status": "running",
   "iteration": 0,
-  "created": "2026-12-11T20:09:44Z",
-  "updated": "2026-12-11T20:09:44Z",
+  "created": "2026-12-11T20:30:00Z",
+  "updated": "2026-12-11T20:20:45Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -20,8 +20,155 @@
   ],
   "gate_scratch": [],
   "gate_review": {
-    "rounds": 0,
-    "verdict": ""
+    "rounds": 1,
+    "verdict": "PASS"
   },
-  "tasks": []
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Restore Claude's vloop marketplace registration after every Claude session the driver starts",
+      "goal": "A `claude -p --setting-sources project` session rewrites Claude's user-level registration of the vloop marketplace to `stable` (anthropics/claude-code#116220), so every vloop run and brief review leaves the operator's interactive Claude ignoring the marketplace. This task makes Runner.Run read the registration before each Claude session and, when the session moved it, re-register it at the ref it had before through Claude's own `claude plugin marketplace add`, logging what it did. It also moves the registration reader out of internal/cli so doctor, self-update and the driver share one reader, and isolates every existing test from the real ~/.claude/.",
+      "kind": "feature",
+      "fixtures": "91e55eaaedca2f1f4a4d9a6e2e0df571ef28bc07a3131d3bb948bddf8a8c879c",
+      "references": [
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "S-1: the registration file is one a session changes outside the repository; C-4: the restored and failed lines are English and verbatim; P-8: what a gate judges and never runs"
+        },
+        {
+          "path": "internal/driver/session.go",
+          "why": "Runner.Run is the one place every session goes through; the restore wraps it. Runner.Logf is where vloop run's lines go; Runner.Env (else the process's) is the environment the path is computed from"
+        },
+        {
+          "path": "internal/driver/agent.go",
+          "why": "claudeAdapter: the restore command runs with the same claude binary, environment and working folder as the session; Copilot sessions are not touched"
+        },
+        {
+          "path": "internal/driver/briefreview.go",
+          "why": "BriefReview.Run's Runner has no run log: in a brief review the lines go to standard error, where its other warnings go"
+        },
+        {
+          "path": "internal/cli/marketplace_registration.go",
+          "why": "marketplaceSource, readMarketplaceSource, claudeRegistrationPath, named, matches: the reader that moves to a package both cli and driver import, so there is one reader, not a copy"
+        },
+        {
+          "path": "internal/cli/selfupdate.go",
+          "why": "updateSelfUpdateClaudeRegistered is the re-register-and-read-back pattern to follow; lastSelfUpdateLine is how a failed command's reason is taken"
+        },
+        {
+          "path": "internal/cli/selfupdate_pin.go",
+          "why": "claudeSettingsPath reads the process's own environment, which the driver cannot use as is: the path must be computed from a given environment; doctor and self-update keep their output"
+        }
+      ],
+      "depends_on": [],
+      "acceptance": [
+        "For every session Runner.Run starts whose agent is Claude, whatever the phase and however it ends, the driver reads the vloop entry of the registration file before the session: $CLAUDE_CONFIG_DIR/plugins/known_marketplaces.json when CLAUDE_CONFIG_DIR is set and not empty in the session's environment, else <home>/.claude/plugins/known_marketplaces.json (HOME, or USERPROFILE on Windows), from Runner.Env else the process's environment — never the process's own variables read directly. No CLAUDE_CONFIG_DIR, HOME or USERPROFILE means no file.",
+        "Only a before-entry with source github, repo mvelosop/vloop and a non-empty ref is restorable; anything else (no file, no entry, another source, no ref, unreadable or malformed) means nothing runs after the session and no line is written.",
+        "After the session, an entry equal to before (as matches compares) writes nothing and runs nothing. Otherwise the driver runs `claude plugin marketplace add mvelosop/vloop@<before ref>` with the session's claude binary, environment and working folder and a 60 s limit (the command and what it started are stopped then), then reads the entry once more.",
+        "The lines are verbatim: `marketplace: restored Claude's vloop registration to mvelosop/vloop@<before ref> after the <phase> session moved it to <after>` and `warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@<before ref>: <reason> — run claude plugin marketplace add mvelosop/vloop@<before ref>`; <after> is the entry as named spells it, `not registered` or `unreadable`; <reason> is the last non-empty line of the command's stdout and stderr together (or its error when it printed nothing), `timed out after 60s`, or `still registered as <entry>`; <phase> is the session record's phase name.",
+        "In vloop run the lines go to run.log through Runner.Logf; in vloop brief review to standard error; never to standard output. A restore, failed or not, changes no session result, run ending, exit code, task or commit. A Copilot session is not touched.",
+        "One reader: doctor, vloop self-update and the driver read the registration through the same code in a package both internal/cli and internal/driver import; there is no second registration reader in internal/driver, and doctor's and self-update's output is unchanged. vloop never writes known_marketplaces.json itself.",
+        "Every test package that starts a stub Claude session (at least internal/driver, internal/cli and cmd/vloop) points HOME, USERPROFILE and CLAUDE_CONFIG_DIR at a temporary directory before its first session (TestMain or each fixture); no test reads or writes the real ~/.claude/ or ~/.claude.json or can run the real claude. Fixtures resolve their temporary directory (/var -> /private/var) before writing paths into files.",
+        "Committed tests the go check runs cover the behaviour: the restored and failed lines, no line when nothing moved or nothing is restorable, the timeout reason, and end-to-end tests with stub agents for the worked example's vloop run lines (one restored line per Claude session in run.log, each naming its phase, none on stdout) and the Copilot line (agent copilot for every kind: no marketplace line in run.log, the stub claude's add never called). A task that leaves this behaviour without tests fails review. No existing test is weakened.",
+        "The gate (.vloop/state/gates/T1, scenario restore) passes: vloop brief review with a stub claude restores and prints the worked example's lines, writes no line when nothing moved or there is no file, and exits the same with a failed restore as with a successful one. The go check passes."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T2",
+      "title": "Make TestWorkedExampleB6RealData ignore refs under refs/remotes/",
+      "goal": "TestWorkedExampleB6RealData compares every ref of this repository before and after its run, remote-tracking ones included, so a push, a fetch or an editor's auto-fetch while the suite runs fails it. A run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file, never a remote-tracking ref, so the refs closure leaves refs/remotes/ out and says why.",
+      "kind": "test",
+      "fixtures": "ebed32f8e2cd0a98c61f8924f94ab08b7dc4e347b111027522d7fd5fe0db9550",
+      "references": [
+        {
+          "path": "cmd/vloop/b6_e2e_test.go",
+          "why": "TestWorkedExampleB6RealData and its refs closure: the one closure this task changes"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "S-2: the driver's own guard already does not watch refs/remotes/, the precedent this filter follows"
+        }
+      ],
+      "depends_on": [],
+      "acceptance": [
+        "The refs closure in TestWorkedExampleB6RealData compares HEAD, every ref except those under refs/remotes/, and each hook's content; nothing else it compared is dropped (refs/heads, refs/tags and any other non-remote ref, e.g. refs/notes or refs/stash, still count).",
+        "The comment above the refs closure says why remote-tracking refs are left out: they move only with the operator's own pushes and fetches (an editor's auto-fetch included), and a run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file instead.",
+        "Only this test changes; the test still runs in the go check (it is not skipped or weakened otherwise), and the go check passes.",
+        "The gate (.vloop/state/gates/T2, scenario b6src, which reads the test's source) passes."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T3",
+      "title": "Say in the docs that the driver restores Claude's vloop registration after each session",
+      "goal": "The texts that describe what the driver does after a session, and how the marketplace registration moves, must match T1's behaviour. The brief pins two sentences verbatim; every other text that describes the same thing is brought in line so no document contradicts the new behaviour.",
+      "kind": "docs",
+      "fixtures": "285dfca4a0dc628c58f2e08d13f51fb7ae1a3e55f4ef56ab8230736e58f4bc0a",
+      "references": [
+        {
+          "path": "docs/domain/execution/session.md",
+          "why": "the paragraph starting 'The driver checks anyway': the pinned sentence goes right after the one ending 'is reverted after the session, with a warning.'"
+        },
+        {
+          "path": "docs/guide/concepts.md",
+          "why": "the 'Three things name the marketplace' bullet: the pinned sentence goes right after 'By hand, `claude plugin marketplace add mvelosop/vloop@<tag>` fixes it.'"
+        },
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "C-4: the texts stay English"
+        }
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "acceptance": [
+        "docs/domain/execution/session.md has, right after the sentence ending 'is reverted after the session, with a warning.', the sentence: 'After a Claude session, the driver also puts Claude's vloop marketplace registration back at the ref it had before the session, when the session moved it (anthropics/claude-code#116220), and logs that it did.' (line wrapping free).",
+        "docs/guide/concepts.md has, right after 'By hand, `claude plugin marketplace add mvelosop/vloop@<tag>` fixes it.', the sentence: 'A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review.'",
+        "Every other text in docs/, README.md, internal/ and plugin/ that describes what the driver does after a session or how the registration moves (found by grepping for known_marketplaces, registration and --setting-sources) agrees with the restore; design notes and consumed briefs are history and are not changed.",
+        "The gate (.vloop/state/gates/T3, scenario docs, whitespace collapsed) passes, and the go check passes."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T4",
+      "title": "Close: the worked example's brief review lines and every earlier gate at once",
+      "goal": "Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example's vloop brief review lines one by one, the B6 test's refs closure and the texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale comment, generated help out of date), not to add behaviour.",
+      "kind": "chore",
+      "fixtures": "03ec523271dc4f64f7260802dadcfcd23b5225e74a9203e62b82432e815fc780",
+      "references": [
+        {
+          "path": "docs/domain/domain-model.md",
+          "why": "S-1: the registration file is one a session changes outside the repository; C-4: the restored and failed lines are English and verbatim; P-8: what a gate judges and never runs"
+        },
+        {
+          "path": "internal/driver/session.go",
+          "why": "Runner.Run: the restore must sit around every session it starts, the brief review included"
+        }
+      ],
+      "depends_on": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "acceptance": [
+        "Every vloop brief review line of the brief's worked example holds: the restored line on stderr and the registration back at v0.15.0-rc.11; no marketplace line and no add when nothing moved or there is no file; the failed line with boom and the same exit code as a successful restore.",
+        "Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added; docs/guide/commands.md matches the generated help if any help text changed. The go check passes.",
+        "The gate (.vloop/state/gates/T4, scenarios restore, b6src and docs) passes."
+      ],
+      "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1",
+      "status": "pending",
+      "attempts": 0,
+      "notes": ""
+    }
+  ]
 }
