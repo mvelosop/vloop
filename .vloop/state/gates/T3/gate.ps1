@@ -1,5 +1,4 @@
-# T3 - C2: the copilot marketplace row, on the worked example's C2 lines and
-# its position after the copilot plugin row, the read-warning order, and the
-# Claude marketplace row unaffected; no call or write.
+# T3 - Close: every earlier gate's scenarios at once, the worked example line
+# by line among them.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B54Gate @("c2")
+Invoke-B55Gate @("v1", "parity", "help", "s1")

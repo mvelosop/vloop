@@ -1,0 +1,29 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "In plugin/skills/plan/SKILL.md, right after the sentence ending `never an M3 listed command.`, the bullet carries verbatim: `The rule covers every .ps1 file in the gate folder, shared helpers included.` (line wrapping is free).",
+      "met": true,
+      "evidence": "plugin/skills/plan/SKILL.md:84-85: the sentence follows `never an M3 listed command.` word for word, with only line wrapping."
+    },
+    {
+      "criterion": "'Before you finish' step 2 reads verbatim: 2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks. \u2014 with `vloop task validate` in backticks; no other step changes.",
+      "met": true,
+      "evidence": "plugin/skills/plan/SKILL.md:462-463: step 2 reads as required, wrapped over two lines; the diff from the T1 commit f06a8cfb touches no other step."
+    },
+    {
+      "criterion": "docs/guide/concepts.md says verbatim `refuse a result whose structure fails `vloop task validate`; the command also runs the gate-shape and stray-folder checks the driver applies when it accepts a plan.` in place of `refuse a result that fails `vloop task validate`.`; the rest of the paragraph is unchanged.",
+      "met": true,
+      "evidence": "git diff f06a8cfb HEAD on docs/guide/concepts.md: only the final sentence of the paragraph changes, to the required text."
+    },
+    {
+      "criterion": "No other skill changes (the gate-review skill in particular), no other wording of the skill is rewritten, and no Go code changes in this task. If a committed test or eval pins the old skill or concepts text, it is brought to the new text and nothing else, and the go check passes.",
+      "met": true,
+      "evidence": "Since the T1 commit, the product changes are the plan skill, concepts.md and the brief (the operator's amendment); no other skill and no Go file. A search found no test or eval pinning the old text, and the go check log is all ok."
+    }
+  ],
+  "findings": [],
+  "notes": "The T2 edits were committed by earlier blocked iterations (dfa238f9, 39c2f4a6), so git diff HEAD holds no source change; it was judged against the T1 commit f06a8cfb."
+}

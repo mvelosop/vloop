@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "With the plan's structure valid, `vloop task validate` adds as problems, in order, every line driver.GateShapeProblems returns, word for word, then one line per stray gate folder worded `.vloop/state/gates/<name> is a gate folder for <name>, which is not a task of the plan`; with any structure problem it reports the structure problems only, as today.",
+      "met": true,
+      "evidence": "internal/driver/gateshape.go AcceptanceProblems returns GateShapeProblems lines unchanged, then one stray line per folder in the exact wording; internal/cli/task_validate.go calls it only when len(rep.Problems)==0."
+    },
+    {
+      "criterion": "Output and exit codes are today's: each problem as `\u2717 <problem>`, then `plan ok` (exit 0) or `<n> problem(s)` (exit 1); `--json` prints `{\"ok\":\u2026,\"problems\":[\u2026],\"warnings\":[\u2026]}` with the problem lines without `\u2717 `. The worked example's six blocks hold line by line, the platform text being config.FormatPlatforms' output.",
+      "met": true,
+      "evidence": "internal/cli/task_validate.go appends to rep.Problems and leaves writeReport unchanged, so text, --json and exit codes are as before; the new tests in task_validate_test.go assert the exact text, JSON problem line, exit 0/1, and that structure problems hide the new checks."
+    },
+    {
+      "criterion": "The step after the structure check lives in one exported function of internal/driver, called by both loadPlan and `vloop task validate`; the stray-folder message is built only there. Violations: a second copy of the shape or stray-folder rules anywhere, a message worded differently from the driver's, or the CLI re-implementing the walk over gate folders.",
+      "met": true,
+      "evidence": "internal/driver/gateshape.go exports AcceptanceProblems; internal/driver/plan.go loadPlan and internal/cli/task_validate.go both call it; the stray message was removed from plan.go and the CLI walks no gate folders."
+    },
+    {
+      "criterion": "Unchanged: the M3 list, GateShapeProblems' rules and messages, what the driver does with a refused plan (discard and halt), the acceptance warnings (blind folder references, the HEAD-diff advisory, which V1 does not add), the `vloop task` commands that change a plan (structure only) and `vloop doctor`'s plan row; no new exit code or JSON field.",
+      "met": true,
+      "evidence": "The diff leaves GateShapeProblems and the M3 list untouched; loadPlan keeps its reject path and warnings; no change to task mutation commands, doctor, JSON fields or exit codes."
+    },
+    {
+      "criterion": "`vloop task validate`'s Short is exactly `Check the plan's structure and its gates' shape`, and docs/guide/commands.md is regenerated with `go generate ./...` (TestCommandsReferenceIsCurrent in the go check passes).",
+      "met": true,
+      "evidence": "Short in internal/cli/task_validate.go and docs/guide/commands.md both read the exact text; the go check log shows internal/cli ok (not cached)."
+    },
+    {
+      "criterion": "Committed tests the go check runs cover the new behaviour: at least a shape problem from a helper .ps1 on a mixed-platform repo (text and --json), a stray folder, a single-platform repo passing, and a structure problem hiding the shape checks (e.g. in internal/cli); a change that leaves no such test fails review. Tests build their repositories in temporary directories, use no agent or network, and an existing test changes only where it pinned behaviour this contract changes (e.g. a fixture repository that now carries a stray gate folder), and only to the new behaviour.",
+      "met": true,
+      "evidence": "internal/cli/task_validate_test.go adds TestTaskValidateGateShape (text and --json), StrayGateFolder, OnePlatform and StructureHidesGateShape, in temporary repositories; no existing test changed; the go check passed."
+    }
+  ],
+  "findings": [],
+  "notes": "The plan skill (S1) and docs/guide/concepts.md are left for a later task, as the task goal scopes."
+}

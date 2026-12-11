@@ -55,6 +55,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | setup | repair | partly | no-options | [I20261102-202423-claude-trust-accepted-for-the-acceptance](I20261102-202423-claude-trust-accepted-for-the-acceptance.md) |
 | setup | repair | partly | no-options | [I20261102-230008-claude-trust-accepted-for-the-two-accept](I20261102-230008-claude-trust-accepted-for-the-two-accept.md) |
 | design | carry-forward | yes | no-options | [I20260929-2150-b1-s-open-items-carried-into-b2](I20260929-2150-b1-s-open-items-carried-into-b2.md) |
+| design | carry-forward | no | recommended | [I20261210-231144-filed-anthropics-claude-code-116220-a-se](I20261210-231144-filed-anthropics-claude-code-116220-a-se.md) |
 | design | context-supply | partly | no-options | [I20260929-1222-the-design-conversation-was-reachable-on](I20260929-1222-the-design-conversation-was-reachable-on.md) |
 | design | decision | partly | no-options | [I20260929-1804-seven-forks-settled-for-the-first-brief](I20260929-1804-seven-forks-settled-for-the-first-brief.md) |
 | design | decision | partly | no-options | [I20260929-2148-ten-choices-in-the-b2-draft-including-mo](I20260929-2148-ten-choices-in-the-b2-draft-including-mo.md) |
@@ -88,6 +89,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | design | decision | no | recommended | [I20261025-230702-hardening-order-the-loop-s-judgment-b20](I20261025-230702-hardening-order-the-loop-s-judgment-b20.md) |
 | design | decision | no | different | [I20261025-230710-no-operator-override-to-mark-a-blocked-t](I20261025-230710-no-operator-override-to-mark-a-blocked-t.md) |
 | design | decision | no | no-options | [I20261210-213349-marked-b54-ready-without-the-operator-s](I20261210-213349-marked-b54-ready-without-the-operator-s.md) |
+| design | decision | no | recommended | [I20261210-231145-marked-b55-ready-without-the-operator-s](I20261210-231145-marked-b55-ready-without-the-operator-s.md) |
 | design | direction | no | no-options | [I20260929-1830-naming-and-scope-corrections-on-review-o](I20260929-1830-naming-and-scope-corrections-on-review-o.md) |
 | design | direction | no | no-options | [I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl](I20260929-2155-gates-run-in-any-shell-of-the-os-not-onl.md) |
 | design | direction | no | no-options | [I20260929-2318-b3-split-in-two-and-the-roadmap-renumber](I20260929-2318-b3-split-in-two-and-the-roadmap-renumber.md) |
@@ -125,6 +127,8 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | halt | halt | partly | no-options | [I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w](I20261126-005105-copilot-model-endpoint-503s-ended-t4-s-w.md) |
 | halt | halt | yes | no-options | [I20261204-000938-b48-s-run-was-started-on-the-wrong-claud](I20261204-000938-b48-s-run-was-started-on-the-wrong-claud.md) |
 | halt | halt | yes | no-options | [I20261210-212200-pushed-the-work-branch-while-the-base-ch](I20261210-212200-pushed-the-work-branch-while-the-base-ch.md) |
+| halt | halt | partly | recommended | [I20261210-235831-b55-halted-at-t2-the-brief-s-verbatim-sk](I20261210-235831-b55-halted-at-t2-the-brief-s-verbatim-sk.md) |
+| halt | halt | partly | recommended | [I20261211-000527-b55-t2-gate-dispute-my-gate-amendment-le](I20261211-000527-b55-t2-gate-dispute-my-gate-amendment-le.md) |
 | halt | repair | partly | no-options | [I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur](I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur.md) |
 | halt | repair | yes | no-options | [I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th](I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th.md) |
 | halt | repair | partly | recommended | [I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio](I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio.md) |
@@ -251,6 +255,8 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261210-212213-on-2026-12-07-claude-s-registration-move](I20261210-212213-on-2026-12-07-claude-s-registration-move.md) |
 | verify | verification-finding | partly | recommended | [I20261210-230051-fixed-verify-s-finding-myself-the-doctor](I20261210-230051-fixed-verify-s-finding-myself-the-doctor.md) |
 | verify | verification-finding | partly | no-options | [I20261210-230440-claude-s-vloop-marketplace-registration](I20261210-230440-claude-s-vloop-marketplace-registration.md) |
+| verify | verification-finding | partly | recommended | [I20261211-003311-fixed-verify-s-two-findings-myself-vloop](I20261211-003311-fixed-verify-s-two-findings-myself-vloop.md) |
+| verify | verification-finding | partly | no-options | [I20261211-003844-the-verbatim-plan-skill-sentences-the-br](I20261211-003844-the-verbatim-plan-skill-sentences-the-br.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |

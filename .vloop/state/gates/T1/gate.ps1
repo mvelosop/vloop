@@ -1,5 +1,6 @@
-# T1 - M3: the marketplace row's three levels, on the worked example's M3
-# lines, the read-warning order, no warning when the levels differ, and no
-# call or write.
+# T1 - V1: vloop task validate runs the driver's gate-shape and stray-folder
+# checks (the worked example, block by block, and the driver's own lines for a
+# plan with several problems), with the new help text and the regenerated
+# commands reference.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B54Gate @("m3")
+Invoke-B55Gate @("v1", "parity", "help")

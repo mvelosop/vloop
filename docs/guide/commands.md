@@ -499,7 +499,7 @@ vloop task show <id>
 
 ## vloop task validate
 
-Check the plan's structure
+Check the plan's structure and its gates' shape
 
 ```
 vloop task validate

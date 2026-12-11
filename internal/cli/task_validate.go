@@ -9,13 +9,14 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/mvelosop/vloop/internal/config"
+	"github.com/mvelosop/vloop/internal/driver"
 	"github.com/mvelosop/vloop/internal/state"
 )
 
 func newTaskValidate(g *Globals) *cobra.Command {
 	return &cobra.Command{
 		Use:   "validate",
-		Short: "Check the plan's structure",
+		Short: "Check the plan's structure and its gates' shape",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			out := cmd.OutOrStdout()
@@ -30,6 +31,17 @@ func newTaskValidate(g *Globals) *cobra.Command {
 			rep, err := state.Check(root, areas.List)
 			if err != nil {
 				return jsonProblem(g, out, err)
+			}
+			if len(rep.Problems) == 0 {
+				plan, err := state.Load(root)
+				if err != nil {
+					return jsonProblem(g, out, err)
+				}
+				found, err := driver.AcceptanceProblems(root, plan)
+				if err != nil {
+					return jsonProblem(g, out, err)
+				}
+				rep.Problems = append(rep.Problems, found...)
 			}
 			return writeReport(g, out, rep)
 		},

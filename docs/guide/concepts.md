@@ -174,7 +174,9 @@ and commits it as `[vloop] halted <run id>`; `vloop run` then plans an empty
 one again, or resumes the acceptance of one that has tasks. The work session
 only proposes an outcome; the gate and the review decide. `vloop status` and
 `vloop task list` read the plan, and the `vloop task` commands that change it
-refuse a result that fails `vloop task validate`.
+refuse a result whose structure fails `vloop task validate`; the command also
+runs the gate-shape and stray-folder checks the driver applies when it accepts a
+plan.
 
 ## Keeping the machine awake
 

@@ -27,7 +27,8 @@ func (p *Plan) Find(id string) *Task {
 
 // Amend loads the plan under root, applies change, and saves the result. It
 // refuses (writing nothing) a plan that already fails its schema, and a result
-// that would fail task validate; areas is the configured area list.
+// whose structure would fail task validate (it does not run the gate-shape and
+// stray-folder checks task validate adds); areas is the configured area list.
 func Amend(root string, areas []string, change func(*Plan) error) error {
 	if _, err := Load(root); err != nil { // not JSON says where, as status does
 		return err

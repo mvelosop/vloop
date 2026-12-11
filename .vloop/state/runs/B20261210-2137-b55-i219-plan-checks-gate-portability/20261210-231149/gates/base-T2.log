@@ -1,0 +1,5 @@
+FAIL s1
+  - s1: plugin/skills/plan/SKILL.md: the sentence on helper scripts does not follow "never an M3 listed command." verbatim
+  - s1: plugin/skills/plan/SKILL.md: "Before you finish" step 2 is not the brief's sentence verbatim
+  - s1: docs/guide/concepts.md: the sentence naming vloop task validate is not the brief's verbatim
+  - s1: docs/guide/concepts.md still says "refuse a result that fails `vloop task validate`."

@@ -1,0 +1,39 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "surface",
+      "claim": "show one task with vloop task show, and check the plan's structure with vloop\ntask validate.",
+      "observed": "`vloop task --help` still says validate checks the structure, while `vloop task validate --help` and the same listing's validate row say \"Check the plan's structure and its gates' shape\". It also runs the stray gate folder check.",
+      "where": "brief V1 and G1; internal/cli/task.go:73; `vloop task --help`"
+    },
+    {
+      "kind": "surface",
+      "claim": "It\n// refuses (writing nothing) a plan that already fails its schema, and a result\n// that would fail task validate; areas is the configured area list.",
+      "observed": "Amend checks only the structure (state.CheckBytes). A result with a gate-shape problem or a stray gate folder now fails `vloop task validate` and is still written by Amend. The twin sentence in docs/guide/concepts.md was updated to say \"whose structure fails\"; this comment was not.",
+      "where": "brief 'The commands that change a plan keep checking structure only'; internal/state/amend.go:28-30 and :54-58"
+    }
+  ],
+  "not_run": [
+    {
+      "line": "common.ps1 holding: Write-Output hi -> plan ok, exit 0",
+      "reason": "fixture edit denied (Write: directory denied by permission settings); covered by TestB55WorkedExample"
+    },
+    {
+      "line": "and a folder .vloop/state/gates/T9 with no task T9 -> stray folder line, 1 problem(s), exit 1",
+      "reason": "needs the denied fixture edit; covered by TestB55WorkedExample"
+    },
+    {
+      "line": "platforms = [\"macos\"], common.ps1 calling sh -> plan ok, exit 0",
+      "reason": "fixture edits denied; covered by TestB55WorkedExample"
+    },
+    {
+      "line": "a plan with a structure problem and common.ps1 calling sh -> the structure problem only, as today, exit 1",
+      "reason": "fixture edits denied; covered by TestB55WorkedExample"
+    }
+  ],
+  "checked": { "example_lines": 2, "sentences": 14, "surfaces": 11 },
+  "notes": "The first two blocks of the worked example (text and --json) matched exactly. For the rest, one compound command was denied; a following Write to the fixture's gate folder was denied too, and neither was retried in another form. TestB55WorkedExample (cmd/vloop/b55_e2e_test.go) covers all six blocks; .vloop/state/runs/B20261210-2137-b55-i219-plan-checks-gate-portability/20261211-000840/checks/final-go.log shows cmd/vloop passing. It was not re-run here. The contract sentences for those cases were checked by reading the code. .vloop/tmp/checks.json was absent. The report was written at the start and at the end, not after each pass."
+}
+

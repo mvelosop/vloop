@@ -81,7 +81,8 @@ Each `verify` command must be:
 - **In the plan's shell** (P-5): the value `vloop config get shell` prints.
   Read `vloop config get platforms`; when it lists two or more configured
   platforms, every gate is pwsh, using pwsh cmdlets and the project's own
-  toolchain, never an M3 listed command. A gate script in the gate folder is a
+  toolchain, never an M3 listed command. The rule covers every .ps1 file in the
+  gate folder, shared helpers included. A gate script in the gate folder is a
   `.ps1` file run as `pwsh -NoProfile -File <path>`. Useful pwsh building blocks
   are `Select-String`, `Test-Path`, `Get-Content`, `Measure-Object`, `New-Item`,
   `Remove-Item`, `Join-Path` and `[System.IO.Path]::GetTempPath()`. The
@@ -458,7 +459,8 @@ the run for the operator.
 Check your own output, and fix what fails rather than reporting it:
 
 1. `vloop schema validate state/v2 .vloop/state/state.json` passes.
-2. `vloop task validate` passes.
+2. `vloop task validate` passes; it also runs the driver's gate-shape and
+   stray-folder checks.
 3. Every task has a non-empty `verify`, at least one `acceptance` entry, a
    `kind`, and a `goal` of more than one sentence; `area` is present on every
    task only when `vloop config get areas` printed a value.

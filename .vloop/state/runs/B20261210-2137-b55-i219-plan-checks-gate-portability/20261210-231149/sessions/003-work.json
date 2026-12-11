@@ -1,0 +1,28 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.3605874,
+  "duration_ms": 731104,
+  "effort": null,
+  "ended": "2026-12-10T23:34:29Z",
+  "is_error": false,
+  "iteration": 1,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 54311,
+      "cache_read_input_tokens": 633874,
+      "cost_usd": 0.3605874,
+      "input_tokens": 28,
+      "output_tokens": 7990
+    }
+  },
+  "permission_denials": [],
+  "phase": "work",
+  "run_id": "B20261210-2137-b55-i219-plan-checks-gate-portability",
+  "schema": "session/v3",
+  "started": "2026-12-10T23:22:18Z",
+  "task": "T1",
+  "turns": 14,
+  "wall_ms": 731736
+}

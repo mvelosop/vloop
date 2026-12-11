@@ -1,5 +1,4 @@
-# T2 - P2: the plugin row's load failure, on the worked example's P2 lines,
-# the two-problem count, the first error, the version compared only after the
-# errors, and the n/a row unchanged; no call or write.
+# T2 - S1 and G1's concepts sentence: the brief's verbatim sentences in the
+# plan skill and in docs/guide/concepts.md.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B54Gate @("p2")
+Invoke-B55Gate @("s1")
