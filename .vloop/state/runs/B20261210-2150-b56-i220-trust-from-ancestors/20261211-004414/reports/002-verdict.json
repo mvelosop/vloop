@@ -1,0 +1,44 @@
+{
+ "schema": "verdict/v1",
+ "task": "T2",
+ "verdict": "PASS",
+ "criteria": [
+  {
+   "criterion": "With ~/.claude.json projects {\"~/src\": true} and the repository at ~/src/repo-wt (also with ~/src/repo-wt false beside it), vloop brief review <brief> and vloop run <brief> print no '✗ trust' line and go on to their next check.",
+   "met": true,
+   "evidence": "cmd/vloop/run_trust_test.go: trust {~/src:true, ~/src/repo-wt:false} gives exit 0 and no '✗ trust'; internal/cli/brief_review_trust_test.go cases 'parent' and 'parent, own false' assert no '✗ trust' and go on to the claude check. internal/cli/brief_review.go:119 and the run preflight use doctorTrusted from T1; gates/T2.log: ok: preflight."
+  },
+  {
+   "criterion": "With {\"~/sr\": true}, both print '  ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog' and 'vloop: preflight failed — <n> problem(s), nothing has run', and exit 1, as today.",
+   "met": true,
+   "evidence": "Both new tests refuse with {~/sr:true}: exit 1, the verbatim '✗ trust ...' line and 'preflight failed'."
+  },
+  {
+   "criterion": "The preflights print nothing new and their messages are unchanged; neither carries its own copy of the trust rule (both call the one T1 changed).",
+   "met": true,
+   "evidence": "The diff changes no production file; brief_review.go:119 calls doctorTrusted and T1 left the messages unchanged; gates/T2.log passes both commands."
+  },
+  {
+   "criterion": "Committed tests leave this behind for the go check: an end-to-end test of vloop run with stub agents in cmd/vloop (the run harness, run_harness_test.go, whose stub claude is a POSIX script and skips on windows) passing the trust preflight with a trust inherited from a folder above, and a test of vloop brief review's preflight (internal/cli/brief_review_test.go or cmd/vloop) passing with ~/src and refusing with ~/sr. The windows-skipped tests are named here because no gate runs them; the review reads them.",
+   "met": true,
+   "evidence": "run_trust_test.go (stub claude, skips on windows, passes on an inherited trust and goes on to plan) and brief_review_trust_test.go (~/src passes, ~/sr refuses); checks/go.log shows cmd/vloop and internal/cli ran and passed."
+  },
+  {
+   "criterion": "Every test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks before writing keys or creating the repository; none reads or writes the real ~/.claude.json, starts a real agent or uses the network.",
+   "met": true,
+   "evidence": "Both tests resolve a temporary home with EvalSymlinks before creating the repository and keys; the cli test uses t.Setenv for HOME/USERPROFILE and an empty PATH; the run test passes the fake home to subprocesses through cleanEnv, which also points CLAUDE_CONFIG_DIR inside it, with stub claude and copilot first on PATH."
+  },
+  {
+   "criterion": "No existing test is weakened. The go check passes.",
+   "met": true,
+   "evidence": "The only change to existing test code splits newRunRepo into newRunRepoAt, behaviour unchanged, with no assertion touched; checks.json: go exit 0."
+  },
+  {
+   "criterion": "The gate (.vloop/state/gates/T2, scenario preflight) passes.",
+   "met": true,
+   "evidence": ".vloop/state/runs/B20261210-2150-b56-i220-trust-from-ancestors/20261211-004414/gates/T2.log: ok: preflight."
+  }
+ ],
+ "findings": [],
+ "notes": "No production change was needed: both preflights already reach T1's rule."
+}

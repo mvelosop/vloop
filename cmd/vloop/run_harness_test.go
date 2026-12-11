@@ -206,9 +206,18 @@ func newRunRepo(t *testing.T) *runRepo {
 	// The home's base name is the user name the driver masks and the
 	// containment test hunts for; t.TempDir's base names are counters such as
 	// 002, which a date-stamped run id contains on 2 October.
-	r := &runRepo{t: t, dir: t.TempDir(), home: filepath.Join(t.TempDir(), "harnessuser"), stub: t.TempDir()}
-	if err := os.Mkdir(r.home, 0o755); err != nil {
-		t.Fatal(err)
+	return newRunRepoAt(t, t.TempDir(), filepath.Join(t.TempDir(), "harnessuser"))
+}
+
+// newRunRepoAt is newRunRepo with the repository and the fake home in the
+// given folders, created when missing.
+func newRunRepoAt(t *testing.T, dir, home string) *runRepo {
+	t.Helper()
+	r := &runRepo{t: t, dir: dir, home: home, stub: t.TempDir()}
+	for _, d := range []string{r.dir, r.home} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	runGit(t, r.dir, "init", "-q", "-b", "main")
 	runGit(t, r.dir, "config", "user.name", "harness")

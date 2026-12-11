@@ -13,3 +13,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** doctorTrusted now counts a trusted entry at or above the repository root (or its symlink-resolved path), and doctor's trust row shows 'inherited from <folder>' when only a folder above grants it.
 - **Files:** internal/cli/doctor.go, internal/cli/platform.go, internal/cli/brief_review.go, internal/cli/doctor_trust_test.go
 - **Notes for next iteration:** doctorTrusted returns (trusted, from); from is empty for the root's own entry. The run preflight reaches it through runDoctor's trust row, brief review calls it directly, so T2 needs no production change. trustFolder in platform.go drops one trailing separator except on filesystem roots. Inside a loop session VLOOP_PLAN_SHA256 makes the existing TestTaskGate* tests fail in go run ./tools/check; they pass with it unset, and no other test failed. vet, mod tidy, gofmt and the linux/windows builds pass. No help text changed.
+
+## T2 — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+
+- **Outcome:** done (review: PASS)
+- **Summary:** Tests now show vloop run and vloop brief review passing the trust preflight with trust inherited from ~/src and refusing with ~/sr. No production change: both already reach doctorTrusted from T1.
+- **Files:** cmd/vloop/run_harness_test.go, cmd/vloop/run_trust_test.go, internal/cli/brief_review_trust_test.go
+- **Notes for next iteration:** newRunRepo now delegates to newRunRepoAt(t, dir, home), so a test can place the repository under the fake home; newRunRepo behaves as before. TestRunPreflightInheritedTrust (cmd/vloop) skips on windows because the stub claude is a POSIX script. TestBriefReviewPreflightInheritedTrust (internal/cli) runs on every platform with no claude on PATH. go run ./tools/check was run with VLOOP_PLAN_SHA256 unset.

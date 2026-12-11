@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/4 done** · iteration 1
+**Status:** running · **2/4 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:08:40Z
+**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:21:10Z
 
 ## Progress
 
 - [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
-- [ ] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+- [x] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
 - [ ] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
 - [ ] **T4** — Close: the whole worked example and every earlier gate at once
 
@@ -44,7 +44,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 ### T2 — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 The run's and the brief review's preflights refuse an untrusted folder; after T1 they must pass a folder trusted through one above it and still refuse ~/sr, printing nothing new. This task leaves the end-to-end tests with stub agents that keep that true, and fixes any caller that does not reach T1's rule. The gate drives both commands with a stub claude that always fails, so the preflight always stops them and only the trust line differs.
 

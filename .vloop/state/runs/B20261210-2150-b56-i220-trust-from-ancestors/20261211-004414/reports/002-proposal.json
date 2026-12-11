@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "Tests now show vloop run and vloop brief review passing the trust preflight with trust inherited from ~/src and refusing with ~/sr. No production change: both already reach doctorTrusted from T1.",
+  "files": ["cmd/vloop/run_harness_test.go", "cmd/vloop/run_trust_test.go", "internal/cli/brief_review_trust_test.go"],
+  "verified": "vloop task gate T2 exited 0 and printed 'ok: preflight'.",
+  "notes": "newRunRepo now delegates to newRunRepoAt(t, dir, home), so a test can place the repository under the fake home; newRunRepo behaves as before. TestRunPreflightInheritedTrust (cmd/vloop) skips on windows because the stub claude is a POSIX script. TestBriefReviewPreflightInheritedTrust (internal/cli) runs on every platform with no claude on PATH. go run ./tools/check was run with VLOOP_PLAN_SHA256 unset."
+}

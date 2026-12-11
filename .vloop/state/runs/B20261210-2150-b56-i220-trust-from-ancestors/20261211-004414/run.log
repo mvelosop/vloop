@@ -17,3 +17,10 @@ committing the plan
    review T1 · 0m37s · $0.25 · run $2.19 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/4 done ──
+   Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+   work T2 · 6m21s · $0.31 · run $2.50 / $40.00
+   check go
+   review T2 · 0m29s · $0.20 · run $2.71 / $40.00
+   review: PASS
+   T2 done
