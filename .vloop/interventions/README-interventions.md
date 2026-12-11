@@ -276,6 +276,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | close | context-supply | partly | no-options | [I20261105-232222-trust-acceptance-for-the-b37-kit-s-scrat](I20261105-232222-trust-acceptance-for-the-b37-kit-s-scrat.md) |
 | close | repair | yes | no-options | [I20260929-2048-local-main-reset-to-the-pre-merge-commit](I20260929-2048-local-main-reset-to-the-pre-merge-commit.md) |
 | close | repair | yes | no-options | [I20261105-232223-run-sh-gatereview-sh-and-verify-sh-are-n](I20261105-232223-run-sh-gatereview-sh-and-verify-sh-are-n.md) |
+| close | repair | yes | recommended | [I20261211-020413-restored-claude-s-vloop-marketplace-regi](I20261211-020413-restored-claude-s-vloop-marketplace-regi.md) |
 | next | carry-forward | no | no-options | [I20260930-0900-the-shell-loop-fixed-so-sessions-cannot](I20260930-0900-the-shell-loop-fixed-so-sessions-cannot.md) |
 | next | carry-forward | partly | no-options | [I20260930-0950-the-operator-role-written-down-claude-md](I20260930-0950-the-operator-role-written-down-claude-md.md) |
 | next | ceremony | yes | no-options | [I20260930-1010-the-b4-draft-reached-main-inside-an-unre](I20260930-1010-the-b4-draft-reached-main-inside-an-unre.md) |
