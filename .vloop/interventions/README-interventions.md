@@ -256,6 +256,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | recommended | [I20261210-230051-fixed-verify-s-finding-myself-the-doctor](I20261210-230051-fixed-verify-s-finding-myself-the-doctor.md) |
 | verify | verification-finding | partly | no-options | [I20261210-230440-claude-s-vloop-marketplace-registration](I20261210-230440-claude-s-vloop-marketplace-registration.md) |
 | verify | verification-finding | partly | recommended | [I20261211-003311-fixed-verify-s-two-findings-myself-vloop](I20261211-003311-fixed-verify-s-two-findings-myself-vloop.md) |
+| verify | verification-finding | partly | no-options | [I20261211-003844-the-verbatim-plan-skill-sentences-the-br](I20261211-003844-the-verbatim-plan-skill-sentences-the-br.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
