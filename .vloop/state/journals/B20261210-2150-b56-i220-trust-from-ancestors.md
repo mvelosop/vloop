@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** docs/guide/concepts.md now states, in the brief's words, that workspace trust is inherited from a folder above, and the README's Workspace trust bullet says 'open the repository, or a folder above it'.
 - **Files:** README.md, docs/guide/concepts.md
 - **Notes for next iteration:** README.md is at 199 lines and TestReadmeMatchesCommandTree caps it below 200; the bullet was rewrapped to keep the count. No help text changed, so commands.md was not regenerated. go run ./tools/check passes with VLOOP_PLAN_SHA256 unset.
+
+## T4 — Close: the whole worked example and every earlier gate at once
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The finished contract holds together: the worked example (doctor, brief review, run) and the guides' texts pass in one gate. No fix was needed and no source file changed.
+- **Files:** none
+- **Notes for next iteration:** doctorTrusted's comment already describes the ancestor rule (from T1). No help text changed in this plan, so docs/guide/commands.md was not regenerated; the cmd/gendocs tests pass. go run ./tools/check exited 0 with VLOOP_PLAN_SHA256 unset. The gate ran on macOS only.

@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/4 done** · iteration 3
+**Status:** running · **4/4 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:39:18Z
+**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:51:25Z
 
 ## Progress
 
 - [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
 - [x] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
 - [x] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
-- [ ] **T4** — Close: the whole worked example and every earlier gate at once
+- [x] **T4** — Close: the whole worked example and every earlier gate at once
 
 ## Tasks
 
@@ -89,7 +89,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 ### T4 — Close: the whole worked example and every earlier gate at once
 
-`pending` · depends on: T1, T2, T3
+`done` · depends on: T1, T2, T3
 
 Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example line by line (doctor, brief review, run) and the guides' texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale docs/guide/commands.md, a comment that still describes the exact-path rule), not to add behaviour.
 

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "The finished contract holds together: the worked example (doctor, brief review, run) and the guides' texts pass in one gate. No fix was needed and no source file changed.",
+  "files": [],
+  "verified": "vloop task gate T4 exited 0 and printed 'ok: doctor, preflight, docs' and 'gate T4: pass'.",
+  "notes": "doctorTrusted's comment already describes the ancestor rule (from T1). No help text changed in this plan, so docs/guide/commands.md was not regenerated; the cmd/gendocs tests pass. go run ./tools/check exited 0 with VLOOP_PLAN_SHA256 unset. The gate ran on macOS only."
+}

@@ -31,3 +31,10 @@ committing the plan
    review T3 · 0m17s · $0.13 · run $3.02 / $40.00
    review: PASS
    T3 done
+── iteration 4 (4 this run) · T4 · 3/4 done ──
+   Close: the whole worked example and every earlier gate at once
+   work T4 · 6m00s · $0.17 · run $3.19 / $40.00
+   check go
+   review T4 · 0m18s · $0.17 · run $3.35 / $40.00
+   review: PASS
+   T4 done
