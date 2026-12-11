@@ -69,8 +69,8 @@ func newTask(g *Globals) *cobra.Command {
 		Use:   "task",
 		Short: "Show, amend, gate and reset the plan's tasks",
 		Long: `The plan is the task list vloop run works from. List it with vloop task list,
-show one task with vloop task show, and check the plan's structure with vloop
-task validate. When a run halts, the operator can amend the plan: reset a task,
+show one task with vloop task show, and check the plan's structure and its
+gates' shape with vloop task validate. When a run halts, the operator can amend the plan: reset a task,
 replace its notes, drop it, set its fields, or record a change to its gate with
 vloop task verify. vloop task gate runs a task's verify command.`,
 		Args: cobra.NoArgs,
