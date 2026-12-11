@@ -128,6 +128,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | halt | halt | yes | no-options | [I20261204-000938-b48-s-run-was-started-on-the-wrong-claud](I20261204-000938-b48-s-run-was-started-on-the-wrong-claud.md) |
 | halt | halt | yes | no-options | [I20261210-212200-pushed-the-work-branch-while-the-base-ch](I20261210-212200-pushed-the-work-branch-while-the-base-ch.md) |
 | halt | halt | partly | recommended | [I20261210-235831-b55-halted-at-t2-the-brief-s-verbatim-sk](I20261210-235831-b55-halted-at-t2-the-brief-s-verbatim-sk.md) |
+| halt | halt | partly | recommended | [I20261211-000527-b55-t2-gate-dispute-my-gate-amendment-le](I20261211-000527-b55-t2-gate-dispute-my-gate-amendment-le.md) |
 | halt | repair | partly | no-options | [I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur](I20261003-1147-b8-halted-on-t12-s-gate-dispute-a-fixtur.md) |
 | halt | repair | yes | no-options | [I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th](I20261003-1217-b8-halted-again-on-t17-s-gate-dispute-th.md) |
 | halt | repair | partly | recommended | [I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio](I20261004-2304-b10-blocked-on-t9-a-gate-needed-a-sessio.md) |

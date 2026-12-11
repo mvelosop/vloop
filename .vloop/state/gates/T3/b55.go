@@ -503,7 +503,7 @@ func scenarioS1() {
 	step := "2. `vloop task validate` passes; it also runs the driver's gate-shape and stray-folder checks."
 	if !strings.Contains(skill, step) {
 		fail("plugin/skills/plan/SKILL.md: \"Before you finish\" step 2 is not the brief's sentence verbatim")
-	} else if strings.Count(skill, "2. `vloop task validate` passes.") != 1 {
+	} else if strings.Count(skill, "2. `vloop task validate` passes") != 1 {
 		fail("plugin/skills/plan/SKILL.md: step 2 appears more than once")
 	}
 

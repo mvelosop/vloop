@@ -7,7 +7,7 @@
   "status": "blocked",
   "iteration": 4,
   "created": "2026-12-10T23:20:40Z",
-  "updated": "2026-12-11T00:04:48Z",
+  "updated": "2026-12-11T00:05:27Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -71,7 +71,7 @@
       "title": "Tell the plan skill the platform rule covers helper scripts, and update the concepts sentence",
       "goal": "The plan skill states the M3 rule only for verify commands and never says a shared helper .ps1 in a gate folder counts, nor that `vloop task validate` now runs the driver's acceptance checks. This task adds the brief's two verbatim sentences to plugin/skills/plan/SKILL.md and rewrites the sentence in docs/guide/concepts.md that names `vloop task validate`, so plan sessions and readers know what the command checks.",
       "kind": "docs",
-      "fixtures": "2316e577bbdebc6c497dd01b6ce4066880578649cdf3411de96455f6535f83e1",
+      "fixtures": "7019cff44afe191d3d36e9e03485a31733f07de8915bb52fd97e9d296faecd14",
       "references": [
         {
           "path": "plugin/skills/plan/SKILL.md",
@@ -106,6 +106,13 @@
           "reason": "the brief's two plan-skill sentences were shortened to fit the skill's 4,200-word ceiling (halt at T2: 4,228 words)",
           "by": "operator",
           "fixtures": "36cd9aa6477b182197b4dbdb849f86a0ceb615e86aadd9c2391fe88b1b7149db"
+        },
+        {
+          "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1",
+          "replaced_at": "2026-12-11T00:05:27Z",
+          "reason": "fix to the earlier amendment: the step-2 uniqueness count still looked for the old 'passes.' form; it now counts '2. `vloop task validate` passes'",
+          "by": "operator",
+          "fixtures": "2316e577bbdebc6c497dd01b6ce4066880578649cdf3411de96455f6535f83e1"
         }
       ]
     },
@@ -114,7 +121,7 @@
       "title": "Close: the worked example as a committed end-to-end test, and every gate at once",
       "goal": "The gates are scaffolding archived with the plan; what outlives the run is the committed tests the go check runs. This task leaves the brief's worked example as an end-to-end test driving the built vloop binary against fixture repositories in temporary directories, and its gate runs every earlier gate's scenarios together.",
       "kind": "test",
-      "fixtures": "b02af6a3f9fd7d77345116e9ee6da6e9139489fa03b1ab7ace2a581fbbc8d438",
+      "fixtures": "00a4ef704d77ac207c22db7d157f35b9b61752a12e3bb22477f03ec96ab02cce",
       "references": [
         {
           "path": "docs/briefs/B20261210-2137-b55-i219-plan-checks-gate-portability.loop-brief.md",
@@ -146,6 +153,13 @@
           "reason": "the brief's two plan-skill sentences were shortened to fit the skill's 4,200-word ceiling (halt at T2: 4,228 words)",
           "by": "operator",
           "fixtures": "b77732fe8eaefc1ce844f2eb0d29e1acba3c871b05dc3d8fb3cf9a9233a8a3cc"
+        },
+        {
+          "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1",
+          "replaced_at": "2026-12-11T00:05:27Z",
+          "reason": "fix to the earlier amendment: the step-2 uniqueness count still looked for the old 'passes.' form; it now counts '2. `vloop task validate` passes'",
+          "by": "operator",
+          "fixtures": "b02af6a3f9fd7d77345116e9ee6da6e9139489fa03b1ab7ace2a581fbbc8d438"
         }
       ]
     }
