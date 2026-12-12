@@ -31,3 +31,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T2 · 0m15s · $0.15 · run $2.87 / $40.00
    review: PASS
    T2 done
+── iteration 3 (3 this run) · T3 · 2/5 done ──
+   Add R3's paragraph to gate-review and raise its ceiling to 1850
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T3 · 5m45s · $0.14 · run $3.01 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T3 · 0m18s · $0.13 · run $3.15 / $40.00
+   review: PASS
+   T3 done

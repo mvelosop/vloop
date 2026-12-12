@@ -118,6 +118,10 @@ Each problem is one finding with a one-line `summary` and a `kind`:
 - `check-gap` — a criterion only a check could judge, which no check the plan
   holds runs (section 2b).
 
+A gate that runs `vloop` and depends on an agent, a model or the shell without
+setting it through the environment (`VLOOP_<KEY>`, C-1) is judged by the
+operator's local config: report it as `wrong-reason`.
+
 A gate that passes on the base is a failure of check 1, and the driver has
 already sent such a plan back; if one reaches you, report it as `wrong-reason`.
 

@@ -20,3 +20,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** plugin/skills/create-brief/SKILL.md now holds R2.1 (1,722 words) and its guidelines.md holds R2.2 and R2.3, verbatim; create-brief's ceiling is 1750 with a dated B58 comment.
 - **Files:** plugin/skills/create-brief/SKILL.md, plugin/skills/create-brief/guidelines.md, internal/budget/budget.go, internal/budget/budget_test.go
 - **Notes for next iteration:** TestCheckCreateBriefOverCeiling changed in its numbers only (1701/1,700 to 1751/1,750) because R4 moves the ceiling it pins. T3: check internal/budget/budget_test.go for any pin of gate-review's old ceiling before raising it.
+
+## T3 — Add R3's paragraph to gate-review and raise its ceiling to 1850
+
+- **Outcome:** done (review: PASS)
+- **Summary:** plugin/skills/gate-review/SKILL.md now holds R3's paragraph in '3. Name the findings', right before the passes-on-the-base paragraph, and gate-review's ceiling in internal/budget/budget.go is 1850 with a dated B58 comment.
+- **Files:** plugin/skills/gate-review/SKILL.md, internal/budget/budget.go
+- **Notes for next iteration:** No test in internal/budget pinned gate-review's old ceiling, so no test changed.

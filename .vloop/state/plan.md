@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/5 done** · iteration 2
+**Status:** running · **3/5 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:31:37Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:43:21Z
 
 ## Progress
 
 - [x] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
 - [x] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
-- [ ] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
+- [x] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
 - [ ] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
 - [ ] **T5** — Close: every earlier gate and the worked example hold together
 
@@ -63,7 +63,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/check.ps1
 
 ### T3 — Add R3's paragraph to gate-review and raise its ceiling to 1850
 
-`pending` · depends on: T2
+`done` · depends on: T2
 
 Issue #176's optional half: a gate that runs vloop and depends on an agent, a model or the shell without setting it through the environment is judged by the operator's local config (C-1 says the environment beats it), and gate review does not report it today. This task adds R3's pinned paragraph to plugin/skills/gate-review/SKILL.md's '3. Name the findings', verbatim, and raises gate-review's ceiling to 1850 in the same change so the budget test keeps passing. The plan skill's matching sentence already shipped in #177 and is not touched.
 

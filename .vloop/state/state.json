@@ -5,9 +5,9 @@
   "base": "51826ea7e5abc9359e71c2ec3291bf0197b209bd",
   "branch": "B20261212-1934-b58-i176-repo-skills-into-plugin",
   "status": "running",
-  "iteration": 2,
+  "iteration": 3,
   "created": "2026-12-12T20:10:00Z",
-  "updated": "2026-12-12T20:31:37Z",
+  "updated": "2026-12-12T20:43:21Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -127,7 +127,7 @@
         "plugin/skills/gate-review/SKILL.md counts at most 1850 words split on whitespace (1,810 expected); the existing budget test, run by the check `go` (`go run ./tools/check`), is the committed test that covers it, and the check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },
