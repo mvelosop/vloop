@@ -2,7 +2,7 @@
 name: B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief
 description: Move what the repository's two local skills say that every project needs into the plugin's operate and create-brief skills, the rest into CLAUDE.md, delete both local skills, and add the checks B54–B55 showed missing, gate review's included (#176)
 kind: brief
-status: draft
+status: ready
 created: 2026-12-12
 seeds: Issue #230; review board RB20261211-0204-I193-I216-I219+1, change point 5.2 (from points 2.3, 3.2 and 4.3); issue #176's optional gate-review half
 depends-on: [B20261211-1901-b57-restore-marketplace-registration.loop-brief]
