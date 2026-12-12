@@ -5,9 +5,9 @@
   "base": "51826ea7e5abc9359e71c2ec3291bf0197b209bd",
   "branch": "B20261212-1934-b58-i176-repo-skills-into-plugin",
   "status": "running",
-  "iteration": 4,
+  "iteration": 5,
   "created": "2026-12-12T20:10:00Z",
-  "updated": "2026-12-12T20:55:16Z",
+  "updated": "2026-12-12T21:07:17Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -198,7 +198,7 @@
         "If the tree already satisfies the above, the diff is empty; any change this task makes is a fix within the brief's R1–R5, named in the report. The check `go` (`go run ./tools/check`) passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T5/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     }

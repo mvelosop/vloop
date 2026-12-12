@@ -34,3 +34,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** CLAUDE.md now holds R5.1's interactive-session bullet and R5.2's section 'Writing and operating briefs here', and the local skills vloop-operator and vloop-architect are deleted.
 - **Files:** CLAUDE.md, .claude/skills/vloop-operator/SKILL.md, .claude/skills/vloop-architect/SKILL.md
 - **Notes for next iteration:** Each skill folder held only SKILL.md; removed with plain rm on the two named files, then rmdir (no recursive delete). No Go code changed. T5: .claude/skills/ now holds only an untracked, ignored .DS_Store.
+
+## T5 — Close: every earlier gate and the worked example hold together
+
+- **Outcome:** done (review: PASS)
+- **Summary:** The brief's worked example holds on the finished tree; nothing had drifted, so this task changed no files.
+- **Files:** none
+- **Notes for next iteration:** go run ./tools/check was run with VLOOP_PLAN_SHA256 unset, as T1's journal entry explains: with the session's value set, TestTaskGate* tests reject their temporary plans. .claude/skills/ holds only an ignored .DS_Store.

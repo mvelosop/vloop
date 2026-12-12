@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/5 done** · iteration 4
+**Status:** running · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:55:16Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T21:07:17Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 - [x] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
 - [x] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
-- [ ] **T5** — Close: every earlier gate and the worked example hold together
+- [x] **T5** — Close: every earlier gate and the worked example hold together
 
 ## Tasks
 
@@ -106,7 +106,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/check.ps1
 
 ### T5 — Close: every earlier gate and the worked example hold together
 
-`pending` · depends on: T1, T2, T3, T4
+`done` · depends on: T1, T2, T3, T4
 
 Each earlier gate proves its own slice; this task proves the brief's worked example as a whole on the finished tree: all four earlier gates at once, the plan skill's word count unchanged at 4197, and no ceiling moved except the three R4 names. If everything already holds, the expected work is none: the session confirms it and changes nothing. If something drifted, it fixes only that, within the brief.
 

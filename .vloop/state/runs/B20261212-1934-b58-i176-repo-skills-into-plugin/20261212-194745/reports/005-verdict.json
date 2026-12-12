@@ -1,0 +1,24 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Every line of the brief's worked example holds on the finished tree: R1's six texts, R2.1, R2.2, R2.3, R3, R5.1 and R5.2 verbatim; the replaced 'then resume.' sentence absent; both local skill folders absent; operate, create-brief and gate-review within 2150, 1750 and 1850 words; plan/SKILL.md at 4197 words; the three ceilings at their new numbers with comments starting '2026-12-12, B58:'; R5.4's and R5.5's searches clean.",
+      "met": true,
+      "evidence": "My own whitespace-squashed comparison found all 12 pinned blocks of the Behaviour contract in their target files; the old 'then resume.' sentence is absent; .claude/skills holds only .DS_Store; word counts are operate 2115, create-brief 1722, gate-review 1810, plan 4197; budget.go has 2150, 1750 and 1850 with comments starting '2026-12-12, B58:'; the R5.4 search hits only internal/install/install_test.go and the R5.5 search finds nothing."
+    },
+    {
+      "criterion": "No ceiling other than operate, create-brief and gate-review changed, and the plan, work, review, verify and review-brief skills are untouched.",
+      "met": true,
+      "evidence": "git diff e88966c1 HEAD: budget.go changes only the operate, create-brief and gate-review lines; under plugin/skills only operate, create-brief (SKILL.md and guidelines.md) and gate-review changed."
+    },
+    {
+      "criterion": "If the tree already satisfies the above, the diff is empty; any change this task makes is a fix within the brief's R1\u2013R5, named in the report. The check `go` (`go run ./tools/check`) passes.",
+      "met": true,
+      "evidence": "git status shows only run records under .vloop/, so the product diff for this task is empty; checks/go.log for check go exits 0 with every package ok."
+    }
+  ],
+  "findings": [],
+  "notes": "T2 changed an earlier test, internal/budget/budget_test.go (1701/1,700 to 1751/1,750). R4 licenses it, since the test pins the create-brief ceiling, although the brief's Constraints say no earlier test changes and its list of edits does not name the file."
+}
