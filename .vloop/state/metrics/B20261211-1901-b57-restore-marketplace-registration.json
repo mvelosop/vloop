@@ -2,7 +2,7 @@
   "schema": "metrics/v4",
   "brief": "B20261211-1901-b57-restore-marketplace-registration.loop-brief",
   "run_id": "B20261211-1901-b57-restore-marketplace-registration",
-  "status": "ready",
+  "status": "consumed",
   "merged": null,
   "tasks": {
     "planned": 4,
@@ -50,19 +50,21 @@
     "gates_ms": 13750,
     "checks_ms": 1225155,
     "gate_review_ms": 41788,
-    "wall_ms": null
+    "verify_ms": 25178,
+    "wall_ms": 4221000
   },
   "rate": {
     "code_per_min": 7.518366667360403,
     "code_test_per_min": 20.70802722221066
   },
   "cost": {
-    "total_usd": 3.8633740999999997,
+    "total_usd": 4.0283342,
     "plan_usd": 1.7058311999999995,
     "work_usd": 1.4448455,
     "review_usd": 0.446342,
     "gate_review_usd": 0.26635539999999996,
-    "per_1000_code_lines_usd": 13.368076470588235
+    "per_1000_code_lines_usd": 13.938872664359861,
+    "verify_usd": 0.1649601
   },
   "credits": {
     "total": 0,
@@ -72,11 +74,11 @@
     "gate_review": 0
   },
   "tokens": {
-    "input": 228,
-    "output": 75385,
-    "cache_read": 6604405,
-    "cache_creation": 398928,
-    "cache_hit_ratio": 0.9430067075877543
+    "input": 242,
+    "output": 77844,
+    "cache_read": 6831786,
+    "cache_creation": 428329,
+    "cache_hit_ratio": 0.9409710844797301
   },
   "models": {
     "plan": [
@@ -89,6 +91,9 @@
       "claude-sonnet-5-5"
     ],
     "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
       "claude-sonnet-5-5"
     ]
   },
@@ -105,6 +110,9 @@
     "second-review": [],
     "gate-review": [
       "claude"
+    ],
+    "verify": [
+      "claude"
     ]
   },
   "second_review": {
@@ -119,7 +127,8 @@
     "plan": null,
     "work": null,
     "review": null,
-    "gate-review": null
+    "gate-review": null,
+    "verify": null
   },
   "defects": {
     "in_loop": 0,
@@ -457,6 +466,25 @@
       "cost_source": "reported",
       "credits": null,
       "turns": 4,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 25178,
+      "cost_usd": 0.1649601,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
       "permission_denials": 0,
       "denials": [],
       "is_error": false
