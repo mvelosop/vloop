@@ -1,0 +1,1 @@
+Find them by searching (`grep`) the whole repository for every name the change touches (a command, a flag, a doctor row, a message), not only the help and the guide.

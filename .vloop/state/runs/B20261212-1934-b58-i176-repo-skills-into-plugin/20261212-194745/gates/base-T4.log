@@ -1,0 +1,12 @@
+FAIL: CLAUDE.md: R5.1 bullet missing (verbatim, whitespace collapsed)
+FAIL: CLAUDE.md: R5.1 is not the interactive-session bullet of 'Which rules bind you', right before '## Toolchain'
+FAIL: CLAUDE.md: R5.2 section missing (verbatim, whitespace collapsed)
+FAIL: CLAUDE.md: R5.2 is not after '## Toolchain' and right before '<!-- vloop:begin -->'
+FAIL: .claude/skills/vloop-operator still exists
+FAIL: .claude/skills/vloop-architect still exists
+FAIL: CLAUDE.md:20 names a local skill: with this repository's additions in `.claude/skills/vloop-architect/SKILL.md`; running,
+FAIL: CLAUDE.md:22 names a local skill: additions in `.claude/skills/vloop-operator/SKILL.md`. You may commit
+FAIL: .claude/skills/vloop-architect/SKILL.md:2 names a local skill: name: vloop-architect
+FAIL: .claude/skills/vloop-architect/SKILL.md:3 names a local skill: description: The design act for this repo — the /vloop:create-brief skill, plus what this repository adds to it (the roadmap row, the domain's invariants cited by ID, the constraints every brief here carries). Use in an interactive session when the operator asks to write, draft, revise or scope the next brief. Running, verifying and closing briefs belong to the vloop-operator skill.
+FAIL: .claude/skills/vloop-operator/SKILL.md:2 names a local skill: name: vloop-operator
+FAIL: .claude/skills/vloop-operator/SKILL.md:3 names a local skill: description: The operator's playbook for this repo — /vloop:operate, plus what this repository adds to it (where its rules live, its checks, the roadmap row at close, the release, the acceptance briefs). Use in an interactive session whenever the operator asks to run, resume, verify, close or merge a brief, cut a release, or what to do about a halt or a finding. Writing briefs is the vloop-architect skill's.
