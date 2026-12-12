@@ -5,9 +5,9 @@
   "base": "51826ea7e5abc9359e71c2ec3291bf0197b209bd",
   "branch": "B20261212-1934-b58-i176-repo-skills-into-plugin",
   "status": "running",
-  "iteration": 3,
+  "iteration": 4,
   "created": "2026-12-12T20:10:00Z",
-  "updated": "2026-12-12T20:43:21Z",
+  "updated": "2026-12-12T20:55:16Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -166,7 +166,7 @@
         "No Go code changes, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/; the check `go` (`go run ./tools/check`) passes. This task changes text and deletes files, so it ships no behaviour needing a new test: the doctor's skillClashes check stays as it is."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

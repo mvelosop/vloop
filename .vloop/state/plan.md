@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/5 done** · iteration 3
+**Status:** running · **4/5 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:43:21Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:55:16Z
 
 ## Progress
 
 - [x] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
 - [x] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 - [x] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
-- [ ] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
+- [x] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
 - [ ] **T5** — Close: every earlier gate and the worked example hold together
 
 ## Tasks
@@ -84,7 +84,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/check.ps1
 
 ### T4 — Move the repository's own rules into CLAUDE.md and delete both local skills
 
-`pending` · depends on: T3
+`done` · depends on: T3
 
 With T1–T3 done, the plugin's skills carry everything generic the two local skills said; what is left is particular to this repository. This task replaces CLAUDE.md's interactive-session bullet with R5.1, adds R5.2's section 'Writing and operating briefs here' after '## Toolchain' and before the vloop:begin marker (outside the part vloop upgrade rewrites), and deletes .claude/skills/vloop-operator/ and .claude/skills/vloop-architect/ entirely. If the session cannot delete the folders (a fence or permission refuses it), it says so in its report and does not fake the deletion: the task blocks and the operator deletes them by hand.
 

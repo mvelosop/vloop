@@ -27,3 +27,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** plugin/skills/gate-review/SKILL.md now holds R3's paragraph in '3. Name the findings', right before the passes-on-the-base paragraph, and gate-review's ceiling in internal/budget/budget.go is 1850 with a dated B58 comment.
 - **Files:** plugin/skills/gate-review/SKILL.md, internal/budget/budget.go
 - **Notes for next iteration:** No test in internal/budget pinned gate-review's old ceiling, so no test changed.
+
+## T4 — Move the repository's own rules into CLAUDE.md and delete both local skills
+
+- **Outcome:** done (review: PASS)
+- **Summary:** CLAUDE.md now holds R5.1's interactive-session bullet and R5.2's section 'Writing and operating briefs here', and the local skills vloop-operator and vloop-architect are deleted.
+- **Files:** CLAUDE.md, .claude/skills/vloop-operator/SKILL.md, .claude/skills/vloop-architect/SKILL.md
+- **Notes for next iteration:** Each skill folder held only SKILL.md; removed with plain rm on the two named files, then rmdir (no recursive delete). No Go code changed. T5: .claude/skills/ now holds only an untracked, ignored .DS_Store.

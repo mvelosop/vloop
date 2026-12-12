@@ -40,3 +40,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T3 · 0m18s · $0.13 · run $3.15 / $40.00
    review: PASS
    T3 done
+── iteration 4 (4 this run) · T4 · 3/5 done ──
+   Move the repository's own rules into CLAUDE.md and delete both local skills
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T4 · 5m54s · $0.20 · run $3.34 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T4 · 0m21s · $0.16 · run $3.50 / $40.00
+   review: PASS
+   T4 done
