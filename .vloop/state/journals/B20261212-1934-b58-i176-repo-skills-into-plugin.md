@@ -13,3 +13,10 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** plugin/skills/operate/SKILL.md now holds R1's six texts at the places R1 names (2,115 words), and operate's ceiling in internal/budget/budget.go is 2150 with a dated B58 comment.
 - **Files:** plugin/skills/operate/SKILL.md, internal/budget/budget.go
 - **Notes for next iteration:** Inside a loop session, go test ./internal/cli fails five TestTaskGate* tests because the session's VLOOP_PLAN_SHA256 makes task gate reject their temporary plans. It is the environment, not the diff: env -u VLOOP_PLAN_SHA256 go run ./tools/check passes. Keep the variable set for vloop task gate.
+
+## T2 — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
+
+- **Outcome:** done (review: PASS)
+- **Summary:** plugin/skills/create-brief/SKILL.md now holds R2.1 (1,722 words) and its guidelines.md holds R2.2 and R2.3, verbatim; create-brief's ceiling is 1750 with a dated B58 comment.
+- **Files:** plugin/skills/create-brief/SKILL.md, plugin/skills/create-brief/guidelines.md, internal/budget/budget.go, internal/budget/budget_test.go
+- **Notes for next iteration:** TestCheckCreateBriefOverCeiling changed in its numbers only (1701/1,700 to 1751/1,750) because R4 moves the ceiling it pins. T3: check internal/budget/budget_test.go for any pin of gate-review's old ceiling before raising it.

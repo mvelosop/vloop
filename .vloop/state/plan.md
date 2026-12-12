@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/5 done** · iteration 1
+**Status:** running · **2/5 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:19:49Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:31:37Z
 
 ## Progress
 
 - [x] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
-- [ ] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
+- [x] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 - [ ] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
 - [ ] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
 - [ ] **T5** — Close: every earlier gate and the worked example hold together
@@ -40,7 +40,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/check.ps1
 
 ### T2 — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 
-`pending` · depends on: T1
+`done` · depends on: T1
 
 The repository's local vloop-architect skill holds brief-writing rules every project needs, and B54–B55 showed that stale texts naming a changed command were found only by the verify session. This task adds R2.1 (the grep for stale texts) to plugin/skills/create-brief/SKILL.md's survey step and R2.2–R2.3 (the generic architect rules, plus a new '## Numbers and evidence' section) to its guidelines.md, verbatim, and raises create-brief's ceiling to 1750 in the same change. Raising it breaks the existing TestCheckCreateBriefOverCeiling, which pins the old ceiling as an over-by-one case, so that test's numbers move with the ceiling, exactly as the 2026-12-03 raise (#189) moved them.
 

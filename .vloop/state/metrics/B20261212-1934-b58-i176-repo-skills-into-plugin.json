@@ -1,0 +1,368 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief",
+  "run_id": "B20261212-1934-b58-i176-repo-skills-into-plugin",
+  "status": "ready",
+  "merged": null,
+  "tasks": {
+    "planned": 5,
+    "done": 1,
+    "blocked": 0,
+    "first_pass": 1,
+    "estimate": {
+      "min": 4,
+      "max": 5
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 1,
+      "test": 0,
+      "docs": 22,
+      "other": 0,
+      "deleted": {
+        "code": 1,
+        "test": 0,
+        "docs": 5,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 1,
+      "test": 0,
+      "docs": 22,
+      "other": 0,
+      "deleted": {
+        "code": 1,
+        "test": 0,
+        "docs": 5,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 0,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 686425,
+    "work_ms": 662874,
+    "review_ms": 23551,
+    "plan_ms": 503912,
+    "gates_ms": 887,
+    "checks_ms": 328925,
+    "gate_review_ms": 47421,
+    "wall_ms": null
+  },
+  "rate": {
+    "code_per_min": 0.08740940379502496,
+    "code_test_per_min": 0.08740940379502496
+  },
+  "cost": {
+    "total_usd": 2.5181940999999997,
+    "plan_usd": 1.7520863999999994,
+    "work_usd": 0.2726344,
+    "review_usd": 0.18162379999999997,
+    "gate_review_usd": 0.3118495,
+    "per_1000_code_lines_usd": 2518.1940999999997
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 102,
+    "output": 45086,
+    "cache_read": 2726069,
+    "cache_creation": 229620,
+    "cache_hit_ratio": 0.9222807025259905
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 0,
+    "escaped": 0,
+    "total": 0,
+    "removal_efficiency": null
+  },
+  "escalations": {
+    "gate_disputes": {
+      "raised": 0,
+      "replaced": 0,
+      "upheld": 0,
+      "to_operator": 0
+    },
+    "operator_requests": {
+      "raised": 0,
+      "concurred": 0,
+      "rejected": 0
+    }
+  },
+  "interventions": {
+    "total": 1,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 1
+    }
+  },
+  "instructions": {
+    "plan": 5119,
+    "gate_review": 2698,
+    "work": 2805,
+    "review": 2734,
+    "verify": 2291,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 0,
+  "iterations": 1,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "docs",
+      "attempts": 1,
+      "churn": {
+        "code": 1,
+        "test": 0,
+        "docs": 22,
+        "other": 0,
+        "deleted": {
+          "code": 1,
+          "test": 0,
+          "docs": 5,
+          "other": 0
+        }
+      },
+      "agent_ms": 686425,
+      "cost_usd": 0.45425819999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 0,
+      "per_1000_code_lines_usd": 454.25819999999993
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "chore",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T5",
+      "area": null,
+      "kind": "chore",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 503912,
+      "cost_usd": 1.7520863999999994,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 1,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 47421,
+      "cost_usd": 0.3118495,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 662874,
+      "cost_usd": 0.2726344,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 10,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 23551,
+      "cost_usd": 0.18162379999999997,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}

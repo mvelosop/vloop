@@ -64,7 +64,10 @@ does not bind.
   Measure real numbers; never estimate what you can count.
 - **The documentation the change makes stale**: the README, guides, help text
   and messages that describe what changes. Updating each is a requirement,
-  naming its file and section; one left out is found only after the run.
+  naming its file and section; one left out is found only after the run. Find
+  them by searching (`grep`) the whole repository for every name the change
+  touches (a command, a flag, a doctor row, a message), not only the help and
+  the guide.
 
 ## 3. Refine the requirements with the operator
 

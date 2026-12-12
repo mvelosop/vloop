@@ -24,7 +24,7 @@ var Ceilings = map[string]int{
 	"review":       1820, // 2026-10-26, B20 (J4): 1650 (2026-10-12, B14, L10) plus the 166 words of "The product" section and the reworded path question
 	"operate":      2150, // 2026-12-12, B58: 1900 plus the pinned-text size check, the checks after a gate amendment and the generic rules moved in from the local operator skill (2026-12-06, B52: 1800 plus exit 10, the awaiting-operator answer and the by: loop entries)
 	"verify":       1500, // 2026-10-15, B16 (V2, L10): the ceiling set with the skill
-	"create-brief": 1700, // 2026-12-03: 1200 (B28) plus the preflight, the one-review rule and the cap on questions
+	"create-brief": 1750, // 2026-12-12, B58: 1700 plus the grep for the texts a change makes stale (2026-12-03: 1200 (B28) plus the preflight, the one-review rule and the cap on questions)
 	"review-brief": 1300, // 2026-12-03: 1100 (B29) plus the one-review rule, the preflight it does not redo and the cap on ASK findings
 }
 

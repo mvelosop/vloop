@@ -5,9 +5,9 @@
   "base": "51826ea7e5abc9359e71c2ec3291bf0197b209bd",
   "branch": "B20261212-1934-b58-i176-repo-skills-into-plugin",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-12T20:10:00Z",
-  "updated": "2026-12-12T20:19:49Z",
+  "updated": "2026-12-12T20:31:37Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -93,7 +93,7 @@
         "plugin/skills/create-brief/SKILL.md counts at most 1750 words split on whitespace (1,722 expected); the budget tests, run by the check `go` (`go run ./tools/check`), are the committed tests that cover it, and the check passes."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },
