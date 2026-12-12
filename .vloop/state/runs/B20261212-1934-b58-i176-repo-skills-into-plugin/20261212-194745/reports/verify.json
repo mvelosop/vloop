@@ -1,0 +1,16 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "contract",
+      "claim": "Constraints: \"No task may weaken a check to pass. No ceiling rises beyond its stated number; no earlier test changes.\" Violations the review must rule on: \"A change to Go code other than the three numbers and their comments.\"",
+      "observed": "internal/budget/budget_test.go changed: TestCheckCreateBriefOverCeiling now writes 1751 words and expects \"create-brief: 1,751 words, over its ceiling of 1,750\" (was 1701 and 1,700). Only the numbers moved, so the test is not weakened. The plan licensed it (.vloop/state/plan.md:53) and the T5 verdict noted it. The test pins the ceiling R4 raises, so the brief's two sentences cannot both hold with R4.",
+      "where": "brief Constraints and Violations; git diff 51826ea -- internal/budget/budget_test.go (lines 49-52)"
+    }
+  ],
+  "not_run": [],
+  "checked": { "example_lines": 15, "sentences": 26, "surfaces": 9 },
+  "notes": "All 15 worked-example lines agree (word counts 2115, 1722, 1810, 4197). Pinned texts appear once each, at the stated places. The plan has no gate_history entries. Not a finding: the deleted vloop-operator skill said tools/release finds briefs by the Vloop-Brief trailer; the trailer rule moved to operate, but that reason is in neither operate nor CLAUDE.md. The repository's test suite was not re-run."
+}
+

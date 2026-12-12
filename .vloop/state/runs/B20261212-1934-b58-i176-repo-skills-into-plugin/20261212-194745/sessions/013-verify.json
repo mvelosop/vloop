@@ -1,0 +1,27 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.32986119999999997,
+  "duration_ms": 67630,
+  "effort": null,
+  "ended": "2026-12-12T21:13:10Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 46729,
+      "cache_read_input_tokens": 593732,
+      "cost_usd": 0.32986119999999997,
+      "input_tokens": 26,
+      "output_tokens": 8352
+    }
+  },
+  "permission_denials": [],
+  "phase": "verify",
+  "run_id": "B20261212-1934-b58-i176-repo-skills-into-plugin",
+  "schema": "session/v3",
+  "started": "2026-12-12T21:12:02Z",
+  "turns": 15,
+  "wall_ms": 68130
+}

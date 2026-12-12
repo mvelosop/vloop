@@ -58,3 +58,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T5 · 0m26s · $0.19 · run $3.85 / $40.00
    review: PASS
    T5 done
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the verify session moved it to mvelosop/vloop@stable
+   verify · 1m08s · $0.33 · run $4.18 / $40.00
+verify: 1 finding(s) — see .vloop/state/runs/B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745/reports/verify.json
+
+═══ complete ═══
+run:    B20261212-1934-b58-i176-repo-skills-into-plugin/20261212-194745  (5 iteration(s) this run)
+plan:   5/5 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261212-1934-b58-i176-repo-skills-into-plugin.md

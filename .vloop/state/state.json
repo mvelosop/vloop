@@ -4,10 +4,10 @@
   "brief": "docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md",
   "base": "51826ea7e5abc9359e71c2ec3291bf0197b209bd",
   "branch": "B20261212-1934-b58-i176-repo-skills-into-plugin",
-  "status": "running",
+  "status": "complete",
   "iteration": 5,
   "created": "2026-12-12T20:10:00Z",
-  "updated": "2026-12-12T21:07:17Z",
+  "updated": "2026-12-12T21:13:14Z",
   "shell": "pwsh",
   "checks": [
     {

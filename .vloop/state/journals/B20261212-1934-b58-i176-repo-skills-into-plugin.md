@@ -41,3 +41,8 @@ Append-only narrative of this plan. Rendered state lives in .vloop/state/plan.md
 - **Summary:** The brief's worked example holds on the finished tree; nothing had drifted, so this task changed no files.
 - **Files:** none
 - **Notes for next iteration:** go run ./tools/check was run with VLOOP_PLAN_SHA256 unset, as T1's journal entry explains: with the session's value set, TestTaskGate* tests reject their temporary plans. .claude/skills/ holds only an ignored .DS_Store.
+
+## Run ended — complete
+
+- **Run:** `B20261212-1934-b58-i176-repo-skills-into-plugin` · 5 iteration(s) this run
+- **Plan:** 5/5 done, 0 blocked
