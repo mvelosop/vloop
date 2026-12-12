@@ -1,0 +1,34 @@
+{
+ "schema": "verdict/v1",
+ "task": "T1",
+ "verdict": "PASS",
+ "criteria": [
+  {
+   "criterion": "plugin/skills/operate/SKILL.md contains each of R1.1\u2013R1.6's texts verbatim (line wrapping and indentation free): R1.1 as its own paragraph right before '## 1. Before the run'; R1.2 in place of the sentence 'Run the new gate by hand (`vloop task gate <id>`), then resume.', followed by the existing 'Record an intervention\u2026' sentence; R1.3 right after 'halts the run with exit 9.' in step 1.3; R1.4 right after 'Record each thing when it happens, not at the end.'; R1.5 right after the printed-trailer sentence of step 5 in '5. Closing and merging'; R1.6 as the bullet right after '**Gates run in the repository's configured shell**'.",
+   "met": true,
+   "evidence": "All six fenced R1 blocks are found in the skill (whitespace collapsed); the diff shows each at its anchor: own paragraph before '## 1. Before the run', the 2a replacement followed by 'Record an intervention', after 'exit 9.' in step 1.3, after 'not at the end.', after the trailer sentence in step 5, and the bullet right after 'Gates run in the repository's configured shell'."
+  },
+  {
+   "criterion": "The sentence 'Run the new gate by hand (`vloop task gate <id>`), then resume.' no longer appears; no other existing sentence of the skill is reworded, moved or removed (violation: any change to operate's text beyond the six insertions and the one replacement).",
+   "met": true,
+   "evidence": "Removing the five insertions and restoring the replaced sentence gives back HEAD's skill text exactly (whitespace collapsed), so the old sentence is gone and nothing else changed."
+  },
+  {
+   "criterion": "vloop-operator's `git remote set-head origin` rule is not added again, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears anywhere under plugin/skills/.",
+   "met": true,
+   "evidence": "The set-head rule appears once, in the existing 'Try risky commits' bullet; a case-insensitive grep of plugin/skills/ for the repository-specific terms matches only that line's existing 'set-head'."
+  },
+  {
+   "criterion": "In internal/budget/budget.go, Ceilings' \"operate\" is exactly 2150 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses as the other comments do; no other entry, line or Go file changes.",
+   "met": true,
+   "evidence": "git diff HEAD on internal/budget/budget.go changes one line: operate 2150, comment starting '2026-12-12, B58:' with the added words' purpose and the B52 reason in parentheses; no other Go file is changed."
+  },
+  {
+   "criterion": "plugin/skills/operate/SKILL.md counts at most 2150 words split on whitespace (2,115 expected); the existing budget test in internal/budget, run by the check `go` (`go run ./tools/check`), is the committed test this text change leaves covered, and the check passes.",
+   "met": true,
+   "evidence": "A whitespace split gives 2115 words; the go check exited 0 and its log shows internal/budget ok."
+  }
+ ],
+ "findings": [],
+ "notes": "The work session reports that go test ./internal/cli fails five TestTaskGate* tests when the session's VLOOP_PLAN_SHA256 is set; not reproduced in this review, and the driver's go check passed."
+}

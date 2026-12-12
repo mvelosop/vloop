@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/5 done** · iteration 0
+**Status:** running · **1/5 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:02:44Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T20:19:49Z
 
 ## Progress
 
-- [ ] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
+- [x] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
 - [ ] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 - [ ] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
 - [ ] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
@@ -18,7 +18,7 @@
 
 ### T1 — Add R1's six texts to the operate skill and raise its ceiling to 2150
 
-`pending` · depends on: none
+`done` · depends on: none
 
 The repository's local vloop-operator skill holds rules every project using vloop needs, and B54–B55 showed two checks the operator's playbook never asks for (a pinned text measured against a skill's word ceiling before the run, and validating and running a gate after amending it). This task puts the brief's six pinned texts (R1) into plugin/skills/operate/SKILL.md, each verbatim at the place R1 names, and raises operate's word ceiling in internal/budget/budget.go to 2150 in the same change so the budget test in the check keeps passing. The texts are already measured (2,115 words expected); the job is exact placement, not rewording.
 
