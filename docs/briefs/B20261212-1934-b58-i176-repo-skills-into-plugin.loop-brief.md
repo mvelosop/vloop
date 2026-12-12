@@ -35,7 +35,7 @@ depends-on: [B20261211-1901-b57-restore-marketplace-registration.loop-brief]
   local skills name either local skill outside history. Loop sessions have
   edited `.claude/skills/` before (B45's T5). The Windows side of the gates is
   unproven here.
-- **Review:** not yet.
+- **Review:** 2026-12-12, `vloop brief review` (opus): FIX, 2 findings, both fixed (R5.5's terms are matched literally, since `.loop/` as a regex matches `.vloop/`; the old R1.2 sentence's absence is checked on squashed text, like every other line); 0 operator questions. No re-review: no structural change.
 - **Run environment:** macOS or Windows, gates in pwsh. No session or gate uses
   the network or a real agent; this run changes text, two ceilings and no code.
 
@@ -259,7 +259,9 @@ skills is within its new ceiling, counted as `CountWords` counts.
 5. Nothing particular to this repository enters `plugin/skills/`: none of
    `roadmap`, `interventions-index`, `tools/release`, `mvelosop`, `.loop/`,
    `shortener` or `acceptance brief` appears there (case-insensitive), as on
-   the base.
+   the base. Each term is matched as literal text, never as a regular
+   expression: as a regex, `.loop/` would match `.vloop/`, which the skills name
+   throughout.
 
 ### Decided here, because the cited documents leave it underdetermined
 
@@ -302,7 +304,7 @@ whitespace to one space.
 (Get-Content -Raw plugin/skills/create-brief/guidelines.md | Squash).Contains(<R2.2, R2.3>)     -> True, twice
 (Get-Content -Raw plugin/skills/gate-review/SKILL.md | Squash).Contains(<R3 text>)              -> True
 (Get-Content -Raw CLAUDE.md | Squash).Contains(<R5.1>, <R5.2>)                                  -> True, twice
-Select-String -Path plugin/skills/operate/SKILL.md -SimpleMatch 'Run the new gate by hand (`vloop task gate <id>`), then resume.'  -> no match
+(Get-Content -Raw plugin/skills/operate/SKILL.md | Squash).Contains('Run the new gate by hand (`vloop task gate <id>`), then resume.')  -> False
 Test-Path .claude/skills/vloop-operator, .claude/skills/vloop-architect                       -> False, False
 words(plugin/skills/operate/SKILL.md)       -> at most 2150 (2115 expected)
 words(plugin/skills/create-brief/SKILL.md)  -> at most 1750 (1722 expected)
@@ -310,7 +312,7 @@ words(plugin/skills/gate-review/SKILL.md)   -> at most 1850 (1810 expected)
 words(plugin/skills/plan/SKILL.md)          -> 4197, unchanged
 internal/budget/budget.go                   -> "operate": 2150, "create-brief": 1750, "gate-review": 1850, each comment starting "2026-12-12, B58:"
 search vloop-operator|vloop-architect in R5.4's places  -> only internal/install/install_test.go
-search R5.5's terms in plugin/skills/                    -> nothing
+search R5.5's terms in plugin/skills/, literal, case-insensitive -> nothing
 ```
 
 Planted failures a gate must catch: a pinned text paraphrased (one word
