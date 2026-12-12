@@ -79,6 +79,26 @@ the binary.**
    vloop?
 3. A launcher command, a documented alias, or nothing?
 4. What does doctor say when no marketplace is used at all?
+5. Should the repository's declaration in `.claude/settings.json` name the
+   exact version it was upgraded to, instead of `stable`? Today `vloop init`
+   and `vloop upgrade` always write `ref: stable`. There is no `rc` ref to
+   declare: the `rc` channel is per machine (a machine is on `rc` while its
+   vloop is a candidate), and candidates exist only as tags.
+   - **The exact tag** (`ref: v0.15.0-rc.12`), rewritten by `vloop upgrade` the
+     way it rewrites the version line in `CLAUDE.md`. The declaration then
+     equals the user pin `vloop self-update` writes, so #116220's rewrite to
+     the project's ref writes the same value and moves nothing. It fits vloop's
+     per-repository pinning. The cost: whoever clones the repository is offered
+     that exact version, candidate or not. That is right for vloop's own
+     repository; for others, choose between always the exact tag and the
+     exact tag only while the installed vloop is a candidate (`stable`
+     otherwise).
+   - **An `rc` branch** that `tools/release publish` moves on each candidate.
+     Simpler to declare, but `rc` is still not the pin's string, so the bug
+     still moves the registration and doctor still sees the difference. Little
+     gained.
+   - Recommendation: the exact tag, at least in this repository. B57's restore
+     stays as the backstop for repositories that keep `stable`.
 
 ## Alternatives considered
 
