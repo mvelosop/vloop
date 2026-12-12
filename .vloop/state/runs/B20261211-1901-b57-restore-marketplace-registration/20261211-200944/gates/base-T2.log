@@ -1,0 +1,3 @@
+FAIL b6src: the refs closure does not show a filter that leaves out refs/remotes/: refs/remotes is not in it
+FAIL b6src: the comment above the refs closure does not say why remote-tracking refs are left out (pushes and fetches): "the repository's working tree may be edited while this runs, so the check is narrow: its history and hooks (head, every ref, each hook's content) must not move, and no path the run wrote in its clone may have changed here — a run that leaked out of its clone writes exactly those paths, and someone editing other files is not mistaken for it. (.git/config is left out: editors rewrite it while a run is in progress.)"
+2 failure(s)

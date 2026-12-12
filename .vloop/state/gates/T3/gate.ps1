@@ -1,5 +1,4 @@
-# T3 - G1, the guides: the verbatim sentence in docs/guide/concepts.md right
-# after the one ending "and `self-hosting`.", and the README's Workspace trust
-# bullet, compared with runs of whitespace collapsed.
+# T3 - G1: the verbatim sentences in docs/domain/execution/session.md and
+# docs/guide/concepts.md, compared with runs of whitespace collapsed.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B56Gate @("docs")
+Invoke-B57Gate @("docs")

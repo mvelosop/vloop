@@ -1,0 +1,43 @@
+FAIL restore: the session moves it to stable: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to mvelosop/vloop@stable
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it to stable: want the stub's add called once, got 0 call(s)
+FAIL restore: the session moves it to stable: the registration afterwards is {exists:true source:github repo:mvelosop/vloop ref:stable}, want github mvelosop/vloop@v0.15.0-rc.11
+FAIL restore: the session moves it; the add fails with boom: want on standard error the one line
+  warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11: boom — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.11
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it; the add fails with boom: want the stub's add called once, got 0 call(s)
+FAIL restore: the session moves it; the add succeeds but leaves it moved: want on standard error the one line
+  warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11: still registered as mvelosop/vloop@stable — run claude plugin marketplace add mvelosop/vloop@v0.15.0-rc.11
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session moves it; the add succeeds but leaves it moved: want the stub's add called once, got 0 call(s)
+FAIL restore: the session removes the entry: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to not registered
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: the session removes the entry: want the stub's add called once, got 0 call(s)
+FAIL restore: the session removes the entry: the registration afterwards is {exists:false source: repo: ref:}, want github mvelosop/vloop@v0.15.0-rc.11
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: want on standard error the one line
+  marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.11 after the review-brief session moved it to mvelosop/vloop@stable
+got []
+stderr:
+reviewing docs/briefs/B20990101-0000-gate.loop-brief.md using opus (agent claude)
+
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: want the stub's add called once, got 0 call(s)
+FAIL restore: no CLAUDE_CONFIG_DIR: the registration under the home: the registration afterwards is {exists:true source:github repo:mvelosop/vloop ref:stable}, want github mvelosop/vloop@v0.15.0-rc.11
+FAIL b6src: the refs closure does not show a filter that leaves out refs/remotes/: refs/remotes is not in it
+FAIL b6src: the comment above the refs closure does not say why remote-tracking refs are left out (pushes and fetches): "the repository's working tree may be edited while this runs, so the check is narrow: its history and hooks (head, every ref, each hook's content) must not move, and no path the run wrote in its clone may have changed here — a run that leaked out of its clone writes exactly those paths, and someone editing other files is not mistaken for it. (.git/config is left out: editors rewrite it while a run is in progress.)"
+FAIL docs: docs/domain/execution/session.md lacks the sentence "After a Claude session, the driver also puts Claude's vloop marketplace registration back at the ref it had before the session, when the session moved it (anthropics/claude-code#116220), and logs that it did."
+FAIL docs: docs/guide/concepts.md lacks the sentence "A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review."
+17 failure(s)

@@ -1,0 +1,6 @@
+{"schema":"verdict/v1","task":"T2","verdict":"PASS","criteria":[
+{"criterion":"The refs closure in TestWorkedExampleB6RealData compares HEAD, every ref except those under refs/remotes/, and each hook's content; nothing else it compared is dropped (refs/heads, refs/tags and any other non-remote ref, e.g. refs/notes or refs/stash, still count).","met":true,"evidence":"cmd/vloop/b6_e2e_test.go: rev-parse HEAD kept, for-each-ref lines dropped only when containing ' refs/remotes/'; hooks loop untouched"},
+{"criterion":"The comment above the refs closure says why remote-tracking refs are left out: they move only with the operator's own pushes and fetches (an editor's auto-fetch included), and a run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file instead.","met":true,"evidence":"comment added in the diff states exactly this"},
+{"criterion":"Only this test changes; the test still runs in the go check (it is not skipped or weakened otherwise), and the go check passes.","met":true,"evidence":"diff touches only b6_e2e_test.go outside driver records; checks.json go exit 0"},
+{"criterion":"The gate (.vloop/state/gates/T2, scenario b6src, which reads the test's source) passes.","met":true,"evidence":"driver re-ran gate before review; gates/T2.log present"}],
+"findings":[],"notes":"none"}

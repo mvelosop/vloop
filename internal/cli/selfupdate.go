@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/mvelosop/vloop/internal/marketplace"
 	"github.com/spf13/cobra"
 	"golang.org/x/mod/module"
 	"golang.org/x/mod/semver"
@@ -379,18 +380,18 @@ func updateSelfUpdateClaude(root, tag, tool string, out interface{ Write([]byte)
 
 // registrationInStep reports whether Claude's registration is github
 // mvelosop/vloop at tag.
-func registrationInStep(reg marketplaceSource, tag string) bool {
-	return reg.isVloopGithub() && reg.ref == tag
+func registrationInStep(reg marketplace.Source, tag string) bool {
+	return reg.IsVloopGithub() && reg.Ref == tag
 }
 
 // readRegistration reads Claude's registration (M2). ok is false only when it
 // was read and is not in step; a registration that cannot be read is reported
 // and counts as in step.
-func readRegistration(tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) (marketplaceSource, bool, error) {
+func readRegistration(tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) (marketplace.Source, bool, error) {
 	file, err := claudeRegistrationPath()
 	if err == nil {
-		var reg marketplaceSource
-		reg, err = readMarketplaceSource(file, "")
+		var reg marketplace.Source
+		reg, err = marketplace.Read(file, "")
 		if err == nil {
 			return reg, registrationInStep(reg, tag), nil
 		}
@@ -400,12 +401,12 @@ func readRegistration(tag string, out interface{ Write([]byte) (int, error) }, j
 		shownFile = displaySelfUpdatePath(file)
 	}
 	line := fmt.Sprintf("! plugin claude: cannot read %s: %s — the registration is not checked", shownFile, pinFileReason(err))
-	return marketplaceSource{}, true, reportSelfUpdatePlugin(out, jsonOutput, line)
+	return marketplace.Source{}, true, reportSelfUpdatePlugin(out, jsonOutput, line)
 }
 
 // stillRegistered reports a registration that is not at tag after the add.
-func stillRegistered(reg marketplaceSource, tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
-	message := fmt.Sprintf("the marketplace is still registered at %s, not %s — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add %s@%s", reg.shown("not registered"), tag, pinRepo, tag)
+func stillRegistered(reg marketplace.Source, tag string, out interface{ Write([]byte) (int, error) }, jsonOutput bool) ([]selfUpdatePlugin, bool, error) {
+	message := fmt.Sprintf("the marketplace is still registered at %s, not %s — Claude ignores it, plugin not updated; run claude plugin marketplace remove vloop, then claude plugin marketplace add %s@%s", reg.Shown("not registered"), tag, pinRepo, tag)
 	result := selfUpdatePlugin{Agent: "claude", Result: "failed", Message: message, Ref: tag}
 	err := reportSelfUpdatePlugin(out, jsonOutput, "! plugin claude: "+message)
 	return []selfUpdatePlugin{result}, false, err
@@ -435,7 +436,7 @@ func updateSelfUpdateClaudeRegistered(tool string, found []claudePluginEntry, ta
 	if !ok {
 		return stillRegistered(back, tag, out, jsonOutput)
 	}
-	line := fmt.Sprintf("plugin claude: marketplace registered again at %s (was %s)", tag, reg.shown("not registered"))
+	line := fmt.Sprintf("plugin claude: marketplace registered again at %s (was %s)", tag, reg.Shown("not registered"))
 	if err := reportSelfUpdatePlugin(out, jsonOutput, line); err != nil {
 		return nil, false, err
 	}

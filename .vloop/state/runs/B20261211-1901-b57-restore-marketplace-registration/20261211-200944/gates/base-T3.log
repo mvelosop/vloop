@@ -1,0 +1,3 @@
+FAIL docs: docs/domain/execution/session.md lacks the sentence "After a Claude session, the driver also puts Claude's vloop marketplace registration back at the ref it had before the session, when the session moved it (anthropics/claude-code#116220), and logs that it did."
+FAIL docs: docs/guide/concepts.md lacks the sentence "A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review."
+2 failure(s)

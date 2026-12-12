@@ -1,38 +1,37 @@
-# Plan — B20261210-2150-b56-i220-trust-from-ancestors
+# Plan — B20261211-1901-b57-restore-marketplace-registration
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
 **Status:** complete · **4/4 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261210-2150-b56-i220-trust-from-ancestors.loop-brief.md` · **Updated:** 2026-12-11T01:57:47Z
+**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T21:25:34Z
 
 ## Progress
 
-- [x] **T1** — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
-- [x] **T2** — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
-- [x] **T3** — Say in the concepts guide and the README that trust is inherited from a folder above
-- [x] **T4** — Close: the whole worked example and every earlier gate at once
+- [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
+- [x] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
+- [x] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
+- [x] **T4** — Close: the worked example's brief review lines and every earlier gate at once
 
 ## Tasks
 
-### T1 — Count trust inherited from a folder above the repository, and name that folder in doctor's trust row
+### T1 — Restore Claude's vloop marketplace registration after every Claude session the driver starts
 
 `done` · depends on: none
 
-Claude Code treats a folder as trusted when it or any folder above it has hasTrustDialogAccepted true in ~/.claude.json, and then writes no entry of its own; vloop only accepts an exact entry, so it refuses worktrees and clones under a trusted folder with a remedy that cannot work (#220). This task changes the one rule, doctorTrusted, that doctor, vloop run's preflight and vloop brief review's preflight all use, and makes doctor's trust row say which folder above granted the trust. The preflights then pass without further change; T2 proves that end to end.
+A `claude -p --setting-sources project` session rewrites Claude's user-level registration of the vloop marketplace to `stable` (anthropics/claude-code#116220), so every vloop run and brief review leaves the operator's interactive Claude ignoring the marketplace. This task makes Runner.Run read the registration before each Claude session and, when the session moved it, re-register it at the ref it had before through Claude's own `claude plugin marketplace add`, logging what it did. It also moves the registration reader out of internal/cli so doctor, self-update and the driver share one reader, and isolates every existing test from the real ~/.claude/.
 
 **Acceptance**
 
-- A folder is trusted when, for the repository root as vloop resolves it or the same path with symbolic links resolved, ~/.claude.json's projects has an entry with hasTrustDialogAccepted true whose key names the candidate or a folder above it; the folders above are those filepath.Dir gives, applied until the result stops changing, so the filesystem root (/ or C:\) is included.
-- A key names a folder when, after a trailing separator is dropped (unless the key is a filesystem root), it equals the folder as trustKeyMatch compares: ~/src and ~/src/ name a folder above ~/src/repo-wt; ~/sr and ~/src/repo do not. A violation looks like a strings.HasPrefix match on the raw key that is not cut at a separator.
-- Any trusted entry at or above the root grants trust: a nearer entry with hasTrustDialogAccepted false does not revoke it; the home folder counts like any other folder above.
-- vloop doctor's trust row: with an entry for the root itself, '✓ trust' with no text (also when a folder above is trusted too); trusted only through a folder above, '✓ trust inherited from &lt;folder&gt;', &lt;folder&gt; being the nearest trusted folder above, spelled as its key (trailing separator dropped), / for \, and ~ for the home folder or a path inside it (~/src, ~/SRC on macOS for a key spelled SRC, ~ for the home itself).
-- Untrusted (no entry, only false entries, a missing or unreadable ~/.claude.json): the warning row unchanged, '! trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog'. The trust row is a pass or a warning, never a problem, so it never changes doctor's exit code.
-- The ~ spelling reuses displaySelfUpdatePath in internal/cli/selfupdate.go (moved to a shared helper if needed), not a copy of its logic; self-update's own output is unchanged.
-- There is one rule: doctor, runPreflight and briefReviewPreflight all reach it through the same function; no caller carries a second copy of the walk or the comparison. doctorTrusted's comment describes the ancestor rule.
-- Committed unit tests in internal/cli (run by the go check) cover the worked example's doctor lines and the edges above: inherited from ~/src, the root's own entry, ~/src true with the root false, ~/sr and ~/src/repo refused, the nearest of ~ and ~/src named, ~/src/ with a trailing separator, case on darwin and windows. Every such test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks; none reads or writes the real ~/.claude.json.
-- No existing test is weakened; one changes only where it pinned the exact-path rule, and only to the new behaviour. If any help text changes, docs/guide/commands.md is regenerated. The go check (go run ./tools/check) passes.
-- The gate (.vloop/state/gates/T1, scenario doctor) passes: every doctor trust row it compares, as a whole trimmed line.
+- For every session Runner.Run starts whose agent is Claude, whatever the phase and however it ends, the driver reads the vloop entry of the registration file before the session: $CLAUDE_CONFIG_DIR/plugins/known_marketplaces.json when CLAUDE_CONFIG_DIR is set and not empty in the session's environment, else &lt;home&gt;/.claude/plugins/known_marketplaces.json (HOME, or USERPROFILE on Windows), from Runner.Env else the process's environment — never the process's own variables read directly. No CLAUDE_CONFIG_DIR, HOME or USERPROFILE means no file.
+- Only a before-entry with source github, repo mvelosop/vloop and a non-empty ref is restorable; anything else (no file, no entry, another source, no ref, unreadable or malformed) means nothing runs after the session and no line is written.
+- After the session, an entry equal to before (as matches compares) writes nothing and runs nothing. Otherwise the driver runs `claude plugin marketplace add mvelosop/vloop@<before ref>` with the session's claude binary, environment and working folder and a 60 s limit (the command and what it started are stopped then), then reads the entry once more.
+- The lines are verbatim: `marketplace: restored Claude's vloop registration to mvelosop/vloop@<before ref> after the <phase> session moved it to <after>` and `warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@<before ref>: <reason> — run claude plugin marketplace add mvelosop/vloop@<before ref>`; &lt;after&gt; is the entry as named spells it, `not registered` or `unreadable`; &lt;reason&gt; is the last non-empty line of the command's stdout and stderr together (or its error when it printed nothing), `timed out after 60s`, or `still registered as <entry>`; &lt;phase&gt; is the session record's phase name.
+- In vloop run the lines go to run.log through Runner.Logf; in vloop brief review to standard error; never to standard output. A restore, failed or not, changes no session result, run ending, exit code, task or commit. A Copilot session is not touched.
+- One reader: doctor, vloop self-update and the driver read the registration through the same code in a package both internal/cli and internal/driver import; there is no second registration reader in internal/driver, and doctor's and self-update's output is unchanged. vloop never writes known_marketplaces.json itself.
+- Every test package that starts a stub Claude session (at least internal/driver, internal/cli and cmd/vloop) points HOME, USERPROFILE and CLAUDE_CONFIG_DIR at a temporary directory before its first session (TestMain or each fixture); no test reads or writes the real ~/.claude/ or ~/.claude.json or can run the real claude. Fixtures resolve their temporary directory (/var -&gt; /private/var) before writing paths into files.
+- Committed tests the go check runs cover the behaviour: the restored and failed lines, no line when nothing moved or nothing is restorable, the timeout reason, and end-to-end tests with stub agents for the worked example's vloop run lines (one restored line per Claude session in run.log, each naming its phase, none on stdout) and the Copilot line (agent copilot for every kind: no marketplace line in run.log, the stub claude's add never called). A task that leaves this behaviour without tests fails review. No existing test is weakened.
+- The gate (.vloop/state/gates/T1, scenario restore) passes: vloop brief review with a stub claude restores and prints the worked example's lines, writes no line when nothing moved or there is no file, and exits the same with a failed restore as with a successful one. The go check passes.
 
 <details><summary>verify command</summary>
 
@@ -42,21 +41,18 @@ pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
 
 </details>
 
-### T2 — Prove vloop brief review and vloop run pass the trust preflight with an inherited trust, end to end
+### T2 — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
 
-`done` · depends on: T1
+`done` · depends on: none
 
-The run's and the brief review's preflights refuse an untrusted folder; after T1 they must pass a folder trusted through one above it and still refuse ~/sr, printing nothing new. This task leaves the end-to-end tests with stub agents that keep that true, and fixes any caller that does not reach T1's rule. The gate drives both commands with a stub claude that always fails, so the preflight always stops them and only the trust line differs.
+TestWorkedExampleB6RealData compares every ref of this repository before and after its run, remote-tracking ones included, so a push, a fetch or an editor's auto-fetch while the suite runs fails it. A run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file, never a remote-tracking ref, so the refs closure leaves refs/remotes/ out and says why.
 
 **Acceptance**
 
-- With ~/.claude.json projects {"~/src": true} and the repository at ~/src/repo-wt (also with ~/src/repo-wt false beside it), vloop brief review &lt;brief&gt; and vloop run &lt;brief&gt; print no '✗ trust' line and go on to their next check.
-- With {"~/sr": true}, both print '  ✗ trust this folder is not marked trusted in the Claude settings — run claude here once and accept the trust dialog' and 'vloop: preflight failed — &lt;n&gt; problem(s), nothing has run', and exit 1, as today.
-- The preflights print nothing new and their messages are unchanged; neither carries its own copy of the trust rule (both call the one T1 changed).
-- Committed tests leave this behind for the go check: an end-to-end test of vloop run with stub agents in cmd/vloop (the run harness, run_harness_test.go, whose stub claude is a POSIX script and skips on windows) passing the trust preflight with a trust inherited from a folder above, and a test of vloop brief review's preflight (internal/cli/brief_review_test.go or cmd/vloop) passing with ~/src and refusing with ~/sr. The windows-skipped tests are named here because no gate runs them; the review reads them.
-- Every test sets HOME and USERPROFILE to a temporary directory resolved with filepath.EvalSymlinks before writing keys or creating the repository; none reads or writes the real ~/.claude.json, starts a real agent or uses the network.
-- No existing test is weakened. The go check passes.
-- The gate (.vloop/state/gates/T2, scenario preflight) passes.
+- The refs closure in TestWorkedExampleB6RealData compares HEAD, every ref except those under refs/remotes/, and each hook's content; nothing else it compared is dropped (refs/heads, refs/tags and any other non-remote ref, e.g. refs/notes or refs/stash, still count).
+- The comment above the refs closure says why remote-tracking refs are left out: they move only with the operator's own pushes and fetches (an editor's auto-fetch included), and a run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file instead.
+- Only this test changes; the test still runs in the go check (it is not skipped or weakened otherwise), and the go check passes.
+- The gate (.vloop/state/gates/T2, scenario b6src, which reads the test's source) passes.
 
 <details><summary>verify command</summary>
 
@@ -66,18 +62,18 @@ pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
 
 </details>
 
-### T3 — Say in the concepts guide and the README that trust is inherited from a folder above
+### T3 — Say in the docs that the driver restores Claude's vloop registration after each session
 
 `done` · depends on: T1
 
-Operators read the guides to learn why vloop refuses an untrusted folder and how to fix it; with T1 the rule now matches Claude's, and the guides must say so in the brief's exact words. If this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
+The texts that describe what the driver does after a session, and how the marketplace registration moves, must match T1's behaviour. The brief pins two sentences verbatim; every other text that describes the same thing is brought in line so no document contradicts the new behaviour.
 
 **Acceptance**
 
-- docs/guide/concepts.md, right after the sentence ending 'and `self-hosting`.', has verbatim (line wrapping free): 'Workspace trust counts as Claude Code counts it: a folder is trusted when it or any folder above it is trusted in `~/.claude.json`, and the trust row then names the nearest trusted folder above (`✓ trust inherited from ~/src`).'
-- README.md's 'Workspace trust' bullet reads 'open the repository, or a folder above it, once with `claude` and accept the trust prompt' where it read 'open the repository once with `claude` and accept the trust prompt'; the rest of the bullet is unchanged.
-- No other prose claims more about Claude's rule than the brief does (issue #220's 'it or any of its ancestors'); no file outside these two changes, except docs/guide/commands.md if regenerated.
-- The go check passes; the gate (.vloop/state/gates/T3, scenario docs) passes, comparing with runs of whitespace collapsed.
+- docs/domain/execution/session.md has, right after the sentence ending 'is reverted after the session, with a warning.', the sentence: 'After a Claude session, the driver also puts Claude's vloop marketplace registration back at the ref it had before the session, when the session moved it (anthropics/claude-code#116220), and logs that it did.' (line wrapping free).
+- docs/guide/concepts.md has, right after 'By hand, `claude plugin marketplace add mvelosop/vloop@<tag>` fixes it.', the sentence: 'A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review.'
+- Every other text in docs/, README.md, internal/ and plugin/ that describes what the driver does after a session or how the registration moves (found by grepping for known_marketplaces, registration and --setting-sources) agrees with the restore; design notes and consumed briefs are history and are not changed.
+- The gate (.vloop/state/gates/T3, scenario docs, whitespace collapsed) passes, and the go check passes.
 
 <details><summary>verify command</summary>
 
@@ -87,18 +83,17 @@ pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
 
 </details>
 
-### T4 — Close: the whole worked example and every earlier gate at once
+### T4 — Close: the worked example's brief review lines and every earlier gate at once
 
 `done` · depends on: T1, T2, T3
 
-Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example line by line (doctor, brief review, run) and the guides' texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale docs/guide/commands.md, a comment that still describes the exact-path rule), not to add behaviour.
+Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example's vloop brief review lines one by one, the B6 test's refs closure and the texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale comment, generated help out of date), not to add behaviour.
 
 **Acceptance**
 
-- Every line of the brief's worked example holds: the doctor rows for ~/src, the root's own entry, ~/src with the root false, ~/sr, ~ with ~/src, and ~/SRC on macOS; brief review and run pass the trust preflight with ~/src and refuse with ~/sr (exit 1).
-- doctorTrusted's comment in internal/cli/doctor.go describes the ancestor rule; docs/guide/commands.md matches the generated help (regenerated if any help text changed).
-- Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added. The go check passes.
-- The gate (.vloop/state/gates/T4, scenarios doctor, preflight and docs) passes.
+- Every vloop brief review line of the brief's worked example holds: the restored line on stderr and the registration back at v0.15.0-rc.11; no marketplace line and no add when nothing moved or there is no file; the failed line with boom and the same exit code as a successful restore.
+- Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added; docs/guide/commands.md matches the generated help if any help text changed. The go check passes.
+- The gate (.vloop/state/gates/T4, scenarios restore, b6src and docs) passes.
 
 <details><summary>verify command</summary>
 

@@ -1,0 +1,493 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261211-1901-b57-restore-marketplace-registration.loop-brief",
+  "run_id": "B20261211-1901-b57-restore-marketplace-registration",
+  "status": "consumed",
+  "merged": null,
+  "tasks": {
+    "planned": 4,
+    "done": 4,
+    "blocked": 0,
+    "first_pass": 4,
+    "estimate": {
+      "min": 3,
+      "max": 4
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 289,
+      "test": 507,
+      "docs": 3,
+      "other": 0,
+      "deleted": {
+        "code": 130,
+        "test": 46,
+        "docs": 2,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 289,
+      "test": 507,
+      "docs": 3,
+      "other": 0,
+      "deleted": {
+        "code": 130,
+        "test": 46,
+        "docs": 2,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 1.754325259515571,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 2306352,
+    "work_ms": 2249305,
+    "review_ms": 57047,
+    "plan_ms": 274894,
+    "gates_ms": 13750,
+    "checks_ms": 1225155,
+    "gate_review_ms": 41788,
+    "verify_ms": 25178,
+    "wall_ms": 4221000
+  },
+  "rate": {
+    "code_per_min": 7.518366667360403,
+    "code_test_per_min": 20.70802722221066
+  },
+  "cost": {
+    "total_usd": 4.0283342,
+    "plan_usd": 1.7058311999999995,
+    "work_usd": 1.4448455,
+    "review_usd": 0.446342,
+    "gate_review_usd": 0.26635539999999996,
+    "per_1000_code_lines_usd": 13.938872664359861,
+    "verify_usd": 0.1649601
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 242,
+    "output": 77844,
+    "cache_read": 6831786,
+    "cache_creation": 428329,
+    "cache_hit_ratio": 0.9409710844797301
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ],
+    "verify": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ],
+    "verify": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null,
+    "verify": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 0,
+    "escaped": 0,
+    "total": 0,
+    "removal_efficiency": null
+  },
+  "escalations": {
+    "gate_disputes": {
+      "raised": 0,
+      "replaced": 0,
+      "upheld": 0,
+      "to_operator": 0
+    },
+    "operator_requests": {
+      "raised": 0,
+      "concurred": 0,
+      "rejected": 0
+    }
+  },
+  "interventions": {
+    "total": 1,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 1
+    }
+  },
+  "instructions": {
+    "plan": 5119,
+    "gate_review": 2698,
+    "work": 2805,
+    "review": 2734,
+    "verify": 2291,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 0,
+  "iterations": 4,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "feature",
+      "attempts": 1,
+      "churn": {
+        "code": 289,
+        "test": 496,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 130,
+          "test": 44,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 902808,
+      "cost_usd": 1.2626348,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.7162629757785468,
+      "per_1000_code_lines_usd": 4.368978546712803
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "test",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 11,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 2,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 37024,
+      "cost_usd": 0.21098329999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "docs",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 3,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 2,
+          "other": 0
+        }
+      },
+      "agent_ms": 681693,
+      "cost_usd": 0.23023100000000002,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "chore",
+      "attempts": 1,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 684827,
+      "cost_usd": 0.18733840000000002,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 274894,
+      "cost_usd": 1.7058311999999995,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 24,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 41788,
+      "cost_usd": 0.26635539999999996,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 879320,
+      "cost_usd": 1.0750343,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 43,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 23488,
+      "cost_usd": 0.1876005,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 6,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 5,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 28015,
+      "cost_usd": 0.12928099999999998,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 6,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 2,
+      "task": "T2",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 9009,
+      "cost_usd": 0.08170229999999999,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 3,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 7,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 668554,
+      "cost_usd": 0.1358983,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 9,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 8,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 3,
+      "task": "T3",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 13139,
+      "cost_usd": 0.0943327,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 4,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 9,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 4,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 673416,
+      "cost_usd": 0.10463190000000001,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 10,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 4,
+      "task": "T4",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 11411,
+      "cost_usd": 0.08270650000000002,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 4,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261211-1901-b57-restore-marketplace-registration/20261211-200944",
+      "seq": 11,
+      "schema": "session/v3",
+      "phase": "verify",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 25178,
+      "cost_usd": 0.1649601,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 7,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}

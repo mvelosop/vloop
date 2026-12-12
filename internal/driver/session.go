@@ -45,6 +45,8 @@ type Runner struct {
 	TempDir string           // masked to "$TMPDIR"; os.TempDir when empty
 	Env     []string         // base environment; os.Environ when nil
 
+	Notice io.Writer // where the marketplace restore's lines go when set, masked; else the run log
+
 	Timeout time.Duration // a session still running after this is killed with its group; none when zero
 
 	Transcript string    // when set, the session's stdout is also kept, as printed, in this file
@@ -408,6 +410,11 @@ func (r *Runner) Run(s Spec) (Result, error) {
 	if r.Judge != nil && ad.Name() == AgentCopilot {
 		hookPath = hookBinaryPath(r.HookBinary)
 		hookBefore = fileHash(hookPath)
+	}
+	if ad.Name() == AgentClaude {
+		if g := r.guardRegistration(); g != nil {
+			defer g.restore(cmd, s.Phase, r.say)
+		}
 	}
 	timedOut, runErr := state.RunGroup(cmd, r.Timeout)
 	ended := r.now().Round(0).UTC()

@@ -63,7 +63,27 @@ func TestMain(m *testing.M) {
 		os.Exit(1)
 	}
 	copilotAPI = startCopilotAPI()
+	// Isolate every test from the real ~/.claude/ and ~/.claude.json: HOME,
+	// USERPROFILE and CLAUDE_CONFIG_DIR name a temporary directory. The go
+	// tool's caches are pinned first, as they live under HOME.
+	for _, k := range []string{"GOCACHE", "GOMODCACHE", "GOPATH"} {
+		if out, err := exec.Command("go", "env", k).Output(); err == nil {
+			os.Setenv(k, strings.TrimSpace(string(out)))
+		}
+	}
+	home, err := os.MkdirTemp("", "vloop-e2e-home-")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "create temp home: %v\n", err)
+		os.Exit(1)
+	}
+	if resolved, err := filepath.EvalSymlinks(home); err == nil {
+		home = resolved
+	}
+	os.Setenv("HOME", home)
+	os.Setenv("USERPROFILE", home)
+	os.Setenv("CLAUDE_CONFIG_DIR", filepath.Join(home, ".claude"))
 	code := m.Run()
+	os.RemoveAll(home)
 	copilotAPI.Close()
 	os.RemoveAll(dir)
 	os.Exit(code)

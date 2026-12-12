@@ -1,5 +1,5 @@
-# T2 - the preflights: vloop brief review and vloop run pass the trust
-# preflight with a trust inherited from ~/src (no "✗ trust" line) and refuse
-# with ~/sr, printing the untrusted line and exiting 1.
+# T2 - R2: TestWorkedExampleB6RealData's refs closure, read from its source:
+# it leaves out refs/remotes/, still compares HEAD, the refs and the hooks, and
+# the comment above it says why.
 . (Join-Path $PSScriptRoot "harness.ps1")
-Invoke-B56Gate @("preflight")
+Invoke-B57Gate @("b6src")

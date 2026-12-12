@@ -50,7 +50,14 @@ echo "$*" >> "$dir/argv.log"
 } >> "$dir/invocations.log"
 case "$1" in
   --version) echo "2.0.0 (Claude Code)"; exit 0;;
-  plugin) echo '[{"id":"vloop@vloop","version":"@PLUGIN_VERSION@","enabled":true}]'; exit 0;;
+  plugin)
+    if [ "$2" = marketplace ] && [ "$3" = add ]; then
+      echo "$4" >> "$dir/marketplace-add.log"
+      mkdir -p "$CLAUDE_CONFIG_DIR/plugins"
+      printf '{"vloop":{"source":{"source":"github","repo":"mvelosop/vloop","ref":"%s"}}}\n' "${4#*@}" > "$CLAUDE_CONFIG_DIR/plugins/known_marketplaces.json"
+      exit 0
+    fi
+    echo '[{"id":"vloop@vloop","version":"@PLUGIN_VERSION@","enabled":true}]'; exit 0;;
 esac
 prompt=""; MODEL=""
 while [ $# -gt 0 ]; do
