@@ -1,0 +1,80 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief",
+  "verdict": "FIX",
+  "findings": [
+    {
+      "kind": "runnability",
+      "section": "Behaviour contract / R3; Constraints",
+      "summary": "R3 breaks TestPhaseFenceWrites, which the brief never names. The test checks the tool \"Write\" against Write(…) rules. Once those rules are removed, the plan fence denies Write on .vloop/state/state.json and .vloop/tmp/** (the test wants them allowed), and the work fence allows Write on .git/config and .vloop/state/** through its bare \"Write\" allow (the test wants them denied). Task 3 turns the check red unless it rewrites this test. The Constraints only let a test change where it pins behaviour the contract changes, so the review has nothing to judge the rewrite against.",
+      "evidence": "internal/cli/fence_test.go:98-150 (loop over tool in {\"Edit\",\"Write\"}, writeAllowed matches tool+\"(\"); fence/plan.json allow: Edit(.vloop/state/state.json), Write(.vloop/state/state.json), …; fence/work.json allow: [\"Edit\",\"Write\"], deny: Edit(.git/**), Write(.git/**), …",
+      "fix": "In R3, add: \"TestPhaseFenceWrites judges Write by the Edit(…) rules, as Claude Code does. Its expected table is unchanged.\" Then list it in Constraints as a test that changes with the contract."
+    },
+    {
+      "kind": "consistency",
+      "section": "Behaviour contract / G1, last bullet; Shape task 5",
+      "summary": "G1 tells the task to grep internal/ and tools/ for `Write(`, and task 5 is gated on that grep. Outside history, no text names the fences' Write(…) rules. In internal/ and tools/, `Write(` matches 59 lines of Go: method calls such as tmp.Write(…) and b.Write(…), a func named Write, and doctor_test's \"Write(.vloop/**)\" case, which asserts that a Write allow does not count. A gate that greps for `Write(` can never pass. One that excludes those lines has no rule from the brief for doing so.",
+      "evidence": "grep -rn 'Write(' internal tools | grep '\\.go:' | wc -l → 59; grep -rn 'Write(' plugin docs/guide docs/domain README.md tools (non-Go) → nothing; internal/cli/doctor_test.go:696",
+      "fix": "Drop `Write(` from G1's grep. R3's test already covers fence/, and no doc names the rules. Or narrow it to Markdown under docs/, plugin/ and README.md."
+    },
+    {
+      "kind": "consistency",
+      "section": "Behaviour contract / R2, second bullet; Binding references",
+      "summary": "R2 names two of the driver's gate runs: runGate and the base gate runs in acceptance. A third one exists. When a gate is disputed, the driver runs the proposed gate in a checkout and builds that environment itself, from it.Env, dropping only the two task ids. A task that fixes only the two named sites leaves VLOOP_PLAN_SHA256 in that run, and nothing in the brief would catch it.",
+      "evidence": "internal/driver/gatedispute.go:325-330 (env := append(dropEnv(envBase, \"VLOOP_ACTIVE_TASK\", \"VLOOP_GATE_TASK\"), …); state.GateCommand(co, …)); also runCheck at internal/driver/checks.go:54",
+      "fix": "Name the gate-dispute run in R2 and in Binding references (internal/driver/gatedispute.go). Also state whether checks (runCheck) also drop the hash. They are not gates, and saying so either way closes the question."
+    },
+    {
+      "kind": "runnability",
+      "section": "Header / Preflight; R3",
+      "summary": "The preflight proves only that work.json stops warning, and work.json has Write(…) rules on its deny list only. R3 also removes Write(…) entries from allow lists: plan.json loses 3 and the four review-type fences lose 1 each. The plan session writes state.json through one of those. No gate or test runs a real agent, so if an Edit(…) allow does not let the Write tool through, the run cannot see it, and the next plan session fails.",
+      "evidence": "fence/plan.json allow: Edit/Write(.vloop/state/state.json), Edit/Write(.vloop/state/gates/**), Edit/Write(.vloop/tmp/**); preflight line: \"claude -p with --settings fence/work.json prints 9 lines\"",
+      "fix": "Add a preflight measurement: claude -p --settings with a copy of plan.json minus its Write(…) entries, asked to Write .vloop/tmp/x. Record that it writes without a prompt and with no warning."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example, block 2",
+      "summary": "The refused-hash case says \"exit non-zero\". The rule for literal values asks the worked example to pin its error cases. The code exits 1 here: a ProblemError.",
+      "evidence": "internal/cli/task_gate.go:30-33 → jsonProblem → Problem; internal/cli/root.go:53-57 (every error exits 1 unless it is a usage error)",
+      "fix": "Write \"-> exit 1, …\"."
+    },
+    {
+      "kind": "decision",
+      "section": "Behaviour contract / R4.3",
+      "summary": "R4.3 adds `[--origin <brief|plan|work|env>] \\` to operate's general intervention template, with nothing saying it applies to one kind only. vloop refuses --origin with any kind but verification-finding (exit 2), so the template now invites a usage error on the other seven kinds. Lines 98 and 128 of the skill already show the right pairing.",
+      "evidence": "internal/cli/intervention.go:57-61 (\"--origin is only for --kind verification-finding\"); plugin/skills/operate/SKILL.md:144-151",
+      "fix": "Decide either way, since the text is pinned verbatim. One option is to add a few words after the template: \"--origin only with --kind verification-finding\". That costs about 6 words against the 25 left under the 2,150 ceiling. If the bare line is kept on purpose, list it under \"Decided here\"."
+    },
+    {
+      "kind": "rule",
+      "section": "Executive summary; Header",
+      "summary": "CLAUDE.md requires every brief to carry real numbers from .vloop/state/runs/ and vloop metrics. The brief's only run figure, \"about 50 minutes and $2\" for #192, has no source. Nothing in this repository's runs records an env-shebang shape refusal: the one hit is a base gate log, not a shape rejection.",
+      "evidence": "CLAUDE.md, \"Writing and operating briefs here\"; grep -rl 'calls env' .vloop/state/runs → only B40's gates/base-T3.log",
+      "fix": "Say where the figure comes from: the run and repository #192 reports, or the issue itself. Or replace it with a number from this repository's records."
+    },
+    {
+      "kind": "fact",
+      "section": "Behaviour contract / R5.4",
+      "summary": "R5.4 says the heading and goal label come from \"the brief's language (B-3)\". B-3 says the repository's language heading set, and Check receives that set from config. A planner could read this as detecting each brief's language.",
+      "evidence": "docs/domain/domain-model.md B-3; internal/cli/brief.go:107 (brief.Check(root, …, set)); internal/brief/headings.go SetFor",
+      "fix": "Write \"of the repository's language (B-3)\"."
+    }
+  ],
+  "decisions": [
+    "R2 strips only VLOOP_PLAN_SHA256 and keeps the other VLOOP_* variables. Sound: config overrides and the task ids are things gates rely on.",
+    "R1 skips comments and exempts no file. A data copy under a gate folder that calls bash stays refused. Sound for a last-fixes brief.",
+    "R1 follows pwsh's comment syntax only. Shape checks run only for mixed platforms, where C-5 requires pwsh. Sound.",
+    "R3 removes the Write(…) entries from the allow lists as well, not only from the deny lists that produce the warnings. Fine if the allow side is measured (finding 4).",
+    "R3 keeps the work fence's bare \"Write\" allow. That is implicit: it does not start with \"Write(\".",
+    "R5 deletes the skill's template copies and the test that keeps them in step. Single source; agreed.",
+    "R5's missing summary or goal line is a warning, not a problem. Agreed: the summary is for the operator.",
+    "The summary warnings come first among the section checks, right after the journal check.",
+    "Eval briefs under plugin/evals/ stay unchanged. The create-brief-drafts-checked grader wants 'ok, 0 warning(s)' from a brief the agent writes, which now starts from the new template, so it is unaffected.",
+    "R4.3's --origin line is shown bare in the general template (finding 6).",
+    "No skill ceiling changes: operate at 2,125 of 2,150 words, create-brief at 1,719 of 1,750.",
+    "Task 5 (texts) is marked blocked after two wording rejections and finished by hand."
+  ],
+  "checked": "facts: gateshape.go tokenizer (the shebang yields env through filepath.Base), the two shape-check callers, task_gate.go hash check and RunGateWithin with env nil, runGate/acceptance/gatedispute/checks environment handling, PlanDigest with no gate files, the six fences (every Write( has an Edit( twin, on both allow and deny), the Copilot judge reads only Bash( denials, the template diff (only the summary section), SKILL.md lines 17-21 and 110, operate's step 4 templates, intervention flags (--recommended/--decided-option are ints), brief.Check order and HeadingSet, the domain doc targets for G1, roadmap row 66; consistency: block 1 messages against GateShapeProblems and FormatPlatforms, block 2 against checkPlanHash's message, blocks 4-5 against R5; rules: CLAUDE.md, B-3/B-4/C-4/C-5/P-8; runnability: task order against the go [[check]], test fixtures expecting 0 warnings (en/pass, es pass/single-task-count/exit-sale-con, refs, check_test scratch, frontmatter lean, cli brief_test), cmd/vloop e2e brief-check uses (prefix-based, unaffected). vloop brief check on a ready copy: ok, 0 warnings.",
+  "header": "Reviewed 2026-12-13: FIX, 8 findings"
+}
+
