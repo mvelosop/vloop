@@ -2,13 +2,13 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **0/7 done** · iteration 0
+**Status:** running · **1/7 done** · iteration 1
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T12:55:33Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:05:45Z
 
 ## Progress
 
-- [ ] **T1** — Make the gate shape check skip pwsh comments
+- [x] **T1** — Make the gate shape check skip pwsh comments
 - [ ] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
 - [ ] **T3** — Remove the Write(...) rules from the six fences
 - [ ] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
@@ -20,7 +20,7 @@
 
 ### T1 — Make the gate shape check skip pwsh comments
 
-`pending` · depends on: none
+`done` · depends on: none
 
 On a team with macOS and Windows, a gate script starting `#!/usr/bin/env pwsh` gets the whole plan refused, because the shape check reads the shebang as a call to `env` (#192); a comment mentioning `(bash x.sh)` is refused the same way. This task makes `FirstPlatformSpecificCommand` skip what pwsh treats as a comment before looking for commands, for the verify command and every `.ps1` in a gate folder alike, while every real call is still refused. Only pwsh comment syntax matters: the check runs only for pwsh plans (C-5).
 

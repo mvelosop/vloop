@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T1",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`FirstPlatformSpecificCommand` skips, before looking for commands: a first line starting `#!`; a `#` that starts a token (at the start of a line, or after whitespace or one of `;` `|` `&` `{` `(`), to the end of its line; and `<#` \u2026 `#>` block comments, across lines. A `#` inside a quoted string or inside a word (`a#b`) is not a comment.",
+      "met": true,
+      "evidence": "internal/driver/gateshape.go commentEnd (lines 52-79) skips `#` at i==0 (shebang, also after a BOM), `#` after whitespace or ; | & { ( to end of line, and closed <# #> blocks across lines; FirstPlatformSpecificCommand calls it before reading a word (lines 88-93), never inside the word or quote loop, so quoted and in-word `#` are kept; gateshape_comment_test.go TestFirstPlatformSpecificCommandComments covers these"
+    },
+    {
+      "criterion": "Worked-example block 1, in a scratch repository with `platforms = [\"macos\", \"windows\"]` and `shell = \"pwsh\"`: `vloop task validate` exits 0 with no \"gate shape rejected\" for the shebang, the `# runs a step (bash x.sh)` line comment, the `<#` \u2026 `#>` block, and `Write-Output 'a # (bash x.sh)'`; it exits 1 with the line `gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain` for `# a note` then `& bash x.sh`, and for `Write-Output a#b (bash x.sh)`.",
+      "met": true,
+      "evidence": "gate T1 log: 'ok   b1'; gateshape_comment_test.go TestGateShapeProblemsSkipComments asserts the four accepted rows give no problem and the two refused rows give exactly the pinned line; go check exit 0"
+    },
+    {
+      "criterion": "Violation the review must rule against: a comment rule that lets a real call through. `& bash x.sh` on the line after a comment, `bash x.sh` on the line after an end-of-line comment or after a closed `#>`, and `(bash x.sh)` after `a#b` are still refused.",
+      "met": true,
+      "evidence": "line comments stop at CR/LF (gateshape.go:75), block comments end after #> (67-68), `a#b` and `a<#` return early (56-58); test rows for a call after a comment line, after an end-of-line comment, after a closed #> and after a#b all expect 'bash'"
+    },
+    {
+      "criterion": "What the check finds outside comments is unchanged: `PlatformSpecificCommands`, the problem messages and the two callers in `GateShapeProblems` do not change, and the existing tests of the tokenizer keep passing without their expectations weakened. No data-file exemption and no keeping of a rejected plan are added (out of scope).",
+      "met": true,
+      "evidence": "the diff leaves PlatformSpecificCommands, GateShapeProblems and its messages untouched; no existing test file is modified (the only test change is a new file) and the go check passes; no data-file exemption or plan keeping added"
+    },
+    {
+      "criterion": "The task leaves committed tests in `internal/driver` covering every row of block 1, the refused rows included, which the `go` check runs; a change that leaves no such test fails.",
+      "met": true,
+      "evidence": "new file internal/driver/gateshape_comment_test.go holds all six rows of block 1, refused rows included; internal/driver passes in go.log"
+    }
+  ],
+  "findings": [],
+  "notes": "Known limit of the partial parse, not blocking: the tokenizer does not track $(...) nested in a double-quoted string, so in `\"$($a -join \" # \")\"; bash x.sh` the ` #` is read as a comment and a call later on the same line is missed. `vloop doctor` (internal/cli/doctor.go:352) also uses this function on check run lines, so pwsh comment rules now apply there too."
+}

@@ -15,3 +15,12 @@ reviewing the gates using sonnet (round 1)
 marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the gate-review session moved it to mvelosop/vloop@stable
    gate review · 1m49s · $0.52 · run $3.88 / $40.00
 committing the plan
+── iteration 1 (1 this run) · T1 · 0/7 done ──
+   Make the gate shape check skip pwsh comments
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T1 · 3m30s · $0.38 · run $4.26 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T1 · 0m58s · $0.28 · run $4.53 / $40.00
+   review: PASS
+   T1 done
