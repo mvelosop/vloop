@@ -1,0 +1,14 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {"criterion": "Worked-example block 3: in each of the six `fence/*.json`, no list entry starts with `Write(`, and each file's lists equal its base version's minus its `Write(` entries, in the same order. Nothing else in the files changes (the bare `\"Write\"` allow entry stays).", "met": true, "evidence": "A jq comparison of all six files with HEAD minus its Write( strings gives equal, order included; no Write( is left in any of them; the diff shows only removed lines and the trailing commas that removal requires; \"Write\" is still at fence/work.json:9."},
+    {"criterion": "Violation the review must rule against: a fence that changes anything but losing its `Write(…)` entries, such as a converted, reordered or removed `Edit(…)` or `Bash(…)` rule.", "met": true, "evidence": "No such violation: git diff HEAD -- fence removes no Edit, Bash, Read or other rule, and converts and reorders none."},
+    {"criterion": "A committed test fails when any list in any `fence/*.json` holds an entry starting `Write(`; the `go` check runs it.", "met": true, "evidence": "TestFenceHasNoWriteRules in internal/cli/fence_test.go reads every embedded fence file and every list under permissions, the only place the fences hold lists; checks/go.log shows internal/cli ran uncached and passed."},
+    {"criterion": "`TestPhaseFenceWrites`' matcher (`writeAllowed`) treats an `Edit(path)` rule as applying to both the Edit and the Write tool, as Claude Code applies it; a bare tool rule (`Edit`, `Write`) still matches its own tool only. Its table of paths and what each fence allows does not change, and it passes.", "met": true, "evidence": "writeAllowed now cuts the prefix \"Edit(\" whatever the tool is, and still compares a bare rule with r == tool; the diff does not touch the table; internal/cli passes in checks/go.log."},
+    {"criterion": "No Go code outside tests changes; the Copilot fence's judge (which decides writes by path) is untouched.", "met": true, "evidence": "The only Go file in the diff is internal/cli/fence_test.go; internal/fence is not changed."}
+  ],
+  "findings": [],
+  "notes": "The work session reports that five TestTaskGate* tests fail inside a session because VLOOP_PLAN_SHA256 is inherited from the driver running the installed release; the driver's go check passed. This is not part of T3."
+}

@@ -5,9 +5,9 @@
   "base": "872d80d0a852a515a46cc52f67d9d7a50dc70c49",
   "branch": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
   "status": "running",
-  "iteration": 2,
+  "iteration": 3,
   "created": "2026-12-13T13:20:00Z",
-  "updated": "2026-12-13T13:23:20Z",
+  "updated": "2026-12-13T13:45:48Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -123,7 +123,7 @@
         "No Go code outside tests changes; the Copilot fence's judge (which decides writes by path) is untouched."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T3/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

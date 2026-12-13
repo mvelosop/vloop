@@ -2,15 +2,15 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **2/7 done** · iteration 2
+**Status:** running · **3/7 done** · iteration 3
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:23:20Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:45:48Z
 
 ## Progress
 
 - [x] **T1** — Make the gate shape check skip pwsh comments
 - [x] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
-- [ ] **T3** — Remove the Write(...) rules from the six fences
+- [x] **T3** — Remove the Write(...) rules from the six fences
 - [ ] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 - [ ] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
 - [ ] **T6** — Say it in the domain pages and the guide, and drop the stale names
@@ -64,7 +64,7 @@ pwsh -NoProfile -File .vloop/state/gates/T2/check.ps1
 
 ### T3 — Remove the Write(...) rules from the six fences
 
-`pending` · depends on: none
+`done` · depends on: none
 
 Every Claude session vloop starts prints one warning per `Write(…)` rule in its fence, 9 in a work session (#134), because Claude Code does not match file-permission rules by Write. Each `Write(…)` rule already has an `Edit(…)` twin, which Claude Code applies to every file-editing tool, Write included (proven in the brief's preflight), so this task removes them and changes nothing else. The fence test that models Claude Code's matching changes to match.
 

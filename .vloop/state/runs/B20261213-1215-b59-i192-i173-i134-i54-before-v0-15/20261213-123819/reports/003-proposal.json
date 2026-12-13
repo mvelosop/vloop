@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T3",
+  "outcome": "done",
+  "summary": "The six fences no longer hold any Write(...) rule, the fence test's matcher applies an Edit(path) rule to both Edit and Write, and a new test fails if a Write( entry returns.",
+  "files": ["fence/gate-review.json", "fence/plan.json", "fence/review-brief.json", "fence/review.json", "fence/verify.json", "fence/work.json", "internal/cli/fence_test.go"],
+  "verified": "vloop task gate T3 exited 0 and printed 'ok   b3' and 'gate T3: pass'.",
+  "notes": "Besides the removed Write( lines, the only fence diff is a trailing comma dropped in gate-review, plan, review and verify, where a Write( entry ended a list. go test ./... passed for every package except internal/cli, whose five TestTaskGate* tests fail when the session's VLOOP_PLAN_SHA256 is inherited; env -u VLOOP_PLAN_SHA256 go test ./internal/cli passes."
+}
