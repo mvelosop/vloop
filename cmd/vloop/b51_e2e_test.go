@@ -373,7 +373,7 @@ func b51WantSection(t *testing.T, md, version string) {
 	if !strings.HasPrefix(last, "In an interactive session you are the operator's hands") {
 		t.Errorf("the paragraph before the merge rule is %q", last)
 	}
-	if !strings.HasPrefix(after, "Written by vloop "+version+".\n") {
+	if !strings.HasPrefix(after, "Written by vloop "+version+". `vloop upgrade` rewrites this section, from its vloop:begin comment to its vloop:end comment, so edits here are lost; put your own rules outside it.\n") {
 		t.Errorf("after the merge rule: %q", after)
 	}
 }

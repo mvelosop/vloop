@@ -51,3 +51,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T4 · 0m31s · $0.25 · run $6.24 / $40.00
    review: PASS
    T4 done
+── iteration 5 (5 this run) · T5 · 4/7 done ──
+   Make CLAUDE.md's vloop section say vloop upgrade rewrites it
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T5 · 5m47s · $0.19 · run $6.43 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T5 · 0m20s · $0.15 · run $6.58 / $40.00
+   review: PASS
+   T5 done

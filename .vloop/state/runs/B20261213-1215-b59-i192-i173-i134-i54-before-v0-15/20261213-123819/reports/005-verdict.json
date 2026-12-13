@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T5",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`Section(version)`'s last line before `<!-- vloop:end -->` reads, verbatim: \"Written by vloop <version>. `vloop upgrade` rewrites this section, from its vloop:begin comment to its vloop:end comment, so edits here are lost; put your own rules outside it.\" with `<version>` the version. Nothing else in the section changes.",
+      "met": true,
+      "evidence": "internal/install/section.go:36 writes the required sentence verbatim (same as brief R6 and worked-example block 6), directly before End, with `version` interpolated; the diff of section.go changes only that line"
+    },
+    {
+      "criterion": "Worked-example block 6: `vloop init` in a scratch repository whose `CLAUDE.md` holds `# Mine\\n\\nKeep this.\\n` leaves that text first, byte for byte, then the section with the new last line.",
+      "met": true,
+      "evidence": "cmd/vloop/b59_section_e2e_test.go writes '# Mine\\n\\nKeep this.\\n', runs init, and asserts the file starts with that text followed by the begin marker and ends with the new last line and end marker; checks/go.log shows cmd/vloop ran uncached and passed"
+    },
+    {
+      "criterion": "Violation the review must rule against: a section that changes anything but its last line, or a `CLAUDE.md` whose text outside the markers changes; `MergeClaudeMD` is not modified.",
+      "met": true,
+      "evidence": "git diff HEAD: section.go has one changed line, inside Section; MergeClaudeMD is untouched and CLAUDE.md is not in the diff"
+    },
+    {
+      "criterion": "Tests that pin the old line (at least `b51WantSection` in `cmd/vloop/b51_e2e_test.go`; grep the tests for `Written by vloop`, `internal/cli/init_test.go` and `cmd/vloop/b5_e2e_test.go` among them) change to the new line, and only that. `.vloop/README.md`'s own line (`internal/cli/vloop_readme.go`) is not this section and does not change.",
+      "met": true,
+      "evidence": "cmd/vloop/b51_e2e_test.go:376 changes b51WantSection's expected line and nothing else; grep: cmd/vloop/b5_e2e_test.go:326 is a Contains on 'Written by vloop 0.2.0.', which does not pin the old line's end and still holds; internal/cli/init_test.go:265 pins the .vloop/README.md line, unchanged, as is internal/cli/vloop_readme.go"
+    },
+    {
+      "criterion": "This repository's `CLAUDE.md` is not edited.",
+      "met": true,
+      "evidence": "git status and git diff HEAD list no change to CLAUDE.md"
+    },
+    {
+      "criterion": "The task leaves a committed end-to-end test in `cmd/vloop`, run by the `go` check, showing that `vloop init` writes the new last line and keeps the text outside the markers (the verify session cannot run `vloop init`, so this test is its evidence). A change that leaves no such test fails.",
+      "met": true,
+      "evidence": "new cmd/vloop/b59_section_e2e_test.go (TestB59SectionLastLine) runs vloop init through the b5 harness and checks both the last line and the preserved text; it is in the package the go check runs"
+    }
+  ],
+  "findings": [],
+  "notes": "none"
+}

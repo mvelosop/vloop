@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **4/7 done** · iteration 4
+**Status:** running · **5/7 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:02:41Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:14:40Z
 
 ## Progress
 
@@ -12,7 +12,7 @@
 - [x] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
 - [x] **T3** — Remove the Write(...) rules from the six fences
 - [x] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
-- [ ] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
+- [x] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
 - [ ] **T6** — Say it in the domain pages and the guide, and drop the stale names
 - [ ] **T7** — Close: the whole worked example and every pinned text at once
 
@@ -112,7 +112,7 @@ pwsh -NoProfile -File .vloop/state/gates/T4/check.ps1
 
 ### T5 — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
 
-`pending` · depends on: none
+`done` · depends on: none
 
 The section vloop writes into `CLAUDE.md` ends with "Written by vloop &lt;version&gt;." only, and its markers are HTML comments a rendered view hides, so nothing tells a reader that `vloop upgrade` replaces the section and an edit inside it is lost. This task changes the section's last line to say so, and nothing else: the merge keeps every byte outside the markers as today. This repository's own `CLAUDE.md` picks the line up at the next `vloop upgrade`, not in this run.
 

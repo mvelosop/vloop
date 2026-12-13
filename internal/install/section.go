@@ -33,7 +33,7 @@ In an interactive session you are the operator's hands: follow the operator's pl
 
 When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.
 
-Written by vloop ` + version + `.
+Written by vloop ` + version + `. ` + "`vloop upgrade`" + ` rewrites this section, from its vloop:begin comment to its vloop:end comment, so edits here are lost; put your own rules outside it.
 ` + End + "\n"
 }
 
