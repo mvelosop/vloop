@@ -263,6 +263,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | no-options | [I20261211-003844-the-verbatim-plan-skill-sentences-the-br](I20261211-003844-the-verbatim-plan-skill-sentences-the-br.md) |
 | verify | verification-finding | partly | no-options | [I20261211-020414-on-macos-a-trust-key-whose-home-part-dif](I20261211-020414-on-macos-a-trust-key-whose-home-part-dif.md) |
 | verify | verification-finding | partly | no-options | [I20261212-211908-the-brief-forbade-any-go-change-but-the](I20261212-211908-the-brief-forbade-any-go-change-but-the.md) |
+| verify | verification-finding | partly | no-options | [I20261213-162427-brief-check-counts-any-heading-containin](I20261213-162427-brief-check-counts-any-heading-containin.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |
