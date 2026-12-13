@@ -6,7 +6,11 @@ package brief
 // against the whole brief. vloop's own messages are never translated.
 type HeadingSet struct {
 	// Sections is the full heading table, in the order a brief writes them.
-	Sections          []string
+	Sections []string
+	// Summary is the executive summary's heading; Goal is the label that
+	// starts its goal line.
+	Summary           string
+	Goal              string
 	BindingRefs       string
 	BehaviourContract string
 	WorkedExample     string
@@ -19,9 +23,11 @@ type HeadingSet struct {
 // English is the heading set for language "en".
 var English = &HeadingSet{
 	Sections: []string{
-		"What it is", "Why this shape, and what was rejected", "Binding references",
+		"Executive summary", "What it is", "Why this shape, and what was rejected", "Binding references",
 		"Behaviour contract", "Worked example", "Out of scope", "Constraints", "Shape",
 	},
+	Summary:           "Executive summary",
+	Goal:              "**The goal:**",
 	BindingRefs:       "Binding references",
 	BehaviourContract: "Behaviour contract",
 	WorkedExample:     "Worked example",
@@ -34,9 +40,11 @@ var English = &HeadingSet{
 // Spanish is the heading set for language "es".
 var Spanish = &HeadingSet{
 	Sections: []string{
-		"Qué es", "Por qué esta forma, y qué se descartó", "Referencias vinculantes",
+		"Resumen ejecutivo", "Qué es", "Por qué esta forma, y qué se descartó", "Referencias vinculantes",
 		"Contrato de comportamiento", "Ejemplo trabajado", "Fuera de alcance", "Restricciones", "Forma",
 	},
+	Summary:           "Resumen ejecutivo",
+	Goal:              "**El objetivo:**",
 	BindingRefs:       "Referencias vinculantes",
 	BehaviourContract: "Contrato de comportamiento",
 	WorkedExample:     "Ejemplo trabajado",

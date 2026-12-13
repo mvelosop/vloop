@@ -14,11 +14,9 @@ This is interactive by nature. You survey and propose; the operator decides. You
 do not write the brief until the requirements are clear, and you do not ask the
 operator what you can find out yourself in the documentation or the code.
 
-The two files next to this one are part of the skill:
-
-- `guidelines.md`: what makes a brief good. Read it before you write.
-- `templates/brief-<language>.md`: the shape, the template `vloop brief new`
-  writes plus the executive summary.
+The file next to this one, `guidelines.md`, is part of the skill: what makes a
+brief good. Read it before you write. The brief's shape is the template
+`vloop brief new` writes.
 
 ## 0. What the operator hands you
 
@@ -107,8 +105,8 @@ sessions could read two ways is a decision you have not made.
 1. `vloop brief new <slug>` creates `docs/briefs/B<YYYYMMDD-HHMM>-<slug>.loop-brief.md`
    with the right name, frontmatter and language. Write the slug in the
    repository's convention (look at the existing briefs).
-2. Fill it following `templates/brief-<language>.md` and `guidelines.md`. Fill
-   the frontmatter: `description`, `seeds`, `depends-on`.
+2. Fill it following the template it wrote and `guidelines.md`. Fill the
+   frontmatter: `description`, `seeds`, `depends-on`.
 3. **The executive summary goes first**, after the header bullets: the problem,
    **the goal**, one bullet per item, what does not change. It restates the
    contract and never adds to it.

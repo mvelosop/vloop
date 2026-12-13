@@ -1,17 +1,17 @@
-ok  	github.com/mvelosop/vloop	0.264s
-ok  	github.com/mvelosop/vloop/cmd/gendocs	(cached)
-ok  	github.com/mvelosop/vloop/cmd/vloop	288.799s
-ok  	github.com/mvelosop/vloop/internal/brief	(cached)
-ok  	github.com/mvelosop/vloop/internal/budget	(cached)
+ok  	github.com/mvelosop/vloop	0.273s
+ok  	github.com/mvelosop/vloop/cmd/gendocs	1.097s
+ok  	github.com/mvelosop/vloop/cmd/vloop	284.958s
+ok  	github.com/mvelosop/vloop/internal/brief	0.222s
+ok  	github.com/mvelosop/vloop/internal/budget	0.252s
 ok  	github.com/mvelosop/vloop/internal/classify	(cached)
-ok  	github.com/mvelosop/vloop/internal/cli	323.011s
+ok  	github.com/mvelosop/vloop/internal/cli	322.128s
 ok  	github.com/mvelosop/vloop/internal/closing	(cached)
 ok  	github.com/mvelosop/vloop/internal/config	(cached)
 ?   	github.com/mvelosop/vloop/internal/copilot	[no test files]
 ok  	github.com/mvelosop/vloop/internal/defect	(cached)
 ok  	github.com/mvelosop/vloop/internal/detect	(cached)
-ok  	github.com/mvelosop/vloop/internal/driver	23.361s
-ok  	github.com/mvelosop/vloop/internal/fence	0.495s
+ok  	github.com/mvelosop/vloop/internal/driver	22.985s
+ok  	github.com/mvelosop/vloop/internal/fence	0.429s
 ok  	github.com/mvelosop/vloop/internal/frontmatter	(cached)
 ok  	github.com/mvelosop/vloop/internal/gitcfg	(cached)
 ok  	github.com/mvelosop/vloop/internal/gitrun	(cached)
@@ -22,7 +22,7 @@ ok  	github.com/mvelosop/vloop/internal/metrics	(cached)
 ok  	github.com/mvelosop/vloop/internal/runs	(cached)
 ok  	github.com/mvelosop/vloop/internal/schema	(cached)
 ok  	github.com/mvelosop/vloop/internal/state	(cached)
-ok  	github.com/mvelosop/vloop/tools/agent-eval	5.555s
+ok  	github.com/mvelosop/vloop/tools/agent-eval	4.967s
 ?   	github.com/mvelosop/vloop/tools/check	[no test files]
 ok  	github.com/mvelosop/vloop/tools/copilot-acceptance/kit	(cached)
 ok  	github.com/mvelosop/vloop/tools/release	(cached)

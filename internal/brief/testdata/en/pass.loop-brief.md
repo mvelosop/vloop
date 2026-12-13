@@ -9,6 +9,12 @@ depends-on: []
 ---
 # Brief pass
 
+## Executive summary
+
+Today a is missing.
+
+**The goal:** a exists.
+
 ## What it is
 
 A thing.

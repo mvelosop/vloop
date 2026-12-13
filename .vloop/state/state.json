@@ -5,9 +5,9 @@
   "base": "872d80d0a852a515a46cc52f67d9d7a50dc70c49",
   "branch": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
   "status": "running",
-  "iteration": 3,
+  "iteration": 4,
   "created": "2026-12-13T13:20:00Z",
-  "updated": "2026-12-13T13:45:48Z",
+  "updated": "2026-12-13T14:02:41Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -176,7 +176,7 @@
         "The task leaves committed tests run by the `go` check: unit tests of the summary rule (missing section, missing goal line, goal line only outside the section, both present; `en` and `es`), and an end-to-end test in `cmd/vloop` that `vloop brief new` writes a brief with the summary heading and goal line (the verify session cannot run `vloop brief new`, so this test is its evidence). A change that leaves no such test fails."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T4/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-const briefText = "---\nname: B20260101-0900-a.loop-brief\nstatus: %s\n---\n# a\n\n## Binding references\n\n- `docs/x.md` — the error contract\n\n## Worked example\n\n```\n$ a\n```\n\n## Out of scope\n\n- one\n- two\n\n## Constraints\n\n- Go.\n\n6 to 9 tasks. Exits 1.\n"
+const briefText = "---\nname: B20260101-0900-a.loop-brief\nstatus: %s\n---\n# a\n\n## Executive summary\n\n**The goal:** a exists.\n\n## Binding references\n\n- `docs/x.md` — the error contract\n\n## Worked example\n\n```\n$ a\n```\n\n## Out of scope\n\n- one\n- two\n\n## Constraints\n\n- Go.\n\n6 to 9 tasks. Exits 1.\n"
 
 func writeBrief(t *testing.T, root, status string) string {
 	t.Helper()

@@ -9,6 +9,12 @@ depends-on: []
 ---
 # Brief pass
 
+## Resumen ejecutivo
+
+Hoy falta a.
+
+**El objetivo:** a existe.
+
 ## Qué es
 
 Una cosa.

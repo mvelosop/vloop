@@ -114,7 +114,7 @@ func TestPassesForEachRule(t *testing.T) {
 	root, path, text := scratch(t)
 	res := run(root, path, text)
 	for _, want := range []string{
-		"has a worked example", "has a fenced block", "out of scope: 2 item(s)", "has constraints",
+		"has an executive summary with its goal", "has a worked example", "has a fenced block", "out of scope: 2 item(s)", "has constraints",
 		"states an expected task count", "pins exit or status codes", "no absolute paths",
 		"referenced docs resolve", "no references a memoryless",
 	} {

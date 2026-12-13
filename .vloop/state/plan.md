@@ -2,16 +2,16 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **3/7 done** · iteration 3
+**Status:** running · **4/7 done** · iteration 4
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:45:48Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:02:41Z
 
 ## Progress
 
 - [x] **T1** — Make the gate shape check skip pwsh comments
 - [x] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
 - [x] **T3** — Remove the Write(...) rules from the six fences
-- [ ] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
+- [x] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 - [ ] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
 - [ ] **T6** — Say it in the domain pages and the guide, and drop the stale names
 - [ ] **T7** — Close: the whole worked example and every pinned text at once
@@ -86,7 +86,7 @@ pwsh -NoProfile -File .vloop/state/gates/T3/check.ps1
 
 ### T4 — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 
-`pending` · depends on: none
+`done` · depends on: none
 
 `vloop brief new` writes no executive summary, while the create-brief skill keeps its own copies of the templates to add one, held in step by a test, and nothing warns when a brief lacks the summary (#54). This task moves the summary into vloop's two templates, deletes the skill's copies and their test, points the skill at what `vloop brief new` writes, and adds two warnings and a pass line to `brief check`. It also fixes operate's decision template, which invites the option's text where the flags take its number (#99), and says when `--origin` goes. Warnings, not problems: a brief without a summary can still be planned.
 

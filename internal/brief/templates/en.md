@@ -33,6 +33,20 @@ depends-on: []
 
 ---
 
+## Executive summary
+
+<One or two sentences on the problem: what happens today, with the evidence.>
+
+**The goal:** <in plain words, what changes for the user when the run is done.>
+
+- **<id> — <what it achieves>.** <One or two sentences on why it matters.>
+- **<id> — <what it achieves>.** <Why it matters.>
+
+<One line on what does not change.>
+
+<The summary restates the contract in short and never adds to it: a requirement
+that is only here does not exist for the planner. Graspable in a minute.>
+
 ## What it is
 
 <Two or three sentences. What exists at the end that does not exist now, and
