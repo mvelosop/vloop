@@ -326,7 +326,7 @@ func (it *Iterator) runOnBase(task *state.Task, verify string, folder map[string
 	if envBase == nil {
 		envBase = os.Environ()
 	}
-	env := append(dropEnv(envBase, "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK"), "VLOOP_ACTIVE_TASK="+id, "VLOOP_GATE_TASK="+id)
+	env := append(dropEnv(envBase, "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK", PlanHashEnv), "VLOOP_ACTIVE_TASK="+id, "VLOOP_GATE_TASK="+id)
 	cmd, err := state.GateCommand(co, it.plan.Shell, verify, env)
 	if err != nil {
 		return 0, nil, halt(ExitPreflight, "%v", err)

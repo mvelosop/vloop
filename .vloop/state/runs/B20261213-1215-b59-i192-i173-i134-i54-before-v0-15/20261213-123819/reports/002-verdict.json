@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`vloop task gate <id>` checks `VLOOP_PLAN_SHA256` exactly as before, then runs the gate with `VLOOP_PLAN_SHA256` absent from the gate's environment. Worked-example block 2: with the right hash, a verify of `if ($env:VLOOP_PLAN_SHA256) { 'leaked'; exit 3 }; 'clean'` prints the stdout line `clean` and no line `leaked`, exit 0; with 64 zeros, exit 1 with \"the plan was changed during this session\" and the gate does not run.",
+      "met": true,
+      "evidence": "internal/cli/task_gate.go is untouched, so the check is as before; RunGateWithin (internal/state/gate.go) now passes os.Environ() without VLOOP_PLAN_SHA256. The gate log shows block 2 (ok b2), and TestTaskGateRunsWithoutThePlanHash covers both the right hash and 64 zeros."
+    },
+    {
+      "criterion": "Every gate the driver runs has `VLOOP_PLAN_SHA256` absent, even when the driver's own environment (`it.Env` or the process's) holds it: `runGate` in internal/driver/iterate.go, the base gate runs in internal/driver/acceptance.go, the proposed gate's run in internal/driver/gatedispute.go, and any other place the task finds that builds a gate's environment.",
+      "met": true,
+      "evidence": "PlanHashEnv is added to dropEnv in runGate (iterate.go), baseGates (acceptance.go) and runOnBase (gatedispute.go). A grep for GateCommand/RunGateWithin finds no other gate runner: checks.go runs checks and tools/release runs release scripts, not gates."
+    },
+    {
+      "criterion": "Violation the review must rule against: a gate environment that loses anything but `VLOOP_PLAN_SHA256`. `VLOOP_ACTIVE_TASK` and `VLOOP_GATE_TASK` are still set as today, and every other variable, other `VLOOP_*` ones included, still reaches the gate. Stripping all `VLOOP_*` variables fails this.",
+      "met": true,
+      "evidence": "Only the exact name is removed (withoutPlanHash matches 'VLOOP_PLAN_SHA256=', dropEnv matches NAME=). The two ids are still appended. gateenv_test.go asserts VLOOP_KEPT and VLOOP_PLAN_SHA256_X reach the gate."
+    },
+    {
+      "criterion": "The hash check itself is unchanged: same comparison, same message, same `.vloop/tmp/gate-refused` note, same exit code.",
+      "met": true,
+      "evidence": "The diff does not touch internal/cli/task_gate.go, which holds the comparison, message, gate-refused note and exit code."
+    },
+    {
+      "criterion": "The task leaves committed tests, run by the `go` check: one for `vloop task gate` (the gate does not see the hash; a wrong hash still refuses), and ones for the driver's gate runs with the hash in the driver's environment (with stub agents, as the driver's existing tests do), showing each gate does not see it and still sees `VLOOP_ACTIVE_TASK` and `VLOOP_GATE_TASK`. A change that leaves no such test fails. No gate or test drives a real agent.",
+      "met": true,
+      "evidence": "internal/cli/task_gate_test.go and internal/driver/gateenv_test.go cover task gate and all three driver gate runs, with the hash from Iterator.Env and the process, and run no agent. The go check passed (checks/go.log: cli and driver ok)."
+    }
+  ],
+  "findings": [],
+  "notes": "The new driver test skips on Windows, so the three driver gate runs have no committed coverage there."
+}

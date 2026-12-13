@@ -1267,7 +1267,8 @@ func (it *Iterator) sessionTimeout() time.Duration {
 }
 
 // runGate runs one task's verify in the plan's shell from the repo root, with
-// the two ids in its environment and nowhere else. Its masked output is the
+// the two ids in its environment and nowhere else, and without the plan's hash.
+// Its masked output is the
 // task's gate log, and a failing one is also kept for this iteration.
 func (it *Iterator) runGate(iter int, active, id string) (*gateResult, error) {
 	t := it.plan.Find(id)
@@ -1275,7 +1276,7 @@ func (it *Iterator) runGate(iter int, active, id string) (*gateResult, error) {
 	if base == nil {
 		base = os.Environ()
 	}
-	env := dropEnv(base, "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK")
+	env := dropEnv(base, "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK", PlanHashEnv)
 	env = append(env, "VLOOP_ACTIVE_TASK="+active, "VLOOP_GATE_TASK="+id)
 	cmd, err := state.GateCommand(it.Root, it.plan.Shell, t.Verify, env)
 	if err != nil {

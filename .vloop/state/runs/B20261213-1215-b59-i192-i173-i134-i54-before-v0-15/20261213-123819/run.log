@@ -24,3 +24,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T1 · 0m58s · $0.28 · run $4.53 / $40.00
    review: PASS
    T1 done
+── iteration 2 (2 this run) · T2 · 1/7 done ──
+   Run every gate without VLOOP_PLAN_SHA256 in its environment
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T2 · 11m29s · $0.37 · run $4.90 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T2 · 0m23s · $0.18 · run $5.09 / $40.00
+   review: PASS
+   T2 done

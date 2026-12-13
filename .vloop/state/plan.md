@@ -2,14 +2,14 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **1/7 done** · iteration 1
+**Status:** running · **2/7 done** · iteration 2
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:05:45Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T13:23:20Z
 
 ## Progress
 
 - [x] **T1** — Make the gate shape check skip pwsh comments
-- [ ] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
+- [x] **T2** — Run every gate without VLOOP_PLAN_SHA256 in its environment
 - [ ] **T3** — Remove the Write(...) rules from the six fences
 - [ ] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 - [ ] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
@@ -42,7 +42,7 @@ pwsh -NoProfile -File .vloop/state/gates/T1/check.ps1
 
 ### T2 — Run every gate without VLOOP_PLAN_SHA256 in its environment
 
-`pending` · depends on: none
+`done` · depends on: none
 
 A gate that runs `vloop` in a scratch repository inherits the outer session's `VLOOP_PLAN_SHA256`, so the nested vloop refuses its own plan (#173). The hash is the driver's check on the plan a session holds, not something a gate needs: this task removes it from the environment of every gate `vloop task gate` or the driver runs, after `vloop task gate` has checked it as today. Only that variable goes: the operator's VLOOP_* overrides (C-1) and VLOOP_ACTIVE_TASK / VLOOP_GATE_TASK stay.
 

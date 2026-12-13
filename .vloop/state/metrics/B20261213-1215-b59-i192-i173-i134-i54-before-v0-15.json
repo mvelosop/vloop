@@ -1,0 +1,424 @@
+{
+  "schema": "metrics/v4",
+  "brief": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief",
+  "run_id": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
+  "status": "ready",
+  "merged": null,
+  "tasks": {
+    "planned": 7,
+    "done": 1,
+    "blocked": 0,
+    "first_pass": 1,
+    "estimate": {
+      "min": 6,
+      "max": 7
+    }
+  },
+  "size": {
+    "delivered": {
+      "code": 48,
+      "test": 64,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 2,
+        "test": 0,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "churn": {
+      "code": 48,
+      "test": 64,
+      "docs": 0,
+      "other": 0,
+      "deleted": {
+        "code": 2,
+        "test": 0,
+        "docs": 0,
+        "other": 0
+      }
+    },
+    "test_code_ratio": 1.3333333333333333,
+    "rework": 1
+  },
+  "time": {
+    "agent_ms": 268184,
+    "work_ms": 209927,
+    "review_ms": 58257,
+    "plan_ms": 569743,
+    "gates_ms": 1964,
+    "checks_ms": 331662,
+    "gate_review_ms": 109101,
+    "wall_ms": null
+  },
+  "rate": {
+    "code_per_min": 10.738895683560541,
+    "code_test_per_min": 25.05742326164126
+  },
+  "cost": {
+    "total_usd": 4.534713999999999,
+    "plan_usd": 3.3657664,
+    "work_usd": 0.3755496,
+    "review_usd": 0.2777088,
+    "gate_review_usd": 0.5156892,
+    "per_1000_code_lines_usd": 94.47320833333332
+  },
+  "credits": {
+    "total": 0,
+    "plan": 0,
+    "work": 0,
+    "review": 0,
+    "gate_review": 0
+  },
+  "tokens": {
+    "input": 144,
+    "output": 91916,
+    "cache_read": 5845788,
+    "cache_creation": 336951,
+    "cache_hit_ratio": 0.9454793176581217
+  },
+  "models": {
+    "plan": [
+      "claude-opus-5-5"
+    ],
+    "work": [
+      "claude-sonnet-5-5"
+    ],
+    "review": [
+      "claude-sonnet-5-5"
+    ],
+    "gate-review": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "agents": {
+    "plan": [
+      "claude"
+    ],
+    "work": [
+      "claude"
+    ],
+    "review": [
+      "claude"
+    ],
+    "second-review": [],
+    "gate-review": [
+      "claude"
+    ]
+  },
+  "second_review": {
+    "mode": "off",
+    "sessions": 0,
+    "dissents": 0,
+    "dissent_tasks": [],
+    "cost_usd": 0,
+    "time_ms": 0
+  },
+  "effort": {
+    "plan": null,
+    "work": null,
+    "review": null,
+    "gate-review": null
+  },
+  "defects": {
+    "in_loop": 0,
+    "operator": 0,
+    "escaped": 0,
+    "total": 0,
+    "removal_efficiency": null
+  },
+  "escalations": {
+    "gate_disputes": {
+      "raised": 0,
+      "replaced": 0,
+      "upheld": 0,
+      "to_operator": 0
+    },
+    "operator_requests": {
+      "raised": 0,
+      "concurred": 0,
+      "rejected": 0
+    }
+  },
+  "interventions": {
+    "total": 1,
+    "by_agreement": {
+      "recommended": 0,
+      "other-option": 0,
+      "adjusted": 0,
+      "different": 0,
+      "no-options": 1
+    }
+  },
+  "instructions": {
+    "plan": 5421,
+    "gate_review": 3034,
+    "work": 3107,
+    "review": 3036,
+    "verify": 2593,
+    "guidelines_rules": 2
+  },
+  "records": {
+    "missing": []
+  },
+  "lead_time": {
+    "plan_to_merge_ms": null
+  },
+  "permission_denials": 2,
+  "iterations": 1,
+  "iterations_per_closed": 1,
+  "by_task": [
+    {
+      "id": "T1",
+      "area": null,
+      "kind": "fix",
+      "attempts": 1,
+      "churn": {
+        "code": 48,
+        "test": 64,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 2,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 268184,
+      "cost_usd": 0.6532583999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "test_code_ratio": 1.3333333333333333,
+      "per_1000_code_lines_usd": 13.609549999999999
+    },
+    {
+      "id": "T2",
+      "area": null,
+      "kind": "fix",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T3",
+      "area": null,
+      "kind": "fix",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T4",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T5",
+      "area": null,
+      "kind": "feature",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T6",
+      "area": null,
+      "kind": "docs",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    },
+    {
+      "id": "T7",
+      "area": null,
+      "kind": "chore",
+      "attempts": 0,
+      "churn": {
+        "code": 0,
+        "test": 0,
+        "docs": 0,
+        "other": 0,
+        "deleted": {
+          "code": 0,
+          "test": 0,
+          "docs": 0,
+          "other": 0
+        }
+      },
+      "agent_ms": 0,
+      "cost_usd": 0,
+      "models": [],
+      "test_code_ratio": null,
+      "per_1000_code_lines_usd": null
+    }
+  ],
+  "by_session": [
+    {
+      "folder": ".vloop/state/runs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819",
+      "seq": 1,
+      "schema": "session/v3",
+      "phase": "plan",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "opus",
+      "effort": null,
+      "time_ms": 569743,
+      "cost_usd": 3.3657664,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 50,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd /tmp/vl59 \u0026\u0026 rm -rf s \u0026\u0026 mkdir -p s/home s/w \u0026\u0026 cd s/w \u0026\u0026 git init -q \u0026\u0026 printf '# Mine\\n\\nKeep this.\\n' \u003e CLAUDE.md \u0026\u0026 env -u VLOOP_PLAN_SHA256 HOME=/tmp/vl59/s/home /tmp/vl59/vloop init; echo \"ex…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819",
+      "seq": 2,
+      "schema": "session/v3",
+      "phase": "gate-review",
+      "iteration": 0,
+      "task": null,
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 109101,
+      "cost_usd": 0.5156892,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 16,
+      "permission_denials": 1,
+      "denials": [
+        {
+          "tool_name": "Bash",
+          "text": "cd ~/source/personal/vloop/.vloop/state/gates \u0026\u0026 cat T7/check.ps1; cat T7/oracle.go; for f in T7/brief-*.md T7/fence-base/*; do :; done; git -C . status --short . \u003e/dev/null 2\u003e\u00261; for l in en es; do c…"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819",
+      "seq": 3,
+      "schema": "session/v3",
+      "phase": "work",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 209927,
+      "cost_usd": 0.3755496,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 10,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    },
+    {
+      "folder": ".vloop/state/runs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819",
+      "seq": 4,
+      "schema": "session/v3",
+      "phase": "review",
+      "iteration": 1,
+      "task": "T1",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": null,
+      "time_ms": 58257,
+      "cost_usd": 0.2777088,
+      "cost_source": "reported",
+      "credits": null,
+      "turns": 8,
+      "permission_denials": 0,
+      "denials": [],
+      "is_error": false
+    }
+  ]
+}

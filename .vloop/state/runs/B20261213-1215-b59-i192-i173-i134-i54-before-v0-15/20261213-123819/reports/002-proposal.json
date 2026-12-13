@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "`vloop task gate` and the driver's three gate runs (task, base, proposed gate) now run the gate without VLOOP_PLAN_SHA256; the hash check is unchanged and no other variable is dropped. Tests cover all four.",
+  "files": ["internal/state/gate.go", "internal/driver/safety.go", "internal/driver/iterate.go", "internal/driver/acceptance.go", "internal/driver/gatedispute.go", "internal/driver/gateenv_test.go", "internal/cli/task_gate_test.go"],
+  "verified": "vloop task gate T2 exited 0 (ok b2); env -u VLOOP_PLAN_SHA256 go run ./tools/check had every package ok.",
+  "notes": "RunGateWithin (used only by `vloop task gate`) filters the process environment itself; state.PlanHashEnv is the name, driver.PlanHashEnv aliases it. Repository checks (runCheck in internal/driver/checks.go) are not gates and were left as they were. In a session that holds VLOOP_PLAN_SHA256, the earlier TaskGate tests in internal/cli fail with 'the plan was changed during this session' because they run the command in-process and inherit it; run them as `env -u VLOOP_PLAN_SHA256 go test ./internal/cli/`."
+}

@@ -5,9 +5,9 @@
   "base": "872d80d0a852a515a46cc52f67d9d7a50dc70c49",
   "branch": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
   "status": "running",
-  "iteration": 1,
+  "iteration": 2,
   "created": "2026-12-13T13:20:00Z",
-  "updated": "2026-12-13T13:05:45Z",
+  "updated": "2026-12-13T13:23:20Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -94,7 +94,7 @@
         "The task leaves committed tests, run by the `go` check: one for `vloop task gate` (the gate does not see the hash; a wrong hash still refuses), and ones for the driver's gate runs with the hash in the driver's environment (with stub agents, as the driver's existing tests do), showing each gate does not see it and still sees `VLOOP_ACTIVE_TASK` and `VLOOP_GATE_TASK`. A change that leaves no such test fails. No gate or test drives a real agent."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T2/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },
