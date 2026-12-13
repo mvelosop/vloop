@@ -1,31 +1,20 @@
-# Gate T5 (B58 close): every earlier gate at once, plus the worked example's
-# remaining lines (plan's word count unchanged, no other ceiling moved).
-# Run from the repository root.
+# Gate T5 for B59: R6, block 6 of the worked example
+# Builds oracle.go from this folder into a temporary directory and runs it from the repository root.
+# The oracle builds this checkout of vloop and drives it in scratch repositories of its own.
 $ErrorActionPreference = 'Stop'
-$fail = [System.Collections.Generic.List[string]]::new()
-function Need([bool]$ok, [string]$msg) { if (-not $ok) { $fail.Add($msg) } }
-function Words([string]$path) { return @((-split (Get-Content -Raw -Encoding utf8 $path)) | Where-Object { $_ -ne '' }).Count }
-
-$gates = Split-Path -Parent $PSScriptRoot
-foreach ($id in 'T1', 'T2', 'T3', 'T4') {
-    $out = & pwsh -NoProfile -File (Join-Path (Join-Path $gates $id) 'check.ps1') 2>&1
-    $code = $LASTEXITCODE
-    if ($code -ne 0) { $fail.Add("gate $id exits $code"); $out | ForEach-Object { $fail.Add("  $id> $_") } }
+$temp = Join-Path ([System.IO.Path]::GetTempPath()) ('vloop-b59-gate-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force -Path $temp | Out-Null
+$exe = Join-Path $temp 'oracle'
+if ($IsWindows) { $exe = $exe + '.exe' }
+$code = 1
+try {
+    & go build -buildvcs=false -o $exe (Join-Path $PSScriptRoot 'oracle.go')
+    if ($LASTEXITCODE -ne 0) { Write-Output 'FAIL: building the gate oracle failed' }
+    else {
+        & $exe $PSScriptRoot b6
+        $code = $LASTEXITCODE
+    }
+} finally {
+    Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
 }
-
-# words(plugin/skills/plan/SKILL.md) -> 4197, unchanged
-$n = Words 'plugin/skills/plan/SKILL.md'
-Need ($n -eq 4197) "plugin/skills/plan/SKILL.md: $n words, want 4197 (unchanged)"
-
-# Only the three ceilings change: the other five keep their numbers.
-$want = @{ 'plan' = 4200; 'work' = 1900; 'review' = 1820; 'verify' = 1500; 'review-brief' = 1300 }
-$lines = Get-Content -Encoding utf8 internal/budget/budget.go
-foreach ($k in $want.Keys) {
-    $rx = '^\s*"' + [regex]::Escape($k) + '":\s*(\d+),'
-    $m = @($lines | ForEach-Object { [regex]::Match($_, $rx) } | Where-Object { $_.Success })
-    Need ($m.Count -eq 1 -and [int]$m[0].Groups[1].Value -eq $want[$k]) "budget.go: the $k ceiling changed (want $($want[$k]))"
-}
-
-if ($fail.Count -gt 0) { $fail | ForEach-Object { Write-Output "FAIL: $_" }; exit 1 }
-Write-Output 'T5 gate: pass'
-exit 0
+exit $code

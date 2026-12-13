@@ -1,0 +1,6 @@
+FAIL g1
+  - g1: docs/domain/briefing/brief.md: text missing (verbatim, whitespace collapsed): "| Executive summary | Resumen ejecutivo | a missing section is a warning, and so is one with no **The goal:** (**El objetivo:**) line |"
+  - g1: docs/domain/execution/task.md: text missing (verbatim, whitespace collapsed): "A gate itself runs without `VLOOP_PLAN_SHA256`, so a `vloop` it runs in a scratch repository plans freely."
+  - g1: docs/guide/concepts.md: text missing (verbatim, whitespace collapsed): "It opens with an executive summary: the problem, a **The goal:** line and one bullet per item; `brief check` warns when either is missing."
+  - g1: docs/domain/briefing/brief.md: the new row is not right before the "What it is" row
+  - g1: plugin/skills/create-brief/SKILL.md names "templates/brief-"

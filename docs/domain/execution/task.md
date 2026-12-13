@@ -53,9 +53,10 @@ ends with exit 10 when no task is ready and one awaits the operator.
 - Run by the driver through one gate runner, in the plan's shell (P-5), which
   refuses an unknown shell, from the repo root, under `run.gate-timeout`; a gate
   that timed out has failed. The driver runs gates only from the plan it holds in
-  memory, checked against `VLOOP_PLAN_SHA256`. Every done
-  task's gate re-runs every iteration, so a later task that breaks an earlier
-  one fails.
+  memory, checked against `VLOOP_PLAN_SHA256`. A gate itself runs without
+  `VLOOP_PLAN_SHA256`, so a `vloop` it runs in a scratch repository plans
+  freely. Every done task's gate re-runs every iteration, so a later task that
+  breaks an earlier one fails.
 - A gate can be the defect: a work session reports `gate_dispute`, and the
   driver runs the gate. With `run.gate-dispute = auto` (the default) the gate
   review session then rules (E4): it upholds the gate (the work was wrong: an

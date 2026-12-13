@@ -1,0 +1,57 @@
+{
+  "schema": "brief-review/v1",
+  "brief": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief",
+  "verdict": "FIX",
+  "findings": [
+    {
+      "kind": "runnability",
+      "section": "Worked example (blocks 4 and 6), Who covers which lines",
+      "summary": "Blocks 4 and 6 need `vloop brief new` and `vloop init`, which the verify fence denies. The brief covers them only with 'every block is gated', and names no end-to-end test beside either line.",
+      "evidence": "fence/verify.json:61 denies Bash(vloop init:*) and :137 denies Bash(vloop brief new:*). plugin/skills/create-brief/guidelines.md:72-77 asks for such a line to be covered by an end-to-end test named beside it, or moved to the acceptance section.",
+      "fix": "Name the covering test beside each line: block 6 -> cmd/vloop/b51_e2e_test.go TestB51Section (b51WantSection, which R6 already changes) plus the CLAUDE.md-prefix assertion; block 4 -> a test the R5 task writes, for example in internal/cli/new_test.go, that runs brief new in en and es. Name both in 'Who covers which lines'."
+    },
+    {
+      "kind": "consistency",
+      "section": "Worked example, block 2",
+      "summary": "Block 2 expects `stdout \"clean\"`, but `vloop task gate` prints its own line after the gate's output. A gate that compares stdout to \"clean\" fails a correct implementation.",
+      "evidence": "internal/cli/task_gate.go:77-78 prints `gate T1: pass (<duration>)` on stdout after the gate's own output, so stdout is \"clean\\ngate T1: pass (…)\\n\".",
+      "fix": "Pin it literally: stdout's first line is `clean`, a line starting `gate T1: pass` follows, and `leaked` appears nowhere."
+    },
+    {
+      "kind": "consistency",
+      "section": "Header (Roadmap, Review)",
+      "summary": "R6 was added after the review, but the roadmap row for B59 does not mention it, and the header still says 'No re-review: no structural change'.",
+      "evidence": "docs/design-notes/vloop-roadmap-b18-b21.md:66 lists R1-R5 only. Commit 96c3241f added R6 after 91439477, which fixed the review's findings.",
+      "fix": "Add 'the CLAUDE.md section says vloop upgrade rewrites it' to the row. Replace the header's 'No re-review' sentence with this review's line."
+    },
+    {
+      "kind": "rule",
+      "section": "Header / Shape",
+      "summary": "The brief has no numbers from .vloop/state/runs/ or `vloop metrics`, which CLAUDE.md requires of every brief. The 6-7 task estimate has nothing to calibrate against.",
+      "evidence": "CLAUDE.md, 'Writing and operating briefs here': 'Every brief carries real numbers from .vloop/state/runs/ and vloop metrics'. The brief's only figures are the preflight's and #192's reported 50 min / $2.",
+      "fix": "Add one line with a comparable run's metrics, for example B58's: 5 tasks, $4.18 (vloop metrics B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief), or B55's, which also touched the gate shape check."
+    },
+    {
+      "kind": "fact",
+      "section": "Decided here, 'The passing fixtures gain a summary'",
+      "summary": "The list of fixtures pinned at 0 warnings leaves out the one in cmd/vloop, the ~9-minute package, plus inline fixtures in internal/brief. A session that edits only the named ones finds out at the check, which costs an attempt.",
+      "evidence": "cmd/vloop/e2e_test.go:278 (TestWorkedExampleSpanishBrief, esFixture) matches `ok, 0 warning(s)`. internal/brief/check_test.go:51,157,165 (scratch text), frontmatter_test.go:53, lang_test.go:28 and refs_test.go:24 (testdata/refs/en, es) all require 0 warnings.",
+      "fix": "Name them in the bullet: the esFixture in cmd/vloop/e2e_test.go, the scratch text in internal/brief/check_test.go and internal/brief/testdata/refs/."
+    }
+  ],
+  "decisions": [
+    "R2 strips only VLOOP_PLAN_SHA256 and keeps the other VLOOP_* variables; #173's root-differs alternative is rejected. Agree.",
+    "R1's comment rules are pwsh's only. They also change doctor's [[check]] portability warning (internal/cli/doctor.go:352 calls the same function), which the brief does not mention. Harmless; worth one line.",
+    "R1 leaves open where `<#` starts a block comment (token start only, or anywhere outside a string) and whether `#` after `)` or `}` starts a comment. These are edge cases, and the task decides them.",
+    "R3 removes the Write(…) rules rather than converting them, on the preflight's measurement that Edit(…) covers Write. A bare `Write` allow in work.json stays.",
+    "R5 deletes the skill's template copies and their test. The skill then depends on `vloop brief new`'s output for the shape.",
+    "R5: a missing summary or goal line is a warning, not a problem, and its checks come right after the journal check.",
+    "R5 does not say whether HeadingSet.Sections gains 'Executive summary'. G1's table puts it first, and new_test.go:45 would then check it in the rendered template. Recommend adding it.",
+    "R6's exact sentence; this repository's CLAUDE.md is left to the next vloop upgrade.",
+    "G1's stale-name grep skips Go code, design notes and briefs.",
+    "The eval briefs under plugin/evals/ are not changed, and no word ceiling changes."
+  ],
+  "checked": "facts (gateshape.go tokenizer and callers, the gate shape message, task validate's exit and output, the three gate-env sites and GateCommand's callers, checkPlanHash's message and PlanDigest, the six fences' Write/Edit twins and counts, TestPhaseFenceWrites' matcher, judge.go reading only Bash rules, the plugin vs binary templates diff, plugin_templates_test.go helpers used nowhere else, embed directives, HeadingSet and Check, operate step 4 and the int flags, create-brief's two template mentions, Section and its pins, the G1 anchors in brief.md, task.md and concepts.md, the base grep); consistency; rules; runnability (check order per task, the verify fence's reach); brief check on a ready copy: ok, 0 warnings",
+  "header": "Reviewed 2026-12-13 (second review, after R6): FIX, 5 findings"
+}
+

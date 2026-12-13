@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "The vloop section of CLAUDE.md now ends with a line saying `vloop upgrade` rewrites it, so edits inside it are lost; an end-to-end test covers the new line and the kept text outside the markers.",
+  "files": ["internal/install/section.go", "cmd/vloop/b51_e2e_test.go", "cmd/vloop/b59_section_e2e_test.go"],
+  "verified": "vloop task gate T5 printed ok b6 and pass; go test of ./cmd/vloop, ./internal/cli and ./internal/install (VLOOP_PLAN_SHA256 unset) passed.",
+  "notes": "Only b51WantSection pinned the old line in a way that broke (contract R6); b5_e2e_test.go's `Written by vloop 0.2.0.` is a substring that still holds. The new test is TestB59SectionLastLine in cmd/vloop/b59_section_e2e_test.go. MergeClaudeMD, this repository's CLAUDE.md and .vloop/README.md's line are unchanged."
+}

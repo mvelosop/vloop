@@ -251,7 +251,7 @@ func esBrief(name, status, deps string) string {
 	return strings.Join([]string{
 		"---", "name: " + name, "description: Construir a", "kind: brief", "status: " + status,
 		"created: 2026-01-01", "seeds: Una ejecución que construye a", "depends-on: " + deps, "---",
-		"# Brief", "", "## Qué es", "", "Una cosa.", "",
+		"# Brief", "", "## Resumen ejecutivo", "", "**El objetivo:** construir a.", "", "## Qué es", "", "Una cosa.", "",
 		"## Por qué esta forma, y qué se descartó", "", "Porque sí.", "",
 		"## Referencias vinculantes", "", "- `docs/x.md` — el contrato de errores", "",
 		"## Contrato de comportamiento", "", "Un id desconocido termina con código de salida 1.", "",

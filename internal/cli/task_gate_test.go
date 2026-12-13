@@ -267,3 +267,26 @@ func TestTaskGateEmptiesScratch(t *testing.T) {
 		t.Fatalf("web/.gate/ holds %d entries after the gate", len(es))
 	}
 }
+
+// The hash is checked and then kept from the gate, which gets everything else.
+func TestTaskGateRunsWithoutThePlanHash(t *testing.T) {
+	if _, err := exec.LookPath("sh"); err != nil {
+		t.Skip("sh is not on PATH")
+	}
+	root := gateRepo(t, "sh", `echo "${VLOOP_PLAN_SHA256-absent} $VLOOP_KEPT"`)
+	gates, err := state.GateFiles(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("VLOOP_KEPT", "kept")
+	t.Setenv("VLOOP_PLAN_SHA256", state.PlanDigest([]byte(planBytes(t, root)), gates))
+	code, out, errOut := run(t, "-C", root, "task", "gate", "T2")
+	if code != 0 || !strings.HasPrefix(out, "absent kept\ngate T2: pass (") {
+		t.Fatalf("code %d out %q err %q", code, out, errOut)
+	}
+	t.Setenv("VLOOP_PLAN_SHA256", strings.Repeat("0", 64))
+	code, out, errOut = run(t, "-C", root, "task", "gate", "T2")
+	if code != 1 || out != "" || !strings.Contains(errOut, "the plan was changed during this session") {
+		t.Fatalf("code %d out %q err %q", code, out, errOut)
+	}
+}

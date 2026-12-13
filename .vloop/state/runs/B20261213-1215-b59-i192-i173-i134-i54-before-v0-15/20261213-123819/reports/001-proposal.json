@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T1",
+  "outcome": "done",
+  "summary": "The gate shape check now skips pwsh comments (shebang, `#` starting a token, closed `<# #>` blocks) before looking for commands, with tests for every row of worked-example block 1.",
+  "files": ["internal/driver/gateshape.go", "internal/driver/gateshape_comment_test.go"],
+  "verified": "vloop task gate T1 exited 0 (ok b1); go test ./internal/driver passed; gofmt -l . printed nothing.",
+  "notes": "commentEnd in gateshape.go also keeps these from hiding a real call: backtick-escaped `#`, `${#..}`, `<#` inside a word, an unterminated `<#`, and comment markers inside here-strings. Inside double quotes a backtick now escapes the next character, as in pwsh. `vloop doctor` uses the same function for check run lines."
+}

@@ -52,7 +52,7 @@ func (p *Planner) baseGates(t term, plan *state.Plan, timeout time.Duration) ([]
 	var problems []string
 	for _, task := range plan.Tasks {
 		t.say("checking the gate of %s on the base", task.ID)
-		env := dropEnv(os.Environ(), "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK")
+		env := dropEnv(os.Environ(), "VLOOP_ACTIVE_TASK", "VLOOP_GATE_TASK", PlanHashEnv)
 		env = append(env, "VLOOP_ACTIVE_TASK="+task.ID, "VLOOP_GATE_TASK="+task.ID)
 		cmd, err := state.GateCommand(root, plan.Shell, task.Verify, env)
 		if err != nil {

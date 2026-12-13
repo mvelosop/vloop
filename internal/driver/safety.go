@@ -260,7 +260,7 @@ func tamperNote(phase string) string {
 
 // PlanHashEnv names the variable that hands a session the SHA-256 of the plan
 // the driver holds, so that `vloop task gate` runs only that plan.
-const PlanHashEnv = "VLOOP_PLAN_SHA256"
+const PlanHashEnv = state.PlanHashEnv
 
 // dropEnv returns env without the variables called by names, matching NAME=
 // exactly so that a longer name sharing the prefix is kept. Order is kept.

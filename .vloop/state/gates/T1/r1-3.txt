@@ -1,1 +1,0 @@
-VS Code's `branch.*.vscode-merge-base` and `branch.*.github-pr-*` keys are the exception: the guard ignores them.

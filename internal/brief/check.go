@@ -118,6 +118,15 @@ func Check(root string, b *Brief, set *HeadingSet) *Result {
 		add(Problem, alreadyRun+" — %s exists; this brief declares itself plannable and is not", journal)
 	}
 
+	switch found, goal := summary(body, set); {
+	case !found:
+		add(Warning, "no executive summary — nothing states the goal in a minute")
+	case !goal:
+		add(Warning, "executive summary has no %s line", set.Goal)
+	default:
+		add(Pass, "has an executive summary with its goal")
+	}
+
 	if heading(set.WorkedExample).MatchString(body) {
 		add(Pass, "has a worked example")
 	} else {
@@ -190,6 +199,24 @@ func Check(root string, b *Brief, set *HeadingSet) *Result {
 		add(Pass, "no references a memoryless offline session cannot follow")
 	}
 	return res
+}
+
+// summary reports whether body has an executive-summary section and whether a
+// line of that section, running to the next heading, starts with the goal label.
+func summary(body string, set *HeadingSet) (found, goal bool) {
+	re := heading(set.Summary)
+	in := false
+	for _, l := range strings.Split(body, "\n") {
+		switch {
+		case re.MatchString(l):
+			found, in = true, true
+		case headingRe.MatchString(l):
+			in = false
+		case in && strings.HasPrefix(l, set.Goal):
+			goal = true
+		}
+	}
+	return found, goal
 }
 
 // sectionItems is the largest bullet count among the sections whose heading

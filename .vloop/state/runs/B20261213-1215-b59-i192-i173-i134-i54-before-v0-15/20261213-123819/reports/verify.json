@@ -1,0 +1,20 @@
+{
+  "schema": "verify/v2",
+  "complete": true,
+  "findings": [
+    {
+      "kind": "contract",
+      "claim": "no `## Executive summary` (`## Resumen ejecutivo`) section: the warning `no executive summary — nothing states the goal in a minute`",
+      "observed": "A ready brief with no `## Executive summary` section, but with a later `### R5 — the executive summary` heading followed by a `**The goal:**` line, gets `has an executive summary with its goal` and 0 warnings. With only the title `# Brief — the executive summary` and no section, it gets `executive summary has no **The goal:** line` instead of `no executive summary`. Same in es. Any heading that merely contains the words counts as the section.",
+      "where": "brief R5 item 4; internal/brief/check.go:90 (heading) and check.go:206 (summary); `vloop brief check` on copies of internal/brief/testdata/{en,es}/pass.loop-brief.md"
+    }
+  ],
+  "not_run": [
+    { "line": "4. vloop brief new demo, with language en, then es — the written brief", "reason": "denied rule Bash(vloop brief new:*); covered by cmd/vloop/b59_summary_e2e_test.go" },
+    { "line": "6. CLAUDE.md, the line right before \"<!-- vloop:end -->\"", "reason": "needs vloop init; covered by cmd/vloop/b59_section_e2e_test.go" },
+    { "line": "6. CLAUDE.md -> starts with \"# Mine\\n\\nKeep this.\\n\", byte for byte", "reason": "needs vloop init; covered by cmd/vloop/b59_section_e2e_test.go" }
+  ],
+  "checked": { "example_lines": 16, "sentences": 30, "surfaces": 12 },
+  "notes": "All 16 lines run agree with the brief. The heading match behind the finding is the same substring match the other sections use. Seen, not a finding: `bash x.sh` after a here-string whose body has an unpaired quote still passes the shape check; R1 leaves detection outside comments unchanged (not run on the base binary, judged from the diff). The repository's [[check]] commands (internal/driver/checks.go) still inherit VLOOP_PLAN_SHA256; R2 speaks of gates only. No gate_history entries."
+}
+

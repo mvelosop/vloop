@@ -1,0 +1,32 @@
+{
+  "agent": "claude",
+  "cost_source": "reported",
+  "cost_usd": 0.5156892,
+  "duration_ms": 108639,
+  "effort": null,
+  "ended": "2026-12-13T12:55:28Z",
+  "is_error": false,
+  "iteration": 0,
+  "model": "sonnet",
+  "models_used": {
+    "claude-sonnet-5-5": {
+      "cache_creation_input_tokens": 87366,
+      "cache_read_input_tokens": 464532,
+      "cost_usd": 0.5156892,
+      "input_tokens": 16,
+      "output_tokens": 11974
+    }
+  },
+  "permission_denials": [
+    {
+      "command": "cd ~/source/personal/vloop/.vloop/state/gates \u0026\u0026 cat T7/check.ps1; cat T7/oracle.go; for f in T7/brief-*.md T7/fence-base/*; do :; done; git -C . status --short . \u003e/dev/null 2\u003e\u00261; for l in en es; do c…",
+      "tool_name": "Bash"
+    }
+  ],
+  "phase": "gate-review",
+  "run_id": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
+  "schema": "session/v3",
+  "started": "2026-12-13T12:53:39Z",
+  "turns": 16,
+  "wall_ms": 109101
+}

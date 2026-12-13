@@ -35,6 +35,20 @@ depends-on: []
 
 ---
 
+## Resumen ejecutivo
+
+<Una o dos frases sobre el problema: qué pasa hoy, con la evidencia.>
+
+**El objetivo:** <en palabras simples, qué cambia para el usuario al terminar el run.>
+
+- **<id> — <qué consigue>.** <Una o dos frases sobre por qué importa.>
+- **<id> — <qué consigue>.** <Por qué importa.>
+
+<Una línea sobre lo que no cambia.>
+
+<El resumen repite el contrato en corto y nunca le agrega nada: un requisito que
+solo está aquí no existe para el planificador. Que se entienda en un minuto.>
+
 ## Qué es
 
 <Dos o tres frases. Qué existe al final que hoy no existe, y para quién. Si no

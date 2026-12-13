@@ -1,1 +1,0 @@
-Before marking a brief ready, measure each text it pins verbatim into a file with a size limit, such as a skill's word ceiling: paste the text into a copy of that file and run the limit's test. A text over the limit is the brief's to fix, by shortening it or raising the limit, before the run.

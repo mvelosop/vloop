@@ -150,6 +150,9 @@ vloop intervention add "<summary>" --brief <name> \
   --automation '<what would automate it>'
 ```
 
+With `--kind verification-finding`, add `--origin <brief|plan|work|env>`; vloop
+refuses `--origin` with any other kind.
+
 `automatable` answers whether a driver could do it; be honest: it shows what to
 build next.
 
@@ -162,12 +165,13 @@ Once decided, record the intervention as above, plus:
 
 ```
   --option '<first option you proposed>' --option '<second>' \
-  --recommended <which option you recommended> --why '<why you recommended it>' \
-  --decided-option <the option they took> --decided '<what they decided, in their terms>' \
+  --recommended <n> --why '<why you recommended it>' \
+  --decided-option <n> --decided '<what they decided, in their terms>' \
   --context '<run, iteration, task; commit or files; triggering output, briefly; what changed>'
 ```
 
-For an option taken with changes, add `--adjusted`; for something you did not
+`<n>` is the option's number, in the order of the `--option`s, from 1. For an
+option taken with changes, add `--adjusted`; for something you did not
 propose, use `--decided-other` instead of `--decided-option`, still with
 `--decided`. Record only options you proposed **before** the decision, never
 ones added afterwards. A decision you were not asked for, or with one obvious

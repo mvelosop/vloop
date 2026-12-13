@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -17,6 +18,22 @@ func (e *ShellMissingError) Error() string {
 }
 
 const powerShellUTF8Setup = `try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {} ; try { [Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {} ; try { $OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {} ; `
+
+// PlanHashEnv names the variable that hands a session the SHA-256 of the plan
+// the driver holds. A gate runs without it, so that a vloop the gate runs in
+// another repository does not refuse that repository's plan.
+const PlanHashEnv = "VLOOP_PLAN_SHA256"
+
+// withoutPlanHash returns env without PlanHashEnv, everything else in order.
+func withoutPlanHash(env []string) []string {
+	var out []string
+	for _, kv := range env {
+		if !strings.HasPrefix(kv, PlanHashEnv+"=") {
+			out = append(out, kv)
+		}
+	}
+	return out
+}
 
 // GateArgs returns the arguments that run cmd in shell: sh and bash take -c,
 // PowerShell takes -NoProfile -NonInteractive -Command with process-local
@@ -87,10 +104,10 @@ func RunGate(root, shell, verify string, stdout, stderr io.Writer) (int, time.Du
 // timeout (none when it is zero) is killed with everything it started and
 // timedOut is true; so is whatever a finished gate left running. It returns
 // the command's own exit code (1 when it was killed by a signal) and how long
-// it took. An unknown shell or one that is not on PATH is an error and nothing
+// it took. The gate has the process environment without PlanHashEnv. An unknown shell or one that is not on PATH is an error and nothing
 // runs.
 func RunGateWithin(root, shell, verify string, stdout, stderr io.Writer, timeout time.Duration) (code int, d time.Duration, timedOut bool, err error) {
-	c, err := GateCommand(root, shell, verify, nil)
+	c, err := GateCommand(root, shell, verify, withoutPlanHash(os.Environ()))
 	if err != nil {
 		return 0, 0, false, err
 	}

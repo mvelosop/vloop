@@ -144,10 +144,12 @@ belongs in the project's documentation instead.
 
 A brief is a Markdown file `B<YYYYMMDD-HHMM>-<slug>.loop-brief.md` in
 `docs/briefs/`, written with `vloop brief new` and checked with `vloop brief
-check`. Its `status` moves `draft` → `ready` → `consumed`, or to `abandoned`
-if it is dropped. Only `ready` briefs are checked. `consumed` means a loop built
-it and it was closed; `abandoned` means it never will be, and it blocks the
-briefs that depend on it.
+check`. It opens with an executive summary: the problem, a **The goal:** line
+and one bullet per item; `brief check` warns when either is missing. Its
+`status` moves `draft` → `ready` → `consumed`, or to `abandoned` if it is
+dropped. Only `ready` briefs are checked. `consumed` means a loop built it and
+it was closed; `abandoned` means it never will be, and it blocks the briefs
+that depend on it.
 
 ## depends-on
 

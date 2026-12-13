@@ -1,8 +1,11 @@
 package cli
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
+
+	"github.com/mvelosop/vloop"
 )
 
 var fencePhases = []string{"plan", "work", "review", "gate-review", "verify", "review-brief"}
@@ -86,7 +89,36 @@ func TestFenceDeniesBypasses(t *testing.T) {
 	}
 }
 
-// pathMatch matches a repo-relative path against a Read/Edit/Write rule body:
+// Claude Code does not match file permission rules by Write, and warns about
+// each one at session start (#134): the Edit(path) rule covers both tools.
+func TestFenceHasNoWriteRules(t *testing.T) {
+	files, err := vloop.Fences.ReadDir("fence")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range files {
+		raw, err := vloop.Fences.ReadFile("fence/" + file.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		var f struct {
+			Permissions map[string]any `json:"permissions"`
+		}
+		if err := json.Unmarshal(raw, &f); err != nil {
+			t.Fatalf("%s: %v", file.Name(), err)
+		}
+		for list, v := range f.Permissions {
+			entries, _ := v.([]any)
+			for _, e := range entries {
+				if s, ok := e.(string); ok && strings.HasPrefix(s, "Write(") {
+					t.Errorf("%s: %s holds %s", file.Name(), list, s)
+				}
+			}
+		}
+	}
+}
+
+// pathMatch matches a repo-relative path against a Read/Edit rule body:
 // "dir/**" covers everything under dir, a body with no "*" one path.
 func pathMatch(p, path string) bool {
 	if pre, ok := strings.CutSuffix(p, "/**"); ok {
@@ -133,13 +165,15 @@ func TestPhaseFenceWrites(t *testing.T) {
 	}
 }
 
+// writeAllowed models Claude Code's matching: an Edit(path) rule applies to
+// both the Edit and the Write tool, a bare tool rule to its own tool only.
 func writeAllowed(allow, deny []string, tool, path string) bool {
 	match := func(rules []string) bool {
 		for _, r := range rules {
 			if r == tool {
 				return true
 			}
-			if b, ok := strings.CutPrefix(r, tool+"("); ok && pathMatch(strings.TrimSuffix(b, ")"), path) {
+			if b, ok := strings.CutPrefix(r, "Edit("); ok && pathMatch(strings.TrimSuffix(b, ")"), path) {
 				return true
 			}
 		}

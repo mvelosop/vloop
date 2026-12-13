@@ -1,0 +1,54 @@
+{
+ "schema": "verdict/v1",
+ "task": "T4",
+ "verdict": "PASS",
+ "criteria": [
+  {
+   "criterion": "R5.1: `internal/brief/templates/en.md` and `es.md` are byte-equal to the base's `plugin/skills/create-brief/templates/brief-en.md` and `brief-es.md` (the summary section between the header note and `## What it is` / `## Qué es`, nothing else changed). Worked-example block 4: `vloop brief new demo` in `en` writes a brief with `## Executive summary` and a `**The goal:**` line, and in `es` with `## Resumen ejecutivo` and `**El objetivo:**`.",
+   "met": true,
+   "evidence": "cmp of HEAD's plugin brief-en.md/brief-es.md (unchanged since the plan's base commits) with internal/brief/templates/en.md/es.md reports equal for both; cmd/vloop/b59_summary_e2e_test.go asserts the heading and goal line from `vloop brief new demo` in en and es, and the go check passed cmd/vloop"
+  },
+  {
+   "criterion": "R5.2: `plugin/skills/create-brief/templates/` (both files) and `internal/cli/plugin_templates_test.go` are deleted.",
+   "met": true,
+   "evidence": "git status shows both template copies and internal/cli/plugin_templates_test.go deleted; plugin/skills/create-brief/ now holds only SKILL.md and guidelines.md"
+  },
+  {
+   "criterion": "R5.3: in `plugin/skills/create-brief/SKILL.md`, the paragraph \"The two files next to this one are part of the skill:\" with its two bullets becomes, verbatim (whitespace free): \"The file next to this one, `guidelines.md`, is part of the skill: what makes a brief good. Read it before you write. The brief's shape is the template `vloop brief new` writes.\"; step 4's \"Fill it following `templates/brief-<language>.md` and `guidelines.md`.\" becomes \"Fill it following the template it wrote and `guidelines.md`.\"; no `templates/brief-` remains in the skill.",
+   "met": true,
+   "evidence": "the SKILL.md diff has both replacements with the pinned wording; a grep outside docs and records finds no templates/brief- in the skill"
+  },
+  {
+   "criterion": "R5.4, worked-example block 5: `vloop brief check` on a `ready` brief prints `! no executive summary — nothing states the goal in a minute` without the summary section, `! executive summary has no **The goal:** line` (`es`: `! executive summary has no **El objetivo:** line`) when the section lacks the goal line, and `✓ has an executive summary with its goal` with 0 warnings when both are present; exit 0 in every case (warnings never fail a check). The heading and the label come from the repository's language heading set, from config (B-3); messages stay English, only the quoted label follows the language (C-4). The summary's line comes right after the journal check, first among the section checks.",
+   "met": true,
+   "evidence": "internal/brief/check.go adds the switch right after the journal check with the three pinned messages, the labels from HeadingSet.Summary/Goal in headings.go; warnings and a pass only, so the exit code is unchanged; summary_test.go covers en and es"
+  },
+  {
+   "criterion": "Violation the review must rule against: the goal line looked for anywhere in the brief rather than in the executive-summary section only (B-4), or a warning printed for a brief that has its summary.",
+   "met": true,
+   "evidence": "summary() in check.go sets goal only while inside the summary section, which the next heading ends; summary_test.go's 'goal line outside the section only' case pins it, and 'both present' yields only the pass line"
+  },
+  {
+   "criterion": "Every test fixture expected to check with 0 warnings gains an executive summary with its goal line (at least `internal/brief/testdata/en/pass` and `es/pass`, the inline fixtures in `internal/brief/check_test.go`, the fixtures in `internal/cli/brief_test.go` and the one in `cmd/vloop/e2e_test.go`; grep the tests for `0 warning`), and the brief check test's list of pass lines gains the new one. No earlier test changes otherwise, and the eval briefs under `plugin/evals/` are not changed.",
+   "met": true,
+   "evidence": "the testdata en/es pass, exit-sale-con, single-task-count and refs fixtures, internal/cli/brief_test.go and cmd/vloop/e2e_test.go gain the summary; check_test.go's pass list gains the new line (its inline fixtures derive from those files and pass); plugin/evals is untouched; the go check passed"
+  },
+  {
+   "criterion": "R4, in `plugin/skills/operate/SKILL.md` step 4: `--recommended <which option you recommended>` becomes `--recommended <n>` and `--decided-option <the option they took>` becomes `--decided-option <n>`, the rest of both lines unchanged; the paragraph right after the decision template starts with \"`<n>` is the option's number, in the order of the `--option`s, from 1.\"; a paragraph of its own right after the intervention template, before the one starting \"`automatable` answers\", reads \"With `--kind verification-finding`, add `--origin <brief|plan|work|env>`; vloop refuses `--origin` with any other kind.\" (verbatim, whitespace free).",
+   "met": true,
+   "evidence": "operate/SKILL.md diff: both options take <n>, the paragraph after the decision template starts with the pinned sentence, and the --origin paragraph sits between the intervention template and 'automatable', verbatim"
+  },
+  {
+   "criterion": "No word ceiling changes (internal/budget is untouched); operate and create-brief stay within theirs, which the `go` check's tests judge.",
+   "met": true,
+   "evidence": "internal/budget is not in the diff and its tests passed in the go check log"
+  },
+  {
+   "criterion": "The task leaves committed tests run by the `go` check: unit tests of the summary rule (missing section, missing goal line, goal line only outside the section, both present; `en` and `es`), and an end-to-end test in `cmd/vloop` that `vloop brief new` writes a brief with the summary heading and goal line (the verify session cannot run `vloop brief new`, so this test is its evidence). A change that leaves no such test fails.",
+   "met": true,
+   "evidence": "internal/brief/summary_test.go covers missing section, missing goal line, goal outside the section and both present in en and es; cmd/vloop/b59_summary_e2e_test.go runs brief new in both languages; checks/go.log shows both packages ok"
+  }
+ ],
+ "findings": [],
+ "notes": "The domain and guide text for the summary (HeadingSet's new heading and label, the two warnings) is left to the later documentation task, as the work session says."
+}

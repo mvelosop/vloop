@@ -1,1 +1,0 @@
-- **Tests build their fixtures in temporary directories** and address repositories with `git -C`, never through the working directory.

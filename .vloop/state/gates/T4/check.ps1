@@ -1,45 +1,20 @@
-# Gate T4 (B58 R5): run from the repository root.
+# Gate T4 for B59: R5 and R4, blocks 4 and 5 of the worked example and the pinned texts
+# Builds oracle.go from this folder into a temporary directory and runs it from the repository root.
+# The oracle builds this checkout of vloop and drives it in scratch repositories of its own.
 $ErrorActionPreference = 'Stop'
-$fail = [System.Collections.Generic.List[string]]::new()
-function Squash([string]$s) { return (($s -replace '\s+', ' ').Trim()) }
-function Pinned([string]$name) { return Squash (Get-Content -Raw -Encoding utf8 (Join-Path $PSScriptRoot $name)) }
-function Need([bool]$ok, [string]$msg) { if (-not $ok) { $fail.Add($msg) } }
-function Rel([string]$p) { return ([System.IO.Path]::GetRelativePath((Get-Location).Path, $p) -replace '\\', '/') }
-
-# R5.1 and R5.2: CLAUDE.md
-$doc = Squash (Get-Content -Raw -Encoding utf8 CLAUDE.md)
-$t1 = Pinned 'r5-1.txt'; $t2 = Pinned 'r5-2.txt'
-Need ($doc.Contains($t1)) "CLAUDE.md: R5.1 bullet missing (verbatim, whitespace collapsed)"
-Need ($doc.Contains('You do not commit, you do one task, you set no status. ' + $t1 + ' ## Toolchain')) "CLAUDE.md: R5.1 is not the interactive-session bullet of 'Which rules bind you', right before '## Toolchain'"
-Need ($doc.Contains($t2)) "CLAUDE.md: R5.2 section missing (verbatim, whitespace collapsed)"
-$iTool = $doc.IndexOf('## Toolchain'); $iSec = $doc.IndexOf($t2)
-Need ($doc.Contains($t2 + ' <!-- vloop:begin -->') -and $iTool -ge 0 -and $iTool -lt $iSec) "CLAUDE.md: R5.2 is not after '## Toolchain' and right before '<!-- vloop:begin -->'"
-
-# R5.3: the two local skills are gone
-foreach ($d in '.claude/skills/vloop-operator', '.claude/skills/vloop-architect') {
-    Need (-not (Test-Path -LiteralPath $d)) "$d still exists"
-}
-
-# R5.4: no live text names either local skill, except internal/install/install_test.go.
-# Live text is what git tracks or would track; ignored files (.DS_Store) are not text.
-$places = 'CLAUDE.md', 'README.md', 'plugin', 'docs/guide', 'docs/domain', '.claude', 'cmd', 'internal', 'tools'
-foreach ($p in $places) {
-    $files = @(git ls-files --cached --others --exclude-standard -- $p | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
-    if ($files.Count -eq 0) { continue }
-    $hits = Select-String -LiteralPath $files -SimpleMatch -Pattern 'vloop-operator', 'vloop-architect'
-    foreach ($h in $hits) {
-        $r = Rel $h.Path
-        if ($r -eq 'internal/install/install_test.go') { continue }
-        $fail.Add("${r}:$($h.LineNumber) names a local skill: $($h.Line.Trim())")
+$temp = Join-Path ([System.IO.Path]::GetTempPath()) ('vloop-b59-gate-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force -Path $temp | Out-Null
+$exe = Join-Path $temp 'oracle'
+if ($IsWindows) { $exe = $exe + '.exe' }
+$code = 1
+try {
+    & go build -buildvcs=false -o $exe (Join-Path $PSScriptRoot 'oracle.go')
+    if ($LASTEXITCODE -ne 0) { Write-Output 'FAIL: building the gate oracle failed' }
+    else {
+        & $exe $PSScriptRoot b4 b5 r4 r5
+        $code = $LASTEXITCODE
     }
+} finally {
+    Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
 }
-
-# R5.5: nothing particular to this repository under plugin/skills (literal, case-insensitive)
-$terms = @('roadmap', 'interventions-index', 'tools/release', 'mvelosop', '.loop/', 'shortener', 'acceptance brief')
-$files = @(git ls-files --cached --others --exclude-standard -- plugin/skills | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
-$hits = if ($files.Count) { Select-String -LiteralPath $files -SimpleMatch -Pattern $terms } else { @() }
-foreach ($h in $hits) { $fail.Add("plugin/skills names a repository-specific term: $(Rel $h.Path):$($h.LineNumber): $($h.Line.Trim())") }
-
-if ($fail.Count -gt 0) { $fail | ForEach-Object { Write-Output "FAIL: $_" }; exit 1 }
-Write-Output 'T4 gate: pass'
-exit 0
+exit $code

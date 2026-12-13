@@ -1,1 +1,0 @@
-Put it in the same paragraph as any other trailer (`Co-Authored-By:`…), with no blank line between: git reads only the last paragraph as trailers. Check it after the merge with `git log -1 --format='%(trailers:key=Vloop-Brief,valueonly)'`.

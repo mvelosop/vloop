@@ -33,6 +33,8 @@ var (
 	reGitDiffHd = regexp.MustCompile(`^git[[:space:]]+(diff|log|rev-list)[[:space:]]+`)
 	reSubst     = regexp.MustCompile(`\$\([^)]*\)`)
 
+	reHereString = regexp.MustCompile("(?ms)\\A(\"[ \t\r]*\n.*?^\"@|'[ \t\r]*\n.*?^'@)")
+
 	reHeadDiff = regexp.MustCompile(`git[[:space:]]+(diff|log|rev-list)[[:space:]]+(--[a-zA-Z-]+[[:space:]]+)*HEAD([[:space:]]|$)`)
 )
 
@@ -47,11 +49,52 @@ var PlatformSpecificCommands = []string{
 	"zsh",
 }
 
-// FirstPlatformSpecificCommand returns the first listed command word in s.
+// commentEnd is the index after the pwsh comment that starts at s[i], or i
+// when none does there. s[i] must not be inside a quoted string.
+func commentEnd(s string, i int) int {
+	if i > 0 {
+		if !strings.ContainsRune(" \t\r\n;|&{(", rune(s[i-1])) && s[:i] != "\ufeff" {
+			return i // inside a word
+		}
+		if i > 1 && s[i-2] == '`' && s[i-1] != '\n' {
+			return i // the character before is escaped, so the word goes on
+		}
+		if i > 1 && s[i-2:i] == "${" {
+			return i // a braced variable name
+		}
+	}
+	if strings.HasPrefix(s[i:], "<#") {
+		if n := strings.Index(s[i+2:], "#>"); n >= 0 {
+			return i + 2 + n + 2
+		}
+		return i
+	}
+	if s[i] != '#' {
+		return i
+	}
+	if n := strings.IndexAny(s[i:], "\r\n"); n >= 0 {
+		return i + n
+	}
+	return len(s)
+}
+
+// FirstPlatformSpecificCommand returns the first listed command word in s,
+// which is pwsh: what it treats as a comment holds no command.
 func FirstPlatformSpecificCommand(s string) string {
 	commandPosition := true
 	afterCallOperator := false
+	hereStringEnd := 0 // no comment starts before this index
 	for i := 0; i < len(s); {
+		if i >= hereStringEnd {
+			if end := commentEnd(s, i); end > i {
+				i = end
+				continue
+			}
+		}
+		if strings.HasPrefix(s[i:], "\ufeff") && i == 0 {
+			i += len("\ufeff")
+			continue
+		}
 		switch s[i] {
 		case ' ', '\t', '\r':
 			i++
@@ -80,13 +123,18 @@ func FirstPlatformSpecificCommand(s string) string {
 				case '\'', '"':
 					quote = c
 					whollyQuoted = i == start
+					if i > 0 && s[i-1] == '@' {
+						if here := reHereString.FindString(s[i:]); here != "" {
+							hereStringEnd = i + len(here)
+						}
+					}
 					i++
 					continue
 				}
 			} else {
 				if c == quote {
 					quote = 0
-				} else if c == '\\' && quote == '"' && i+1 < len(s) {
+				} else if (c == '\\' || c == '`') && quote == '"' && i+1 < len(s) {
 					i++
 				}
 				i++

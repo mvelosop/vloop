@@ -1,0 +1,25 @@
+FAIL b1
+  - b1: shebang: "#!/usr/bin/env pwsh\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls env, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: line comment: "# runs a step (bash x.sh)\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: block comment: "<#\nbash x.sh runs first\n#>\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: a comment in the verify command: "Write-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 

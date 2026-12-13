@@ -1,0 +1,129 @@
+FAIL b4
+FAIL b5
+FAIL r4
+FAIL r5
+  - b4: internal/brief/templates/en.md is not byte-equal to the base's plugin/skills/create-brief/templates/brief-en.md
+  - b4: internal/brief/templates/es.md is not byte-equal to the base's plugin/skills/create-brief/templates/brief-es.md
+  - b4: plugin/skills/create-brief/templates still exists
+  - b4: internal/cli/plugin_templates_test.go still exists
+  - b4: en: the brief vloop brief new wrote lacks the line "## Executive summary" (false) or a line starting "**The goal:**" (false)
+  - b4: es: the brief vloop brief new wrote lacks the line "## Resumen ejecutivo" (false) or a line starting "**El objetivo:**" (false)
+  - b5: en, with its summary and goal line: want exit 0 and the line "✓ has an executive summary with its goal", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, without the section: want exit 0 and the line "! no executive summary — nothing states the goal in a minute", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, the section without its goal line: want exit 0 and the line "! executive summary has no **The goal:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, the goal line outside the section only: want exit 0 and the line "! executive summary has no **The goal:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: es, with its summary and goal line: want exit 0 and the line "✓ has an executive summary with its goal", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: es, the section without its goal line: want exit 0 and the line "! executive summary has no **El objetivo:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - r4: plugin/skills/operate/SKILL.md: R4.1, the decision template does not read "--recommended <n> --why '<why you recommended it>' \\ --decided-option <n> --decided '<what they decided, in their terms>' \\"
+  - r4: plugin/skills/operate/SKILL.md: R4.1, the decision template still names the option's text
+  - r4: plugin/skills/operate/SKILL.md: R4.2 sentence missing: "`<n>` is the option's number, in the order of the `--option`s, from 1."
+  - r4: plugin/skills/operate/SKILL.md: R4.2 does not start the paragraph right after the decision template
+  - r4: plugin/skills/operate/SKILL.md: R4.3 sentence missing: "With `--kind verification-finding`, add `--origin <brief|plan|work|env>`; vloop refuses `--origin` with any other kind."
+  - r4: plugin/skills/operate/SKILL.md: R4.3 is not a paragraph of its own right after the intervention template, before "`automatable` answers"
+  - r5: plugin/skills/create-brief/SKILL.md: R5.3 paragraph missing: "The file next to this one, `guidelines.md`, is part of the skill: what makes a brief good. Read it before you write. The brief's shape is the template `vloop brief new` writes."
+  - r5: plugin/skills/create-brief/SKILL.md: R5.3 paragraph is not where "The two files next to this one" was, right before "## 0. What the operator hands you"
+  - r5: plugin/skills/create-brief/SKILL.md: the old paragraph is still there
+  - r5: plugin/skills/create-brief/SKILL.md: step 4 does not read "2. Fill it following the template it wrote and `guidelines.md`."
+  - r5: plugin/skills/create-brief/SKILL.md: still names templates/brief-
