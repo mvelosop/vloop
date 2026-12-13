@@ -1,10 +1,10 @@
 ok  	github.com/mvelosop/vloop	(cached)
 ok  	github.com/mvelosop/vloop/cmd/gendocs	(cached)
-ok  	github.com/mvelosop/vloop/cmd/vloop	281.635s
+ok  	github.com/mvelosop/vloop/cmd/vloop	285.102s
 ok  	github.com/mvelosop/vloop/internal/brief	(cached)
 ok  	github.com/mvelosop/vloop/internal/budget	(cached)
 ok  	github.com/mvelosop/vloop/internal/classify	(cached)
-ok  	github.com/mvelosop/vloop/internal/cli	326.065s
+ok  	github.com/mvelosop/vloop/internal/cli	321.864s
 ok  	github.com/mvelosop/vloop/internal/closing	(cached)
 ok  	github.com/mvelosop/vloop/internal/config	(cached)
 ?   	github.com/mvelosop/vloop/internal/copilot	[no test files]
@@ -15,7 +15,7 @@ ok  	github.com/mvelosop/vloop/internal/fence	(cached)
 ok  	github.com/mvelosop/vloop/internal/frontmatter	(cached)
 ok  	github.com/mvelosop/vloop/internal/gitcfg	(cached)
 ok  	github.com/mvelosop/vloop/internal/gitrun	(cached)
-ok  	github.com/mvelosop/vloop/internal/install	0.247s
+ok  	github.com/mvelosop/vloop/internal/install	(cached)
 ok  	github.com/mvelosop/vloop/internal/intervention	(cached)
 ok  	github.com/mvelosop/vloop/internal/marketplace	(cached)
 ok  	github.com/mvelosop/vloop/internal/metrics	(cached)

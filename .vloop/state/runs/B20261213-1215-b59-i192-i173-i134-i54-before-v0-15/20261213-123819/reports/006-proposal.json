@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T6",
+  "outcome": "done",
+  "summary": "The brief's Sections table now starts with the executive summary row, the task page says a gate runs without VLOOP_PLAN_SHA256, and the guide says a brief opens with an executive summary.",
+  "files": ["docs/domain/briefing/brief.md", "docs/domain/execution/task.md", "docs/guide/concepts.md"],
+  "verified": "vloop task gate T6 passed (ok g1).",
+  "notes": "Three pinned sentences added verbatim; surrounding lines only re-wrapped. The stale-name search of docs (without design notes and briefs), README.md and plugin/ needed no edit: the gate's g1 found none."
+}

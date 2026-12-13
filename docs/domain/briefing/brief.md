@@ -59,6 +59,7 @@ In the repo's language (B-3), in this order:
 
 | `en` | `es` | Checked |
 | --- | --- | --- |
+| Executive summary | Resumen ejecutivo | a missing section is a warning, and so is one with no **The goal:** (**El objetivo:**) line |
 | What it is | Qué es | — |
 | Why this shape, and what was rejected | Por qué esta forma, y qué se descartó | — |
 | Binding references | Referencias vinculantes | each entry (B-5); a missing section is a warning |

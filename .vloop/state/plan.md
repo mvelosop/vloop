@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **5/7 done** · iteration 5
+**Status:** running · **6/7 done** · iteration 6
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:14:40Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:21:20Z
 
 ## Progress
 
@@ -13,7 +13,7 @@
 - [x] **T3** — Remove the Write(...) rules from the six fences
 - [x] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 - [x] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
-- [ ] **T6** — Say it in the domain pages and the guide, and drop the stale names
+- [x] **T6** — Say it in the domain pages and the guide, and drop the stale names
 - [ ] **T7** — Close: the whole worked example and every pinned text at once
 
 ## Tasks
@@ -135,7 +135,7 @@ pwsh -NoProfile -File .vloop/state/gates/T5/check.ps1
 
 ### T6 — Say it in the domain pages and the guide, and drop the stale names
 
-`pending` · depends on: T2, T3, T4
+`done` · depends on: T2, T3, T4
 
 The domain pages and the guide must describe what this run changed: the executive summary row in the brief's Sections table, that a gate runs without `VLOOP_PLAN_SHA256`, and that a brief opens with an executive summary `brief check` asks for. And no live text may still name the skill's template copies or the fences' `Write(…)` rules. The sentences are pinned verbatim by the brief; if this task fails review twice on wording rather than on its gate, it is blocked and the operator finishes it by hand.
 

@@ -60,3 +60,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T5 · 0m20s · $0.15 · run $6.58 / $40.00
    review: PASS
    T5 done
+── iteration 6 (6 this run) · T6 · 5/7 done ──
+   Say it in the domain pages and the guide, and drop the stale names
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T6 · 0m31s · $0.20 · run $6.78 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T6 · 0m19s · $0.12 · run $6.90 / $40.00
+   review: PASS
+   T6 done

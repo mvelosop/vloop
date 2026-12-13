@@ -5,9 +5,9 @@
   "base": "872d80d0a852a515a46cc52f67d9d7a50dc70c49",
   "branch": "B20261213-1215-b59-i192-i173-i134-i54-before-v0-15",
   "status": "running",
-  "iteration": 5,
+  "iteration": 6,
   "created": "2026-12-13T13:20:00Z",
-  "updated": "2026-12-13T14:14:40Z",
+  "updated": "2026-12-13T14:21:20Z",
   "shell": "pwsh",
   "checks": [
     {
@@ -239,7 +239,7 @@
         "No other text changes: the design notes, the briefs (this one included), the roadmap and this repository's `CLAUDE.md` are untouched."
       ],
       "verify": "pwsh -NoProfile -File .vloop/state/gates/T6/check.ps1",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "notes": ""
     },

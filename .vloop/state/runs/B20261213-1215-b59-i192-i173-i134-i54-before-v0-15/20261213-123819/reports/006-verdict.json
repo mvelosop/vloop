@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T6",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "`docs/domain/briefing/brief.md`, \"Sections\": the table's first row, right before \"What it is\", is verbatim `| Executive summary | Resumen ejecutivo | a missing section is a warning, and so is one with no **The goal:** (**El objetivo:**) line |`.",
+      "met": true,
+      "evidence": "git diff HEAD docs/domain/briefing/brief.md: the row is added directly under the separator, before 'What it is', matching the brief's G1 text"
+    },
+    {
+      "criterion": "`docs/domain/execution/task.md`, the gate bullet \"Run by the driver through one gate runner\": right after \"checked against `VLOOP_PLAN_SHA256`.\" comes, verbatim (whitespace free), \"A gate itself runs without `VLOOP_PLAN_SHA256`, so a `vloop` it runs in a scratch repository plans freely.\"",
+      "met": true,
+      "evidence": "git diff HEAD docs/domain/execution/task.md: the sentence follows 'checked against `VLOOP_PLAN_SHA256`.' word for word; only the following sentence is re-wrapped"
+    },
+    {
+      "criterion": "`docs/guide/concepts.md`, \"The brief file\": right after the sentence ending \"checked with `vloop brief check`.\" comes, verbatim (whitespace free), \"It opens with an executive summary: the problem, a **The goal:** line and one bullet per item; `brief check` warns when either is missing.\"",
+      "met": true,
+      "evidence": "git diff HEAD docs/guide/concepts.md: the sentence follows 'checked with `vloop brief check`.' word for word; the rest of the paragraph is only re-wrapped"
+    },
+    {
+      "criterion": "None of `create-brief/templates`, `templates/brief-`, `brief-en.md`, `brief-es.md`, `Write(.` and `Write(~` appears, as literal text, in any file under `docs/` (except `docs/design-notes/` and `docs/briefs/`, which are history), in `README.md` or under `plugin/`.",
+      "met": true,
+      "evidence": "my own grep of docs (without design-notes and briefs), README.md and plugin/ for the six literals returned no match (exit 1)"
+    },
+    {
+      "criterion": "No other text changes: the design notes, the briefs (this one included), the roadmap and this repository's `CLAUDE.md` are untouched.",
+      "met": true,
+      "evidence": "git status: only the three doc pages changed in the product; the other changes are vloop's records under .vloop/"
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}
