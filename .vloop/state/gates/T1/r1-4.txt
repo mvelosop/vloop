@@ -1,1 +1,0 @@
-When a finding breaks a rule the project's domain documents number, cite the invariant by its ID in what you report and record; when they are silent, propose the rule to the operator.

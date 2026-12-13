@@ -1,1 +1,0 @@
-Then run `vloop task validate`: the commands that change a plan check only its structure, not a gate's shape. Run the new gate by hand (`vloop task gate <id>`) before resuming, and do both after amending a sentence the brief pins together with the gates that check it.

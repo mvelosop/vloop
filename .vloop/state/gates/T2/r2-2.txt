@@ -1,7 +1,0 @@
-- **Cite invariants by ID** where the project's domain documents number them, one path per entry: ``- `docs/domain/domain-model.md` — B-4 and M-2: where the estimate is read``.
-- A path that exists only after the run is written without backticks: `vloop brief check` resolves every backticked path.
-
-## Numbers and evidence
-
-- **Real numbers from the telemetry** (`vloop metrics`, the run records under `.vloop/state/runs/`), never from hand-rounded run records.
-- **A real-data check** where the slice can read the repository's own history: a gate or a test runs it on the repository itself, not only on fixtures.
