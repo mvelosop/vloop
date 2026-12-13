@@ -1,0 +1,34 @@
+{
+  "schema": "verdict/v1",
+  "task": "T4",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "In CLAUDE.md's '## Which rules bind you', the bullet '**An interactive session with the operator**' is R5.1's text verbatim, and nothing of the old bullet remains.",
+      "met": true,
+      "evidence": "git diff HEAD -- CLAUDE.md: the old bullet's lines naming the two local skills are removed and the new bullet's wording matches brief R5.1; it stays under 'Which rules bind you', right before '## Toolchain'."
+    },
+    {
+      "criterion": "CLAUDE.md contains R5.2's section verbatim ('## Writing and operating briefs here' and its seven bullets) after the '## Toolchain' section and right before '<!-- vloop:begin -->'; the text between vloop:begin and vloop:end is unchanged.",
+      "met": true,
+      "evidence": "CLAUDE.md diff: the heading, intro line and seven bullets match brief R5.2, added after the Toolchain text and right before '<!-- vloop:begin -->'; no diff hunk touches the vloop section."
+    },
+    {
+      "criterion": ".claude/skills/vloop-operator/ and .claude/skills/vloop-architect/ no longer exist, with everything in them.",
+      "met": true,
+      "evidence": "git status shows both SKILL.md files as deleted; find .claude/skills lists only the folder and a .DS_Store, so neither skill folder exists."
+    },
+    {
+      "criterion": "Neither 'vloop-operator' nor 'vloop-architect' appears in CLAUDE.md, README.md, plugin/, docs/guide/, docs/domain/, .claude/, cmd/, internal/ or tools/, except internal/install/install_test.go, which stays as it is; design notes, briefs, .vloop/ and .loop/ are not edited.",
+      "met": true,
+      "evidence": "git grep --untracked for both names over the listed places hits only internal/install/install_test.go:111-112, which is not changed; the diff edits no design note or brief."
+    },
+    {
+      "criterion": "No Go code changes, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/; the check `go` (`go run ./tools/check`) passes. This task changes text and deletes files, so it ships no behaviour needing a new test: the doctor's skillClashes check stays as it is.",
+      "met": true,
+      "evidence": "git diff HEAD --name-only shows no .go or plugin/ file; the gate's literal search of plugin/skills for the terms passed; checks.json has go exit 0 and its log shows every package ok."
+    }
+  ],
+  "findings": [],
+  "notes": "An ignored .DS_Store remains in .claude/skills/; it is in neither deleted folder."
+}

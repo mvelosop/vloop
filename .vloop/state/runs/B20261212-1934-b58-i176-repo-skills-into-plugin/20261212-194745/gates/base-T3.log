@@ -1,0 +1,4 @@
+FAIL: plugin/skills/gate-review/SKILL.md: R3 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/gate-review/SKILL.md: R3 is not the paragraph right before 'A gate that passes on the base is a failure of check 1'
+FAIL: budget.go: gate-review ceiling is 1800, want 1850
+FAIL: budget.go: gate-review comment does not start with '2026-12-12, B58:'

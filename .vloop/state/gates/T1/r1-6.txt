@@ -1,0 +1,1 @@
+- **A gate in `sh` on macOS runs BSD tools:** no empty alternative in `grep -E`, no `sed -i` without a suffix, no `\+` or `\|` in a basic regex, no `date -d`. A gate that uses one is a gate defect.

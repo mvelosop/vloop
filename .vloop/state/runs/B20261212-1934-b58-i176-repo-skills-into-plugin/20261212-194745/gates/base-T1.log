@@ -1,0 +1,15 @@
+FAIL: plugin/skills/operate/SKILL.md: R1.1 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.2 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.3 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.4 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.5 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.6 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/operate/SKILL.md: R1.1 is not the paragraph right before '## 1. Before the run'
+FAIL: plugin/skills/operate/SKILL.md: R1.2 does not stand where the replaced sentence stood, before 'Record an intervention'
+FAIL: plugin/skills/operate/SKILL.md: the replaced sentence '..., then resume.' is still there
+FAIL: plugin/skills/operate/SKILL.md: R1.3 is not right after 'halts the run with exit 9.'
+FAIL: plugin/skills/operate/SKILL.md: R1.4 is not right after 'Record each thing when it happens, not at the end.'
+FAIL: plugin/skills/operate/SKILL.md: R1.5 is not right after the printed trailer sentence
+FAIL: plugin/skills/operate/SKILL.md: R1.6 is not the bullet right after 'Gates run in the repository''s configured shell'
+FAIL: budget.go: operate ceiling is 1900, want 2150
+FAIL: budget.go: operate comment does not start with '2026-12-12, B58:'

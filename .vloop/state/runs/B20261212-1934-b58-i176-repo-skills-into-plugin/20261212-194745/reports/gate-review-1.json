@@ -1,0 +1,13 @@
+{
+  "schema": "gate-verdict/v2",
+  "verdict": "PASS",
+  "tasks": [
+    {"task": "T1", "verdict": "PASS", "findings": []},
+    {"task": "T2", "verdict": "PASS", "findings": []},
+    {"task": "T3", "verdict": "PASS", "findings": []},
+    {"task": "T4", "verdict": "PASS", "findings": []},
+    {"task": "T5", "verdict": "PASS", "findings": []}
+  ],
+  "notes": "All five gates fail on the base at their behavioural assertions (driver logs and a rerun). The 12 pinned fixtures equal the brief's blocks with whitespace collapsed, and all five gates pass on a scratch copy with the brief's edits applied (macOS only; Windows not run)."
+}
+

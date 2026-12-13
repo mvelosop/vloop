@@ -49,6 +49,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | setup | context-supply | no | no-options | [I20261031-144253-claude-trust-accepted-for-the-acceptance](I20261031-144253-claude-trust-accepted-for-the-acceptance.md) |
 | setup | decision | partly | no-options | [I20261011-2233-b13-ran-from-the-unmerged-design-branch](I20261011-2233-b13-ran-from-the-unmerged-design-branch.md) |
 | setup | direction | no | no-options | [I20261211-200938-b57-marked-ready-and-run](I20261211-200938-b57-marked-ready-and-run.md) |
+| setup | direction | no | no-options | [I20261212-194738-b58-marked-ready-and-run](I20261212-194738-b58-marked-ready-and-run.md) |
 | setup | repair | yes | no-options | [I20260928-2215-the-loop-s-install-proof-failed-in-every](I20260928-2215-the-loop-s-install-proof-failed-in-every.md) |
 | setup | repair | partly | no-options | [I20261031-144252-the-default-node-had-no-pnpm-pnpm-10-33](I20261031-144252-the-default-node-had-no-pnpm-pnpm-10-33.md) |
 | setup | repair | partly | no-options | [I20261101-222016-claude-trust-accepted-for-the-acceptance](I20261101-222016-claude-trust-accepted-for-the-acceptance.md) |
@@ -260,6 +261,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | verify | verification-finding | partly | recommended | [I20261211-003311-fixed-verify-s-two-findings-myself-vloop](I20261211-003311-fixed-verify-s-two-findings-myself-vloop.md) |
 | verify | verification-finding | partly | no-options | [I20261211-003844-the-verbatim-plan-skill-sentences-the-br](I20261211-003844-the-verbatim-plan-skill-sentences-the-br.md) |
 | verify | verification-finding | partly | no-options | [I20261211-020414-on-macos-a-trust-key-whose-home-part-dif](I20261211-020414-on-macos-a-trust-key-whose-home-part-dif.md) |
+| verify | verification-finding | partly | no-options | [I20261212-211908-the-brief-forbade-any-go-change-but-the](I20261212-211908-the-brief-forbade-any-go-change-but-the.md) |
 | close | carry-forward | partly | no-options | [I20260929-2325-the-bsd-tools-lesson-into-later-briefs](I20260929-2325-the-bsd-tools-lesson-into-later-briefs.md) |
 | close | carry-forward | partly | no-options | [I20260930-0809-the-six-known-defects-of-b1-b3-recorded](I20260930-0809-the-six-known-defects-of-b1-b3-recorded.md) |
 | close | ceremony | yes | no-options | [I20260929-2046-manual-close-run-record-consumed-status](I20260929-2046-manual-close-run-record-consumed-status.md) |

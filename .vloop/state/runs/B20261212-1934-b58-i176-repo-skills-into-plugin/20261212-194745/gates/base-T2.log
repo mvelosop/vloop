@@ -1,0 +1,8 @@
+FAIL: plugin/skills/create-brief/SKILL.md: R2.1 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/create-brief/SKILL.md: R2.1 is not right after 'one left out is found only after the run.'
+FAIL: plugin/skills/create-brief/guidelines.md: R2.2 text (two bullets and '## Numbers and evidence') missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/create-brief/guidelines.md: R2.2 is not right after the last 'Binding references' bullet and right before '## What the loop can and cannot do'
+FAIL: plugin/skills/create-brief/guidelines.md: R2.3 text missing (verbatim, whitespace collapsed)
+FAIL: plugin/skills/create-brief/guidelines.md: R2.3 is not the bullet right before '**The environment is part of the brief**'
+FAIL: budget.go: create-brief ceiling is 1700, want 1750
+FAIL: budget.go: create-brief comment does not start with '2026-12-12, B58:'

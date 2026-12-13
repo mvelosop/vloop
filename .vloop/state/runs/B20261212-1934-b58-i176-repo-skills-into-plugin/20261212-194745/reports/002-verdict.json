@@ -1,0 +1,39 @@
+{
+  "schema": "verdict/v1",
+  "task": "T2",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "plugin/skills/create-brief/SKILL.md contains R2.1's text verbatim right after 'one left out is found only after the run.' in the bullet '**The documentation the change makes stale**'.",
+      "met": true,
+      "evidence": "plugin/skills/create-brief/SKILL.md diff at step 2: R2.1's sentences follow 'one left out is found only after the run.' in that bullet, matching the brief word for word"
+    },
+    {
+      "criterion": "plugin/skills/create-brief/guidelines.md contains R2.2 verbatim (the bullets '**Cite invariants by ID**…' and 'A path that exists only after the run…', then '## Numbers and evidence' with its two bullets) right after the bullet 'Paths outside the repository cannot bind: sessions cannot read them.' and right before '## What the loop can and cannot do'; and R2.3's bullet verbatim right before the bullet '**The environment is part of the brief**'.",
+      "met": true,
+      "evidence": "guidelines.md diff: the two R2.2 bullets and '## Numbers and evidence' follow 'Paths outside the repository cannot bind' and precede '## What the loop can and cannot do'; R2.3 sits right before '**The environment is part of the brief**'"
+    },
+    {
+      "criterion": "No other existing text of either file is reworded, moved or removed, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/.",
+      "met": true,
+      "evidence": "the diff of both files only adds lines (SKILL.md's one removed line is rewrapped with the same words kept); a grep of plugin/skills/create-brief for the repository-specific terms found nothing"
+    },
+    {
+      "criterion": "In internal/budget/budget.go, Ceilings' \"create-brief\" is exactly 1750 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses.",
+      "met": true,
+      "evidence": "budget.go diff: \"create-brief\": 1750, comment starts '2026-12-12, B58:', names the grep for stale texts and keeps the 2026-12-03 reason in parentheses"
+    },
+    {
+      "criterion": "TestCheckCreateBriefOverCeiling in internal/budget/budget_test.go keeps its meaning, one word over the ceiling is reported, with only its numbers moved: it writes 1751 words and expects 'create-brief: 1,751 words, over its ceiling of 1,750'. No other test and no other Go line changes (violation: a test weakened, removed or made to read the ceiling differently).",
+      "met": true,
+      "evidence": "budget_test.go diff: only 1701->1751 and the expected message 1,701/1,700->1,751/1,750; the only other Go change is the ceiling line (licensed by R4)"
+    },
+    {
+      "criterion": "plugin/skills/create-brief/SKILL.md counts at most 1750 words split on whitespace (1,722 expected); the budget tests, run by the check `go` (`go run ./tools/check`), are the committed tests that cover it, and the check passes.",
+      "met": true,
+      "evidence": "wc -w gives 1722; the check go log shows internal/budget ok and every other package ok, exit 0"
+    }
+  ],
+  "findings": [],
+  "notes": "None."
+}

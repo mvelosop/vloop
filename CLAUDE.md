@@ -16,12 +16,11 @@ invariants, contexts — is `docs/domain/README-domain.md`. The briefs live in
   of them. You do not commit, you do one task, you set no status.
 - **An interactive session with the operator**: you are the operator's hands,
   not a loop session. Writing a brief follows `/vloop:create-brief` (the
-  design act, reviewed once with `/vloop:review-brief` in a separate session)
-  with this repository's additions in `.claude/skills/vloop-architect/SKILL.md`; running,
-  verifying and closing one follows `/vloop:operate` with this repository's
-  additions in `.claude/skills/vloop-operator/SKILL.md`. You may commit
-  on work branches; merging, pushing and anything outward-facing wait for the
-  operator's go-ahead. Rules 1, 2 and 8 below bind you too.
+  design act, reviewed once with `/vloop:review-brief` in a separate session);
+  running, verifying and closing one follows `/vloop:operate`. What this
+  repository adds to both is in "Writing and operating briefs here" below. You
+  may commit on work branches; merging, pushing and anything outward-facing
+  wait for the operator's go-ahead. Rules 1, 2 and 8 below bind you too.
 
 ## Toolchain
 
@@ -37,6 +36,18 @@ GOOS=linux go build ./...   GOOS=windows go build ./...
 `go run ./tools/check` runs them all, in any shell; it is the `[[check]]`.
 `.vloop/config.toml` is this repo's own vloop config (`metrics.stacks = ["go"]`);
 `.vloop/defects/` holds its recorded defects.
+
+## Writing and operating briefs here
+
+What this repository adds to `/vloop:create-brief` and `/vloop:operate`:
+
+- **Scope comes from the roadmap.** A brief's row in the roadmap (`docs/design-notes/vloop-roadmap.md`, continued in `docs/design-notes/vloop-roadmap-b18-b21.md`) says what it owns; the rows after it are its out-of-scope list. At hand-over, point the row at the brief; at close, mark it **consumed**.
+- **Bind by invariant:** walk `docs/domain/README-domain.md` → `domain-model.md` → the context and entity pages each part of the brief touches, and cite the invariants that apply by ID.
+- **Every brief carries** real numbers from `.vloop/state/runs/` and `vloop metrics` (B1–B7's history is the shell loop's, under `.loop/state/runs/`), and gates in pwsh, portable: this is a mixed team, on macOS and Windows.
+- **Verifying** runs every check in "Toolchain" above, by you.
+- **Interventions:** after recording any, `tools/interventions-index.sh --write`; `--check` when verifying.
+- **Releasing**, only when the operator asks: `go run ./tools/release prepare <version>` opens the release PR (it and `publish` refuse an untracked file: move it aside); merge it on the operator's go-ahead; then `go run ./tools/release publish <version>` tags, releases, proves the public install and, for a release that is not a candidate, moves `stable`. Record a `ceremony` intervention, install the release, and `vloop upgrade` each repository that uses vloop. See `tools/release/README.md`.
+- **The acceptance briefs' flaws stay where they are.** A brief used for acceptance runs (the URL shortener template's) can hold a flaw kept on purpose from an earlier run, to see how the loop and the agents handle it. Don't fix it, and don't describe it anywhere a session or a later fix could learn it: issues, skills, evals, anything under `plugin/`. Record what the run showed in the operator notes and the design notes, in words that don't give the flaw away; a fix to vloop uses a synthetic case.
 
 <!-- vloop:begin -->
 ## vloop

@@ -1,0 +1,1 @@
+A gate that runs `vloop` and depends on an agent, a model or the shell without setting it through the environment (`VLOOP_<KEY>`, C-1) is judged by the operator's local config: report it as `wrong-reason`.

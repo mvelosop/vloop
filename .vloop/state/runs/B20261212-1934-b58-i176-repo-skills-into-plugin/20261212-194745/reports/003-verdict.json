@@ -1,0 +1,13 @@
+{
+  "schema": "verdict/v1",
+  "task": "T3",
+  "verdict": "PASS",
+  "criteria": [
+    {"criterion": "plugin/skills/gate-review/SKILL.md contains R3's text verbatim as its own paragraph in '3. Name the findings', right before the paragraph starting 'A gate that passes on the base is a failure of check 1'.", "met": true, "evidence": "The diff adds a three-line paragraph with blank lines around it, right before the paragraph 'A gate that passes on the base'; with line breaks collapsed it matches the brief's R3 text word for word."},
+    {"criterion": "No other existing text of the gate-review skill is reworded, moved or removed; the plan, work, review, verify and review-brief skills are untouched; nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/.", "met": true, "evidence": "git diff HEAD shows only four added lines in gate-review's SKILL.md and no other skill changed; a search of plugin/skills for the listed terms found nothing."},
+    {"criterion": "In internal/budget/budget.go, Ceilings' \"gate-review\" is exactly 1850 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses; no other Go line changes.", "met": true, "evidence": "The diff of internal/budget/budget.go changes one line: 1850, the comment starts '2026-12-12, B58:', names the new local-config finding and keeps the B52 reason in parentheses."},
+    {"criterion": "plugin/skills/gate-review/SKILL.md counts at most 1850 words split on whitespace (1,810 expected); the existing budget test, run by the check `go` (`go run ./tools/check`), is the committed test that covers it, and the check passes.", "met": true, "evidence": "wc -w gives 1810; the go check's log shows internal/budget ok and .vloop/tmp/checks.json records exit 0."}
+  ],
+  "findings": [],
+  "notes": "None."
+}

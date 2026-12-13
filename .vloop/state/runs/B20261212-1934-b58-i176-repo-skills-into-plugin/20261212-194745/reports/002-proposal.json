@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T2",
+  "outcome": "done",
+  "summary": "plugin/skills/create-brief/SKILL.md now holds R2.1 (1,722 words) and its guidelines.md holds R2.2 and R2.3, verbatim; create-brief's ceiling is 1750 with a dated B58 comment.",
+  "files": ["plugin/skills/create-brief/SKILL.md", "plugin/skills/create-brief/guidelines.md", "internal/budget/budget.go", "internal/budget/budget_test.go"],
+  "verified": "vloop task gate T2 exited 0 (T2 gate: pass); env -u VLOOP_PLAN_SHA256 go run ./tools/check passed.",
+  "notes": "TestCheckCreateBriefOverCeiling changed in its numbers only (1701/1,700 to 1751/1,750) because R4 moves the ceiling it pins. T3: check internal/budget/budget_test.go for any pin of gate-review's old ceiling before raising it."
+}

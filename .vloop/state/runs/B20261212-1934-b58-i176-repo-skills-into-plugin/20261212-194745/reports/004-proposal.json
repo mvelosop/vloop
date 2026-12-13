@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T4",
+  "outcome": "done",
+  "summary": "CLAUDE.md now holds R5.1's interactive-session bullet and R5.2's section 'Writing and operating briefs here', and the local skills vloop-operator and vloop-architect are deleted.",
+  "files": ["CLAUDE.md", ".claude/skills/vloop-operator/SKILL.md", ".claude/skills/vloop-architect/SKILL.md"],
+  "verified": "vloop task gate T4 exited 0 (T4 gate: pass); env -u VLOOP_PLAN_SHA256 go run ./tools/check exited 0.",
+  "notes": "Each skill folder held only SKILL.md; removed with plain rm on the two named files, then rmdir (no recursive delete). No Go code changed. T5: .claude/skills/ now holds only an untracked, ignored .DS_Store."
+}

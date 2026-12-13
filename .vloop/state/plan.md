@@ -1,104 +1,125 @@
-# Plan — B20261211-1901-b57-restore-marketplace-registration
+# Plan — B20261212-1934-b58-i176-repo-skills-into-plugin
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** complete · **4/4 done** · iteration 4
+**Status:** complete · **5/5 done** · iteration 5
 
-**Brief:** `docs/briefs/B20261211-1901-b57-restore-marketplace-registration.loop-brief.md` · **Updated:** 2026-12-11T21:25:34Z
+**Brief:** `docs/briefs/B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief.md` · **Updated:** 2026-12-12T21:13:14Z
 
 ## Progress
 
-- [x] **T1** — Restore Claude's vloop marketplace registration after every Claude session the driver starts
-- [x] **T2** — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
-- [x] **T3** — Say in the docs that the driver restores Claude's vloop registration after each session
-- [x] **T4** — Close: the worked example's brief review lines and every earlier gate at once
+- [x] **T1** — Add R1's six texts to the operate skill and raise its ceiling to 2150
+- [x] **T2** — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
+- [x] **T3** — Add R3's paragraph to gate-review and raise its ceiling to 1850
+- [x] **T4** — Move the repository's own rules into CLAUDE.md and delete both local skills
+- [x] **T5** — Close: every earlier gate and the worked example hold together
 
 ## Tasks
 
-### T1 — Restore Claude's vloop marketplace registration after every Claude session the driver starts
+### T1 — Add R1's six texts to the operate skill and raise its ceiling to 2150
 
 `done` · depends on: none
 
-A `claude -p --setting-sources project` session rewrites Claude's user-level registration of the vloop marketplace to `stable` (anthropics/claude-code#116220), so every vloop run and brief review leaves the operator's interactive Claude ignoring the marketplace. This task makes Runner.Run read the registration before each Claude session and, when the session moved it, re-register it at the ref it had before through Claude's own `claude plugin marketplace add`, logging what it did. It also moves the registration reader out of internal/cli so doctor, self-update and the driver share one reader, and isolates every existing test from the real ~/.claude/.
+The repository's local vloop-operator skill holds rules every project using vloop needs, and B54–B55 showed two checks the operator's playbook never asks for (a pinned text measured against a skill's word ceiling before the run, and validating and running a gate after amending it). This task puts the brief's six pinned texts (R1) into plugin/skills/operate/SKILL.md, each verbatim at the place R1 names, and raises operate's word ceiling in internal/budget/budget.go to 2150 in the same change so the budget test in the check keeps passing. The texts are already measured (2,115 words expected); the job is exact placement, not rewording.
 
 **Acceptance**
 
-- For every session Runner.Run starts whose agent is Claude, whatever the phase and however it ends, the driver reads the vloop entry of the registration file before the session: $CLAUDE_CONFIG_DIR/plugins/known_marketplaces.json when CLAUDE_CONFIG_DIR is set and not empty in the session's environment, else &lt;home&gt;/.claude/plugins/known_marketplaces.json (HOME, or USERPROFILE on Windows), from Runner.Env else the process's environment — never the process's own variables read directly. No CLAUDE_CONFIG_DIR, HOME or USERPROFILE means no file.
-- Only a before-entry with source github, repo mvelosop/vloop and a non-empty ref is restorable; anything else (no file, no entry, another source, no ref, unreadable or malformed) means nothing runs after the session and no line is written.
-- After the session, an entry equal to before (as matches compares) writes nothing and runs nothing. Otherwise the driver runs `claude plugin marketplace add mvelosop/vloop@<before ref>` with the session's claude binary, environment and working folder and a 60 s limit (the command and what it started are stopped then), then reads the entry once more.
-- The lines are verbatim: `marketplace: restored Claude's vloop registration to mvelosop/vloop@<before ref> after the <phase> session moved it to <after>` and `warning: marketplace: cannot restore Claude's vloop registration to mvelosop/vloop@<before ref>: <reason> — run claude plugin marketplace add mvelosop/vloop@<before ref>`; &lt;after&gt; is the entry as named spells it, `not registered` or `unreadable`; &lt;reason&gt; is the last non-empty line of the command's stdout and stderr together (or its error when it printed nothing), `timed out after 60s`, or `still registered as <entry>`; &lt;phase&gt; is the session record's phase name.
-- In vloop run the lines go to run.log through Runner.Logf; in vloop brief review to standard error; never to standard output. A restore, failed or not, changes no session result, run ending, exit code, task or commit. A Copilot session is not touched.
-- One reader: doctor, vloop self-update and the driver read the registration through the same code in a package both internal/cli and internal/driver import; there is no second registration reader in internal/driver, and doctor's and self-update's output is unchanged. vloop never writes known_marketplaces.json itself.
-- Every test package that starts a stub Claude session (at least internal/driver, internal/cli and cmd/vloop) points HOME, USERPROFILE and CLAUDE_CONFIG_DIR at a temporary directory before its first session (TestMain or each fixture); no test reads or writes the real ~/.claude/ or ~/.claude.json or can run the real claude. Fixtures resolve their temporary directory (/var -&gt; /private/var) before writing paths into files.
-- Committed tests the go check runs cover the behaviour: the restored and failed lines, no line when nothing moved or nothing is restorable, the timeout reason, and end-to-end tests with stub agents for the worked example's vloop run lines (one restored line per Claude session in run.log, each naming its phase, none on stdout) and the Copilot line (agent copilot for every kind: no marketplace line in run.log, the stub claude's add never called). A task that leaves this behaviour without tests fails review. No existing test is weakened.
-- The gate (.vloop/state/gates/T1, scenario restore) passes: vloop brief review with a stub claude restores and prints the worked example's lines, writes no line when nothing moved or there is no file, and exits the same with a failed restore as with a successful one. The go check passes.
+- plugin/skills/operate/SKILL.md contains each of R1.1–R1.6's texts verbatim (line wrapping and indentation free): R1.1 as its own paragraph right before '## 1. Before the run'; R1.2 in place of the sentence 'Run the new gate by hand (`vloop task gate <id>`), then resume.', followed by the existing 'Record an intervention…' sentence; R1.3 right after 'halts the run with exit 9.' in step 1.3; R1.4 right after 'Record each thing when it happens, not at the end.'; R1.5 right after the printed-trailer sentence of step 5 in '5. Closing and merging'; R1.6 as the bullet right after '**Gates run in the repository's configured shell**'.
+- The sentence 'Run the new gate by hand (`vloop task gate <id>`), then resume.' no longer appears; no other existing sentence of the skill is reworded, moved or removed (violation: any change to operate's text beyond the six insertions and the one replacement).
+- vloop-operator's `git remote set-head origin` rule is not added again, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears anywhere under plugin/skills/.
+- In internal/budget/budget.go, Ceilings' "operate" is exactly 2150 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses as the other comments do; no other entry, line or Go file changes.
+- plugin/skills/operate/SKILL.md counts at most 2150 words split on whitespace (2,115 expected); the existing budget test in internal/budget, run by the check `go` (`go run ./tools/check`), is the committed test this text change leaves covered, and the check passes.
 
 <details><summary>verify command</summary>
 
 ```sh
-pwsh -NoProfile -File .vloop/state/gates/T1/gate.ps1
+pwsh -NoProfile -File .vloop/state/gates/T1/check.ps1
 ```
 
 </details>
 
-### T2 — Make TestWorkedExampleB6RealData ignore refs under refs/remotes/
-
-`done` · depends on: none
-
-TestWorkedExampleB6RealData compares every ref of this repository before and after its run, remote-tracking ones included, so a push, a fetch or an editor's auto-fetch while the suite runs fails it. A run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file, never a remote-tracking ref, so the refs closure leaves refs/remotes/ out and says why.
-
-**Acceptance**
-
-- The refs closure in TestWorkedExampleB6RealData compares HEAD, every ref except those under refs/remotes/, and each hook's content; nothing else it compared is dropped (refs/heads, refs/tags and any other non-remote ref, e.g. refs/notes or refs/stash, still count).
-- The comment above the refs closure says why remote-tracking refs are left out: they move only with the operator's own pushes and fetches (an editor's auto-fetch included), and a run that leaked out of its clone would write HEAD, a local branch, a tag, a hook or a file instead.
-- Only this test changes; the test still runs in the go check (it is not skipped or weakened otherwise), and the go check passes.
-- The gate (.vloop/state/gates/T2, scenario b6src, which reads the test's source) passes.
-
-<details><summary>verify command</summary>
-
-```sh
-pwsh -NoProfile -File .vloop/state/gates/T2/gate.ps1
-```
-
-</details>
-
-### T3 — Say in the docs that the driver restores Claude's vloop registration after each session
+### T2 — Add R2's texts to create-brief and its guidelines and raise its ceiling to 1750
 
 `done` · depends on: T1
 
-The texts that describe what the driver does after a session, and how the marketplace registration moves, must match T1's behaviour. The brief pins two sentences verbatim; every other text that describes the same thing is brought in line so no document contradicts the new behaviour.
+The repository's local vloop-architect skill holds brief-writing rules every project needs, and B54–B55 showed that stale texts naming a changed command were found only by the verify session. This task adds R2.1 (the grep for stale texts) to plugin/skills/create-brief/SKILL.md's survey step and R2.2–R2.3 (the generic architect rules, plus a new '## Numbers and evidence' section) to its guidelines.md, verbatim, and raises create-brief's ceiling to 1750 in the same change. Raising it breaks the existing TestCheckCreateBriefOverCeiling, which pins the old ceiling as an over-by-one case, so that test's numbers move with the ceiling, exactly as the 2026-12-03 raise (#189) moved them.
 
 **Acceptance**
 
-- docs/domain/execution/session.md has, right after the sentence ending 'is reverted after the session, with a warning.', the sentence: 'After a Claude session, the driver also puts Claude's vloop marketplace registration back at the ref it had before the session, when the session moved it (anthropics/claude-code#116220), and logs that it did.' (line wrapping free).
-- docs/guide/concepts.md has, right after 'By hand, `claude plugin marketplace add mvelosop/vloop@<tag>` fixes it.', the sentence: 'A Claude session that vloop starts can move the registration to the repository's declaration (anthropics/claude-code#116220); vloop puts it back after each session and says so in the run log, or on standard error in a brief review.'
-- Every other text in docs/, README.md, internal/ and plugin/ that describes what the driver does after a session or how the registration moves (found by grepping for known_marketplaces, registration and --setting-sources) agrees with the restore; design notes and consumed briefs are history and are not changed.
-- The gate (.vloop/state/gates/T3, scenario docs, whitespace collapsed) passes, and the go check passes.
+- plugin/skills/create-brief/SKILL.md contains R2.1's text verbatim right after 'one left out is found only after the run.' in the bullet '**The documentation the change makes stale**'.
+- plugin/skills/create-brief/guidelines.md contains R2.2 verbatim (the bullets '**Cite invariants by ID**…' and 'A path that exists only after the run…', then '## Numbers and evidence' with its two bullets) right after the bullet 'Paths outside the repository cannot bind: sessions cannot read them.' and right before '## What the loop can and cannot do'; and R2.3's bullet verbatim right before the bullet '**The environment is part of the brief**'.
+- No other existing text of either file is reworded, moved or removed, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/.
+- In internal/budget/budget.go, Ceilings' "create-brief" is exactly 1750 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses.
+- TestCheckCreateBriefOverCeiling in internal/budget/budget_test.go keeps its meaning, one word over the ceiling is reported, with only its numbers moved: it writes 1751 words and expects 'create-brief: 1,751 words, over its ceiling of 1,750'. No other test and no other Go line changes (violation: a test weakened, removed or made to read the ceiling differently).
+- plugin/skills/create-brief/SKILL.md counts at most 1750 words split on whitespace (1,722 expected); the budget tests, run by the check `go` (`go run ./tools/check`), are the committed tests that cover it, and the check passes.
 
 <details><summary>verify command</summary>
 
 ```sh
-pwsh -NoProfile -File .vloop/state/gates/T3/gate.ps1
+pwsh -NoProfile -File .vloop/state/gates/T2/check.ps1
 ```
 
 </details>
 
-### T4 — Close: the worked example's brief review lines and every earlier gate at once
+### T3 — Add R3's paragraph to gate-review and raise its ceiling to 1850
 
-`done` · depends on: T1, T2, T3
+`done` · depends on: T2
 
-Each earlier task was judged alone; this task confirms the finished contract holds together: the worked example's vloop brief review lines one by one, the B6 test's refs closure and the texts, in one gate. Its work is to check, and to fix only what the combined run reveals (a stale comment, generated help out of date), not to add behaviour.
+Issue #176's optional half: a gate that runs vloop and depends on an agent, a model or the shell without setting it through the environment is judged by the operator's local config (C-1 says the environment beats it), and gate review does not report it today. This task adds R3's pinned paragraph to plugin/skills/gate-review/SKILL.md's '3. Name the findings', verbatim, and raises gate-review's ceiling to 1850 in the same change so the budget test keeps passing. The plan skill's matching sentence already shipped in #177 and is not touched.
 
 **Acceptance**
 
-- Every vloop brief review line of the brief's worked example holds: the restored line on stderr and the registration back at v0.15.0-rc.11; no marketplace line and no add when nothing moved or there is no file; the failed line with boom and the same exit code as a successful restore.
-- Any change this task makes is a fix the combined check revealed and comes with its test; no behaviour beyond the brief's is added; docs/guide/commands.md matches the generated help if any help text changed. The go check passes.
-- The gate (.vloop/state/gates/T4, scenarios restore, b6src and docs) passes.
+- plugin/skills/gate-review/SKILL.md contains R3's text verbatim as its own paragraph in '3. Name the findings', right before the paragraph starting 'A gate that passes on the base is a failure of check 1'.
+- No other existing text of the gate-review skill is reworded, moved or removed; the plan, work, review, verify and review-brief skills are untouched; nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/.
+- In internal/budget/budget.go, Ceilings' "gate-review" is exactly 1850 and its comment starts with '2026-12-12, B58:', says what the added words are for, and keeps the earlier reason in parentheses; no other Go line changes.
+- plugin/skills/gate-review/SKILL.md counts at most 1850 words split on whitespace (1,810 expected); the existing budget test, run by the check `go` (`go run ./tools/check`), is the committed test that covers it, and the check passes.
 
 <details><summary>verify command</summary>
 
 ```sh
-pwsh -NoProfile -File .vloop/state/gates/T4/gate.ps1
+pwsh -NoProfile -File .vloop/state/gates/T3/check.ps1
+```
+
+</details>
+
+### T4 — Move the repository's own rules into CLAUDE.md and delete both local skills
+
+`done` · depends on: T3
+
+With T1–T3 done, the plugin's skills carry everything generic the two local skills said; what is left is particular to this repository. This task replaces CLAUDE.md's interactive-session bullet with R5.1, adds R5.2's section 'Writing and operating briefs here' after '## Toolchain' and before the vloop:begin marker (outside the part vloop upgrade rewrites), and deletes .claude/skills/vloop-operator/ and .claude/skills/vloop-architect/ entirely. If the session cannot delete the folders (a fence or permission refuses it), it says so in its report and does not fake the deletion: the task blocks and the operator deletes them by hand.
+
+**Acceptance**
+
+- In CLAUDE.md's '## Which rules bind you', the bullet '**An interactive session with the operator**' is R5.1's text verbatim, and nothing of the old bullet remains.
+- CLAUDE.md contains R5.2's section verbatim ('## Writing and operating briefs here' and its seven bullets) after the '## Toolchain' section and right before '&lt;!-- vloop:begin --&gt;'; the text between vloop:begin and vloop:end is unchanged.
+- .claude/skills/vloop-operator/ and .claude/skills/vloop-architect/ no longer exist, with everything in them.
+- Neither 'vloop-operator' nor 'vloop-architect' appears in CLAUDE.md, README.md, plugin/, docs/guide/, docs/domain/, .claude/, cmd/, internal/ or tools/, except internal/install/install_test.go, which stays as it is; design notes, briefs, .vloop/ and .loop/ are not edited.
+- No Go code changes, and nothing particular to this repository (roadmap, interventions-index, tools/release, mvelosop, .loop/, shortener, acceptance brief) appears under plugin/skills/; the check `go` (`go run ./tools/check`) passes. This task changes text and deletes files, so it ships no behaviour needing a new test: the doctor's skillClashes check stays as it is.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T4/check.ps1
+```
+
+</details>
+
+### T5 — Close: every earlier gate and the worked example hold together
+
+`done` · depends on: T1, T2, T3, T4
+
+Each earlier gate proves its own slice; this task proves the brief's worked example as a whole on the finished tree: all four earlier gates at once, the plan skill's word count unchanged at 4197, and no ceiling moved except the three R4 names. If everything already holds, the expected work is none: the session confirms it and changes nothing. If something drifted, it fixes only that, within the brief.
+
+**Acceptance**
+
+- Every line of the brief's worked example holds on the finished tree: R1's six texts, R2.1, R2.2, R2.3, R3, R5.1 and R5.2 verbatim; the replaced 'then resume.' sentence absent; both local skill folders absent; operate, create-brief and gate-review within 2150, 1750 and 1850 words; plan/SKILL.md at 4197 words; the three ceilings at their new numbers with comments starting '2026-12-12, B58:'; R5.4's and R5.5's searches clean.
+- No ceiling other than operate, create-brief and gate-review changed, and the plan, work, review, verify and review-brief skills are untouched.
+- If the tree already satisfies the above, the diff is empty; any change this task makes is a fix within the brief's R1–R5, named in the report. The check `go` (`go run ./tools/check`) passes.
+
+<details><summary>verify command</summary>
+
+```sh
+pwsh -NoProfile -File .vloop/state/gates/T5/check.ps1
 ```
 
 </details>

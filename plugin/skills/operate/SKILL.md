@@ -19,6 +19,11 @@ question the brief does not answer, find the rule that applies (defects,
 interventions and earlier run records may hold it) and bring the operator a
 proposal. A design decision is theirs, even when you could guess.
 
+Before marking a brief ready, measure each text it pins verbatim into a file
+with a size limit, such as a skill's word ceiling: paste the text into a copy of
+that file and run the limit's test. A text over the limit is the brief's to fix,
+by shortening it or raising the limit, before the run.
+
 ## 1. Before the run
 
 1. `vloop doctor`: fix what it reports, or tell the operator, first.
@@ -31,7 +36,9 @@ proposal. A design decision is theirs, even when you could guess.
    `pgrep -f` pattern, which can match your watcher and hide a halt.
    `--plan-only` first when the operator wants to see the task split. **Ask the
    operator to close any editor open on the repository**: a key it writes into
-   `.git/config` halts the run with exit 9.
+   `.git/config` halts the run with exit 9. VS Code's
+   `branch.*.vscode-merge-base` and `branch.*.github-pr-*` keys are the
+   exception: the guard ignores them.
 4. As soon as `vloop status` shows `<run id> — planning`, push the work branch
    (`git push -u origin <run id>`) and open the pull request as a draft
    (`gh pr create --draft --head <run id>`), titled with the brief's title, its
@@ -84,7 +91,10 @@ vloop task verify <id> '<new command>' --reason '<why the old gate was wrong>'
 vloop task reset <id>
 ```
 
-Run the new gate by hand (`vloop task gate <id>`), then resume. Record an
+Then run `vloop task validate`: the commands that change a plan check only its
+structure, not a gate's shape. Run the new gate by hand (`vloop task gate <id>`)
+before resuming, and do both after amending a sentence the brief pins together
+with the gates that check it. Record an
 intervention, `--kind verification-finding --origin plan` (step 4).
 
 ## 3. Verifying — never trust a clean run
@@ -110,7 +120,9 @@ recommend.
 
 ## 4. Recording as it happens
 
-Record each thing when it happens, not at the end.
+Record each thing when it happens, not at the end. When a finding breaks a rule
+the project's domain documents number, cite the invariant by its ID in what you
+report and record; when they are silent, propose the rule to the operator.
 
 A **defect** is an escape, found after the brief merged. Before that, a finding
 is an intervention (`--kind verification-finding --origin <…>`).
@@ -193,8 +205,11 @@ intervention migrate` brings older records to the current version.
 5. With the operator's go-ahead only: push the work branch, mark the pull
    request ready (`gh pr ready <run id>`; open it if there is none), and
    squash-merge the work branch into the default branch with a message ending in
-   the printed trailer, `Vloop-Brief: <brief name>`. **Keep the work branch**:
-   its commits are the run's evidence.
+   the printed trailer, `Vloop-Brief: <brief name>`. Put it in the same paragraph
+   as any other trailer (`Co-Authored-By:`…), with no blank line between: git
+   reads only the last paragraph as trailers. Check it after the merge with
+   `git log -1 --format='%(trailers:key=Vloop-Brief,valueonly)'`. **Keep the work
+   branch**: its commits are the run's evidence.
 6. Before moving the local default branch to match the remote one, check that
    nothing on it is missing there.
 
@@ -202,6 +217,9 @@ intervention migrate` brings older records to the current version.
 
 - **Gates run in the repository's configured shell**, often not yours. A gate
   that passes only in yours is defective.
+- **A gate in `sh` on macOS runs BSD tools:** no empty alternative in `grep -E`,
+  no `sed -i` without a suffix, no `\+` or `\|` in a basic regex, no `date -d`.
+  A gate that uses one is a gate defect.
 - **Try risky commits in a throwaway clone first**, after `git remote set-head
   origin <default>` in it: a clone made on a work branch takes it as default, and
   `vloop brief close` refuses.

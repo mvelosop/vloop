@@ -42,6 +42,18 @@ verify. Each one trusts the text. Write for that reader.
 - Every cited document is re-read by every session, every iteration. Cite what
   binds, not what is related.
 - Paths outside the repository cannot bind: sessions cannot read them.
+- **Cite invariants by ID** where the project's domain documents number them,
+  one path per entry: ``- `docs/domain/domain-model.md` — B-4 and M-2: where
+  the estimate is read``.
+- A path that exists only after the run is written without backticks:
+  `vloop brief check` resolves every backticked path.
+
+## Numbers and evidence
+
+- **Real numbers from the telemetry** (`vloop metrics`, the run records under
+  `.vloop/state/runs/`), never from hand-rounded run records.
+- **A real-data check** where the slice can read the repository's own history:
+  a gate or a test runs it on the repository itself, not only on fixtures.
 
 ## What the loop can and cannot do
 
@@ -63,6 +75,8 @@ verify. Each one trusts the text. Write for that reader.
   Cover such a line with an end-to-end test the plan writes with stub agents,
   named beside the line, or move it to `## Acceptance, at close (the operator's)`,
   the optional section after the Worked example.
+- **Tests build their fixtures in temporary directories** and address
+  repositories with `git -C`, never through the working directory.
 - **The environment is part of the brief**: the machine the run needs, the
   tools, the environment variables, the services, and what it must never touch.
 - **What can be executed is executed, not reviewed.** Ignored paths, check

@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T5",
+  "outcome": "done",
+  "summary": "The brief's worked example holds on the finished tree; nothing had drifted, so this task changed no files.",
+  "files": [],
+  "verified": "vloop task gate T5 exited 0 and printed 'T5 gate: pass'; env -u VLOOP_PLAN_SHA256 go run ./tools/check exited 0; R5.4's search found only internal/install/install_test.go and R5.5's search found nothing.",
+  "notes": "go run ./tools/check was run with VLOOP_PLAN_SHA256 unset, as T1's journal entry explains: with the session's value set, TestTaskGate* tests reject their temporary plans. .claude/skills/ holds only an ignored .DS_Store."
+}

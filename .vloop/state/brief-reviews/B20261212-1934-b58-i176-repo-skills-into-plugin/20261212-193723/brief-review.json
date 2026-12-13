@@ -1,0 +1,26 @@
+{"schema": "brief-review/v1",
+ "brief": "B20261212-1934-b58-i176-repo-skills-into-plugin.loop-brief",
+ "verdict": "FIX",
+ "findings": [
+  {"kind": "runnability", "section": "Behaviour contract, R5.5; Worked example",
+   "summary": "R5.5's term `.loop/` is not said to be matched literally. As a regex (Select-String's default, grep -E) `.loop/` matches `.vloop/`, which plugin/skills/ names throughout, so a gate written that way fails for a correct result too.",
+   "evidence": "`grep -rniE '\\.loop/' plugin/skills/` gives nothing on the base. Unescaped, `.loop/` matches every `.vloop/`, for example in plugin/skills/operate/SKILL.md. Select-String takes -Pattern as a regex unless -SimpleMatch is given.",
+   "fix": "In R5.5 (and in the worked example's search line), say the terms are matched as literal strings, case-insensitive (`Select-String -SimpleMatch`). Name `.loop/` as the term that needs it."},
+  {"kind": "consistency", "section": "Worked example",
+   "summary": "The worked example checks the old R1.2 sentence's absence with a per-line Select-String, but the other lines compare squashed text. A copy of the old sentence re-wrapped across two lines gets past it, so it misses the planted failure 'the old then-resume sentence kept beside the new one' whenever the session re-wraps.",
+   "evidence": "Worked example: `Select-String -Path plugin/skills/operate/SKILL.md -SimpleMatch 'Run the new gate by hand (...), then resume.'`. Behaviour contract: 'line wrapping and indentation are free'.",
+   "fix": "Write the absence line like the others: `(Get-Content -Raw plugin/skills/operate/SKILL.md | Squash).Contains(<old sentence>) -> False`."}
+ ],
+ "decisions": [
+  "Generic architect rules go to create-brief's guidelines.md (not budgeted), not to its SKILL.md. Sound.",
+  "Ceilings get 28–40 words of headroom (2150 / 1750 / 1850). Sound: the measured counts reproduce exactly.",
+  "The sh/BSD rules go into operate's lessons even though this repository's gates are pwsh. Sound: they are generic.",
+  "The acceptance-flaw rule moves into CLAUDE.md, a checked-in file sessions read. It names no flaw, and the acceptance runs happen in the template's repository. Acceptable, as the board agreed.",
+  "R3 tells gate review to report a config-dependent gate as `wrong-reason`, although that kind's definition is 'fails on the base for another reason'. It is the closest existing kind and the text names it, so it works. A new kind would touch the schema, which is out of scope.",
+  "#176 is to be closed by this brief, but seeds' ticket for `Closes #<n>` is #230 only. The operator should add `Closes #176` to the pull request, or close #176 by hand at merge.",
+  "Two vloop-operator lines are dropped as already covered by operate (run id = file name minus .loop-brief; checks = the contributor docs'). So are its 'say so if the two disagree' line, and the note that tools/release finds briefs by the trailer. Fine.",
+  "The 'Verifying' line in CLAUDE.md now relies on the Toolchain section instead of a skill. Fine."
+ ],
+ "checked": "facts (every anchor sentence and section in operate, create-brief, guidelines and gate-review; word counts reproduced by pasting the pinned texts: 2115/1722/1157/1810, plan 4197; budget.go Ceilings and CountWords; vloop task validate exists and amend commands run only CheckBytes, not GateShapeProblems; gitcfg's two VS Code keys; R5.4 and R5.5 base searches; roadmap row; #176 and #230 are issues), consistency, rules (CLAUDE.md, P-8, S-4, C-1, vloop:begin section untouched), runnability (budget test green after each task since each raises its own ceiling; no test or eval pins the edited text; deletion under .claude/ per preflight)",
+ "header": "Reviewed 2026-12-12: FIX, 2 findings"}
+

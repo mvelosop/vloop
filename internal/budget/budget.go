@@ -19,12 +19,12 @@ var Skills = []string{"plan", "gate-review", "work", "review", "operate", "verif
 // comment, which says when and why the ceiling was last set.
 var Ceilings = map[string]int{
 	"plan":         4200, // 2026-11-30, #175/#176: 4100 (B14) plus the gate-coverage bullet, the gate-environment and skipped-tests paragraphs
-	"gate-review":  1800, // 2026-12-06, B52: 1600 plus the section on ruling a task's gate dispute (2026-11-02, B32 (#84): 1550 (B14) plus the sound-pin sentence of pins-unnamed and its reference in not-contract)
+	"gate-review":  1850, // 2026-12-12, B58: 1800 plus the finding on a gate that depends on the local config for an agent, model or shell (2026-12-06, B52: 1600 plus the section on ruling a task's gate dispute (2026-11-02, B32 (#84): 1550 (B14) plus the sound-pin sentence of pins-unnamed and its reference in not-contract))
 	"work":         1900, // 2026-12-06, B52: 1800 plus the operator-request section and the gate review ruling first (2026-10-12, B14 (L10): its size after B14's task 3, plus headroom)
 	"review":       1820, // 2026-10-26, B20 (J4): 1650 (2026-10-12, B14, L10) plus the 166 words of "The product" section and the reworded path question
-	"operate":      1900, // 2026-12-06, B52: 1800 plus exit 10, the awaiting-operator answer and the by: loop entries (2026-11-02, B30 (#113): 1750 (B14) plus the close-step sentence on lines the verify session did not run)
+	"operate":      2150, // 2026-12-12, B58: 1900 plus the pinned-text size check, the checks after a gate amendment and the generic rules moved in from the local operator skill (2026-12-06, B52: 1800 plus exit 10, the awaiting-operator answer and the by: loop entries)
 	"verify":       1500, // 2026-10-15, B16 (V2, L10): the ceiling set with the skill
-	"create-brief": 1700, // 2026-12-03: 1200 (B28) plus the preflight, the one-review rule and the cap on questions
+	"create-brief": 1750, // 2026-12-12, B58: 1700 plus the grep for the texts a change makes stale (2026-12-03: 1200 (B28) plus the preflight, the one-review rule and the cap on questions)
 	"review-brief": 1300, // 2026-12-03: 1100 (B29) plus the one-review rule, the preflight it does not redo and the cap on ASK findings
 }
 
