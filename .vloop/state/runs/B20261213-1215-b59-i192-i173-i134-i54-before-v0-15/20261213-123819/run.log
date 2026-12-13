@@ -78,3 +78,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T7 · 0m25s · $0.18 · run $7.24 / $40.00
    review: PASS
    T7 done
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the verify session moved it to mvelosop/vloop@stable
+   verify · 1m41s · $0.47 · run $7.71 / $40.00
+verify: 1 finding(s); 3 example line(s) not run — see .vloop/state/runs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819/reports/verify.json
+
+═══ complete ═══
+run:    B20261213-1215-b59-i192-i173-i134-i54-before-v0-15/20261213-123819  (7 iteration(s) this run)
+plan:   7/7 done, 0 blocked
+plan complete. journal: .vloop/state/journals/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.md
