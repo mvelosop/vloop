@@ -1,0 +1,9 @@
+{
+  "schema": "proposal/v1",
+  "task": "T7",
+  "outcome": "done",
+  "summary": "Confirmed the finished tree holds the brief's worked example (blocks 1 to 6) and the pinned texts of R4, R5.3 and G1; nothing needed fixing, so the diff is empty.",
+  "files": [],
+  "verified": "vloop task gate T7 exited 0 (b1-b6, r4, r5, g1 ok; gate T7: pass); env -u VLOOP_PLAN_SHA256 go run ./tools/check exited 0.",
+  "notes": "No tracked file changed. The check was run with VLOOP_PLAN_SHA256 unset: per the T2-T4 journal entries, TestTaskGate* in internal/cli fail when a session's hash is inherited, because they run the command in-process."
+}

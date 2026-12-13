@@ -69,3 +69,12 @@ marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.1
    review T6 · 0m19s · $0.12 · run $6.90 / $40.00
    review: PASS
    T6 done
+── iteration 7 (7 this run) · T7 · 6/7 done ──
+   Close: the whole worked example and every pinned text at once
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the work session moved it to mvelosop/vloop@stable
+   work T7 · 5m49s · $0.16 · run $7.06 / $40.00
+   check go
+marketplace: restored Claude's vloop registration to mvelosop/vloop@v0.15.0-rc.12 after the review session moved it to mvelosop/vloop@stable
+   review T7 · 0m25s · $0.18 · run $7.24 / $40.00
+   review: PASS
+   T7 done

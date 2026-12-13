@@ -1,0 +1,24 @@
+{
+  "schema": "verdict/v1",
+  "task": "T7",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Every block of the brief's worked example holds on the finished tree: block 1's six rows; block 2's clean and refused runs; block 3's six fences; block 4's templates, briefs and absent copies; block 5's four lines; block 6's last line and kept text. R4's and R5.3's texts and G1's sentences are verbatim, and G1's search for stale names is clean.",
+      "met": true,
+      "evidence": "Gate T7 log: b1-b6, r4, r5 and g1 all ok; its oracle builds this checkout and drives it. Checked here too: both templates are byte-equal to 493db915's plugin copies, the copies and their test are absent, no fence holds a Write( entry, the G1 grep over docs (design notes and briefs aside), README.md and plugin/ matches nothing, and internal/install/section.go:36 has the R6 line."
+    },
+    {
+      "criterion": "If the tree already satisfies the above, the diff is empty; any change this task makes is a fix within R1 to R6 and G1, comes with its test where it changes behaviour, and is named in the report. Nothing out of scope changes: other `VLOOP_*` variables, the fences' `Edit(\u2026)` and `Bash(\u2026)` rules, the eval briefs under `plugin/evals/`, and this repository's `CLAUDE.md`.",
+      "met": true,
+      "evidence": "git diff HEAD outside .vloop/ is empty and git status lists only run records under .vloop/; the branch diff from 493db915 has nothing under plugin/evals/ and does not touch CLAUDE.md."
+    },
+    {
+      "criterion": "The `go` check (`go run ./tools/check`) passes.",
+      "met": true,
+      "evidence": ".vloop/tmp/checks.json: check 'go' exit 0; its log shows every tested package ok."
+    }
+  ],
+  "findings": [],
+  "notes": "The task changed no product file, as expected. The work session reports that TestTaskGate* in internal/cli fail when the session running the check inherits VLOOP_PLAN_SHA256, since they run the command in-process; the driver's check run passed. I did not reproduce it; it may be worth a look by the operator."
+}

@@ -2,9 +2,9 @@
 
 <!-- Rendered from .vloop/state/state.json by vloop status --markdown. Do NOT edit. -->
 
-**Status:** running · **6/7 done** · iteration 6
+**Status:** running · **7/7 done** · iteration 7
 
-**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:21:20Z
+**Brief:** `docs/briefs/B20261213-1215-b59-i192-i173-i134-i54-before-v0-15.loop-brief.md` · **Updated:** 2026-12-13T14:33:31Z
 
 ## Progress
 
@@ -14,7 +14,7 @@
 - [x] **T4** — Put the executive summary in vloop's templates and brief check; fix operate's decision template
 - [x] **T5** — Make CLAUDE.md's vloop section say vloop upgrade rewrites it
 - [x] **T6** — Say it in the domain pages and the guide, and drop the stale names
-- [ ] **T7** — Close: the whole worked example and every pinned text at once
+- [x] **T7** — Close: the whole worked example and every pinned text at once
 
 ## Tasks
 
@@ -157,7 +157,7 @@ pwsh -NoProfile -File .vloop/state/gates/T6/check.ps1
 
 ### T7 — Close: the whole worked example and every pinned text at once
 
-`pending` · depends on: T1, T2, T3, T4, T5, T6
+`done` · depends on: T1, T2, T3, T4, T5, T6
 
 Each earlier task was judged alone; this task confirms the finished contract holds together on the finished tree: every block of the worked example (1 to 6) and every pinned text of R4, R5.3 and G1, in one gate. Its work is to check, and to fix only what the combined run reveals within the brief's R1 to R6 and G1, not to add behaviour. If everything already holds, the expected work is none: the session confirms it and changes nothing.
 
