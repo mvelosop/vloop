@@ -50,6 +50,7 @@ Generated — regenerate with `tools/interventions-index.sh --write`;
 | setup | decision | partly | no-options | [I20261011-2233-b13-ran-from-the-unmerged-design-branch](I20261011-2233-b13-ran-from-the-unmerged-design-branch.md) |
 | setup | direction | no | no-options | [I20261211-200938-b57-marked-ready-and-run](I20261211-200938-b57-marked-ready-and-run.md) |
 | setup | direction | no | no-options | [I20261212-194738-b58-marked-ready-and-run](I20261212-194738-b58-marked-ready-and-run.md) |
+| setup | direction | no | no-options | [I20261213-123811-b59-marked-ready-and-run](I20261213-123811-b59-marked-ready-and-run.md) |
 | setup | repair | yes | no-options | [I20260928-2215-the-loop-s-install-proof-failed-in-every](I20260928-2215-the-loop-s-install-proof-failed-in-every.md) |
 | setup | repair | partly | no-options | [I20261031-144252-the-default-node-had-no-pnpm-pnpm-10-33](I20261031-144252-the-default-node-had-no-pnpm-pnpm-10-33.md) |
 | setup | repair | partly | no-options | [I20261101-222016-claude-trust-accepted-for-the-acceptance](I20261101-222016-claude-trust-accepted-for-the-acceptance.md) |
