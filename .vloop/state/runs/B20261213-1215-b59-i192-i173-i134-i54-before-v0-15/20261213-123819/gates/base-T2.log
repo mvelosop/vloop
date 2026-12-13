@@ -1,0 +1,7 @@
+FAIL b2
+  - b2: the right hash: want exit 0, a stdout line "clean" and none "leaked", got exit 1
+    stdout:
+      | leaked
+      | gate T1: fail (exit 3, 419ms)
+    stderr:
+      | 

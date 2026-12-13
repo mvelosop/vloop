@@ -1,0 +1,220 @@
+FAIL b1
+FAIL b2
+FAIL b3
+FAIL b4
+FAIL b5
+FAIL b6
+FAIL r4
+FAIL r5
+FAIL g1
+  - b1: shebang: "#!/usr/bin/env pwsh\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls env, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: line comment: "# runs a step (bash x.sh)\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: block comment: "<#\nbash x.sh runs first\n#>\nWrite-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  .vloop/state/gates/T1/check.ps1 calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b1: a comment in the verify command: "Write-Output ok": want exit 0 and no "gate shape rejected", got exit 1
+    stdout:
+      | ✗ gate shape rejected: T1  calls bash, which is not on every platform in platforms (macos, windows); use a pwsh cmdlet or the project's own toolchain
+      | 1 problem(s)
+    stderr:
+      | 
+  - b2: the right hash: want exit 0, a stdout line "clean" and none "leaked", got exit 1
+    stdout:
+      | leaked
+      | gate T1: fail (exit 3, 422ms)
+    stderr:
+      | 
+  - b3: fence/gate-review.json still holds 10 entries starting "Write(": [Write(.vloop/tmp/**) Write(.git/**) Write(.vloop/state/**) Write(.vloop/config.toml) Write(.vloop/config.local.toml) Write(.vloop/defects/**) Write(.vloop/interventions/**) Write(.vloop/repo-guidelines.md) Write(.vloop/install.json) Write(~/.claude/**)]
+  - b3: fence/plan.json still holds 5 entries starting "Write(": [Write(.vloop/state/state.json) Write(.vloop/state/gates/**) Write(.vloop/tmp/**) Write(.git/**) Write(~/.claude/**)]
+  - b3: fence/review-brief.json still holds 10 entries starting "Write(": [Write(.vloop/tmp/**) Write(.git/**) Write(.vloop/state/**) Write(.vloop/config.toml) Write(.vloop/config.local.toml) Write(.vloop/defects/**) Write(.vloop/interventions/**) Write(.vloop/repo-guidelines.md) Write(.vloop/install.json) Write(~/.claude/**)]
+  - b3: fence/review.json still holds 10 entries starting "Write(": [Write(.vloop/tmp/**) Write(.git/**) Write(.vloop/state/**) Write(.vloop/config.toml) Write(.vloop/config.local.toml) Write(.vloop/defects/**) Write(.vloop/interventions/**) Write(.vloop/repo-guidelines.md) Write(.vloop/install.json) Write(~/.claude/**)]
+  - b3: fence/verify.json still holds 10 entries starting "Write(": [Write(.vloop/tmp/**) Write(.git/**) Write(.vloop/state/**) Write(.vloop/config.toml) Write(.vloop/config.local.toml) Write(.vloop/defects/**) Write(.vloop/interventions/**) Write(.vloop/repo-guidelines.md) Write(.vloop/install.json) Write(~/.claude/**)]
+  - b3: fence/work.json still holds 9 entries starting "Write(": [Write(.git/**) Write(.vloop/state/**) Write(.vloop/config.toml) Write(.vloop/config.local.toml) Write(.vloop/defects/**) Write(.vloop/interventions/**) Write(.vloop/repo-guidelines.md) Write(.vloop/install.json) Write(~/.claude/**)]
+  - b4: internal/brief/templates/en.md is not byte-equal to the base's plugin/skills/create-brief/templates/brief-en.md
+  - b4: internal/brief/templates/es.md is not byte-equal to the base's plugin/skills/create-brief/templates/brief-es.md
+  - b4: plugin/skills/create-brief/templates still exists
+  - b4: internal/cli/plugin_templates_test.go still exists
+  - b4: en: the brief vloop brief new wrote lacks the line "## Executive summary" (false) or a line starting "**The goal:**" (false)
+  - b4: es: the brief vloop brief new wrote lacks the line "## Resumen ejecutivo" (false) or a line starting "**El objetivo:**" (false)
+  - b5: en, with its summary and goal line: want exit 0 and the line "✓ has an executive summary with its goal", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, without the section: want exit 0 and the line "! no executive summary — nothing states the goal in a minute", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, the section without its goal line: want exit 0 and the line "! executive summary has no **The goal:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: en, the goal line outside the section only: want exit 0 and the line "! executive summary has no **The goal:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: es, with its summary and goal line: want exit 0 and the line "✓ has an executive summary with its goal", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b5: es, the section without its goal line: want exit 0 and the line "! executive summary has no **El objetivo:** line", got exit 0
+    stdout:
+      | docs/briefs/demo.loop-brief.md
+      |   ✓ frontmatter is valid
+      |   ✓ has a worked example
+      |   ✓ has a fenced block with concrete values
+      |   ✓ out of scope: 2 item(s)
+      |   ✓ has constraints
+      |   ✓ states an expected task count
+      |   ✓ pins exit or status codes
+      |   ✓ no absolute paths
+      |   ✓ binding references resolve and say why
+      |   ✓ referenced docs resolve
+      |   ✓ no references a memoryless offline session cannot follow
+      |   ok, 0 warning(s)
+      | briefs ok
+    stderr:
+      | 
+  - b6: the line right before <!-- vloop:end --> is "Written by vloop 0.15.0-rc.12.", want "Written by vloop 0.15.0-rc.12. `vloop upgrade` rewrites this section, from its vloop:begin comment to its vloop:end comment, so edits here are lost; put your own rules outside it."
+  - b6: CLAUDE.md is not the kept text, a blank line, and the base's section with only its last line changed:
+      | # Mine
+      | 
+      | Keep this.
+      | 
+      | <!-- vloop:begin -->
+      | ## vloop
+      | 
+      | Sessions started by the vloop loop (plan, gate review, work, review, second review, verify) follow these rules:
+      | 
+      | 1. Use repo-relative paths only, in files, logs and commit messages.
+      | 2. A work session does one task and stops; it does not start the next one.
+      | 3. Sessions never commit, set a task status or move git refs; the driver does.
+      | 4. A task is done only when its gate passes and the review passes it.
+      | 5. Halting cleanly with an account of what blocked you is a success; faking progress is the only failure.
+      | 
+      | In an interactive session you are the operator's hands: follow the operator's playbook (/vloop:operate), not these session rules. To write a brief, follow /vloop:create-brief; to review one, run /vloop:review-brief in a separate session. If /vloop:operate is not available, the vloop plugin is not loaded: say so, give the user the ways to load it (in Claude Code, claude plugin install vloop@vloop --scope project, after claude plugin marketplace add mvelosop/vloop@stable if Claude does not know the marketplace, or claude --plugin-dir "$(vloop plugin path)"; in Copilot CLI, trust this folder, since .claude/settings.json declares the plugin, or copilot plugin install vloop@vloop after copilot plugin marketplace add mvelosop/vloop#stable, or copilot --plugin-dir "$(vloop plugin path)"), and meanwhile work from vloop --help.
+      | 
+      | When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.
+      | 
+      | Written by vloop 0.15.0-rc.12.
+      | <!-- vloop:end -->
+    want
+      | # Mine
+      | 
+      | Keep this.
+      | 
+      | <!-- vloop:begin -->
+      | ## vloop
+      | 
+      | Sessions started by the vloop loop (plan, gate review, work, review, second review, verify) follow these rules:
+      | 
+      | 1. Use repo-relative paths only, in files, logs and commit messages.
+      | 2. A work session does one task and stops; it does not start the next one.
+      | 3. Sessions never commit, set a task status or move git refs; the driver does.
+      | 4. A task is done only when its gate passes and the review passes it.
+      | 5. Halting cleanly with an account of what blocked you is a success; faking progress is the only failure.
+      | 
+      | In an interactive session you are the operator's hands: follow the operator's playbook (/vloop:operate), not these session rules. To write a brief, follow /vloop:create-brief; to review one, run /vloop:review-brief in a separate session. If /vloop:operate is not available, the vloop plugin is not loaded: say so, give the user the ways to load it (in Claude Code, claude plugin install vloop@vloop --scope project, after claude plugin marketplace add mvelosop/vloop@stable if Claude does not know the marketplace, or claude --plugin-dir "$(vloop plugin path)"; in Copilot CLI, trust this folder, since .claude/settings.json declares the plugin, or copilot plugin install vloop@vloop after copilot plugin marketplace add mvelosop/vloop#stable, or copilot --plugin-dir "$(vloop plugin path)"), and meanwhile work from vloop --help.
+      | 
+      | When the default branch has moved, the current plan — .vloop/state/state.json, .vloop/state/plan.md and .vloop/state/gates/ — is one unit, and the work branch's survives whole: never mixed with the default branch's, never replaced by it. Bring the default branch into the work branch with a merge, not a rebase, and keep those three from the work branch; /vloop:operate has the commands. The squash then carries the branch's plan to the default branch. The run records beside them (the run, journal, metrics and brief-review folders, .vloop/interventions/ and .vloop/defects/) are named for their brief, run or date and do not conflict.
+      | 
+      | Written by vloop 0.15.0-rc.12. `vloop upgrade` rewrites this section, from its vloop:begin comment to its vloop:end comment, so edits here are lost; put your own rules outside it.
+      | <!-- vloop:end -->
+  - r4: plugin/skills/operate/SKILL.md: R4.1, the decision template does not read "--recommended <n> --why '<why you recommended it>' \\ --decided-option <n> --decided '<what they decided, in their terms>' \\"
+  - r4: plugin/skills/operate/SKILL.md: R4.1, the decision template still names the option's text
+  - r4: plugin/skills/operate/SKILL.md: R4.2 sentence missing: "`<n>` is the option's number, in the order of the `--option`s, from 1."
+  - r4: plugin/skills/operate/SKILL.md: R4.2 does not start the paragraph right after the decision template
+  - r4: plugin/skills/operate/SKILL.md: R4.3 sentence missing: "With `--kind verification-finding`, add `--origin <brief|plan|work|env>`; vloop refuses `--origin` with any other kind."
+  - r4: plugin/skills/operate/SKILL.md: R4.3 is not a paragraph of its own right after the intervention template, before "`automatable` answers"
+  - r5: plugin/skills/create-brief/SKILL.md: R5.3 paragraph missing: "The file next to this one, `guidelines.md`, is part of the skill: what makes a brief good. Read it before you write. The brief's shape is the template `vloop brief new` writes."
+  - r5: plugin/skills/create-brief/SKILL.md: R5.3 paragraph is not where "The two files next to this one" was, right before "## 0. What the operator hands you"
+  - r5: plugin/skills/create-brief/SKILL.md: the old paragraph is still there
+  - r5: plugin/skills/create-brief/SKILL.md: step 4 does not read "2. Fill it following the template it wrote and `guidelines.md`."
+  - r5: plugin/skills/create-brief/SKILL.md: still names templates/brief-
+  - g1: docs/domain/briefing/brief.md: text missing (verbatim, whitespace collapsed): "| Executive summary | Resumen ejecutivo | a missing section is a warning, and so is one with no **The goal:** (**El objetivo:**) line |"
+  - g1: docs/domain/execution/task.md: text missing (verbatim, whitespace collapsed): "A gate itself runs without `VLOOP_PLAN_SHA256`, so a `vloop` it runs in a scratch repository plans freely."
+  - g1: docs/guide/concepts.md: text missing (verbatim, whitespace collapsed): "It opens with an executive summary: the problem, a **The goal:** line and one bullet per item; `brief check` warns when either is missing."
+  - g1: docs/domain/briefing/brief.md: the new row is not right before the "What it is" row
+  - g1: plugin/skills/create-brief/SKILL.md names "templates/brief-"
