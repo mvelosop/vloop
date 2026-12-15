@@ -203,7 +203,7 @@ func TestDoctorWorkedExampleText(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		wantShell = "pwsh"
 	}
-	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! checks shell is not set in .vloop/config.toml, so each machine runs the checks in its own (" + wantShell + " here): set it there\n✓ session plan claude (default) · model opus (default) · effort not set (default)\n✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)\n✓ session work claude (default) · model sonnet (default) · effort not set (default)\n✓ session review claude (default) · model sonnet (default) · effort not set (default)\n- session second-review off: run.second-review = off\n✓ session verify claude (default) · model sonnet (default) · effort not set (default)\n✓ session review-brief claude (default) · model opus (default) · effort not set (default)\n✓ claude\n✓ trust\n✓ gate shell\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n✓ marketplace user undeclared · project stable · registered not registered\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
+	want := "✓ vloop 0.1.0 (commit c010)\n✓ git\n✓ install\n✓ config\n! shell is not set in .vloop/config.toml, so each machine runs the checks and gates in its own shell (" + wantShell + " here); add shell = \"pwsh\" (or sh, bash, powershell, cmd) to that file; vloop config set does not set it\n✓ session plan claude (default) · model opus (default) · effort not set (default)\n✓ session gate-review claude (default) · model sonnet (default) · effort not set (default)\n✓ session work claude (default) · model sonnet (default) · effort not set (default)\n✓ session review claude (default) · model sonnet (default) · effort not set (default)\n- session second-review off: run.second-review = off\n✓ session verify claude (default) · model sonnet (default) · effort not set (default)\n✓ session review-brief claude (default) · model opus (default) · effort not set (default)\n✓ claude\n✓ trust\n✓ gate shell " + wantShell + " (default)\n- plan\n- branch\n✓ plugin 0.1.0 (user)\n✓ marketplace user undeclared · project stable · registered not registered\n! gate edits no allow rule lets an interactive session edit .vloop/state/gates/ — add \"Edit(./.vloop/state/gates/**)\" to permissions.allow in .claude/settings.json\n✓ guidelines 0 rule(s)\n- self-hosting\ndoctor: 0 problem(s), 2 warning(s)\n"
 	if code != 0 || out != want {
 		t.Errorf("exit %d, output:\n%s\nwant:\n%s", code, out, want)
 	}
@@ -236,11 +236,12 @@ func TestDoctorPlatformsAndPreflightRows(t *testing.T) {
 		{Name: "platforms", Result: resProblem, Message: wantProblem},
 		{Name: "platforms", Result: resWarning, Message: "this machine (linux) is not one of macos, windows"},
 		{Name: "checks", Result: resWarning, Message: "go calls grep, which is not on every platform in platforms (macos, windows)"},
-		{Name: "checks", Result: resWarning, Message: "shell is not set in .vloop/config.toml, so each machine runs the checks in its own (pwsh here): set it there"},
+		{Name: "shell", Result: resWarning, Message: "is not set in .vloop/config.toml, so each machine runs the checks and gates in its own shell (pwsh here); add shell = \"pwsh\" (or sh, bash, powershell, cmd) to that file; vloop config set does not set it"},
 	}, false)
 	want := "  ✗ platforms " + wantProblem + "\n" +
 		"  ! platforms this machine (linux) is not one of macos, windows\n" +
-		"  ! checks go calls grep, which is not on every platform in platforms (macos, windows)\n"
+		"  ! checks go calls grep, which is not on every platform in platforms (macos, windows)\n" +
+		"  ! shell is not set in .vloop/config.toml, so each machine runs the checks and gates in its own shell (pwsh here); add shell = \"pwsh\" (or sh, bash, powershell, cmd) to that file; vloop config set does not set it\n"
 	if bad != 1 || out.String() != want {
 		t.Fatalf("preflight bad=%d output:\n%s\nwant:\n%s", bad, out.String(), want)
 	}
