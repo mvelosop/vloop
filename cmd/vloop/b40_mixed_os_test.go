@@ -36,8 +36,9 @@ func TestWorkedExampleB40(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		resolved = "pwsh"
 	}
-	b40NeedDoctorRow(t, s, nil, "checks", "warning",
-		"shell is not set in .vloop/config.toml, so each machine runs the checks in its own ("+resolved+" here): set it there")
+	b40NeedDoctorRow(t, s, nil, "shell", "warning",
+		"is not set in .vloop/config.toml, so each machine runs the checks and gates in its own shell ("+resolved+" here); add shell = \"pwsh\" (or sh, bash, powershell, cmd) to that file; vloop config set does not set it")
+	b40NeedDoctorRow(t, s, nil, "gate shell", "pass", resolved+" (default)")
 
 	expect(t, s.run(nil, "config", "set", "platforms", "windows,macos"), 0, "", "")
 	expect(t, s.run(nil, "config", "get", "platforms"), 0, "windows,macos\n", "")

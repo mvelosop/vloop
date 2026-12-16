@@ -346,7 +346,7 @@ func doctorConfig(root string, vals []config.Value, isRepo bool, add func(name, 
 	if len(cks) > 0 {
 		switch {
 		case len(platforms.List) == 0 && shell.Source != config.SourceFile:
-			add("checks", resWarning, fmt.Sprintf("shell is not set in %s, so each machine runs the checks in its own (%s here): set it there", config.FilePath, shell.Value))
+			add("shell", resWarning, fmt.Sprintf("is not set in %s, so each machine runs the checks and gates in its own shell (%s here); add shell = \"pwsh\" (or sh, bash, powershell, cmd) to that file; vloop config set does not set it", config.FilePath, shell.Value))
 		case config.MixedPlatforms(platforms.List):
 			for _, check := range cks {
 				if command := driver.FirstPlatformSpecificCommand(check.Run); command != "" {
@@ -697,13 +697,18 @@ func doctorCopilotModels(root string, keys []string, loggedIn bool, add func(nam
 func doctorPlanShell(root string, plan doctorPlanInfo, hasPlan bool, runBrief *string, vals []config.Value, isRepo bool, add func(name, result, msg string)) {
 	replaced := hasPlan && doctorPlanReplaced(plan, runBrief)
 	shell := plan.Shell
+	shellOrigin := "plan"
 	mixed := false
 	usePlanShell := hasPlan && !replaced
 	if !usePlanShell {
 		shell = ""
+		shellOrigin = "default"
 		for _, v := range vals {
 			if v.Key == "shell" {
 				shell = v.Value
+				if v.Source == config.SourceFile {
+					shellOrigin = config.FilePath
+				}
 			}
 			if v.Key == "platforms" {
 				mixed = config.MixedPlatforms(v.List)
@@ -714,7 +719,7 @@ func doctorPlanShell(root string, plan doctorPlanInfo, hasPlan bool, runBrief *s
 	case shell == "":
 		add("gate shell", resNA, "")
 	case pathHas(shell):
-		add("gate shell", resPass, "")
+		add("gate shell", resPass, fmt.Sprintf("%s (%s)", shell, shellOrigin))
 	case usePlanShell:
 		add("gate shell", resProblem, fmt.Sprintf("the plan's shell %q is not on PATH", shell))
 	case mixed:
